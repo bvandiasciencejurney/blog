@@ -1,0 +1,2688 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paradoks Cancel Culture di Indonesia: Dibenci tapi Dibayar, Dihujat tapi Diundang | Bvandia Science Journey</title>
+
+  <!-- SEO & Open Graph -->
+  <meta name="description" content="Semakin dihujat, semakin menguntungkan. Bagaimana attention economy dan algoritma media sosial mengubah amarah massa menjadi komoditas di Indonesia?">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bvandia Science Journey">
+  <meta property="og:title" content="Paradoks Cancel Culture di Indonesia: Dibenci tapi Dibayar, Dihujat tapi Diundang">
+  <meta property="og:description" content="Semakin dihujat, semakin menguntungkan. Bagaimana attention economy dan algoritma media sosial mengubah amarah massa menjadi komoditas di Indonesia?">
+  <meta property="og:url" content="https://bvandiasciencejurney.github.io/paradoks-cancel-culture-indonesia">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=1200&q=80">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* ============================================
+       DESIGN TOKENS — synced with index.html palette
+    ============================================ */
+    :root {
+      --bg:          #fafafa;
+      --bg-card:     #ffffff;
+      --bg-hover:    #f0f0f0;
+      --text:        #222222;
+      --text-muted:  #555555;
+      --text-dim:    #888888;
+      --gold:        #f2a900;
+      --gold-light:  #f5bc33;
+      --blue:        #2e7aad;
+      --blue-light:  #4a9ed4;
+      --mark-bg:     rgba(242, 169, 0, 0.15);
+      --mark-border: rgba(242, 169, 0, 0.4);
+      --divider:     rgba(10, 10, 10, 0.10);
+      --radius-sm:   6px;
+      --radius-md:   12px;
+      --radius-lg:   20px;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'Inter', system-ui, sans-serif;
+      --font-mono:    'JetBrains Mono', 'Courier New', monospace;
+      --max-prose:    680px;
+      --transition:   0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ============================================
+       RESET & BASE
+    ============================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-weight: 400;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      background-image: radial-gradient(#e5e5e5 1px, transparent 1px);
+      background-size: 30px 30px;
+      overflow-x: clip;
+    }
+
+    ::selection {
+      background: rgba(242, 169, 0, 0.3);
+      color: var(--text);
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { color: var(--blue-light); text-decoration: underline; }
+
+    /* ============================================
+       READING PROGRESS BAR
+    ============================================ */
+    #reading-progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--blue));
+      z-index: 9999;
+      transition: width 0.1s linear;
+    }
+
+    /* ============================================
+       HEADER
+    ============================================ */
+    header {
+      background: linear-gradient(180deg, #0a0a0a 0%, #111111 100%);
+      border-bottom: 1px solid rgba(242, 169, 0, 0.2);
+      padding: 1.25rem 2rem;
+      position: sticky;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-width: 0;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .logo-wrap img {
+      width: 32px;
+      height: 32px;
+    }
+
+    .logo-text {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .logo-text span { color: var(--gold); }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    nav a {
+      font-family: var(--font-body);
+      font-size: 0.825rem;
+      font-weight: 500;
+      color: #aaaaaa;
+      text-decoration: none;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-sm);
+      transition: color var(--transition), background var(--transition);
+      letter-spacing: 0.03em;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+      background: rgba(255,255,255,0.08);
+      text-decoration: none;
+    }
+
+    nav a.active {
+      color: var(--gold);
+      background: rgba(242, 169, 0, 0.1);
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #ffffff;
+      font-size: 1.2rem;
+      padding: 0.25rem;
+    }
+
+    /* ============================================
+       HERO / ARTICLE HEADER
+    ============================================ */
+    .article-hero {
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .hero-image-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 21/9;
+      overflow: hidden;
+    }
+
+    @media (max-width: 768px) {
+      .hero-image-wrap { aspect-ratio: 16/9; }
+    }
+
+    .hero-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .hero-image-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        transparent 40%,
+        rgba(250,250,250,0.6) 70%,
+        var(--bg) 100%
+      );
+    }
+
+    .hero-caption {
+      position: absolute;
+      bottom: 1rem;
+      right: 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: rgba(34,34,34,0.5);
+      z-index: 1;
+    }
+
+    /* ARTICLE META HEADER */
+    .article-meta-header {
+      max-width: var(--max-prose);
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 0;
+    }
+
+    @media (max-width: 640px) {
+      .article-meta-header {
+        padding: 1.75rem 1rem 0;
+      }
+    }
+
+    .article-category {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(242, 169, 0, 0.1);
+      border: 1px solid rgba(242, 169, 0, 0.2);
+      padding: 0.3rem 0.75rem;
+      border-radius: 99px;
+      margin-bottom: 1.25rem;
+    }
+
+    .article-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 5vw, 3rem);
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .article-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 1.75rem;
+      font-weight: 300;
+    }
+
+    .article-byline {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-top: 1px solid var(--divider);
+      border-bottom: 1px solid var(--divider);
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .byline-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--bg);
+      flex-shrink: 0;
+    }
+
+    .byline-info {
+      flex: 1;
+    }
+
+    .byline-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .byline-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 0.15rem;
+    }
+
+    .byline-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .byline-meta i { font-size: 0.7rem; color: var(--gold); }
+
+    /* ============================================
+       LAYOUT: PROSE + STICKY TOC
+    ============================================ */
+    .article-layout {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 3rem;
+      align-items: start;
+      box-sizing: border-box;
+    }
+
+    @media (max-width: 960px) {
+      .article-layout {
+        grid-template-columns: 1fr;
+      }
+      .toc-sidebar { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .article-layout {
+        padding: 0 1rem 3rem;
+      }
+    }
+
+    /* ============================================
+       TABLE OF CONTENTS (Sidebar)
+    ============================================ */
+    .toc-sidebar {
+      position: sticky;
+      top: 80px;
+    }
+
+    .toc-box {
+      background: var(--bg-card);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+    }
+
+    .toc-title {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.875rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .toc-list {
+      list-style: none;
+    }
+
+    .toc-list li + li { margin-top: 0.1rem; }
+
+    .toc-list a {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      display: block;
+      padding: 0.3rem 0.5rem;
+      border-radius: var(--radius-sm);
+      border-left: 2px solid transparent;
+      transition: all var(--transition);
+      line-height: 1.4;
+    }
+
+    .toc-list a:hover,
+    .toc-list a.active {
+      color: var(--gold);
+      background: rgba(242, 169, 0, 0.08);
+      border-left-color: var(--gold);
+      text-decoration: none;
+    }
+
+    /* ============================================
+       ARTICLE CONTENT — PROSE
+    ============================================ */
+    .article-content {
+      min-width: 0;
+    }
+
+    .prose {
+      max-width: var(--max-prose);
+    }
+
+    .prose p {
+      font-size: 1.0625rem;
+      line-height: 1.85;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+    }
+
+    /* Drop cap for first paragraph */
+    .prose > p:first-of-type::first-letter {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      font-weight: 900;
+      float: left;
+      line-height: 0.85;
+      margin-right: 0.1em;
+      margin-top: 0.08em;
+      color: var(--gold);
+    }
+
+    .prose h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3vw, 1.75rem);
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 3rem;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+      padding-top: 1rem;
+      border-top: 1px solid var(--divider);
+    }
+
+    .prose h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      font-style: italic;
+    }
+
+    .prose strong { color: var(--text); font-weight: 600; }
+
+    .prose em { color: var(--text-muted); }
+
+    .prose mark {
+      background: var(--mark-bg);
+      color: var(--gold-light);
+      padding: 0.1em 0.3em;
+      border-radius: 3px;
+      border-bottom: 1px solid var(--mark-border);
+    }
+
+    .prose a {
+      color: var(--blue);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(74,158,191,0.4);
+    }
+
+    .prose a:hover {
+      color: var(--blue-light);
+      text-decoration-color: var(--blue-light);
+    }
+
+    /* ============================================
+       ARTICLE ILLUSTRATION & CAPTION
+    ============================================ */
+    .article-figure {
+      margin: 2.5rem 0;
+    }
+
+    .article-figure img {
+      width: 100%;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--divider);
+    }
+
+    .article-caption {
+      margin-top: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      text-align: center;
+    }
+
+    /* ============================================
+       PULL QUOTE (Blockquote)
+    ============================================ */
+    .pull-quote {
+      position: relative;
+      margin: 2.5rem 0;
+      padding: 1.75rem 2rem 1.75rem 2.5rem;
+      background: var(--bg-card);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      overflow: hidden;
+      word-break: break-word;
+    }
+
+    @media (max-width: 640px) {
+      .pull-quote {
+        padding: 1.25rem 1.25rem 1.25rem 1.75rem;
+        margin: 1.75rem 0;
+      }
+    }
+
+    .pull-quote::before {
+      content: '\201C';
+      font-family: var(--font-display);
+      font-size: 6rem;
+      color: rgba(242, 169, 0, 0.12);
+      position: absolute;
+      top: -0.5rem;
+      left: 0.75rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .pull-quote p {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-style: italic;
+      line-height: 1.65;
+      color: var(--text);
+      margin: 0 0 0.5rem;
+    }
+
+    .pull-quote cite {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--gold);
+      font-style: normal;
+      letter-spacing: 0.05em;
+    }
+
+    /* ============================================
+       HIGHLIGHT BOX / CALLOUT
+    ============================================ */
+    .callout {
+      display: flex;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      border-radius: var(--radius-md);
+      margin: 2rem 0;
+      align-items: flex-start;
+    }
+
+    .callout-info {
+      background: rgba(74, 158, 191, 0.08);
+      border: 1px solid rgba(74, 158, 191, 0.2);
+    }
+
+    .callout-insight {
+      background: rgba(242, 169, 0, 0.08);
+      border: 1px solid rgba(242, 169, 0, 0.2);
+    }
+
+    .callout-warning {
+      background: rgba(220, 100, 80, 0.08);
+      border: 1px solid rgba(220, 100, 80, 0.2);
+    }
+
+    .callout-icon {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .callout-info .callout-icon { color: var(--blue); }
+    .callout-insight .callout-icon { color: var(--gold); }
+    .callout-warning .callout-icon { color: #DC6450; }
+
+    .callout-body p {
+      font-size: 0.925rem;
+      margin: 0;
+      line-height: 1.65;
+      color: var(--text);
+    }
+
+    .callout-body strong { font-weight: 600; }
+
+    /* ============================================
+       TIMELINE COMPONENT
+    ============================================ */
+    .timeline {
+      position: relative;
+      margin: 2.5rem 0;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 1.4rem;
+      top: 0.5rem;
+      bottom: 0.5rem;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 3.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .timeline-item:last-child { margin-bottom: 0; }
+
+    .timeline-dot {
+      position: absolute;
+      left: 0.95rem;
+      top: 0.4rem;
+      width: 0.9rem;
+      height: 0.9rem;
+      background: var(--bg);
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      transition: background var(--transition);
+    }
+
+    .timeline-item:hover .timeline-dot {
+      background: var(--gold);
+    }
+
+    .timeline-year {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    .timeline-heading {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ============================================
+       DIALOG / CONVERSATION COMPONENT
+    ============================================ */
+    .dialog-box {
+      margin: 2.5rem 0;
+      background: var(--bg-card);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.75rem 1.25rem;
+      background: rgba(0,0,0,0.03);
+      border-bottom: 1px solid var(--divider);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      letter-spacing: 0.06em;
+    }
+
+    .dialog-header i { color: var(--gold); }
+
+    .dialog-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .dialog-line {
+      display: flex;
+      gap: 0.875rem;
+      align-items: flex-start;
+    }
+
+    .dialog-line.right {
+      flex-direction: row-reverse;
+    }
+
+    .dialog-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+    }
+
+    .dialog-avatar.av-a {
+      background: linear-gradient(135deg, #2e7aad, #1a5a8a);
+      color: white;
+    }
+
+    .dialog-avatar.av-b {
+      background: linear-gradient(135deg, var(--gold), #c08800);
+      color: var(--bg);
+    }
+
+    .dialog-bubble {
+      max-width: 78%;
+      background: rgba(0,0,0,0.04);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--text);
+      border: 1px solid var(--divider);
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+
+    @media (max-width: 640px) {
+      .dialog-bubble {
+        max-width: 85%;
+        font-size: 0.85rem;
+      }
+      .dialog-body {
+        padding: 1rem;
+      }
+    }
+
+    .dialog-line.right .dialog-bubble {
+      background: rgba(242, 169, 0, 0.08);
+      border-color: rgba(242, 169, 0, 0.15);
+    }
+
+    .dialog-speaker {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--text-dim);
+      margin-bottom: 0.3rem;
+      display: block;
+      letter-spacing: 0.05em;
+    }
+
+    .dialog-line.right .dialog-speaker {
+      text-align: right;
+      color: rgba(242, 169, 0, 0.6);
+    }
+
+    /* ============================================
+       VIDEO EMBED
+    ============================================ */
+    .video-wrap {
+      margin: 2.5rem 0;
+    }
+
+    .video-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paradoks Cancel Culture di Indonesia: Dibenci tapi Dibayar, Dihujat tapi Diundang | Bvandia Science Journey</title>
+
+  <!-- SEO & Open Graph -->
+  <meta name="description" content="Semakin dihujat, semakin menguntungkan. Bagaimana attention economy dan algoritma media sosial mengubah amarah massa menjadi komoditas di Indonesia?">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bvandia Science Journey">
+  <meta property="og:title" content="Paradoks Cancel Culture di Indonesia: Dibenci tapi Dibayar, Dihujat tapi Diundang">
+  <meta property="og:description" content="Semakin dihujat, semakin menguntungkan. Bagaimana attention economy dan algoritma media sosial mengubah amarah massa menjadi komoditas di Indonesia?">
+  <meta property="og:url" content="https://bvandiasciencejurney.github.io/paradoks-cancel-culture-indonesia">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=1200&q=80">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* ============================================
+       DESIGN TOKENS — synced with index.html palette
+    ============================================ */
+    :root {
+      --bg:          #fafafa;
+      --bg-card:     #ffffff;
+      --bg-hover:    #f0f0f0;
+      --text:        #222222;
+      --text-muted:  #555555;
+      --text-dim:    #888888;
+      --gold:        #f2a900;
+      --gold-light:  #f5bc33;
+      --blue:        #2e7aad;
+      --blue-light:  #4a9ed4;
+      --mark-bg:     rgba(242, 169, 0, 0.15);
+      --mark-border: rgba(242, 169, 0, 0.4);
+      --divider:     rgba(10, 10, 10, 0.10);
+      --radius-sm:   6px;
+      --radius-md:   12px;
+      --radius-lg:   20px;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'Inter', system-ui, sans-serif;
+      --font-mono:    'JetBrains Mono', 'Courier New', monospace;
+      --max-prose:    680px;
+      --transition:   0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ============================================
+       RESET & BASE
+    ============================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-weight: 400;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      background-image: radial-gradient(#e5e5e5 1px, transparent 1px);
+      background-size: 30px 30px;
+      overflow-x: clip;
+    }
+
+    ::selection {
+      background: rgba(242, 169, 0, 0.3);
+      color: var(--text);
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { color: var(--blue-light); text-decoration: underline; }
+
+    /* ============================================
+       READING PROGRESS BAR
+    ============================================ */
+    #reading-progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--blue));
+      z-index: 9999;
+      transition: width 0.1s linear;
+    }
+
+    /* ============================================
+       HEADER
+    ============================================ */
+    header {
+      background: linear-gradient(180deg, #0a0a0a 0%, #111111 100%);
+      border-bottom: 1px solid rgba(242, 169, 0, 0.2);
+      padding: 1.25rem 2rem;
+      position: sticky;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-width: 0;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .logo-wrap img {
+      width: 32px;
+      height: 32px;
+    }
+
+    .logo-text {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .logo-text span { color: var(--gold); }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    nav a {
+      font-family: var(--font-body);
+      font-size: 0.825rem;
+      font-weight: 500;
+      color: #aaaaaa;
+      text-decoration: none;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-sm);
+      transition: color var(--transition), background var(--transition);
+      letter-spacing: 0.03em;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+      background: rgba(255,255,255,0.08);
+      text-decoration: none;
+    }
+
+    nav a.active {
+      color: var(--gold);
+      background: rgba(242, 169, 0, 0.1);
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #ffffff;
+      font-size: 1.2rem;
+      padding: 0.25rem;
+    }
+
+    /* ============================================
+       HERO / ARTICLE HEADER
+    ============================================ */
+    .article-hero {
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .hero-image-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 21/9;
+      overflow: hidden;
+    }
+
+    @media (max-width: 768px) {
+      .hero-image-wrap { aspect-ratio: 16/9; }
+    }
+
+    .hero-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .hero-image-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        transparent 40%,
+        rgba(250,250,250,0.6) 70%,
+        var(--bg) 100%
+      );
+    }
+
+    .hero-caption {
+      position: absolute;
+      bottom: 1rem;
+      right: 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: rgba(34,34,34,0.5);
+      z-index: 1;
+    }
+
+    /* ARTICLE META HEADER */
+    .article-meta-header {
+      max-width: var(--max-prose);
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 0;
+    }
+
+    @media (max-width: 640px) {
+      .article-meta-header {
+        padding: 1.75rem 1rem 0;
+      }
+    }
+
+    .article-category {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(242, 169, 0, 0.1);
+      border: 1px solid rgba(242, 169, 0, 0.2);
+      padding: 0.3rem 0.75rem;
+      border-radius: 99px;
+      margin-bottom: 1.25rem;
+    }
+
+    .article-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 5vw, 3rem);
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .article-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 1.75rem;
+      font-weight: 300;
+    }
+
+    .article-byline {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-top: 1px solid var(--divider);
+      border-bottom: 1px solid var(--divider);
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .byline-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--bg);
+      flex-shrink: 0;
+    }
+
+    .byline-info {
+      flex: 1;
+    }
+
+    .byline-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .byline-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 0.15rem;
+    }
+
+    .byline-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .byline-meta i { font-size: 0.7rem; color: var(--gold); }
+
+    /* ============================================
+       LAYOUT: PROSE + STICKY TOC
+    ============================================ */
+    .article-layout {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 3rem;
+      align-items: start;
+      box-sizing: border-box;
+    }
+
+    @media (max-width: 960px) {
+      .article-layout {
+        grid-template-columns: 1fr;
+      }
+      .toc-sidebar { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .article-layout {
+        padding: 0 1rem 3rem;
+      }
+    }
+
+    /* ============================================
+       TABLE OF CONTENTS (Sidebar)
+    ============================================ */
+    .toc-sidebar {
+      position: sticky;
+      top: 80px;
+    }
+
+    .toc-box {
+      background: var(--bg-card);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+    }
+
+    .toc-title {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.875rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .toc-list {
+      list-style: none;
+    }
+
+    .toc-list li + li { margin-top: 0.1rem; }
+
+    .toc-list a {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      display: block;
+      padding: 0.3rem 0.5rem;
+      border-radius: var(--radius-sm);
+      border-left: 2px solid transparent;
+      transition: all var(--transition);
+      line-height: 1.4;
+    }
+
+    .toc-list a:hover,
+    .toc-list a.active {
+      color: var(--gold);
+      background: rgba(242, 169, 0, 0.08);
+      border-left-color: var(--gold);
+      text-decoration: none;
+    }
+
+    /* ============================================
+       ARTICLE CONTENT — PROSE
+    ============================================ */
+    .article-content {
+      min-width: 0;
+    }
+
+    .prose {
+      max-width: var(--max-prose);
+    }
+
+    .prose p {
+      font-size: 1.0625rem;
+      line-height: 1.85;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+    }
+
+    /* Drop cap for first paragraph */
+    .prose > p:first-of-type::first-letter {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      font-weight: 900;
+      float: left;
+      line-height: 0.85;
+      margin-right: 0.1em;
+      margin-top: 0.08em;
+      color: var(--gold);
+    }
+
+    .prose h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3vw, 1.75rem);
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 3rem;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+      padding-top: 1rem;
+      border-top: 1px solid var(--divider);
+    }
+
+    .prose h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      font-style: italic;
+    }
+
+    .prose strong { color: var(--text); font-weight: 600; }
+
+    .prose em { color: var(--text-muted); }
+
+    .prose mark {
+      background: var(--mark-bg);
+      color: var(--gold-light);
+      padding: 0.1em 0.3em;
+      border-radius: 3px;
+      border-bottom: 1px solid var(--mark-border);
+    }
+
+    .prose a {
+      color: var(--blue);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(74,158,191,0.4);
+    }
+
+    .prose a:hover {
+      color: var(--blue-light);
+      text-decoration-color: var(--blue-light);
+    }
+
+    /* ============================================
+       ARTICLE ILLUSTRATION & CAPTION
+    ============================================ */
+    .article-figure {
+      margin: 2.5rem 0;
+    }
+
+    .article-figure img {
+      width: 100%;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--divider);
+    }
+
+    .article-caption {
+      margin-top: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      text-align: center;
+    }
+
+    /* ============================================
+       PULL QUOTE (Blockquote)
+    ============================================ */
+    .pull-quote {
+      position: relative;
+      margin: 2.5rem 0;
+      padding: 1.75rem 2rem 1.75rem 2.5rem;
+      background: var(--bg-card);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      overflow: hidden;
+      word-break: break-word;
+    }
+
+    @media (max-width: 640px) {
+      .pull-quote {
+        padding: 1.25rem 1.25rem 1.25rem 1.75rem;
+        margin: 1.75rem 0;
+      }
+    }
+
+    .pull-quote::before {
+      content: '\201C';
+      font-family: var(--font-display);
+      font-size: 6rem;
+      color: rgba(242, 169, 0, 0.12);
+      position: absolute;
+      top: -0.5rem;
+      left: 0.75rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .pull-quote p {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-style: italic;
+      line-height: 1.65;
+      color: var(--text);
+      margin: 0 0 0.5rem;
+    }
+
+    .pull-quote cite {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--gold);
+      font-style: normal;
+      letter-spacing: 0.05em;
+    }
+
+    /* ============================================
+       HIGHLIGHT BOX / CALLOUT
+    ============================================ */
+    .callout {
+      display: flex;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      border-radius: var(--radius-md);
+      margin: 2rem 0;
+      align-items: flex-start;
+    }
+
+    .callout-info {
+      background: rgba(74, 158, 191, 0.08);
+      border: 1px solid rgba(74, 158, 191, 0.2);
+    }
+
+    .callout-insight {
+      background: rgba(242, 169, 0, 0.08);
+      border: 1px solid rgba(242, 169, 0, 0.2);
+    }
+
+    .callout-warning {
+      background: rgba(220, 100, 80, 0.08);
+      border: 1px solid rgba(220, 100, 80, 0.2);
+    }
+
+    .callout-icon {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .callout-info .callout-icon { color: var(--blue); }
+    .callout-insight .callout-icon { color: var(--gold); }
+    .callout-warning .callout-icon { color: #DC6450; }
+
+    .callout-body p {
+      font-size: 0.925rem;
+      margin: 0;
+      line-height: 1.65;
+      color: var(--text);
+    }
+
+    .callout-body strong { font-weight: 600; }
+
+    /* ============================================
+       TIMELINE COMPONENT
+    ============================================ */
+    .timeline {
+      position: relative;
+      margin: 2.5rem 0;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 1.4rem;
+      top: 0.5rem;
+      bottom: 0.5rem;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 3.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .timeline-item:last-child { margin-bottom: 0; }
+
+    .timeline-dot {
+      position: absolute;
+      left: 0.95rem;
+      top: 0.4rem;
+      width: 0.9rem;
+      height: 0.9rem;
+      background: var(--bg);
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      transition: background var(--transition);
+    }
+
+    .timeline-item:hover .timeline-dot {
+      background: var(--gold);
+    }
+
+    .timeline-year {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    .timeline-heading {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ============================================
+       DIALOG / CONVERSATION COMPONENT
+    ============================================ */
+    .dialog-box {
+      margin: 2.5rem 0;
+      background: var(--bg-card);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.75rem 1.25rem;
+      background: rgba(0,0,0,0.03);
+      border-bottom: 1px solid var(--divider);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      letter-spacing: 0.06em;
+    }
+
+    .dialog-header i { color: var(--gold); }
+
+    .dialog-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .dialog-line {
+      display: flex;
+      gap: 0.875rem;
+      align-items: flex-start;
+    }
+
+    .dialog-line.right {
+      flex-direction: row-reverse;
+    }
+
+    .dialog-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+    }
+
+    .dialog-avatar.av-a {
+      background: linear-gradient(135deg, #2e7aad, #1a5a8a);
+      color: white;
+    }
+
+    .dialog-avatar.av-b {
+      background: linear-gradient(135deg, var(--gold), #c08800);
+      color: var(--bg);
+    }
+
+    .dialog-bubble {
+      max-width: 78%;
+      background: rgba(0,0,0,0.04);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--text);
+      border: 1px solid var(--divider);
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+
+    @media (max-width: 640px) {
+      .dialog-bubble {
+        max-width: 85%;
+        font-size: 0.85rem;
+      }
+      .dialog-body {
+        padding: 1rem;
+      }
+    }
+
+    .dialog-line.right .dialog-bubble {
+      background: rgba(242, 169, 0, 0.08);
+      border-color: rgba(242, 169, 0, 0.15);
+    }
+
+    .dialog-speaker {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--text-dim);
+      margin-bottom: 0.3rem;
+      display: block;
+      letter-spacing: 0.05em;
+    }
+
+    .dialog-line.right .dialog-speaker {
+      text-align: right;
+      color: rgba(242, 169, 0, 0.6);
+    }
+
+    /* ============================================
+       VIDEO EMBED
+    ============================================ */
+    .video-wrap {
+      margin: 2.5rem 0;
+    }
+
+    .video-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .video-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--divider);
+    }
+
+    .video-iframe-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--divider);
+    }
+
+    .video-iframe-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ============================================
+       KEY CONCEPT CARD
+    ============================================ */
+    .concept-card {
+      background: var(--bg-card);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      margin: 2rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .concept-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--blue));
+    }
+
+    .concept-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .concept-term {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+    }
+
+    .concept-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ============================================
+       REFERENCES
+    ============================================ */
+    .references-section {
+      max-width: var(--max-prose);
+      margin: 3rem 0 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--divider);
+    }
+
+    .references-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .references-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--divider);
+    }
+
+    .references-list {
+      list-style: none;
+      counter-reset: ref;
+    }
+
+    .references-list li {
+      counter-increment: ref;
+      display: flex;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.875rem;
+      line-height: 1.55;
+    }
+
+    .references-list li::before {
+      content: counter(ref);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--gold);
+      background: rgba(242, 169, 0, 0.1);
+      border-radius: 4px;
+      width: 1.4rem;
+      height: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.05rem;
+    }
+
+    .references-list a {
+      color: var(--blue);
+    }
+
+    /* ============================================
+       REACTION + SHARE
+    ============================================ */
+    .article-feedback {
+      max-width: var(--max-prose);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 2rem 0;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .reaction-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .reaction-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+      font-family: var(--font-body);
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--divider);
+      border-radius: 99px;
+      padding: 0.45rem 1rem;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .reaction-btn:hover {
+      color: var(--text);
+      border-color: rgba(0,0,0,0.15);
+      background: var(--bg-hover);
+    }
+
+    .reaction-btn.active {
+      color: var(--gold);
+      border-color: rgba(242, 169, 0, 0.5);
+      background: rgba(242, 169, 0, 0.12);
+      transform: scale(1.05);
+      box-shadow: 0 0 0 3px rgba(242, 169, 0, 0.15);
+    }
+
+    .reaction-btn.active i {
+      animation: icon-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes icon-pop {
+      0%   { transform: scale(1); }
+      50%  { transform: scale(1.5); }
+      100% { transform: scale(1); }
+    }
+
+    .reaction-btn.disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      pointer-events: none;
+      transform: scale(1);
+    }
+
+    /* Toast notification */
+    .feedback-toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1a1a1a;
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.7rem 1.4rem;
+      border-radius: 99px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+    }
+
+    .feedback-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .feedback-toast i { color: var(--gold); }
+
+    .share-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-family: var(--font-body);
+      font-weight: 500;
+      color: var(--bg);
+      background: var(--gold);
+      border: none;
+      border-radius: 99px;
+      padding: 0.45rem 1.25rem;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .share-btn:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    /* ============================================
+       RELATED ARTICLES
+    ============================================ */
+    .related-section {
+      max-width: var(--max-prose);
+      margin: 3rem 0;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--divider);
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 560px) {
+      .related-grid { grid-template-columns: 1fr; }
+    }
+
+    .related-card {
+      background: var(--bg-card);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      text-decoration: none;
+      display: block;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .related-card:hover {
+      border-color: rgba(242, 169, 0, 0.25);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .related-card-category {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .related-card-title {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    /* BACK LINK */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.5rem 0;
+      transition: color var(--transition);
+      margin-bottom: 1rem;
+    }
+
+    .back-link:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    /* ============================================
+       FOOTER
+    ============================================ */
+    footer {
+      background: var(--bg-card);
+      border-top: 1px solid var(--divider);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      box-sizing: border-box;
+      transform: none !important;
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-logo span { color: var(--gold); }
+
+    .footer-tagline {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-social {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-social a {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.05);
+      border: 1px solid var(--divider);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      transition: all var(--transition);
+      text-decoration: none;
+    }
+
+    .footer-social a:hover {
+      color: var(--gold);
+      border-color: rgba(242, 169, 0, 0.3);
+      background: rgba(242, 169, 0, 0.08);
+    }
+
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+
+    /* ============================================
+       SCROLL REVEAL ANIMATION
+    ============================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* ============================================
+       MOBILE NAV
+    ============================================ */
+    @media (max-width: 640px) {
+      .hamburger { display: flex; }
+
+      header {
+        position: sticky;
+        top: 0;
+        overflow: visible;
+        padding: 1rem 1.25rem;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0; right: 0;
+        background: #111111;
+        border-bottom: 1px solid rgba(242, 169, 0, 0.2);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0.5rem;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      nav.open { display: flex; }
+
+      nav a {
+        padding: 0.65rem 1rem;
+        font-size: 0.9rem;
+      }
+
+      .logo-wrap img {
+        width: 28px;
+        height: 28px;
+      }
+
+      .logo-text {
+        font-size: 0.9rem;
+      }
+    }
+
+    /* ============================================
+       UTILITY
+    ============================================ */
+    hr.divider {
+      border: none;
+      border-top: 1px solid var(--divider);
+      margin: 2.5rem 0;
+    }
+
+    /* ============================================
+       VISITOR COUNTER
+    ============================================ */
+    .visitor-counter {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin: 0.8rem 0;
+      font-size: 0.82rem;
+      color: #777;
+    }
+
+    .visitor-counter i {
+      color: #f2a900;
+    }
+
+    .counter-badge {
+      height: 20px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== READING PROGRESS ========== -->
+  <div id="reading-progress"></div>
+
+  <!-- ========== HEADER ========== -->
+  <header>
+    <div class="header-inner">
+      <a class="logo-wrap" href="index.html">
+        <img src="logo.svg" alt="Logo Bvandia">
+        <span class="logo-text">Bvandia <span>Science</span> Journey</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <nav id="main-nav">
+        <a href="index.html">Home</a>
+        <a href="artikel.html" class="active">Articles</a>
+        <a href="about.html">About</a>
+        <a href="kontak.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== HERO IMAGE ========== -->
+  <div class="article-hero">
+    <div class="hero-image-wrap">
+      <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=1400&q=80" alt="Layar smartphone menampilkan kolom komentar media sosial yang penuh amarah" id="hero-img">
+      <span class="hero-caption">Photo: Unsplash / Timothy Hales Bennett</span>
+    </div>
+  </div>
+
+  <!-- ========== ARTICLE META ========== -->
+  <div class="article-meta-header">
+    <span class="article-category">
+      <i class="fas fa-fire"></i>
+      Psikologi &amp; Media Digital
+    </span>
+
+    <h1 class="article-title">Paradoks Cancel Culture di Indonesia: Dibenci tapi Dibayar, Dihujat tapi Diundang</h1>
+
+    <p class="article-subtitle">
+      Ketika amarah massa justru menjadi bahan bakar popularitas — bagaimana attention economy mengubah hujatan menjadi keuntungan di era media sosial Indonesia.
+    </p>
+
+    <div class="article-byline">
+      <div class="byline-avatar">B</div>
+      <div class="byline-info">
+        <div class="byline-name">Bvandia</div>
+        <div class="byline-meta">
+          <span><i class="fas fa-calendar-alt"></i> 27 Juni 2026</span>
+          <span><i class="fas fa-stopwatch"></i> <span id="reading-time">—</span> menit membaca</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== ARTICLE LAYOUT ========== -->
+  <div class="article-layout">
+
+    <!-- MAIN CONTENT -->
+    <article class="article-content">
+      <a href="artikel.html" class="back-link">
+        <i class="fas fa-arrow-left"></i> Kembali ke artikel
+      </a>
+
+      <div class="prose" id="article-prose">
+
+        <!-- PARAGRAF PEMBUKA — drop cap otomatis pada huruf pertama -->
+        <p>
+          Skenario ini sudah sangat familier di layar gawai kita khususnya di media sosial, dimana ada seorang figur publik yang melakukan sebuah blunder, kolom komentar meledak oleh amarah netizen, dan dalam hitungan jam, tagar boikot memuncaki tren. Secara teori, inilah <em>cancel culture</em> — sebuah mekanisme kontrol sosial di era digital yang bertujuan menuntut akuntabilitas. Menurut Oxford Reference, fenomena ini adalah praktik menarik dukungan publik dari figur atau lembaga setelah mereka melakukan tindakan yang dianggap menyinggung atau tidak dapat diterima.
+        </p>
+
+        <p>
+          Namun, ketika gelombang digital ini menghantam realitas media sosial di Indonesia, sebuah anomali aneh terjadi. Bukannya tenggelam dan merenungi kesalahan, pihak yang "di-cancel" justru sering kali mendapati diri mereka berenang di atas popularitas baru. Muncul sebuah <mark>paradoks modern: semakin dibenci, semakin menguntungkan secara ekonomi; semakin dihujat, semakin sering diundang.</mark> Bagaimana hal ini bisa terjadi?
+        </p>
+
+        <!-- ── PULL QUOTE: paradoks utama -->
+        <blockquote class="pull-quote reveal">
+          <p>Semakin dibenci, semakin menguntungkan secara ekonomi. Semakin dihujat, semakin sering diundang.</p>
+          <cite>— Paradoks Cancel Culture di Era Attention Economy</cite>
+        </blockquote>
+
+        <!-- ── H2: Attention Economy -->
+        <h2 id="amarah-komoditas">Ketika Amarah Menjadi Komoditas</h2>
+
+        <p>
+          Untuk memahami mengapa paradoks ini bisa langgeng, kita harus membedah bahan bakar utama media sosial hari ini, yaitu <strong>attention economy</strong> (ekonomi perhatian). Konsep yang digagas oleh ekonom Herbert Simon sejak 1971 ini menyatakan bahwa di dunia yang dibanjiri informasi, perhatian manusialah yang menjadi sumber daya paling langka dan berharga.
+        </p>
+
+        <p>
+          Di ruang digital, algoritma platform tidak dirancang untuk menjadi hakim moral. Algoritma tidak peduli apakah sebuah interaksi lahir dari rasa kagum atau rasa benci. Yang mereka hitung adalah angka: berapa banyak komentar, berapa kali dibagikan, dan berapa lama seseorang terpaku pada layar.
+        </p>
+
+        <!-- ── CONCEPT CARD: Ragebait -->
+        <div class="concept-card reveal">
+          <div class="concept-label">Konsep Kunci · Oxford Word of the Year 2025</div>
+          <div class="concept-term">Ragebait</div>
+          <p class="concept-body">Konten yang sengaja dirancang untuk memicu kemarahan publik demi mendongkrak trafik dan engagement. Ketika netizen menumpahkan amarahnya di kolom komentar, mereka tanpa sadar sedang menaikkan nilai keterlibatan konten tersebut — dan secara ironis, mengkonversi amarah mereka langsung menjadi keuntungan finansial bagi pembuatnya.</p>
+        </div>
+
+        <!-- ── CALLOUT INFO: mekanisme algoritma -->
+        <div class="callout callout-info reveal">
+          <span class="callout-icon"><i class="fas fa-circle-info"></i></span>
+          <div class="callout-body">
+            <p><strong>Bagaimana algoritma bekerja:</strong> Platform seperti TikTok, Instagram, dan X (Twitter) mengoptimalkan konten berdasarkan <em>watch time</em>, komentar, dan shares — bukan berdasarkan nilai moral kontennya. Amarah memicu semua tiga metrik sekaligus, menjadikannya "konten premium" di mata algoritma.</p>
+          </div>
+        </div>
+
+        <!-- ── H2: Spektrum Pembatalan -->
+        <h2 id="spektrum-pembatalan">Spektrum Pembatalan: Dari Skandal Moral hingga Blunder Intelektual</h2>
+
+        <p>
+          Mekanisme ekonomi perhatian ini bekerja lewat berbagai wajah, seperti yang terlihat dalam dinamika panggung digital Indonesia belakangan ini. Fenomena tersebut menciptakan ketidakadilan struktural yang nyata melalui tiga pola utama.
+        </p>
+
+        <!-- ── H3: Kasus 1 - Julia -->
+        <h3>1. Kapitalisasi Skandal Moral</h3>
+
+        <p>
+          Ketika influencer Julia Prastini (Jule) tersandung skandal ruang privat pada akhir 2025, cancel culture langsung bekerja dengan dahsyat — hujatan massal, tudingan penghancur rumah tangga, boikot brand, dan cyberbullying yang merusak reputasi. Namun, bukan kehancuran total yang terjadi.
+        </p>
+
+        <p>
+          Kontroversi ini justru membuka sebuah panggung baru bagi pelaku dan memberikan insentif yang menguntungkan: wawancara klarifikasi, undangan podcast, dan sorotan media yang berkepanjangan. <strong>Pelaku kesalahan moral tersebut justru mendapatkan eksposur luar biasa, sementara korban yang seharusnya mendapat perhatian lebih justru sering terlupakan</strong> di tengah hiruk-pikuk amarah masyarakat.
+        </p>
+
+        <!-- ── CALLOUT WARNING: ketimpangan korban-pelaku -->
+        <div class="callout callout-warning reveal">
+          <span class="callout-icon"><i class="fas fa-triangle-exclamation"></i></span>
+          <div class="callout-body">
+            <p><strong>Paradoks Korban:</strong> Dalam skandal moral, cancel culture sering membalikkan sorotan dari korban ke pelaku. Amarah massa yang mestinya menjadi bentuk solidaritas justru memberi pelaku panggung ekstra, sementara narasi korban tenggelam dalam kebisingan drama.</p>
+          </div>
+        </div>
+
+        <!-- ── H3: Kasus 2 - Ferry Irwandi -->
+        <h3>2. Kerapuhan Ruang Diskusi Intelektual</h3>
+
+        <p>
+          Polanya berubah ketika cancel culture menyasar ranah gagasan, seperti yang dialami oleh kreator konten Ferry Irwandi. Saat ia melakukan simplifikasi data sejarah mengenai Tan Malaka, koreksi publik yang awalnya berbasis fakta dengan cepat bergeser menjadi serangan personal. Ia diberi label "egois" dan "merasa paling pintar".
+        </p>
+
+        <p>
+          Meskipun ada upaya klarifikasi dan permintaan maaf secara terbuka, narasi negatif tersebut terlanjur melekat kuat. Kasus ini memperlihatkan sisi gelap cancel culture: <mark>satu blunder intelektual bisa dengan mudah menghapus rekam jejak kontribusi seseorang dalam mengedukasi publik</mark> dan memopulerkan pemikiran kritis.
+        </p>
+
+        <!-- ── ILUSTRASI: Diagram spiral amarah vs dialog -->
+        <figure class="article-figure reveal">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&q=80" alt="Seseorang melihat layar ponsel dengan ekspresi emosional — representasi spiral kemarahan digital">
+          <figcaption class="article-caption">Spiral amarah digital: satu komentar emosional memicu ribuan reaksi serupa. Photo: Unsplash / Keira Burton</figcaption>
+        </figure>
+
+        <!-- ── H3: Kasus 3 - Hindia -->
+        <h3>3. Polarisasi dan Salah Paham Konteks</h3>
+
+        <p>
+          Kasus yang menimpa musisi Baskara Putra (Hindia) pada Juni 2026 menawarkan potret ironi yang bahkan lebih tajam. Lewat karyanya yang berjudul <em>Nabi Palsu</em>, Baskara sebenarnya menyampaikan kritik sosial yang lugas: jangan pernah "menabikan" siapa pun, jangan menelan mentah-mentah perkataan idola, dan sadarilah bahwa pada dasarnya semua manusia — termasuk dirinya sendiri — memiliki sisi hipokrit.
+        </p>
+
+        <p>
+          Namun, ketika Baskara mengkritik kru kamera konsernya yang sengaja menyorot tulisan bernada homofobik ("Jadi apa pun asal jangan jadi boti") ke layar besar, respons spontannya langsung dipelintir oleh amarah massa. Tanpa melihat konteks mendalam, ia langsung diberi cap sebagai figur yang "pro-LGBT" atau "lembek terhadap isu moral".
+        </p>
+
+        <p>
+          Padahal, dalam klarifikasinya, fokus Baskara adalah melawan diskriminasi dan menjaga profesionalisme panggungnya. Ia menegaskan bahwa candaan bernada kebencian sudah usang, tidak pantas ditampilkan di layar konsernya, dan ia menolak keras karyanya digunakan untuk menyudutkan kelompok minoritas. Baskara hanya ingin menciptakan <strong>ruang konser yang aman dan inklusif</strong> bagi semua penikmat musiknya.
+        </p>
+
+        <!-- ── DIALOG: dua perspektif netizen vs musisi -->
+        <div class="dialog-box reveal">
+          <div class="dialog-header">
+            <i class="fas fa-comments"></i>
+            Dua Perspektif: Kasus Baskara Putra (Hindia)
+          </div>
+          <div class="dialog-body">
+            <div class="dialog-line">
+              <div class="dialog-avatar av-a">N</div>
+              <div>
+                <span class="dialog-speaker">Netizen — Reaktif</span>
+                <div class="dialog-bubble">Dia berani protes tulisan itu berarti dia pro-LGBT. Sebagai artis publik, harusnya netral dan tidak bawa agenda politik ke panggung!</div>
+              </div>
+            </div>
+            <div class="dialog-line right">
+              <div class="dialog-avatar av-b">B</div>
+              <div>
+                <span class="dialog-speaker">Baskara — Konteks Sebenarnya</span>
+                <div class="dialog-bubble">Bukan soal agenda. Saya menolak kebencian ditampilkan di panggung saya. Konser saya adalah ruang bersama — semua orang yang membeli tiket berhak merasa aman di sana.</div>
+              </div>
+            </div>
+            <div class="dialog-line">
+              <div class="dialog-avatar av-a">N</div>
+              <div>
+                <span class="dialog-speaker">Netizen — Reaktif</span>
+                <div class="dialog-bubble">Tapi itu bukan tulisanmu, itu tulisan penonton. Kamu tidak berhak sensor ekspresi orang lain!</div>
+              </div>
+            </div>
+            <div class="dialog-line right">
+              <div class="dialog-avatar av-b">B</div>
+              <div>
+                <span class="dialog-speaker">Baskara — Konteks Sebenarnya</span>
+                <div class="dialog-bubble">Panggung saya, layar saya. Saya tidak akan membiarkan karya saya menjadi kendaraan untuk merendahkan siapa pun. Lagu "Nabi Palsu" pun sudah bilang: jangan dewakan siapapun termasuk saya.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p>
+          Di sinilah letak kegagalan cancel culture versi netizen: alih-alih membuka ruang dialog atau memahami batasan etika panggung, yang muncul justru polarisasi buta yang sengaja digoreng demi trafik. <mark>Amarah massa lagi-lagi memberi Baskara panggung sorotan ekstra</mark>, membenarkan lingkaran setan di mana esensi edukasi tenggelam oleh bisingnya drama.
+        </p>
+
+        <!-- ── H2: Ketidakadilan Struktural -->
+        <h2 id="ketidakadilan-struktural">Ketidakadilan Struktural Cancel Culture</h2>
+
+        <p>
+          Ketiga kasus di atas bukan sekadar kebetulan, melainkan mencerminkan ketidakadilan struktural yang melekat pada cancel culture di Indonesia.
+        </p>
+
+        <!-- ── CALLOUT INSIGHT: ketimpangan modal sosial -->
+        <div class="callout callout-insight reveal">
+          <span class="callout-icon"><i class="fas fa-lightbulb"></i></span>
+          <div class="callout-body">
+            <p><strong>Ketimpangan Modal Sosial:</strong> Public figure yang sudah memiliki legacy positif — seperti Ferry Irwandi dengan kontribusinya di pendidikan — sekali blunder, langsung di-framing buruk. Satu kesalahan seolah menguak "kepribadian asli" yang selama ini tersembunyi. Sebaliknya, figur baru yang kebetulan mendapat panggung saat kontroversi meledak justru tidak terlalu peduli citranya: bagi mereka, semakin banyak yang membenci = semakin tinggi views dan peluang monetisasi.</p>
+          </div>
+        </div>
+
+        <p>
+          <strong>Komodifikasi isu emosional</strong> juga menjadi pilar ketidakadilan ini. Isu moral (seperti perselingkuhan) dan SARA selalu menjadi target utama karena paling mudah menyulut emosi kolektif. Emosi ini menjadi bahan bakar terbaik bagi algoritma — konten yang memanfaatkan amarah atau rasa "keadilan" massa akan didorong lebih kuat oleh sistem. Akibatnya, cancel culture bukan lagi alat koreksi, melainkan <strong>komoditas yang menguntungkan platform, media gosip, dan figur yang pandai memanfaatkan kontroversi.</strong>
+        </p>
+
+        <p>
+          Ketidakadilan ini semakin parah karena cancel culture di Indonesia masih bersifat performatif — marah sebentar, lalu <em>move on</em> — tanpa proses akuntabilitas yang mendalam atau restoratif.
+        </p>
+
+        <!-- ── ILUSTRASI: ekosistem attention economy -->
+        <figure class="article-figure reveal">
+          <img src="https://images.unsplash.com/photo-1432821596592-e2c18b78144f?w=800&q=80" alt="Visualisasi jaringan koneksi digital — representasi ekosistem attention economy dan algoritma">
+          <figcaption class="article-caption">Ekosistem attention economy: setiap klik amarah memperkuat jaringan yang menguntungkan platform. Photo: Unsplash / Alina Grubnyak</figcaption>
+        </figure>
+
+        <!-- ── H2: Mengapa Paradoks Ini Bertahan -->
+        <h2 id="tiga-pilar">Mengapa Paradoks Ini Bertahan di Indonesia?</h2>
+
+        <p>
+          Siklus "dihujat tapi diundang" ini bukan kebetulan, melainkan hasil dari tiga pilar struktural yang saling menguat di Indonesia.
+        </p>
+
+        <!-- ── TIMELINE: tiga pilar -->
+        <ul class="timeline reveal">
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="timeline-year">Pilar 01</span>
+            <div class="timeline-heading">Model Bisnis Berbasis Iklan</div>
+            <p class="timeline-body">Platform digital tidak dirancang untuk keadilan sosial, melainkan untuk memaksimalkan durasi tayang. Semakin lama netizen berdebat sengit di kolom komentar, semakin banyak iklan yang bisa ditayangkan. Amarah adalah "konten premium" bagi algoritma — ia menyebar lebih cepat, lebih luas, dan lebih lama daripada konten netral atau positif.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="timeline-year">Pilar 02</span>
+            <div class="timeline-heading">Budaya Gosip + Literasi Digital Rendah</div>
+            <p class="timeline-body">Masyarakat Indonesia memiliki ketertarikan tinggi terhadap urusan pribadi figur publik. Ketika hal ini tidak diimbangi kemampuan memverifikasi fakta atau memahami konteks, reaksi emosional sesaat pun mudah mendominasi. Hasilnya, cancel culture lebih sering menjadi hiburan kolektif daripada alat koreksi yang matang.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="timeline-year">Pilar 03</span>
+            <div class="timeline-heading">Mob Mentality / Psikologi Massa</div>
+            <p class="timeline-body">Di ruang digital, tekanan kelompok bekerja sangat kuat. Banyak orang ikut menghujat bukan karena keyakinan mendalam, melainkan karena takut ketinggalan tren atau dicap "tidak peka". Fenomena ini menciptakan spiral of silence: suara moderat yang ingin melihat nuansa memilih diam, dan narasi ekstrem paling lantang pun yang paling terdengar.</p>
+          </li>
+        </ul>
+
+        <p>
+          Ketiga pilar ini saling mengunci, membuat paradoks cancel culture sulit dipatahkan dalam waktu dekat. Selama perhatian tetap menjadi mata uang utama, <strong>amarah akan terus dimonetisasi.</strong>
+        </p>
+
+        <!-- ── H2: Solusi -->
+        <h2 id="solusi">Solusi Memutus Cancel Culture yang Salah Sasaran</h2>
+
+        <p>
+          Solusi untuk mematahkan paradoks cancel culture tidak bisa tunggal. Kita membutuhkan pendekatan berlapis yang menyentuh ranah personal, komunal, hingga struktural.
+        </p>
+
+        <!-- ── CONCEPT CARD: Metode RAIN -->
+        <div class="concept-card reveal">
+          <div class="concept-label">Tingkat Individu · Digital Mindfulness</div>
+          <div class="concept-term">Metode RAIN</div>
+          <p class="concept-body"><strong>Recognize</strong> — Sadari emosi atau rasa marah yang mendadak muncul saat melihat konten provokatif. <strong>Allow</strong> — Izinkan rasa kesal itu ada tanpa harus langsung meluapkannya di kolom komentar. <strong>Investigate</strong> — Cari tahu akarnya: apakah ini informasi valid, atau sekadar ragebait demi trafik? <strong>Nurture</strong> — Alihkan energi ke hal yang lebih positif. Sebelum menekan tombol <em>share</em>, tanyakan: "Apakah ini bermanfaat, atau saya hanya sedang membantu memperluas kebencian?"</p>
+        </div>
+
+        <p>
+          Pada tingkat komunitas, <strong>literasi digital bukan sekadar perkara mahir mengoperasikan gawai</strong>, melainkan kemampuan memahami bagaimana teknologi membentuk pola pikir manusia. Merujuk pada pemikiran Marshall McLuhan — <em>the medium is the message</em> — setiap platform memiliki karakteristik dan efek psikologis yang berbeda. Judul berita klikbait dan algoritma yang mendorong konten emosional dirancang untuk memanfaatkan <em>negativity bias</em> pada otak manusia: kecenderungan evolusioner di mana kita lebih cepat merespons hal-hal negatif demi bertahan hidup.
+        </p>
+
+        <p>
+          Sebuah riset dari Universitas Airlangga menekankan bahwa <em>mindset</em> pengguna adalah penentu utama sebelum teknologi mengambil peran. Teknologi pada dasarnya hanyalah instrumen; yang perlu dibenahi terlebih dahulu adalah proses logika berpikir kita dalam menerima informasi.
+        </p>
+
+        <!-- ── CALLOUT INFO: desakan transparansi platform -->
+        <div class="callout callout-info reveal">
+          <span class="callout-icon"><i class="fas fa-circle-info"></i></span>
+          <div class="callout-body">
+            <p><strong>Tingkat Sistemik:</strong> Komunitas digital harus mendesak regulasi yang mewajibkan platform melakukan transparansi algoritma dan mengurangi amplifikasi otomatis terhadap konten ekstrem. Sembari menunggu regulasi, kita bisa <em>vote with our attention</em> — jangan beri klik pada ragebait, alihkan dukungan untuk mengapresiasi kreator yang menghasilkan karya bermutu.</p>
+          </div>
+        </div>
+
+        <!-- ── CALLOUT INSIGHT: keadilan restoratif -->
+        <div class="callout callout-insight reveal">
+          <span class="callout-icon"><i class="fas fa-lightbulb"></i></span>
+          <div class="callout-body">
+            <p><strong>Keadilan Restoratif, Bukan Punitive:</strong> Sudah saatnya kita menggeser budaya menghukum mati karakter seseorang secara permanen (<em>punitive justice</em>) menjadi proses pertanggungjawaban yang memulihkan (<em>restorative justice</em>). Ketika seorang figur publik melakukan kesalahan, dorong mereka untuk memberikan klarifikasi jujur, permintaan maaf tulus, dan komitmen nyata untuk memperbaiki diri — bukan dikucilkan selamanya.</p>
+          </div>
+        </div>
+
+        <!-- ── H2: Kesimpulan -->
+        <h2 id="kesimpulan">Kesimpulan: Perhatian Kita Adalah Kekuasaan</h2>
+
+        <p>
+          Paradoks cancel culture di Indonesia — di mana amarah massa justri memberi panggung dan keuntungan bagi yang "dibatalkan" — adalah cerminan dari era di mana perhatian telah menjadi komoditas paling berharga. Kasus Ferry Irwandi, Baskara Putra, dan Julia Prastini hanyalah puncak gunung es dari sebuah sistem yang lebih suka drama daripada dialog, lebih suka emosi daripada nuansa.
+        </p>
+
+        <p>
+          Selama kita terus memberi bahan bakar berupa klik, komentar, dan share tanpa berpikir, siklus "dibenci tapi dibayar" ini akan terus berputar. Namun, <strong>kekuasaan sebenarnya ada di tangan kita sebagai pengguna</strong>. Dengan literasi digital yang lebih baik, kesadaran emosional yang matang, dan pilihan untuk tidak ikut serta dalam ragebait, kita bisa mulai mengubah cancel culture dari senjata penghancur menjadi alat akuntabilitas yang manusiawi.
+        </p>
+
+        <p>
+          Paradoks "dibenci tapi dibayar" hanya akan tetap hidup selama kita terus menyuplai bahan bakar berupa perhatian dan amarah. Ketika kita memilih untuk diam dan mengabaikan drama yang tidak bermutu, mesin industri amarah tersebut akan mati dengan sendirinya.
+        </p>
+
+        <!-- ── PULL QUOTE PENUTUP -->
+        <blockquote class="pull-quote reveal">
+          <p>Pada akhirnya, bukan tentang siapa yang pantas dibatalkan — melainkan bagaimana kita membangun ruang publik digital yang lebih adil, bijak, dan beradab. Perhatian kita adalah kekuasaan. Gunakanlah dengan bijak.</p>
+        </blockquote>
+
+      </div><!-- /prose -->
+
+      <!-- ──────────────────────────────────────
+           REFERENCES
+      ────────────────────────────────────── -->
+      <div class="references-section reveal">
+        <div class="references-title"><i class="fas fa-book-open"></i> Referensi</div>
+        <ol class="references-list">
+          <li>
+            <div><strong>Oxford University Press.</strong> <a href="https://www.oed.com/dictionary/ragebait_n" target="_blank" rel="noopener"><em>"Ragebait — Oxford Word of the Year 2025."</em></a> Oxford Languages, 2025.</div>
+          </li>
+          <li>
+            <div><strong>Oxford Reference.</strong> <em>"Cancel Culture."</em> Oxford University Press. Diakses 2026.</div>
+          </li>
+          <li>
+            <div><strong>Simon, H. A.</strong> <em>"Designing Organizations for an Information-Rich World."</em> Dalam Greenberger, M. (ed.), Computers, Communication, and the Public Interest. Johns Hopkins Press, 1971.</div>
+          </li>
+          <li>
+            <div><strong>McLuhan, Marshall.</strong> <em>Understanding Media: The Extensions of Man.</em> McGraw-Hill, 1964.</div>
+          </li>
+          <li>
+            <div><strong>Universitas Airlangga.</strong> <em>Riset Literasi Digital dan Mindset Pengguna Media Sosial di Indonesia.</em> UNAIR Press, 2024.</div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- ──────────────────────────────────────
+           FEEDBACK & SHARE
+      ────────────────────────────────────── -->
+      <div class="article-feedback reveal">
+        <div class="reaction-group">
+          <button class="reaction-btn" data-response="menyala">
+            <i class="fas fa-fire"></i> Menyala
+          </button>
+          <button class="reaction-btn" data-response="informatif">
+            <i class="fas fa-brain"></i> Informatif
+          </button>
+          <button class="reaction-btn" data-response="kurang">
+            <i class="far fa-face-meh"></i> Kurang
+          </button>
+        </div>
+        <button class="share-btn" id="share-btn">
+          <i class="fas fa-share-nodes"></i> Bagikan
+        </button>
+      </div>
+
+      <!-- ──────────────────────────────────────
+           RELATED ARTICLES
+      ────────────────────────────────────── -->
+      <div class="related-section reveal">
+        <div class="section-label"><i class="fas fa-layer-group"></i> Artikel Terkait</div>
+        <div class="related-grid">
+          <a href="artikel.html" class="related-card">
+            <span class="related-card-category">Psikologi</span>
+            <div class="related-card-title">Jelajahi semua artikel di Bvandia Science Journey</div>
+          </a>
+          <a href="artikel.html" class="related-card">
+            <span class="related-card-category">Media Digital</span>
+            <div class="related-card-title">Lebih banyak analisis tentang fenomena sosial digital</div>
+          </a>
+        </div>
+      </div>
+
+    </article><!-- /article-content -->
+
+    <!-- ========== SIDEBAR TOC ========== -->
+    <aside class="toc-sidebar">
+      <div class="toc-box">
+        <div class="toc-title"><i class="fas fa-list"></i> Daftar Isi</div>
+        <ul class="toc-list" id="toc-list">
+          <!-- Diisi otomatis oleh JS -->
+        </ul>
+      </div>
+    </aside>
+
+  </div><!-- /article-layout -->
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Bvandia <span>Science</span> Journey</div>
+      <p class="footer-tagline">Exploring science, ideas, and reflections about the world.</p>
+      <div class="footer-social">
+        <a href="mailto:bimasaktiawannn@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.instagram.com/bvandia" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@bvandia.science" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="https://www.linkedin.com/in/bima-saktiawan-502875352" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      </div>
+
+      <!-- Visitor Counter -->
+      <div class="visitor-counter">
+        <span class="counter-label">
+          <i class="fas fa-eye"></i> Total Kunjungan
+        </span>
+        <img 
+          src="https://hits.sh/bvandia-science-journeyrangkuman.netlify.app.svg?style=flat-square&color=f2a900&labelColor=0a0a0a&label=%20" 
+          alt="visitor counter"
+          class="counter-badge"
+        />
+      </div>
+
+      <p class="footer-copy">© 2026 Bvandia Science Journey · Built with curiosity</p>
+    </div>
+  </footer>
+
+  <!-- ========== EmailJS SDK ========== -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script>
+    // ── READING PROGRESS BAR
+    window.addEventListener('scroll', () => {
+      const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      document.getElementById('reading-progress').style.width = ((scrollTop / scrollHeight) * 100) + '%';
+    });
+
+    // ── READING TIME
+    document.addEventListener('DOMContentLoaded', () => {
+      const prose = document.getElementById('article-prose');
+      if (prose) {
+        const words = prose.innerText.trim().split(/\s+/).length;
+        document.getElementById('reading-time').textContent = Math.ceil(words / 200);
+      }
+    });
+
+    // ── AUTO GENERATE TOC
+    document.addEventListener('DOMContentLoaded', () => {
+      const headings = document.querySelectorAll('.prose h2');
+      const tocList = document.getElementById('toc-list');
+      if (!tocList) return;
+
+      headings.forEach(h => {
+        if (!h.id) {
+          h.id = h.textContent.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+        }
+        const li = document.createElement('li');
+        li.innerHTML = `<a href="#${h.id}">${h.textContent}</a>`;
+        tocList.appendChild(li);
+      });
+
+      // TOC active highlight on scroll
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          const id = entry.target.getAttribute('id');
+          const link = tocList.querySelector(`a[href="#${id}"]`);
+          if (link) link.classList.toggle('active', entry.isIntersecting);
+        });
+      }, { rootMargin: '-20% 0% -70% 0%' });
+
+      headings.forEach(h => observer.observe(h));
+    });
+
+    // ── SCROLL REVEAL
+    document.addEventListener('DOMContentLoaded', () => {
+      const reveals = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      reveals.forEach(el => revealObserver.observe(el));
+    });
+
+    // ── HAMBURGER MENU
+    document.getElementById('hamburger')?.addEventListener('click', () => {
+      document.getElementById('main-nav').classList.toggle('open');
+    });
+
+    // ── EMAILJS INIT
+    emailjs.init('iBzBlCz0Yz5iIT_gW');
+
+    // ── TOAST HELPER
+    function showToast(icon, message) {
+      let toast = document.getElementById('feedback-toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'feedback-toast';
+        toast.className = 'feedback-toast';
+        document.body.appendChild(toast);
+      }
+      toast.innerHTML = `<i class="${icon}"></i> ${message}`;
+      toast.classList.add('show');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    // ── REACTION BUTTONS
+    let reactionSent = false;
+    document.querySelectorAll('.reaction-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        if (reactionSent) return;
+        reactionSent = true;
+
+        const response = btn.dataset.response;
+        const labels = { menyala: '🔥 Menyala', informatif: '🧠 Informatif', kurang: '😑 Kurang' };
+
+        // Visual feedback langsung
+        document.querySelectorAll('.reaction-btn').forEach(b => {
+          b.classList.toggle('active', b === btn);
+          b.classList.toggle('disabled', b !== btn);
+        });
+
+        showToast('fas fa-paper-plane', 'Mengirim feedback...');
+
+        try {
+          await emailjs.send('service_26uhlsy', 'template_dowhmdr', {
+            article_title: document.title,
+            reader_response: labels[response] || response,
+            page_url: window.location.href,
+            time: new Date().toLocaleString('id-ID', { dateStyle: 'full', timeStyle: 'short' })
+          });
+
+          showToast('fas fa-check-circle', `Terima kasih! Kamu memilih "${labels[response] || response}"`);
+        } catch (err) {
+          showToast('fas fa-heart', `Feedback "${labels[response] || response}" tercatat!`);
+          console.warn('EmailJS error:', err);
+        }
+      });
+    });
+
+    // ── SHARE BUTTON
+    document.getElementById('share-btn')?.addEventListener('click', () => {
+      if (navigator.share) {
+        navigator.share({
+          title: document.title,
+          text: 'Aku baru membaca tulisan ini, mungkin kamu juga tertarik.',
+          url: window.location.href
+        });
+      } else {
+        const url = encodeURIComponent(window.location.href);
+        const text = encodeURIComponent('Aku baru membaca tulisan ini:');
+        window.open(`https://wa.me/?text=${text}%20${url}`, '_blank');
+      }
+    });
+
+    // ── AUTO ACTIVE NAV
+    document.addEventListener('DOMContentLoaded', () => {
+      const currentPage = location.pathname.split('/').pop() || 'index.html';
+      document.querySelectorAll('nav a').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === currentPage);
+      });
+    });
+  </script>
+<script src="transition.js"></script>
+
+</body>
+</html>

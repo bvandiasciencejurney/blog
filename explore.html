@@ -1,74 +1,162 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Explore | BVandia Science Journey</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore | Bvandia Science Journey</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fafafa;
+      --text: #222;
+      --dark: #0a0a0a;
+      --accent: #f2a900;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Georgia', serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-image: radial-gradient(#e5e5e5 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--dark);
+      padding: 1rem 2rem;
+      border-bottom: 1px solid rgba(242, 169, 0, 0.25);
+    }
+    .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      color: var(--accent);
+      font-size: 1.2rem;
+      letter-spacing: -0.5px;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.25s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+    .explore-header {
+      text-align: center;
+      padding: 3.5rem 1.5rem 2rem;
+    }
+    .explore-header h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      color: var(--dark);
+      margin-bottom: 0.6rem;
+    }
+    .explore-header p {
+      color: #666;
+      font-style: italic;
+      font-size: 1.05rem;
+    }
+
+    .explore-container {
+      max-width: 900px;
+      width: 100%;
+      margin: 1rem auto 4rem;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .explore-card {
+      background: #fff;
+      border: 1px solid #ececec;
+      border-radius: 20px;
+      padding: 2.2rem;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .explore-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 16px 35px rgba(242,169,0,0.12);
+    }
+    .explore-card h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 1.35rem;
+      margin-bottom: 0.8rem;
+      color: var(--dark);
+    }
+    .explore-card p {
+      color: #666;
+      line-height: 1.7;
+      margin-bottom: 1.8rem;
+      flex: 1;
+    }
+    .explore-button {
+      display: inline-block;
+      width: fit-content;
+      background: var(--dark);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: background 0.25s, color 0.25s;
+    }
+    .explore-button:hover {
+      background: var(--accent);
+      color: var(--dark);
+    }
+  </style>
 </head>
-
-<style>   </style>
-
 <body>
 
-<!-- NAVBAR -->
-<nav class="navbar">
-<div class="logo">BVandia</div>
+  <nav class="navbar">
+    <div class="logo">Bvandia</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="explore.html" class="active">Explore</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="kontak.html">Contact</a></li>
+    </ul>
+  </nav>
 
-<ul class="nav-links">
-<li><a href="index.html">Home</a></li>
-<li><a href="explore.html">Explore</a></li>
-<li><a href="about.html">About</a></li>
-<li><a href="contact.html">Contact</a></li>
-</ul>
-</nav>
+  <header class="explore-header">
+    <h1>Explore Knowledge</h1>
+    <p>Pilih perjalanan yang ingin kamu jelajahi.</p>
+  </header>
 
+  <section class="explore-container">
+    <div class="explore-card">
+      <h2>Scientific History</h2>
+      <p>Perjalanan sejarah ilmu pengetahuan dari masa ke masa, mengenal ilmuwan besar dan kontribusi mereka terhadap dunia.</p>
+      <a href="journey.html" class="explore-button">Explore Journey &rarr;</a>
+    </div>
 
-<!-- HEADER -->
-<header class="explore-header">
+    <div class="explore-card">
+      <h2>Blog Thoughts</h2>
+      <p>Tulisan refleksi, analisis, dan pemikiran tentang ilmu, masyarakat, serta berbagai fenomena yang menarik untuk dipahami.</p>
+      <a href="artikel.html" class="explore-button">Read Articles &rarr;</a>
+    </div>
+  </section>
 
-<h1>Explore Knowledge</h1>
-<p>Pilih perjalanan yang ingin kamu jelajahi.</p>
-
-</header>
-
-
-<!-- EXPLORE SECTION -->
-<section class="explore-container">
-
-<div class="explore-card">
-
-<h2>Scientific History</h2>
-
-<p>
-Perjalanan sejarah ilmu pengetahuan dari masa ke masa, 
-mengenal ilmuwan besar dan kontribusi mereka terhadap dunia.
-</p>
-
-<a href="journey.html" class="explore-button">
-Explore Journey →
-</a>
-
-</div>
-
-
-<div class="explore-card">
-
-<h2>Blog Thoughts</h2>
-
-<p>
-Tulisan refleksi, analisis, dan pemikiran tentang ilmu,
-masyarakat, serta berbagai fenomena yang menarik untuk dipahami.
-</p>
-
-<a href="artikel.html" class="explore-button">
-Read Articles →
-</a>
-
-</div>
-
-</section>
-
-
+  <script src="transition.js"></script>
 </body>
 </html>

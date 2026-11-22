@@ -11,7 +11,7 @@
   <meta property="og:site_name" content="Bvandia Science Journey">
   <meta property="og:title" content="[JUDUL ARTIKEL]">
   <meta property="og:description" content="[DESKRIPSI SINGKAT ARTIKEL]">
-  <meta property="og:url" content="https://bvandiasciencejurney.github.io/[SLUG-ARTIKEL]">
+  <meta property="og:url" content="https://bvandiasciencejourney.github.io/[SLUG-ARTIKEL]">
   <meta property="og:image" content="[URL GAMBAR COVER]">
 
   <!-- Fonts -->
@@ -66,6 +66,7 @@
       -webkit-font-smoothing: antialiased;
       background-image: radial-gradient(#e5e5e5 1px, transparent 1px);
       background-size: 30px 30px;
+      overflow-x: clip;
     }
 
     ::selection {
@@ -99,6 +100,8 @@
       padding: 1.25rem 2rem;
       position: sticky;
       top: 0;
+      left: 0;
+      right: 0;
       z-index: 100;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -112,6 +115,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
+      min-width: 0;
     }
 
     .logo-wrap {
@@ -132,6 +136,10 @@
       font-weight: 700;
       color: #ffffff;
       letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
     }
 
     .logo-text span { color: var(--gold); }
@@ -183,6 +191,7 @@
     .article-hero {
       position: relative;
       overflow: hidden;
+      flex-shrink: 0;
     }
 
     .hero-image-wrap {
@@ -230,6 +239,12 @@
       max-width: var(--max-prose);
       margin: 0 auto;
       padding: 2.5rem 1.5rem 0;
+    }
+
+    @media (max-width: 640px) {
+      .article-meta-header {
+        padding: 1.75rem 1rem 0;
+      }
     }
 
     .article-category {
@@ -331,6 +346,7 @@
       grid-template-columns: 1fr 220px;
       gap: 3rem;
       align-items: start;
+      box-sizing: border-box;
     }
 
     @media (max-width: 960px) {
@@ -338,6 +354,12 @@
         grid-template-columns: 1fr;
       }
       .toc-sidebar { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .article-layout {
+        padding: 0 1rem 3rem;
+      }
     }
 
     /* ============================================
@@ -501,6 +523,14 @@
       border-left: 3px solid var(--gold);
       border-radius: 0 var(--radius-md) var(--radius-md) 0;
       overflow: hidden;
+      word-break: break-word;
+    }
+
+    @media (max-width: 640px) {
+      .pull-quote {
+        padding: 1.25rem 1.25rem 1.25rem 1.75rem;
+        margin: 1.75rem 0;
+      }
     }
 
     .pull-quote::before {
@@ -720,6 +750,18 @@
       line-height: 1.65;
       color: var(--text);
       border: 1px solid var(--divider);
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+
+    @media (max-width: 640px) {
+      .dialog-bubble {
+        max-width: 85%;
+        font-size: 0.85rem;
+      }
+      .dialog-body {
+        padding: 1rem;
+      }
     }
 
     .dialog-line.right .dialog-bubble {
@@ -908,6 +950,7 @@
     .reaction-group {
       display: flex;
       gap: 0.5rem;
+      flex-wrap: wrap;
     }
 
     .reaction-btn {
@@ -941,12 +984,12 @@
     }
 
     .reaction-btn.active i {
-      animation: pop 0.35s cubic-bezier(0.34,1.56,0.64,1);
+      animation: icon-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    @keyframes pop {
+    @keyframes icon-pop {
       0%   { transform: scale(1); }
-      50%  { transform: scale(1.45); }
+      50%  { transform: scale(1.5); }
       100% { transform: scale(1); }
     }
 
@@ -1106,6 +1149,11 @@
       border-top: 1px solid var(--divider);
       padding: 2.5rem 2rem;
       text-align: center;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      box-sizing: border-box;
+      transform: none !important;
     }
 
     .footer-inner {
@@ -1187,6 +1235,13 @@
     @media (max-width: 640px) {
       .hamburger { display: flex; }
 
+      header {
+        position: sticky;
+        top: 0;
+        overflow: visible;
+        padding: 1rem 1.25rem;
+      }
+
       nav {
         display: none;
         position: absolute;
@@ -1197,12 +1252,23 @@
         flex-direction: column;
         align-items: stretch;
         padding: 0.5rem;
+        width: 100%;
+        box-sizing: border-box;
       }
 
       nav.open { display: flex; }
 
       nav a {
         padding: 0.65rem 1rem;
+        font-size: 0.9rem;
+      }
+
+      .logo-wrap img {
+        width: 28px;
+        height: 28px;
+      }
+
+      .logo-text {
         font-size: 0.9rem;
       }
     }
@@ -1214,6 +1280,28 @@
       border: none;
       border-top: 1px solid var(--divider);
       margin: 2.5rem 0;
+    }
+
+    /* ============================================
+       VISITOR COUNTER
+    ============================================ */
+    .visitor-counter {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin: 0.8rem 0;
+      font-size: 0.82rem;
+      color: #777;
+    }
+
+    .visitor-counter i {
+      color: #f2a900;
+    }
+
+    .counter-badge {
+      height: 20px;
+      border-radius: 4px;
     }
   </style>
 </head>
@@ -1553,6 +1641,19 @@
         <a href="https://www.tiktok.com/@bvandia.science" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
         <a href="https://www.linkedin.com/in/bima-saktiawan-502875352" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
       </div>
+
+      <!-- Visitor Counter -->
+      <div class="visitor-counter">
+        <span class="counter-label">
+          <i class="fas fa-eye"></i> Total Kunjungan
+        </span>
+        <img 
+          src="https://hits.sh/bvandia-science-journeyrangkuman.netlify.app.svg?style=flat-square&color=f2a900&labelColor=0a0a0a&label=%20" 
+          alt="visitor counter"
+          class="counter-badge"
+        />
+      </div>
+
       <p class="footer-copy">© 2026 Bvandia Science Journey · Built with curiosity</p>
     </div>
   </footer>
@@ -1663,7 +1764,7 @@
         try {
           await emailjs.send('service_26uhlsy', 'template_dowhmdr', {
             article_title: document.title,
-            reader_response: response,
+            reader_response: labels[response] || response,
             page_url: window.location.href,
             time: new Date().toLocaleString('id-ID', { dateStyle: 'full', timeStyle: 'short' })
           });

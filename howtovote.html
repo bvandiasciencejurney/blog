@@ -1,0 +1,2006 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cara Saintifik Memilih Pemimpin Politik bagi Mereka yang Tidak Pernah Diberi Pelajaran Memilih di Negara Demokrasi | Bvandia Science Journey</title>
+
+  <!-- SEO & Open Graph -->
+  <meta name="description" content="Panduan berbasis bukti dari ilmu politik, ekonomi, dan psikologi kognitif untuk membantu pemilih memaksimalkan kualitas suaranya — bukan sekadar ikut arus, emosi, atau popularitas.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bvandia Science Journey">
+  <meta property="og:title" content="Cara Saintifik Memilih Pemimpin Politik bagi Mereka yang Tidak Pernah Diberi Pelajaran Memilih di Negara Demokrasi">
+  <meta property="og:description" content="Panduan berbasis bukti dari ilmu politik, ekonomi, dan psikologi kognitif untuk membantu pemilih memaksimalkan kualitas suaranya — bukan sekadar ikut arus, emosi, atau popularitas.">
+  <meta property="og:url" content="https://bvandiasciencejurney.github.io/cara-saintifik-memilih-pemimpin-politik">
+  <meta property="og:image" content="[URL GAMBAR COVER]">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* ============================================
+       DESIGN TOKENS — synced with index.html palette
+    ============================================ */
+    :root {
+      --bg:          #fafafa;
+      --bg-card:     #ffffff;
+      --bg-hover:    #f0f0f0;
+      --text:        #222222;
+      --text-muted:  #555555;
+      --text-dim:    #888888;
+      --gold:        #f2a900;
+      --gold-light:  #f5bc33;
+      --blue:        #2e7aad;
+      --blue-light:  #4a9ed4;
+      --mark-bg:     rgba(242, 169, 0, 0.15);
+      --mark-border: rgba(242, 169, 0, 0.4);
+      --divider:     rgba(10, 10, 10, 0.10);
+      --radius-sm:   6px;
+      --radius-md:   12px;
+      --radius-lg:   20px;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'Inter', system-ui, sans-serif;
+      --font-mono:    'JetBrains Mono', 'Courier New', monospace;
+      --max-prose:    680px;
+      --transition:   0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ============================================
+       RESET & BASE
+    ============================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-weight: 400;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      background-image: radial-gradient(#e5e5e5 1px, transparent 1px);
+      background-size: 30px 30px;
+      overflow-x: clip;
+    }
+
+    ::selection {
+      background: rgba(242, 169, 0, 0.3);
+      color: var(--text);
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { color: var(--blue-light); text-decoration: underline; }
+
+    /* ============================================
+       READING PROGRESS BAR
+    ============================================ */
+    #reading-progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--blue));
+      z-index: 9999;
+      transition: width 0.1s linear;
+    }
+
+    /* ============================================
+       HEADER
+    ============================================ */
+    header {
+      background: linear-gradient(180deg, #0a0a0a 0%, #111111 100%);
+      border-bottom: 1px solid rgba(242, 169, 0, 0.2);
+      padding: 1.25rem 2rem;
+      position: sticky;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-width: 0;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .logo-wrap img {
+      width: 32px;
+      height: 32px;
+    }
+
+    .logo-text {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .logo-text span { color: var(--gold); }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    nav a {
+      font-family: var(--font-body);
+      font-size: 0.825rem;
+      font-weight: 500;
+      color: #aaaaaa;
+      text-decoration: none;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-sm);
+      transition: color var(--transition), background var(--transition);
+      letter-spacing: 0.03em;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+      background: rgba(255,255,255,0.08);
+      text-decoration: none;
+    }
+
+    nav a.active {
+      color: var(--gold);
+      background: rgba(242, 169, 0, 0.1);
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #ffffff;
+      font-size: 1.2rem;
+      padding: 0.25rem;
+    }
+
+    /* ============================================
+       HERO / ARTICLE HEADER
+    ============================================ */
+    .article-hero {
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .hero-image-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 21/9;
+      overflow: hidden;
+    }
+
+    @media (max-width: 768px) {
+      .hero-image-wrap { aspect-ratio: 16/9; }
+    }
+
+    .hero-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .hero-image-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        transparent 40%,
+        rgba(250,250,250,0.6) 70%,
+        var(--bg) 100%
+      );
+    }
+
+    .hero-caption {
+      position: absolute;
+      bottom: 1rem;
+      right: 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: rgba(34,34,34,0.5);
+      z-index: 1;
+    }
+
+    /* ARTICLE META HEADER */
+    .article-meta-header {
+      max-width: var(--max-prose);
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 0;
+    }
+
+    @media (max-width: 640px) {
+      .article-meta-header {
+        padding: 1.75rem 1rem 0;
+      }
+    }
+
+    .article-category {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(242, 169, 0, 0.1);
+      border: 1px solid rgba(242, 169, 0, 0.2);
+      padding: 0.3rem 0.75rem;
+      border-radius: 99px;
+      margin-bottom: 1.25rem;
+    }
+
+    .article-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 5vw, 3rem);
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .article-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 1.75rem;
+      font-weight: 300;
+    }
+
+    .article-byline {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-top: 1px solid var(--divider);
+      border-bottom: 1px solid var(--divider);
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .byline-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--bg);
+      flex-shrink: 0;
+    }
+
+    .byline-info {
+      flex: 1;
+    }
+
+    .byline-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .byline-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 0.15rem;
+    }
+
+    .byline-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .byline-meta i { font-size: 0.7rem; color: var(--gold); }
+
+    /* ============================================
+       LAYOUT: PROSE + STICKY TOC
+    ============================================ */
+    .article-layout {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 3rem;
+      align-items: start;
+      box-sizing: border-box;
+    }
+
+    @media (max-width: 960px) {
+      .article-layout {
+        grid-template-columns: 1fr;
+      }
+      .toc-sidebar { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .article-layout {
+        padding: 0 1rem 3rem;
+      }
+    }
+
+    /* ============================================
+       TABLE OF CONTENTS (Sidebar)
+    ============================================ */
+    .toc-sidebar {
+      position: sticky;
+      top: 80px;
+    }
+
+    .toc-box {
+      background: var(--bg-card);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+    }
+
+    .toc-title {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.875rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .toc-list {
+      list-style: none;
+    }
+
+    .toc-list li + li { margin-top: 0.1rem; }
+
+    .toc-list a {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      display: block;
+      padding: 0.3rem 0.5rem;
+      border-radius: var(--radius-sm);
+      border-left: 2px solid transparent;
+      transition: all var(--transition);
+      line-height: 1.4;
+    }
+
+    .toc-list a:hover,
+    .toc-list a.active {
+      color: var(--gold);
+      background: rgba(242, 169, 0, 0.08);
+      border-left-color: var(--gold);
+      text-decoration: none;
+    }
+
+    /* ============================================
+       ARTICLE CONTENT — PROSE
+    ============================================ */
+    .article-content {
+      min-width: 0;
+    }
+
+    .prose {
+      max-width: var(--max-prose);
+    }
+
+    .prose p {
+      font-size: 1.0625rem;
+      line-height: 1.85;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+    }
+
+    /* Drop cap for first paragraph */
+    .prose > p:first-of-type::first-letter {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      font-weight: 900;
+      float: left;
+      line-height: 0.85;
+      margin-right: 0.1em;
+      margin-top: 0.08em;
+      color: var(--gold);
+    }
+
+    .prose h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3vw, 1.75rem);
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 3rem;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+      padding-top: 1rem;
+      border-top: 1px solid var(--divider);
+    }
+
+    .prose h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      font-style: italic;
+    }
+
+    .prose strong { color: var(--text); font-weight: 600; }
+
+    .prose em { color: var(--text-muted); }
+
+    .prose mark {
+      background: var(--mark-bg);
+      color: var(--gold-light);
+      padding: 0.1em 0.3em;
+      border-radius: 3px;
+      border-bottom: 1px solid var(--mark-border);
+    }
+
+    .prose a {
+      color: var(--blue);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(74,158,191,0.4);
+    }
+
+    .prose a:hover {
+      color: var(--blue-light);
+      text-decoration-color: var(--blue-light);
+    }
+
+    /* ============================================
+       ARTICLE ILLUSTRATION & CAPTION
+    ============================================ */
+    .article-figure {
+      margin: 2.5rem 0;
+    }
+
+    .article-figure img {
+      width: 100%;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--divider);
+    }
+
+    .article-caption {
+      margin-top: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      text-align: center;
+    }
+
+    /* ============================================
+       PULL QUOTE (Blockquote)
+    ============================================ */
+    .pull-quote {
+      position: relative;
+      margin: 2.5rem 0;
+      padding: 1.75rem 2rem 1.75rem 2.5rem;
+      background: var(--bg-card);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      overflow: hidden;
+      word-break: break-word;
+    }
+
+    @media (max-width: 640px) {
+      .pull-quote {
+        padding: 1.25rem 1.25rem 1.25rem 1.75rem;
+        margin: 1.75rem 0;
+      }
+    }
+
+    .pull-quote::before {
+      content: '\201C';
+      font-family: var(--font-display);
+      font-size: 6rem;
+      color: rgba(242, 169, 0, 0.12);
+      position: absolute;
+      top: -0.5rem;
+      left: 0.75rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .pull-quote p {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-style: italic;
+      line-height: 1.65;
+      color: var(--text);
+      margin: 0 0 0.5rem;
+    }
+
+    .pull-quote cite {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--gold);
+      font-style: normal;
+      letter-spacing: 0.05em;
+    }
+
+    /* ============================================
+       HIGHLIGHT BOX / CALLOUT
+    ============================================ */
+    .callout {
+      display: flex;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      border-radius: var(--radius-md);
+      margin: 2rem 0;
+      align-items: flex-start;
+    }
+
+    .callout-info {
+      background: rgba(74, 158, 191, 0.08);
+      border: 1px solid rgba(74, 158, 191, 0.2);
+    }
+
+    .callout-insight {
+      background: rgba(242, 169, 0, 0.08);
+      border: 1px solid rgba(242, 169, 0, 0.2);
+    }
+
+    .callout-warning {
+      background: rgba(220, 100, 80, 0.08);
+      border: 1px solid rgba(220, 100, 80, 0.2);
+    }
+
+    .callout-icon {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .callout-info .callout-icon { color: var(--blue); }
+    .callout-insight .callout-icon { color: var(--gold); }
+    .callout-warning .callout-icon { color: #DC6450; }
+
+    .callout-body p {
+      font-size: 0.925rem;
+      margin: 0;
+      line-height: 1.65;
+      color: var(--text);
+    }
+
+    .callout-body strong { font-weight: 600; }
+
+    /* ============================================
+       TIMELINE COMPONENT
+    ============================================ */
+    .timeline {
+      position: relative;
+      margin: 2.5rem 0;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 1.4rem;
+      top: 0.5rem;
+      bottom: 0.5rem;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 3.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .timeline-item:last-child { margin-bottom: 0; }
+
+    .timeline-dot {
+      position: absolute;
+      left: 0.95rem;
+      top: 0.4rem;
+      width: 0.9rem;
+      height: 0.9rem;
+      background: var(--bg);
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      transition: background var(--transition);
+    }
+
+    .timeline-item:hover .timeline-dot {
+      background: var(--gold);
+    }
+
+    .timeline-year {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    .timeline-heading {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ============================================
+       DIALOG / CONVERSATION COMPONENT
+    ============================================ */
+    .dialog-box {
+      margin: 2.5rem 0;
+      background: var(--bg-card);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.75rem 1.25rem;
+      background: rgba(0,0,0,0.03);
+      border-bottom: 1px solid var(--divider);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      letter-spacing: 0.06em;
+    }
+
+    .dialog-header i { color: var(--gold); }
+
+    .dialog-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .dialog-line {
+      display: flex;
+      gap: 0.875rem;
+      align-items: flex-start;
+    }
+
+    .dialog-line.right {
+      flex-direction: row-reverse;
+    }
+
+    .dialog-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+    }
+
+    .dialog-avatar.av-a {
+      background: linear-gradient(135deg, #2e7aad, #1a5a8a);
+      color: white;
+    }
+
+    .dialog-avatar.av-b {
+      background: linear-gradient(135deg, var(--gold), #c08800);
+      color: var(--bg);
+    }
+
+    .dialog-bubble {
+      max-width: 78%;
+      background: rgba(0,0,0,0.04);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--text);
+      border: 1px solid var(--divider);
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+
+    @media (max-width: 640px) {
+      .dialog-bubble {
+        max-width: 85%;
+        font-size: 0.85rem;
+      }
+      .dialog-body {
+        padding: 1rem;
+      }
+    }
+
+    .dialog-line.right .dialog-bubble {
+      background: rgba(242, 169, 0, 0.08);
+      border-color: rgba(242, 169, 0, 0.15);
+    }
+
+    .dialog-speaker {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--text-dim);
+      margin-bottom: 0.3rem;
+      display: block;
+      letter-spacing: 0.05em;
+    }
+
+    .dialog-line.right .dialog-speaker {
+      text-align: right;
+      color: rgba(242, 169, 0, 0.6);
+    }
+
+    /* ============================================
+       VIDEO EMBED
+    ============================================ */
+    .video-wrap {
+      margin: 2.5rem 0;
+    }
+
+    .video-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .video-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--divider);
+    }
+
+    .video-iframe-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--divider);
+    }
+
+    .video-iframe-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ============================================
+       KEY CONCEPT CARD
+    ============================================ */
+    .concept-card {
+      background: var(--bg-card);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      margin: 2rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .concept-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--blue));
+    }
+
+    .concept-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .concept-term {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+    }
+
+    .concept-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ============================================
+       REFERENCES
+    ============================================ */
+    .references-section {
+      max-width: var(--max-prose);
+      margin: 3rem 0 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--divider);
+    }
+
+    .references-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .references-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--divider);
+    }
+
+    .references-list {
+      list-style: none;
+      counter-reset: ref;
+    }
+
+    .references-list li {
+      counter-increment: ref;
+      display: flex;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.875rem;
+      line-height: 1.55;
+    }
+
+    .references-list li::before {
+      content: counter(ref);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--gold);
+      background: rgba(242, 169, 0, 0.1);
+      border-radius: 4px;
+      width: 1.4rem;
+      height: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.05rem;
+    }
+
+    .references-list a {
+      color: var(--blue);
+    }
+
+    /* ============================================
+       REACTION + SHARE
+    ============================================ */
+    .article-feedback {
+      max-width: var(--max-prose);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 2rem 0;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .reaction-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .reaction-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+      font-family: var(--font-body);
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--divider);
+      border-radius: 99px;
+      padding: 0.45rem 1rem;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .reaction-btn:hover {
+      color: var(--text);
+      border-color: rgba(0,0,0,0.15);
+      background: var(--bg-hover);
+    }
+
+    .reaction-btn.active {
+      color: var(--gold);
+      border-color: rgba(242, 169, 0, 0.5);
+      background: rgba(242, 169, 0, 0.12);
+      transform: scale(1.05);
+      box-shadow: 0 0 0 3px rgba(242, 169, 0, 0.15);
+    }
+
+    .reaction-btn.active i {
+      animation: icon-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes icon-pop {
+      0%   { transform: scale(1); }
+      50%  { transform: scale(1.5); }
+      100% { transform: scale(1); }
+    }
+
+    .reaction-btn.disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      pointer-events: none;
+      transform: scale(1);
+    }
+
+    /* Toast notification */
+    .feedback-toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1a1a1a;
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.7rem 1.4rem;
+      border-radius: 99px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+    }
+
+    .feedback-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .feedback-toast i { color: var(--gold); }
+
+    .share-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-family: var(--font-body);
+      font-weight: 500;
+      color: var(--bg);
+      background: var(--gold);
+      border: none;
+      border-radius: 99px;
+      padding: 0.45rem 1.25rem;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .share-btn:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    /* ============================================
+       RELATED ARTICLES
+    ============================================ */
+    .related-section {
+      max-width: var(--max-prose);
+      margin: 3rem 0;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--divider);
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 560px) {
+      .related-grid { grid-template-columns: 1fr; }
+    }
+
+    .related-card {
+      background: var(--bg-card);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      text-decoration: none;
+      display: block;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .related-card:hover {
+      border-color: rgba(242, 169, 0, 0.25);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .related-card-category {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .related-card-title {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    /* BACK LINK */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.5rem 0;
+      transition: color var(--transition);
+      margin-bottom: 1rem;
+    }
+
+    .back-link:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    /* ============================================
+       FOOTER
+    ============================================ */
+    footer {
+      background: var(--bg-card);
+      border-top: 1px solid var(--divider);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      box-sizing: border-box;
+      transform: none !important;
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-logo span { color: var(--gold); }
+
+    .footer-tagline {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-social {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-social a {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.05);
+      border: 1px solid var(--divider);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      transition: all var(--transition);
+      text-decoration: none;
+    }
+
+    .footer-social a:hover {
+      color: var(--gold);
+      border-color: rgba(242, 169, 0, 0.3);
+      background: rgba(242, 169, 0, 0.08);
+    }
+
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+
+    /* ============================================
+       SCROLL REVEAL ANIMATION
+    ============================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* ============================================
+       MOBILE NAV
+    ============================================ */
+    @media (max-width: 640px) {
+      .hamburger { display: flex; }
+
+      header {
+        position: sticky;
+        top: 0;
+        overflow: visible;
+        padding: 1rem 1.25rem;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0; right: 0;
+        background: #111111;
+        border-bottom: 1px solid rgba(242, 169, 0, 0.2);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0.5rem;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      nav.open { display: flex; }
+
+      nav a {
+        padding: 0.65rem 1rem;
+        font-size: 0.9rem;
+      }
+
+      .logo-wrap img {
+        width: 28px;
+        height: 28px;
+      }
+
+      .logo-text {
+        font-size: 0.9rem;
+      }
+    }
+
+    /* ============================================
+       UTILITY
+    ============================================ */
+    hr.divider {
+      border: none;
+      border-top: 1px solid var(--divider);
+      margin: 2.5rem 0;
+    }
+
+    /* ============================================
+       VISITOR COUNTER
+    ============================================ */
+    .visitor-counter {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin: 0.8rem 0;
+      font-size: 0.82rem;
+      color: #777;
+    }
+
+    .visitor-counter i {
+      color: #f2a900;
+    }
+
+    .counter-badge {
+      height: 20px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== READING PROGRESS ========== -->
+  <div id="reading-progress"></div>
+
+  <!-- ========== HEADER ========== -->
+  <header>
+    <div class="header-inner">
+      <a class="logo-wrap" href="index.html">
+        <img src="logo.svg" alt="Logo Bvandia">
+        <span class="logo-text">Bvandia <span>Science</span> Journey</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <nav id="main-nav">
+        <a href="index.html">Home</a>
+        <a href="artikel.html" class="active">Articles</a>
+        <a href="about.html">About</a>
+        <a href="kontak.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== HERO IMAGE ========== -->
+  <div class="article-hero">
+    <div class="hero-image-wrap">
+      <!-- GANTI: src dengan URL gambar cover artikel -->
+      <img src="[URL_GAMBAR_COVER]" alt="Ilustrasi bilik suara dan pengambilan keputusan rasional dalam demokrasi" id="hero-img">
+      <span class="hero-caption">Illustration by [NAMA ILUSTRATOR]</span>
+    </div>
+  </div>
+
+  <!-- ========== ARTICLE META ========== -->
+  <div class="article-meta-header">
+    <!-- GANTI: teks kategori -->
+    <span class="article-category">
+      <i class="fas fa-scale-balanced"></i>
+      Ilmu Politik &amp; Sains Kognitif
+    </span>
+
+    <!-- GANTI: judul artikel -->
+    <h1 class="article-title">Cara Saintifik Memilih Pemimpin Politik bagi Mereka yang Tidak Pernah Diberi Pelajaran Memilih di Negara Demokrasi</h1>
+
+    <!-- GANTI: subjudul / deskripsi singkat -->
+    <p class="article-subtitle">
+      Memilih pemimpin memang bukan ujian matematika dengan satu kunci jawaban mutlak, tetapi juga bukan lotere buta. Begini cara ilmu politik dan psikologi kognitif membantu kita memaksimalkan kualitas suara di bilik suara.
+    </p>
+
+    <div class="article-byline">
+      <div class="byline-avatar">B</div>
+      <div class="byline-info">
+        <div class="byline-name">Bvandia</div>
+        <div class="byline-meta">
+          <!-- GANTI: tanggal dan estimasi baca -->
+          <span><i class="fas fa-calendar-alt"></i> 19 November 2026</span>
+          <span><i class="fas fa-stopwatch"></i> <span id="reading-time">—</span> menit membaca</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== ARTICLE LAYOUT ========== -->
+  <div class="article-layout">
+
+    <!-- MAIN CONTENT -->
+    <article class="article-content">
+      <a href="artikel.html" class="back-link">
+        <i class="fas fa-arrow-left"></i> Kembali ke artikel
+      </a>
+
+      <div class="prose" id="article-prose">
+
+        <!-- ✏️ PARAGRAF PERTAMA: kata pertama akan jadi drop cap otomatis -->
+        <p>
+          Bayangkan momen ketika kamu berdiri di dalam bilik suara. Di tanganmu ada selembar kertas suara yang ukurannya nyaris selebar taplak meja makan, dipenuhi deretan wajah yang tersenyum simetris, gelar akademik yang berbaris panjang, logo-logo partai berwarna mencolok, serta slogan yang semuanya terdengar mulia. Di tangan lainnya, ada sebatang paku kecil. Di luar bilik, antrean warga menunggu giliran, dan di kepalamu berputar pertanyaan yang jarang sekali dibahas secara jujur di ruang kelas mana pun: <em>Sebenarnya, atas dasar apa saya harus menusuk salah satu dari nama-nama ini?</em>
+        </p>
+
+        <p>
+          Jika kamu pernah merasakan kebingungan semacam itu—entah sebagai pemilih pemula yang baru saja mengantongi hak pilih, maupun sebagai warga dewasa yang sudah berkali-kali ikut pemilu tetapi diam-diam merasa hanya menebak—kamu sama sekali tidak sendirian.
+        </p>
+
+        <p>
+          Ada sebuah paradoks besar dalam peradaban demokrasi modern. Kita menghabiskan dua belas hingga enam belas tahun di bangku sekolah untuk mempelajari rumus persamaan kuadrat, tabel periodik unsur kimia, tata bahasa baku, hingga cara menyusun daftar riwayat hidup untuk melamar kerja. Namun, hampir tidak ada satu jam pelajaran pun yang secara sistematis melatih kita bagaimana cara mengevaluasi kandidat pemimpin politik, membedah janji kebijakan, atau mengenali manipulasi psikologis selama masa kampanye. Begitu usia kita menyentuh ambang batas legal, negara seolah berasumsi bahwa kemampuan memilih dengan cerdas akan turun secara otomatis dari langit bersamaan dengan terbitnya kartu identitas.
+        </p>
+
+        <p>
+          Akibatnya bisa ditebak. Ketika masuk ke musim pemilu, sebagian besar dari kita bersandar pada insting mentah: memilih wajah yang paling familier di baliho pinggir jalan, mengikuti pilihan orang tua atau lingkaran pertemanan terdekat, terpikat oleh potongan video berdurasi tiga puluh detik yang viral di media sosial, atau justru menyerah pada apatisme dengan kalimat klise, <em>"Buat apa mikir terlalu keras? Suaraku cuma satu dari ratusan juta, tidak akan mengubah apa-apa."</em>
+        </p>
+
+        <p>
+          Ilmu politik dan psikologi kognitif selama puluhan tahun terakhir telah meneliti fenomena ini secara mendalam. Para ilmuwan sosial menemukan bahwa memilih pemimpin memang bukan ujian matematika yang memiliki satu kunci jawaban mutlak. Namun, memilih juga bukan lotere buta. Ada <mark>kerangka berpikir berbasis bukti empiris</mark> yang terbukti jauh lebih akurat untuk membantu warga biasa memaksimalkan kualitas suaranya—tanpa harus menjadi pengamat politik penuh waktu atau menghafal seluruh pasal undang-undang.
+        </p>
+
+        <!-- ──────────────────────────────────────
+             BAGIAN 1
+        ────────────────────────────────────── -->
+        <h2 id="mengapa-cara-memilih-itu-penting">Mengapa Kualitas Cara Memilih Itu Menentukan Nasib Kita</h2>
+
+        <p>
+          Sebelum masuk ke metode praktis, ada satu pertanyaan mendasar yang perlu dijawab secara jujur: mengapa cara kita memilih begitu penting jika secara matematis peluang satu suara tunggal untuk mengubah hasil pemilu nasional sangatlah kecil?
+        </p>
+
+        <p>
+          Ekonom dan ilmuwan politik Anthony Downs, dalam karya klasiknya <em>An Economic Theory of Democracy</em> (1957), menyebut situasi ini sebagai <strong>paradox of voting</strong> dan <strong>rational ignorance</strong> (ketidaktahuan yang rasional). Karena biaya waktu dan tenaga untuk meriset kandidat terasa besar sementara dampak satu suara terasa kecil, banyak pemilih secara tidak sadar memutuskan bahwa tidak perlu repot-repot belajar. Masalahnya, ketika jutaan orang mengambil jalan pintas yang sama secara bersamaan, hasilnya menjadi bencana kolektif.
+        </p>
+
+        <p>
+          Ilmuwan politik Christopher Achen dan Larry Bartels dalam buku monumental mereka, <em>Democracy for Realists</em> (2016), menunjukkan bahwa ketika mayoritas pemilih mengambil keputusan berdasarkan sinyal-sinyal dangkal—seperti sekadar ikut arus, emosi sesaat, atau kedekatan simbolik—para politisi menangkap pesan yang sangat jelas. Mereka belajar bahwa untuk memenangkan kekuasaan, mereka tidak perlu repot-repot merancang kebijakan publik yang efektif, mengelola anggaran secara efisien, atau menjaga integritas. Mereka cukup berinvestasi pada pencitraan, baliho raksasa, gimik media sosial, dan politik bagi-bagi bantuan jangka pendek menjelang hari pencoblosan.
+        </p>
+
+        <div class="callout callout-insight reveal">
+          <span class="callout-icon"><i class="fas fa-lightbulb"></i></span>
+          <div class="callout-body">
+            <p><strong>Analogi Pasar Akuntabilitas:</strong> Politik bekerja layaknya industri makanan. Jika konsumen tidak pernah membaca label komposisi gizi dan hanya membeli produk berdasarkan warna bungkus yang paling cerah, produsen akan berlomba mempercantik bungkus sambil memangkas kualitas bahan baku. Begitu cukup banyak konsumen memeriksa kandungan gizi, seluruh industri terpaksa memperbaiki kualitas produknya.</p>
+          </div>
+        </div>
+
+        <p>
+          Sebaliknya, politik bekerja layaknya pasar akuntabilitas. Bayangkan sebuah industri makanan: jika konsumen tidak pernah membaca label komposisi gizi di balik kemasan dan hanya membeli produk berdasarkan warna bungkus yang paling cerah, produsen akan berlomba-lomba mempercantik bungkus sambil memangkas kualitas bahan baku. Namun, begitu cukup banyak konsumen mulai teliti memeriksa kandungan gula, pengawet, dan nilai gizinya, seluruh industri terpaksa memperbaiki kualitas produknya agar tetap laku.
+        </p>
+
+        <p>
+          Hal yang sama berlaku dalam demokrasi. Setiap kebijakan yang memengaruhi harga bahan pokok di pasar, tarif transportasi umum, kualitas puskesmas dan rumah sakit daerah, udara yang kita hirup, kurikulum pendidikan anak, hingga iklim investasi yang menciptakan lapangan kerja, semuanya lahir dari tanda tangan orang-orang yang kita pilih di bilik suara. Memilih dengan metode yang lebih saintifik bukan soal mencari pemimpin yang sempurna seperti malaikat, melainkan <mark>cara kita menaikkan standar pasar politik</mark> agar para kandidat tahu bahwa warga tidak bisa dibeli dengan gimik murahan.
+        </p>
+
+        <!-- ──────────────────────────────────────
+             BAGIAN 2
+        ────────────────────────────────────── -->
+        <h2 id="apa-yang-dikatakan-ilmu">Apa yang Dikatakan Ilmu Pengetahuan tentang "Memilih dengan Benar"?</h2>
+
+        <p>
+          Jika kita membuka literatur ilmu politik dan psikologi sosial, para peneliti ternyata tidak mendefinisikan "pemilih yang baik" sebagai orang yang memilih partai tertentu atau memiliki ideologi tertentu. Ilmu pengetahuan jauh lebih tertarik pada <strong>proses</strong> bagaimana seseorang mengambil keputusan. Setidaknya ada empat temuan besar yang wajib dipahami oleh setiap pemilih modern.
+        </p>
+
+        <h3>1. Konsep Correct Voting (Memilih dengan Tepat)</h3>
+
+        <div class="concept-card reveal">
+          <div class="concept-label">Konsep Kunci — Ilmu Perilaku Pemilih</div>
+          <div class="concept-term">Correct Voting (Lau &amp; Redlawsk, 2006)</div>
+          <p class="concept-body">Sebuah pilihan disebut <em>correct</em> apabila seorang pemilih menjatuhkan suaranya kepada kandidat yang paling selaras dengan nilai, kepentingan, dan prioritas hidupnya sendiri, <strong>seandainya pemilih tersebut memiliki informasi yang lengkap dan akurat tentang semua kandidat</strong>.</p>
+        </div>
+
+        <p>
+          Pada tahun 2006, dua ilmuwan politik, Richard Lau dan David Redlawsk, menerbitkan buku <em>How Voters Decide</em> yang memperkenalkan konsep <strong>correct voting</strong> (pemungutan suara yang tepat). Definisi mereka sangat demokratis dan membumi: sebuah pilihan disebut <em>correct</em> apabila seorang pemilih menjatuhkan suaranya kepada kandidat yang paling selaras dengan nilai, kepentingan, dan prioritas hidupnya sendiri, <strong>seandainya pemilih tersebut memiliki informasi yang lengkap dan akurat tentang semua kandidat</strong>.
+        </p>
+
+        <p>
+          Dalam serangkaian eksperimen simulasi pemilu yang cerdas, Lau dan Redlawsk melacak informasi apa saja yang dibaca oleh para peserta sebelum memilih. Hasilnya mengejutkan. Pemilih yang gagal membuat pilihan yang sesuai dengan kepentingan mereka sendiri bukanlah orang-orang yang kurang cerdas. Mereka gagal karena dua hal: pertama, mereka tenggelam dalam lautan informasi yang tidak relevan (seperti gosip kehidupan pribadi kandidat atau drama debat); kedua, mereka menggunakan jalan pintas mental (<em>heuristics</em>) yang keliru. Ketika pemilih dibekali kerangka penyaringan informasi yang tepat—fokus pada rekam jejak, posisi kebijakan utama, dan kapasitas manajerial—tingkat <em>correct voting</em> melonjak drastis, bahkan pada pemilih yang sebelumnya tidak tertarik pada politik.
+        </p>
+
+        <h3>2. Kehangatan/Integritas (Warmth) vs. Kompetensi (Competence)</h3>
+
+        <p>
+          Bagaimana otak manusia menilai seorang pemimpin? Psikolog sosial dari Princeton University, Susan Fiske bersama rekan-rekannya, mengembangkan <em>Stereotype Content Model</em> yang menunjukkan bahwa manusia secara naluriah mengevaluasi pemimpin maupun kelompok sosial melalui dua sumbu utama: <strong>kehangatan (<em>warmth</em>)</strong> dan <strong>kompetensi (<em>competence</em>)</strong>.
+        </p>
+
+        <p>
+          Dalam konteks kepemimpinan politik, <em>warmth</em> mencakup kejujuran, integritas moral, ketulusan niat, serta kepedulian terhadap kepentingan publik (apakah pemimpin ini berpihak pada warga atau pada kantongnya sendiri?). Sementara itu, <em>competence</em> mencakup kecerdasan, keterampilan manajerial, pemahaman teknis, dan kemampuan mengeksekusi rencana.
+        </p>
+
+        <div class="callout callout-warning reveal">
+          <span class="callout-icon"><i class="fas fa-shield-halved"></i></span>
+          <div class="callout-body">
+            <p><strong>Prinsip Gerbang (Gatekeeper):</strong> Temuan terpenting riset Susan Fiske dan koleganya adalah bahwa sumbu integritas (<em>warmth</em>) jauh lebih fundamental daripada sekadar kompetensi. Kompetensi tanpa integritas hanya membuat seorang pemimpin semakin lihai mengakali aturan dan menyalahgunakan anggaran secara rapi.</p>
+          </div>
+        </div>
+
+        <p>
+          Temuan terpenting dari riset Fiske dan koleganya adalah bahwa <strong>sumbu integritas (<em>warmth</em>) memiliki bobot yang jauh lebih fundamental daripada sekadar kompetensi</strong>. Mengapa? Secara logis maupun evolusioner, seorang pemimpin yang sangat cerdas dan cekatan tetapi tidak memiliki integritas jauh lebih berbahaya daripada pemimpin yang biasa-biasa saja. Kompetensi tanpa integritas hanya membuat seseorang semakin lihai mengakali aturan, menyembunyikan konflik kepentingan, dan menyalahgunakan anggaran secara rapi. Oleh karena itu, dalam urutan evaluasi saintifik, integritas bukan sekadar satu kriteria di antara banyak kriteria—ia adalah syarat gerbang (<em>gatekeeper</em>).
+        </p>
+
+        <h3>3. Enam Dimensi Kepemimpinan Politik Menurut Fred Greenstein</h3>
+
+        <p>
+          Banyak pemilih terjebak menilai kandidat hanya dari satu sisi, misalnya karena sang kandidat pandai berpidato atau terlihat tegas di depan kamera. Padahal, ilmuwan politik legendaris dari Princeton, Fred Greenstein, dalam karyanya <em>The Presidential Difference</em>, meneliti kinerja para pemimpin eksekutif modern dan menemukan bahwa keberhasilan maupun kegagalan seorang pemimpin sebenarnya ditentukan oleh enam dimensi karakter dan kapasitas yang saling bertautan:
+        </p>
+
+        <ul style="padding-left: 1.5rem; margin-bottom: 1.75rem; line-height: 1.85; color: var(--text);">
+          <li style="margin-bottom: 0.75rem;"><strong>Kemampuan Komunikasi Publik (<em>Public Communication</em>):</strong> Bukan sekadar pandai melontarkan lelucon atau retorika berapi-api, melainkan kemampuan menjelaskan kebijakan yang rumit kepada masyarakat luas secara jernih, jujur, dan masuk akal, terutama saat keadaan sedang sulit.</li>
+          <li style="margin-bottom: 0.75rem;"><strong>Kapasitas Organisasi (<em>Organizational Capacity</em>):</strong> Kemampuan merekrut orang-orang terbaik di bidangnya, membangun tim kerja yang solid, serta berani mendengar masukan yang berbeda dari lingkaran dalamnya (bukan mengelilingi diri dengan para penjilat atau <em>yes-men</em>).</li>
+          <li style="margin-bottom: 0.75rem;"><strong>Keterampilan Politik (<em>Political Skill</em>):</strong> Kemampuan bernegosiasi dengan parlemen, birokrasi, dan kelompok kepentingan yang beragam agar gagasan kebijakan benar-benar bisa disahkan dan dijalankan, bukan berhenti sebagai wacana di atas kertas.</li>
+          <li style="margin-bottom: 0.75rem;"><strong>Visi Kebijakan (<em>Policy Vision</em>):</strong> Konsistensi arah jangka panjang. Pemimpin yang punya visi kebijakan tahu apa prioritas utamanya dan bagaimana berbagai program saling terhubung, sehingga tidak mudah terombang-ambing oleh tren opini harian.</li>
+          <li style="margin-bottom: 0.75rem;"><strong>Gaya Kognitif (<em>Cognitive Style</em>):</strong> Cara pemimpin memproses informasi. Apakah ia mau membaca data mendalam dan memahami kompleksitas sebuah masalah, atau cenderung menyederhanakan masalah pelik menjadi slogan instan?</li>
+          <li style="margin-bottom: 0.75rem;"><strong>Kecerdasan Emosional (<em>Emotional Intelligence</em>):</strong> Greenstein menempatkan faktor ini sebagai elemen yang paling menentukan. Kecerdasan emosional adalah kemampuan mengendalikan ego, menahan amarah, tetap tenang di bawah tekanan krisis, dan tidak membiarkan rasa dendam atau kebutuhan akan pujian merusak keputusan negara. Banyak pemimpin yang sangat cerdas secara intelektual runtuh justru karena rapuh secara emosional.</li>
+        </ul>
+
+        <h3>4. Bahaya Mengandalkan Penampilan, Popularitas, dan Identitas Semata</h3>
+
+        <p>
+          Jika sains sudah mengetahui indikator-indikator penting di atas, mengapa kita sering meleset? Psikolog Alexander Todorov dan timnya menerbitkan studi terkenal di jurnal <em>Science</em> (2005) yang mengungkap betapa rapuhnya intuisi visual manusia. Mereka memperlihatkan foto wajah kandidat parlemen Amerika Serikat kepada para responden hanya selama <strong>satu detik</strong>, lalu meminta responden menebak siapa yang terlihat lebih kompeten. Secara mencengangkan, penilaian kilat berbasis wajah itu memprediksi hampir 70 persen pemenang pemilu yang sebenarnya—meskipun penampilan wajah seseorang sama sekali tidak memiliki korelasi ilmiah dengan kemampuannya menyusun undang-undang atau mengelola anggaran!
+        </p>
+
+        <p>
+          Selain bias penampilan, Christopher Achen dan Larry Bartels dalam <em>Democracy for Realists</em> menyoroti jebakan <strong>pemungutan suara berbasis identitas sosial (<em>social identity voting</em>)</strong>. Banyak pemilih memperlakukan pemilu seperti pertandingan sepak bola: mereka mendukung sebuah kubu semata-mata karena rasa memiliki terhadap kelompok asal, suku, agama, kelas sosial, atau nostalgia masa lalu, lalu menyesuaikan opini mereka agar selalu cocok dengan apa pun yang dikatakan pemimpin kubunya. Ketika pemilih kehilangan jarak kritis terhadap kubunya sendiri, mekanisme pengawasan demokrasi lumpuh total.
+        </p>
+
+        <!-- ──────────────────────────────────────
+             BAGIAN 3
+        ────────────────────────────────────── -->
+        <h2 id="metode-praktis-memilih">Metode Praktis Memilih Pemimpin: Kerangka Berdasarkan Tingkat Jabatan</h2>
+
+        <p>
+          Salah satu kesalahan paling mendasar yang dilakukan pemilih pemula adalah menggunakan kacamata yang sama untuk menilai semua jenis jabatan politik. Kita sering menilai calon anggota legislatif dengan standar seorang wali kota, atau menilai calon presiden hanya dari kemampuannya mengurus masalah teknis jalan rusak di satu kecamatan.
+        </p>
+
+        <p>
+          Dalam ilmu tata negara dan administrasi publik, setiap tingkat jabatan memiliki mandat konstitusional, kewenangan anggaran, dan tantangan yang berbeda. Menilai calon anggota parlemen dari janji membangun jembatan sama kelirunya dengan menilai seorang hakim dari kemampuannya menyetir ambulans. Berikut adalah panduan sistematis untuk mengevaluasi kandidat berdasarkan tiga level jabatan utama dalam sistem demokrasi.
+        </p>
+
+        <h3>1. Memilih Presiden (Kepala Negara sekaligus Kepala Pemerintahan)</h3>
+
+        <p>
+          Presiden berada di puncak piramida kekuasaan eksekutif. Ia bukan manajer mikro yang mengurus setiap lubang jalan di seluruh negeri, melainkan nahkoda yang menentukan arah besar kapal negara.
+        </p>
+
+        <p>
+          <strong>Kriteria Utama yang Paling Masuk Akal Secara Ilmiah:</strong><br>
+          Pertama, <strong>stabilitas emosional dan gaya pengambilan keputusan dalam krisis</strong> (mengacu pada kerangka Greenstein). Selama masa jabatan lima tahun, seorang presiden hampir pasti akan menghadapi guncangan yang tidak tercantum dalam buku kampanye—entah itu resesi global, pandemi, bencana alam besar, atau ketegangan geopolitik. Kita membutuhkan pemimpin yang kepala dingin, berbasis data, dan tidak reaktif.<br>
+          Kedua, <strong>kapasitas manajerial dan kualitas ekosistem pembantunya</strong>. Presiden tidak bekerja sendirian; ia memerintah melalui puluhan menteri, kepala lembaga, dan birokrasi raksasa. Perhatikan siapa saja orang-orang yang sudah berada di lingkaran terdekat kandidat saat ini. Kualitas tim kampanye dan penasihatnya hari ini adalah cerminan paling akurat dari kualitas kabinetnya esok hari.<br>
+          Ketiga, <strong>koherensi kebijakan makro dan keberlanjutan fiskal</strong>. Kebijakan di tingkat nasional selalu melibatkan kompromi anggaran (<em>trade-offs</em>). Jika seorang kandidat menjanjikan pemotongan pajak besar-besaran sekaligus peningkatan belanja subsidi secara masif tanpa menjelaskan dari mana sumber pembiayaannya, itu adalah tanda bahaya literasi kebijakan.
+        </p>
+
+        <p>
+          <strong>Cara Mencari Informasi dan Menilainya Secara Objektif:</strong><br>
+          Jangan berhenti pada potongan klip debat televisi yang sudah dipoles oleh konsultan komunikasi. Unduh dokumen resmi visi, misi, dan program kerja kandidat yang diserahkan ke penyelenggara pemilu. Lakukan uji sederhana: hitung berapa banyak program yang memiliki <strong>target terukur</strong> (angka, tenggat waktu, indikator keberhasilan) dibandingkan kalimat normatif yang abstrak seperti <em>"mewujudkan kesejahteraan yang berkeadilan"</em>. Selain itu, telusuri rekam jejak keputusan sulit yang pernah diambil kandidat di masa jabatannya sebelumnya—terutama saat ia harus memilih antara kepentingan publik jangka panjang dan tekanan politik jangka pendek.
+        </p>
+
+        <h3>2. Memilih Anggota Parlemen (DPR, DPRD, maupun DPD)</h3>
+
+        <p>
+          Di banyak negara demokrasi, pemilihan legislatif sering kali menjadi bagian yang paling membingungkan bagi pemilih pemula karena jumlah kandidatnya mencapai ratusan bahkan ribuan orang. Padahal, parlemen memegang tiga kunci kekuasaan yang sangat vital: <strong>legislasi</strong> (merancang dan mengesahkan undang-undang), <strong>penganggaran</strong> (menyetujui ke mana uang pajak rakyat dibelanjakan), dan <strong>pengawasan</strong> (memanggil, mengkritisi, dan menyelidiki pemerintah jika terjadi penyimpangan).
+        </p>
+
+        <p>
+          <strong>Kriteria Utama yang Paling Masuk Akal Secara Ilmiah:</strong><br>
+          Pertama, <strong>literasi regulasi dan rekam jejak integritas hukum</strong>. Seorang legislator bekerja dengan teks hukum, draf anggaran, dan analisis kebijakan. Kandidat yang memiliki latar belakang pemahaman hukum, ekonomi, kebijakan publik, atau advokasi sektoral yang jelas jauh lebih siap menjalankan fungsi pengawasan daripada kandidat yang hanya mengandalkan ketenaran dari dunia hiburan tanpa rekam jejak gagasan.<br>
+          Kedua, <strong>posisi partai politik pengusung dan disiplin fraksi</strong>. Dalam literatur ilmu politik komparatif, salah satu temuan paling konsisten tentang sistem parlementer dan presidensial multipartai adalah kuatnya <em>party discipline</em> (disiplin partai). Sebagus apa pun niat seorang calon anggota legislatif secara individu, begitu ia duduk di kursi parlemen, suaranya dalam pengesahan undang-undang krusial hampir selalu terikat pada keputusan fraksi dan pimpinan partainya. Oleh karena itu, memilih caleg tanpa memeriksa rekam jejak suara partainya pada undang-undang kontroversial lima tahun terakhir adalah kekeliruan besar.<br>
+          Ketiga, <strong>kewajaran profil kekayaan dan bebas dari konflik kepentingan</strong>. Karena anggota parlemen mengawasi anggaran dan regulasi sektor bisnis, kandidat yang memiliki gurita bisnis yang sangat bergantung pada izin pemerintah tanpa mekanisme pemisahan kepentingan (<em>blind trust</em> atau transparansi aset) memiliki risiko tinggi menggunakan jabatannya untuk mengamankan bisnis pribadi.
+        </p>
+
+        <p>
+          <strong>Cara Mencari Informasi dan Menilainya Secara Objektif:</strong><br>
+          Gunakan waktu sekitar dua puluh menit sebelum hari pemilihan untuk menyaring daftar calon di daerah pemilihanmu (dapil). Mulailah dari daftar riwayat hidup resmi yang dipublikasikan oleh komisi pemilihan umum. Cek apakah sang kandidat bersedia membuka riwayat pendidikan, pekerjaan, dan rekam jejak organisasinya secara transparan—banyak kandidat menyembunyikan informasi dasar ini. Jika ia adalah petahana (<em>incumbent</em>), periksa jejak digitalnya terkait tingkat kehadiran rapat, aktivitasnya di komisi tempat ia bertugas, serta sikapnya terhadap rancangan undang-undang besar yang menyangkut hajat hidup orang banyak (seperti undang-undang ketenagakerjaan, lingkungan hidup, kesehatan, atau pemberantasan korupsi). Periksa pula Laporan Harta Kekayaan Penyelenggara Negara (LHKPN) untuk melihat apakah lonjakan kekayaannya masuk akal dibandingkan profil penghasilannya.
+        </p>
+
+        <h3>3. Memilih Pemimpin Daerah (Gubernur, Bupati, dan Wali Kota)</h3>
+
+        <p>
+          Jika presiden menentukan arah makro negara, pemimpin daerah adalah sosok yang keputusannya paling langsung menyentuh kehidupan sehari-hari kita begitu kita melangkahkan kaki keluar dari pintu rumah. Mereka mengurus transportasi publik perkotaan, pengelolaan sampah, tata ruang wilayah dan pencegahan banjir, izin mendirikan bangunan dan usaha lokal, kebersihan pasar, hingga kualitas sekolah dan puskesmas setempat.
+        </p>
+
+        <p>
+          <strong>Kriteria Utama yang Paling Masuk Akal Secara Ilmiah:</strong><br>
+          Pertama, <strong>kapasitas eksekusi birokrasi (<em>delivery capacity</em>)</strong>. Riset dalam bidang administrasi publik dan tata kelola perkotaan menunjukkan bahwa masalah utama di tingkat daerah jarang sekali terletak pada ketiadaan ide, melainkan pada kegagalan eksekusi di level birokrasi. Pemimpin daerah yang baik mampu menerjemahkan Anggaran Pendapatan dan Belanja Daerah (APBD) menjadi layanan publik yang benar-benar berfungsi, bukan sekadar menghabiskan anggaran untuk rapat seremonial dan perjalanan dinas.<br>
+          Kedua, <strong>pemahaman berbasis data atas masalah spesifik lokal</strong>. Setiap daerah punya penyakit strukturalnya sendiri—ada kota yang lumpuh karena kemacetan dan kurangnya angkutan umum massal, ada kabupaten yang tertahan akibat buruknya infrastruktur logistik pertanian atau tingginya angka tengkes (<em>stunting</em>). Kandidat yang kompeten mampu menyebut data spesifik tingkat kecamatan atau kelurahan dan menawarkan solusi teknis yang masuk akal, bukan sekadar menyalin slogan kampanye nasional.<br>
+          Ketiga, <strong>transparansi tata kelola perizinan dan anggaran</strong>. Di tingkat daerah, titik paling rawan korupsi adalah jual-beli jabatan birokrasi, suap perizinan tata ruang/tambang/properti, serta penggelembungan proyek pengadaan barang dan jasa.
+        </p>
+
+        <p>
+          <strong>Cara Mencari Informasi dan Menilainya Secara Objektif:</strong><br>
+          Untuk kandidat petahana atau yang pernah menjabat sebagai kepala daerah sebelumnya, jangan tertipu oleh proyek kosmetik yang mudah difoto—seperti pengecatan trotoar, pembangunan tugu ikonik, atau festival seremonial. Periksa indikator-indikator substantif: bagaimana opini audit Badan Pemeriksa Keuangan (BPK) atas laporan keuangan daerahnya, apakah sistem pengaduan warga dan perizinan daring berjalan tanpa pungutan liar, bagaimana kondisi transportasi umum serta pengelolaan sampah selama masa jabatannya, dan apakah birokrasinya bersih dari kasus operasi tangkap tangan maupun jual-beli jabatan. Untuk penantang baru, uji gagasan mereka melalui wawancara mendalam atau debat lokal: apakah mereka benar-benar menguasai anatomi APBD daerah tersebut atau hanya mengobral janji program gratis yang secara fiskal mustahil dibiayai?
+        </p>
+
+        <!-- ──────────────────────────────────────
+             BAGIAN 4: SCORECARD PRAKTIS
+        ────────────────────────────────────── -->
+        <h2 id="scorecard-pemilih-rasional">Alat Praktis: Scorecard Pemilih Rasional</h2>
+
+        <p>
+          Teori psikologi kognitif menunjukkan bahwa otak manusia memiliki kapasitas memori kerja (<em>working memory</em>) yang sangat terbatas. Ketika kita membandingkan tiga hingga lima kandidat di kepala tanpa alat bantu tertulis, otak kita cenderung tergelincir pada kesan terakhir yang paling emosional. Untuk mengatasi keterbatasan ini, kamu bisa menggunakan <strong>Scorecard Pemilih Rasional</strong> di bawah ini.
+        </p>
+
+        <p>
+          Kamu tidak perlu mencetaknya dengan rumit; cukup salin kerangka tabel ini ke aplikasi catatan di ponselmu beberapa hari sebelum hari pencoblosan, lalu isi untuk setiap kandidat yang kamu pertimbangkan pada satu jabatan tertentu.
+        </p>
+
+        <div class="reveal" style="margin: 2rem 0; overflow-x: auto; background: var(--bg-card); border: 1px solid var(--divider); border-radius: var(--radius-md);">
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem; line-height: 1.55; text-align: left;">
+            <thead>
+              <tr style="background: rgba(242, 169, 0, 0.1); border-bottom: 1px solid var(--divider);">
+                <th style="padding: 0.85rem 0.9rem; font-family: var(--font-mono); font-size: 0.72rem; color: var(--gold); text-transform: uppercase;">No</th>
+                <th style="padding: 0.85rem 0.9rem; font-weight: 600; color: var(--text);">Kriteria Penilaian</th>
+                <th style="padding: 0.85rem 0.9rem; font-weight: 600; color: var(--text);">Pertanyaan Kunci untuk Menguji Bukti</th>
+                <th style="padding: 0.85rem 0.9rem; font-weight: 600; color: var(--text); text-align: center; white-space: nowrap;">Skor (1–5)</th>
+                <th style="padding: 0.85rem 0.9rem; font-weight: 600; color: var(--text);">Catatan Bukti Konkret</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid var(--divider);">
+                <td style="padding: 0.85rem 0.9rem; font-family: var(--font-mono); color: var(--gold); font-weight: 600;">1</td>
+                <td style="padding: 0.85rem 0.9rem;"><strong>Integritas &amp; Rekam Jejak Etik</strong><br><em style="font-size: 0.8rem;">(Syarat Gerbang)</em></td>
+                <td style="padding: 0.85rem 0.9rem;">Apakah kandidat bersih dari rekam jejak korupsi, pelanggaran etik berat, dan konflik kepentingan bisnis yang mencurigakan?</td>
+                <td style="padding: 0.85rem 0.9rem; text-align: center; font-family: var(--font-mono);">...</td>
+                <td style="padding: 0.85rem 0.9rem; color: var(--text-muted); font-size: 0.82rem;"><em>(Tulis fakta: status LHKPN, kasus hukum, rekam jejak partai)</em></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--divider);">
+                <td style="padding: 0.85rem 0.9rem; font-family: var(--font-mono); color: var(--gold); font-weight: 600;">2</td>
+                <td style="padding: 0.85rem 0.9rem;"><strong>Kapasitas Eksekusi &amp; Kompetensi</strong></td>
+                <td style="padding: 0.85rem 0.9rem;">Apakah kandidat punya bukti nyata pernah mengelola organisasi, anggaran, atau kebijakan yang kompleks dengan hasil terukur?</td>
+                <td style="padding: 0.85rem 0.9rem; text-align: center; font-family: var(--font-mono);">...</td>
+                <td style="padding: 0.85rem 0.9rem; color: var(--text-muted); font-size: 0.82rem;"><em>(Tulis fakta: pencapaian jabatan sebelumnya, kualitas tim/kabinet bayangan)</em></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--divider);">
+                <td style="padding: 0.85rem 0.9rem; font-family: var(--font-mono); color: var(--gold); font-weight: 600;">3</td>
+                <td style="padding: 0.85rem 0.9rem;"><strong>Kualitas &amp; Realisme Kebijakan</strong></td>
+                <td style="padding: 0.85rem 0.9rem;">Apakah program kerjanya spesifik, menjawab masalah utama jabatan tersebut, dan jelas sumber pembiayaannya?</td>
+                <td style="padding: 0.85rem 0.9rem; text-align: center; font-family: var(--font-mono);">...</td>
+                <td style="padding: 0.85rem 0.9rem; color: var(--text-muted); font-size: 0.82rem;"><em>(Tulis fakta: dokumen visi-misi, kejelasan target angka)</em></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--divider);">
+                <td style="padding: 0.85rem 0.9rem; font-family: var(--font-mono); color: var(--gold); font-weight: 600;">4</td>
+                <td style="padding: 0.85rem 0.9rem;"><strong>Stabilitas Emosi &amp; Gaya Kognitif</strong></td>
+                <td style="padding: 0.85rem 0.9rem;">Apakah ia mampu berdialog dengan data, terbuka terhadap kritik, dan tetap tenang di bawah tekanan debat atau krisis?</td>
+                <td style="padding: 0.85rem 0.9rem; text-align: center; font-family: var(--font-mono);">...</td>
+                <td style="padding: 0.85rem 0.9rem; color: var(--text-muted); font-size: 0.82rem;"><em>(Tulis fakta: sikap saat dikritik publik, cara menjawab pertanyaan sulit)</em></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--divider);">
+                <td style="padding: 0.85rem 0.9rem; font-family: var(--font-mono); color: var(--gold); font-weight: 600;">5</td>
+                <td style="padding: 0.85rem 0.9rem;"><strong>Ekosistem &amp; Akuntabilitas</strong></td>
+                <td style="padding: 0.85rem 0.9rem;">Apakah partai pengusung dan lingkaran pendukungnya memiliki rekam jejak yang mendukung tata kelola bersih dan demokrasi?</td>
+                <td style="padding: 0.85rem 0.9rem; text-align: center; font-family: var(--font-mono);">...</td>
+                <td style="padding: 0.85rem 0.9rem; color: var(--text-muted); font-size: 0.82rem;"><em>(Tulis fakta: rekam jejak suara partai di parlemen, donor/pendukung utama)</em></td>
+              </tr>
+              <tr style="background: rgba(0, 0, 0, 0.02);">
+                <td style="padding: 0.85rem 0.9rem;"></td>
+                <td style="padding: 0.85rem 0.9rem;"><strong>TOTAL SKOR</strong></td>
+                <td style="padding: 0.85rem 0.9rem;"><strong>Maksimal 25 Poin</strong></td>
+                <td style="padding: 0.85rem 0.9rem; text-align: center; font-family: var(--font-mono); color: var(--gold); font-weight: 700;">... / 25</td>
+                <td style="padding: 0.85rem 0.9rem;"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Cara Menggunakan Scorecard Ini Tanpa Terdengar Teknis</h3>
+
+        <p>
+          Agar alat ini benar-benar bekerja sesuai prinsip ilmu pengambilan keputusan, terapkan tiga aturan main sederhana berikut:
+        </p>
+
+        <ol style="padding-left: 1.5rem; margin-bottom: 1.75rem; line-height: 1.85; color: var(--text);">
+          <li style="margin-bottom: 0.85rem;"><strong>Gunakan Skala 1 sampai 5 Secara Jujur:</strong> Berikan nilai <strong>1</strong> jika ada bukti buruk yang serius, <strong>2</strong> jika sangat minim bukti atau meragukan, <strong>3</strong> jika rata-rata atau belum teruji, <strong>4</strong> jika ada bukti positif yang kuat, dan <strong>5</strong> hanya jika rekam jejaknya luar biasa dan terverifikasi oleh sumber independen. Jika kamu tidak menemukan informasi apa pun tentang sebuah kriteria karena kandidat menutup diri, berikan nilai <strong>2</strong>, bukan 3—ketertutupan informasi dalam jabatan publik adalah sinyal risiko.</li>
+          <li style="margin-bottom: 0.85rem;"><strong>Terapkan Aturan "Batas Bawah Integritas" (<em>Non-Compensatory Rule</em>):</strong> Dalam psikologi keputusan, ilmuwan Amos Tversky memperkenalkan metode <em>Elimination by Aspects</em> (1972). Prinsipnya sederhana: ada kriteria tertentu yang tidak boleh dikompensasi oleh kelebihan di bidang lain. Jadikan <strong>Kriteria Nomor 1 (Integritas)</strong> sebagai batas bawah mutlak. Jika seorang kandidat mendapat skor <strong>1 atau 2</strong> pada integritas karena terbukti terlibat korupsi, manipulasi hukum, atau pelanggaran etik serius, coret kandidat tersebut dari daftar pilihanmu—meskipun ia mendapat skor 5 pada kemampuan pidato atau program kerja.</li>
+          <li style="margin-bottom: 0.85rem;"><strong>Paksa Diri Mengisi Kolom "Catatan Bukti Konkret":</strong> Jangan pernah menuliskan angka skor sebelum kamu menulis minimal satu fakta konkret di kolom sebelah kanan. Jika kamu ingin memberi nilai 4 pada kompetensi seorang kandidat tetapi ternyata kolom buktinya kosong dan kamu hanya menulis <em>"kelihatannya pintar dan tegas"</em>, itu tanda bahwa kamu sedang terjebak bias kesan permukaan.</li>
+        </ol>
+
+        <!-- ──────────────────────────────────────
+             BAGIAN 5: BIAS KOGNITIF
+        ────────────────────────────────────── -->
+        <h2 id="enam-bias-kognitif">Enam Bias Kognitif yang Sering Menjebak Pemilih Pemula (dan Cara Menghindarinya)</h2>
+
+        <p>
+          Bahkan ketika kita sudah berniat memilih secara rasional, otak manusia dilengkapi dengan berbagai mekanisme evolusioner yang sering kali membajak penilaian kita selama musim kampanye. Peraih Nobel Ekonomi Daniel Kahneman, dalam buku <em>Thinking, Fast and Slow</em> (2011), menjelaskan bahwa otak kita lebih suka menggunakan "Sistem 1" yang bekerja cepat, otomatis, dan emosional, daripada mengaktifkan "Sistem 2" yang analitis, lambat, dan membutuhkan tenaga mental.
+        </p>
+
+        <p>
+          Berikut adalah enam jebakan bias kognitif yang paling sering membuat pemilih pemula menyesali pilihannya di kemudian hari, beserta cara praktis untuk menetralkannya:
+        </p>
+
+        <h3>1. Efek Halo (Halo Effect)</h3>
+        <p>
+          <strong>Bagaimana jebakan ini bekerja:</strong> Ketika kita terkesan oleh satu sifat positif yang menonjol dari seorang kandidat—misalnya wajah yang rupawan, gaya bicara yang santun, gelar akademik dari universitas ternama, atau kesuksesannya sebagai selebritas dan pengusaha—otak kita secara otomatis menyimpulkan bahwa ia pasti juga jujur, peduli pada rakyat kecil, dan mampu mengelola birokrasi pemerintahan.<br>
+          <strong>Cara menghindarinya:</strong> Pisahkan penilaian antar-dimensi secara tegas. Keberhasilan memimpin perusahaan swasta atau popularitas di layar kaca tidak otomatis sama dengan kemampuan mengelola tata kelola publik yang terikat hukum administrasi negara. Tanyakan selalu: <em>"Bukti spesifik apa yang menunjukkan ia mampu menjalankan tugas konstitusional jabatan ini?"</em>
+        </p>
+
+        <h3>2. Heuristik Ketersediaan (Availability Heuristic)</h3>
+        <p>
+          <strong>Bagaimana jebakan ini bekerja:</strong> Otak manusia menilai seberapa penting atau seberapa baik sesuatu berdasarkan seberapa mudah contohnya muncul di ingatan kita. Di era algoritma media sosial, klip video berdurasi lima belas detik yang dramatis—seperti kandidat yang menangis saat menyapa warga atau memarahi bawahan di depan kamera—jauh lebih mudah menempel di ingatan daripada laporan audit keuangan daerah setebal dua ratus halaman.<br>
+          <strong>Cara menghindarinya:</strong> Latih kebiasaan untuk curiga setiap kali kamu merasakan emosi yang sangat kuat (marah berlebihan atau terharu berlebihan) setelah menonton konten politik pendek. Sadari bahwa potongan video tersebut dirancang secara sadar oleh tim komunikasi untuk memicu <em>availability heuristic</em>. Tunda penilaianmu dan cari konteks utuhnya dari laporan jurnalistik yang kredibel.
+        </p>
+
+        <h3>3. Bias Konfirmasi (Confirmation Bias)</h3>
+        <p>
+          <strong>Bagaimana jebakan ini bekerja:</strong> Begitu kita mulai menyukai satu kandidat, otak kita berubah dari seorang pencari kebenaran menjadi seorang pengacara yang membela kliennya mati-matian. Kita secara aktif mencari artikel atau unggahan yang memuji kandidat favorit kita, sambil langsung menolak berita investigasi yang mengkritiknya sebagai "fitnah lawan politik" tanpa memeriksa faktanya terlebih dahulu.<br>
+          <strong>Cara menghindarinya:</strong> Lakukan latihan intelektual yang disebut para psikolog sebagai <em>consider-the-opposite</em> (pertimbangkan sisi sebaliknya). Luangkan waktu sepuluh menit untuk mencari kritik paling tajam dan berbasis data terhadap kandidat yang paling kamu sukai, serta cari kelebihan paling masuk akal dari kandidat yang paling tidak kamu sukai. Jika setelah melakukan ini pilihanmu tetap sama, berarti pilihanmu jauh lebih kokoh.
+        </p>
+
+        <h3>4. Efek Ikut-Ikutan dan Ketakutan Suara Terbuang (Bandwagon Effect)</h3>
+        <p>
+          <strong>Bagaimana jebakan ini bekerja:</strong> Rilis survei elektabilitas sering kali memengaruhi perilaku pemilih. Banyak orang akhirnya memilih kandidat yang berada di peringkat teratas survei semata-mata karena ingin berada di pihak yang menang, atau karena merasa suaranya akan "sia-sia" jika diberikan kepada kandidat alternatif yang surveinya masih rendah.<br>
+          <strong>Cara menghindarinya:</strong> Bedakan antara <strong>memilih pemimpin</strong> dan <strong>menebak pemenang kuis</strong>. Pemilu bukanlah taruhan tebak skor di mana kamu mendapat hadiah jika menebak siapa yang finis pertama. Dalam demokrasi, suara yang diberikan kepada kandidat berintegritas dengan gagasan kuat tidak pernah terbuang—ia mengirimkan sinyal politik kepada seluruh partai dan elite bahwa ada ceruk pemilih cerdas yang menuntut standar tinggi, yang pada gilirannya memaksa kandidat lain memperbaiki tawaran kebijakan mereka di masa depan.
+        </p>
+
+        <h3>5. Rabun Dekat Politik (Myopic Retrospection / Recency Bias)</h3>
+        <p>
+          <strong>Bagaimana jebakan ini bekerja:</strong> Christopher Achen dan Larry Bartels menemukan bahwa pemilih cenderung memiliki ingatan yang sangat pendek. Banyak pemilih melupakan empat tahun kebijakan yang buruk, kenaikan harga yang tidak terkendali, atau skandal korupsi hanya karena dalam tiga bulan terakhir menjelang pemilu terjadi pembagian bantuan sosial secara masif atau peresmian proyek baru yang meriah.<br>
+          <strong>Cara menghindarinya:</strong> Tarik garis waktu penilaianmu mundur ke belakang. Saat mengevaluasi petahana atau partai yang sedang berkuasa, buatlah catatan kecil tentang apa yang terjadi pada tahun pertama, kedua, dan ketiga masa jabatan mereka—bukan hanya apa yang terjadi pada enam bulan terakhir menjelang hari pencoblosan.
+        </p>
+
+        <h3>6. Jebakan Pemilih Isu Tunggal (Single-Issue Tunnel Vision)</h3>
+        <p>
+          <strong>Bagaimana jebakan ini bekerja:</strong> Terkadang seorang pemilih begitu terobsesi pada satu isu spesifik—misalnya satu janji subsidi tertentu atau satu pernyataan simbolik—sehingga ia menutup mata terhadap seluruh rekam jejak kandidat di bidang hukum, ekonomi, pendidikan, dan integritas.<br>
+          <strong>Cara menghindarinya:</strong> Ingatlah bahwa pemimpin yang terpilih tidak hanya akan menandatangani satu kebijakan tersebut. Ia akan memegang kendali atas seluruh mesin pemerintahan selama lima tahun penuh. Pastikan kandidat pilihanmu memenuhi ambang batas kelayakan di semua dimensi dasar sebelum kamu memberinya bonus nilai atas isu spesifik yang paling kamu pedulikan.
+        </p>
+
+        <!-- ──────────────────────────────────────
+             BAGIAN 6: PENUTUP
+        ────────────────────────────────────── -->
+        <h2 id="penutup">Memilih Bukan Mencari Kesempurnaan, Melainkan Merawat Akuntabilitas</h2>
+
+        <p>
+          Jika setelah membaca seluruh panduan ini kamu merasa bahwa tidak ada satu pun kandidat di surat suara yang mendapatkan skor sempurna 25 dari 25, selamat—itu berarti kerangka berpikir saintifikmu bekerja dengan normal.
+        </p>
+
+        <p>
+          Dalam realitas politik manusia, kamu hampir tidak akan pernah menemukan kandidat yang seratus persen bebas dari kompromi, memiliki visi yang sepenuhnya sejalan dengan seluruh isi kepalamu, sekaligus memiliki rekam jejak tanpa celah sedikit pun. Politik demokratis memang bukan panggung untuk mencari pahlawan tanpa cela atau juru selamat yang akan menyelesaikan seluruh persoalan hidup kita dalam semalam.
+        </p>
+
+        <blockquote class="pull-quote reveal">
+          <p>Tujuan dari memilih secara lebih rasional adalah menggeser probabilitas secara signifikan demi kepentingan publik: memperkecil peluang terpilihnya pemimpin yang korup dan inkompeten, sekaligus memperbesar peluang duduknya orang-orang yang masih memiliki rasa malu dan kepekaan terhadap akuntabilitas.</p>
+          <cite>— Prinsip Pemilih Rasional</cite>
+        </blockquote>
+
+        <p>
+          Menggunakan pendekatan berbasis bukti dalam memilih bukan bertujuan untuk menjamin hasil yang sempurna tanpa risiko. Tidak ada metode ilmiah di dunia yang bisa mencegah seorang pemimpin berubah arah setelah berkuasa atau menghadapi krisis tak terduga di tengah jalan. Tujuan dari memilih secara lebih rasional adalah <strong>menggeser probabilitas secara signifikan demi kepentingan publik</strong>: memperkecil peluang terpilihnya pemimpin yang korup dan inkompeten, sekaligus memperbesar peluang duduknya orang-orang yang masih memiliki rasa malu, kapasitas manajerial, dan kepekaan terhadap akuntabilitas publik.
+        </p>
+
+        <p>
+          Lebih dari itu, memahami cara memilih dengan benar membebaskan kita dari dua ekstrem yang sama-sama merusak demokrasi: fanatisme buta di satu sisi, dan sinisme pasrah di sisi lainnya. Fanatisme membuat kita menyerahkan akal sehat kepada politisi, sementara sinisme membuat kita menyerahkan masa depan kita untuk ditentukan oleh orang-orang yang memilih secara asal-asalan.
+        </p>
+
+        <p>
+          Tugas kita sebagai warga negara tidak berhenti saat jari kita dicelupkan ke dalam botol tinta ungu di pintu keluar tempat pemungutan suara. Justru pada saat itulah pekerjaan kedua dimulai: mengawal apakah janji-janji yang tercatat di <em>scorecard</em> kita benar-benar dijalankan, mengkritisi ketika kebijakan melenceng dari kepentingan publik, dan bersiap memberikan ganjaran atau hukuman elektoral pada siklus pemilu berikutnya. Demokrasi yang sehat tidak lahir dari pemilih yang serba tahu segalanya, melainkan dari pemilih biasa yang bersedia berpikir sedikit lebih jernih, memeriksa bukti sebelum percaya, dan memperlakukan suaranya dengan rasa hormat yang layak ia dapatkan.
+        </p>
+
+      </div><!-- /prose -->
+
+      <!-- ──────────────────────────────────────
+           REFERENCES
+      ────────────────────────────────────── -->
+      <div class="references-section reveal">
+        <div class="references-title"><i class="fas fa-book-open"></i> Bacaan &amp; Sumber Rujukan</div>
+        <ol class="references-list">
+          <li>
+            <div><strong>Lau, Richard R., &amp; Redlawsk, David P.</strong> (2006). <em>How Voters Decide: Information Processing in Election Campaigns.</em> Cambridge University Press. (Buku rujukan utama mengenai konsep "correct voting" dan bagaimana pemilih menyaring informasi selama kampanye).</div>
+          </li>
+          <li>
+            <div><strong>Greenstein, Fred I.</strong> (2000). <em>The Presidential Difference: Leadership Style from FDR to Clinton</em> (dan edisi-edisi pembaruannya). Princeton University Press. (Analisis klasik tentang enam dimensi kepemimpinan eksekutif dan pentingnya kecerdasan emosional).</div>
+          </li>
+          <li>
+            <div><strong>Achen, Christopher H., &amp; Bartels, Larry M.</strong> (2016). <em>Democracy for Realists: Why Elections Do Not Produce Responsive Government.</em> Princeton University Press. (Kajian empiris mendalam mengenai keterbatasan teori demokrasi klasik, pengaruh identitas kelompok, dan rabun dekat pemilih).</div>
+          </li>
+          <li>
+            <div><strong>Fiske, Susan T., Cuddy, Amy J. C., &amp; Glick, Peter.</strong> (2007). "Universal Dimensions of Social Cognition: Warmth and Competence." <em>Trends in Cognitive Sciences</em>, 11(2), 77–83. (Artikel kunci mengenai bagaimana manusia menilai integritas/kehangatan dan kompetensi seorang pemimpin).</div>
+          </li>
+          <li>
+            <div><strong>Todorov, Alexander, Mandisodza, Anesu N., Goren, Amir, &amp; Hall, Crystal C.</strong> (2005). "Inferences of Competence from Faces Predict Election Outcomes." <em>Science</em>, 308(5728), 1623–1626. (Studi eksperimental tentang bagaimana kesan visual kilat atas wajah kandidat sering mengalahkan pertimbangan rasional).</div>
+          </li>
+          <li>
+            <div><strong>Kahneman, Daniel.</strong> (2011). <em>Thinking, Fast and Slow.</em> Farrar, Straus and Giroux. (Penjelasan komprehensif mengenai Sistem 1 dan Sistem 2 serta berbagai bias kognitif seperti halo effect dan availability heuristic).</div>
+          </li>
+          <li>
+            <div><strong>Downs, Anthony.</strong> (1957). <em>An Economic Theory of Democracy.</em> Harper &amp; Row. (Fondasi teori pilihan rasional dalam ilmu politik, termasuk konsep paradoks pemungutan suara dan ketidaktahuan rasional).</div>
+          </li>
+          <li>
+            <div><strong>Lupia, Arthur.</strong> (2016). <em>Uninformed: Why People Know So Little about Politics and What We Can Do about It.</em> Oxford University Press. (Panduan praktis berbasis riset tentang bagaimana warga biasa dapat menggunakan informasi kunci secara efektif tanpa harus menjadi pakar).</div>
+          </li>
+          <li>
+            <div><strong>Tversky, Amos.</strong> (1972). "Elimination by Aspects: A Theory of Choice." <em>Psychological Review</em>, 79(4), 281–299. (Landasan ilmiah di balik aturan pengambilan keputusan non-kompensatoris atau batas bawah kriteria).</div>
+          </li>
+          <li>
+            <div><strong>Zaller, John R.</strong> (1992). <em>The Nature and Origins of Mass Opinion.</em> Cambridge University Press. (Kajian klasik tentang bagaimana opini publik terbentuk melalui interaksi antara informasi media, elit politik, dan kecenderungan dasar warga).</div>
+          </li>
+          <li>
+            <div><strong>Caplan, Bryan.</strong> (2007). <em>The Myth of the Rational Voter: Why Democracies Choose Bad Policies.</em> Princeton University Press. (Analisis mengenai bias-bias sistematis pemilih dalam memahami kebijakan ekonomi dan dampaknya terhadap kualitas kebijakan publik).</div>
+          </li>
+          <li>
+            <div><strong>Norris, Pippa.</strong> (2011). <em>Democratic Deficit: Critical Citizens Revisited.</em> Cambridge University Press. (Studi komparatif global mengenai pentingnya warga negara yang kritis namun tetap terlibat aktif menjaga akuntabilitas institusi demokrasi).</div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- ──────────────────────────────────────
+           FEEDBACK & SHARE
+      ────────────────────────────────────── -->
+      <div class="article-feedback reveal">
+        <div class="reaction-group">
+          <button class="reaction-btn" data-response="menyala">
+            <i class="fas fa-fire"></i> Menyala
+          </button>
+          <button class="reaction-btn" data-response="informatif">
+            <i class="fas fa-brain"></i> Informatif
+          </button>
+          <button class="reaction-btn" data-response="kurang">
+            <i class="far fa-face-meh"></i> Kurang
+          </button>
+        </div>
+        <button class="share-btn" id="share-btn">
+          <i class="fas fa-share-nodes"></i> Bagikan
+        </button>
+      </div>
+
+      <!-- ──────────────────────────────────────
+           RELATED ARTICLES
+      ────────────────────────────────────── -->
+      <div class="related-section reveal">
+        <div class="section-label"><i class="fas fa-layer-group"></i> Artikel Terkait</div>
+        <div class="related-grid">
+          <!-- GANTI: href, kategori, dan judul -->
+          <a href="artikel-1.html" class="related-card">
+            <span class="related-card-category">Sains Kognitif</span>
+            <div class="related-card-title">Mengapa Otak Manusia Mudah Terjebak Bias Saat Mengambil Keputusan Penting</div>
+          </a>
+          <a href="artikel-2.html" class="related-card">
+            <span class="related-card-category">Ilmu Politik</span>
+            <div class="related-card-title">Memahami Paradoks Demokrasi: Bagaimana Informasi Membentuk Kualitas Kebijakan Publik</div>
+          </a>
+        </div>
+      </div>
+
+    </article><!-- /article-content -->
+
+    <!-- ========== SIDEBAR TOC ========== -->
+    <aside class="toc-sidebar">
+      <div class="toc-box">
+        <div class="toc-title"><i class="fas fa-list"></i> Daftar Isi</div>
+        <ul class="toc-list" id="toc-list">
+          <!-- Diisi otomatis oleh JS -->
+        </ul>
+      </div>
+    </aside>
+
+  </div><!-- /article-layout -->
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Bvandia <span>Science</span> Journey</div>
+      <p class="footer-tagline">Exploring science, ideas, and reflections about the world.</p>
+      <div class="footer-social">
+        <a href="mailto:bimasaktiawannn@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.instagram.com/bvandia" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@bvandia.science" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="https://www.linkedin.com/in/bima-saktiawan-502875352" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      </div>
+
+      <!-- Visitor Counter -->
+      <div class="visitor-counter">
+        <span class="counter-label">
+          <i class="fas fa-eye"></i> Total Kunjungan
+        </span>
+        <img 
+          src="https://hits.sh/bvandia-science-journeyrangkuman.netlify.app.svg?style=flat-square&color=f2a900&labelColor=0a0a0a&label=%20" 
+          alt="visitor counter"
+          class="counter-badge"
+        />
+      </div>
+
+      <p class="footer-copy">© 2026 Bvandia Science Journey · Built with curiosity</p>
+    </div>
+  </footer>
+
+  <!-- ========== EmailJS SDK ========== -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script>
+    // ── READING PROGRESS BAR
+    window.addEventListener('scroll', () => {
+      const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      document.getElementById('reading-progress').style.width = ((scrollTop / scrollHeight) * 100) + '%';
+    });
+
+    // ── READING TIME
+    document.addEventListener('DOMContentLoaded', () => {
+      const prose = document.getElementById('article-prose');
+      if (prose) {
+        const words = prose.innerText.trim().split(/\s+/).length;
+        document.getElementById('reading-time').textContent = Math.ceil(words / 200);
+      }
+    });
+
+    // ── AUTO GENERATE TOC
+    document.addEventListener('DOMContentLoaded', () => {
+      const headings = document.querySelectorAll('.prose h2');
+      const tocList = document.getElementById('toc-list');
+      if (!tocList) return;
+
+      headings.forEach(h => {
+        if (!h.id) {
+          h.id = h.textContent.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+        }
+        const li = document.createElement('li');
+        li.innerHTML = `<a href="#${h.id}">${h.textContent}</a>`;
+        tocList.appendChild(li);
+      });
+
+      // TOC active highlight on scroll
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          const id = entry.target.getAttribute('id');
+          const link = tocList.querySelector(`a[href="#${id}"]`);
+          if (link) link.classList.toggle('active', entry.isIntersecting);
+        });
+      }, { rootMargin: '-20% 0% -70% 0%' });
+
+      headings.forEach(h => observer.observe(h));
+    });
+
+    // ── SCROLL REVEAL
+    document.addEventListener('DOMContentLoaded', () => {
+      const reveals = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      reveals.forEach(el => revealObserver.observe(el));
+    });
+
+    // ── HAMBURGER MENU
+    document.getElementById('hamburger')?.addEventListener('click', () => {
+      document.getElementById('main-nav').classList.toggle('open');
+    });
+
+    // ── EMAILJS INIT
+    emailjs.init('iBzBlCz0Yz5iIT_gW');
+
+    // ── TOAST HELPER
+    function showToast(icon, message) {
+      let toast = document.getElementById('feedback-toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'feedback-toast';
+        toast.className = 'feedback-toast';
+        document.body.appendChild(toast);
+      }
+      toast.innerHTML = `<i class="${icon}"></i> ${message}`;
+      toast.classList.add('show');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    // ── REACTION BUTTONS
+    let reactionSent = false;
+    document.querySelectorAll('.reaction-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        if (reactionSent) return;
+        reactionSent = true;
+
+        const response = btn.dataset.response;
+        const labels = { menyala: '🔥 Menyala', informatif: '🧠 Informatif', kurang: '😑 Kurang' };
+
+        // Visual feedback langsung
+        document.querySelectorAll('.reaction-btn').forEach(b => {
+          b.classList.toggle('active', b === btn);
+          b.classList.toggle('disabled', b !== btn);
+        });
+
+        showToast('fas fa-paper-plane', 'Mengirim feedback...');
+
+        try {
+          await emailjs.send('service_26uhlsy', 'template_dowhmdr', {
+            article_title: document.title,
+            reader_response: labels[response] || response,
+            page_url: window.location.href,
+            time: new Date().toLocaleString('id-ID', { dateStyle: 'full', timeStyle: 'short' })
+          });
+
+          showToast('fas fa-check-circle', `Terima kasih! Kamu memilih "${labels[response] || response}"`);
+        } catch (err) {
+          showToast('fas fa-heart', `Feedback "${labels[response] || response}" tercatat!`);
+          console.warn('EmailJS error:', err);
+        }
+      });
+    });
+
+    // ── SHARE BUTTON
+    document.getElementById('share-btn')?.addEventListener('click', () => {
+      if (navigator.share) {
+        navigator.share({
+          title: document.title,
+          text: 'Aku baru membaca tulisan ini, mungkin kamu juga tertarik.',
+          url: window.location.href
+        });
+      } else {
+        const url = encodeURIComponent(window.location.href);
+        const text = encodeURIComponent('Aku baru membaca tulisan ini:');
+        window.open(`https://wa.me/?text=${text}%20${url}`, '_blank');
+      }
+    });
+
+    // ── AUTO ACTIVE NAV
+    document.addEventListener('DOMContentLoaded', () => {
+      const currentPage = location.pathname.split('/').pop() || 'index.html';
+      document.querySelectorAll('nav a').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === currentPage);
+      });
+    });
+  </script>
+<script src="transition.js"></script>
+
+</body>
+</html>

@@ -1,14 +1,17 @@
 /**
  * =============================================
- *  BVANDIA PAGE TRANSITION
- *  Cara pakai: tambahkan <script src="transition.js"></script>
- *  di bagian bawah <body> di semua halaman HTML
+ *  BVANDIA PAGE TRANSITION & GLOBAL DARK MODE
  * =============================================
  */
 
 (function () {
+  /* ── 0. Terapkan Dark Mode secepat mungkin jika tersimpan ── */
+  const savedTheme = localStorage.getItem("bv_theme");
+  if (savedTheme === "dark") {
+    document.body.classList.add("dark-mode");
+  }
 
-  /* ── 1. Inject CSS overlay ── */
+  /* ── 1. Inject CSS Transisi & Dark Mode Global ── */
   const style = document.createElement("style");
   style.textContent = `
     #bv-transition {
@@ -22,26 +25,20 @@
       justify-content: center;
       background: #0a0a0a;
       opacity: 0;
-      transition: opacity 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
-
     #bv-transition.fade-in  { opacity: 1; pointer-events: all; }
     #bv-transition.fade-out { opacity: 0; pointer-events: none; }
 
-    /* Logo kecil di tengah overlay */
     #bv-transition .bv-logo {
-      width: 52px;
+      width: 48px;
       opacity: 0;
-      transform: scale(0.8);
+      transform: scale(0.85);
       filter: drop-shadow(0 0 18px rgba(242,169,0,0.55));
-      transition: opacity 0.3s ease 0.15s, transform 0.3s ease 0.15s;
+      transition: opacity 0.18s ease 0.05s, transform 0.18s ease 0.05s;
     }
-    #bv-transition.fade-in .bv-logo {
-      opacity: 1;
-      transform: scale(1);
-    }
+    #bv-transition.fade-in .bv-logo { opacity: 1; transform: scale(1); }
 
-    /* Garis progres emas di bawah */
     #bv-transition .bv-bar-wrap {
       position: absolute;
       bottom: 0; left: 0; right: 0;
@@ -53,14 +50,129 @@
       height: 100%;
       width: 0%;
       background: #f2a900;
-      border-radius: 2px;
-      transition: width 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: width 0.24s cubic-bezier(0.4, 0, 0.2, 1);
     }
     #bv-transition.fade-in .bv-bar { width: 100%; }
+
+    /* ── Tombol Floating Dark Mode ── */
+    #dark-toggle {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 9998;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2px solid #f2a900;
+      background: #141414;
+      color: #f2a900;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.28);
+      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+    #dark-toggle:hover {
+      background: #f2a900;
+      color: #0a0a0a;
+      transform: scale(1.08);
+    }
+
+    /* ── Tema Gelap Global (Halaman Utama & Artikel) ── */
+    body.dark-mode {
+      --bg: #0f0f0f;
+      --bg-card: #181818;
+      --bg-soft: #222222;
+      --text: #e2e2e2;
+      --text-muted: #a8a8a8;
+      --text-dim: #777777;
+      --border: rgba(255, 255, 255, 0.08);
+      --divider: #2a2a2a;
+      background-color: #0f0f0f !important;
+      background-image: radial-gradient(#222222 1px, transparent 1px) !important;
+      color: #e2e2e2 !important;
+    }
+
+    body.dark-mode .intro-text h2,
+    body.dark-mode .about-title h2,
+    body.dark-mode .section-title,
+    body.dark-mode .contact-container h2,
+    body.dark-mode .latest-heading,
+    body.dark-mode .latest-card-title,
+    body.dark-mode .feature-card h3,
+    body.dark-mode .article-content h3,
+    body.dark-mode .hero h2,
+    body.dark-mode .hero-stat strong,
+    body.dark-mode .signature {
+      color: #f2f2f2 !important;
+    }
+
+    body.dark-mode .intro-text p,
+    body.dark-mode .about-text p,
+    body.dark-mode .article-content p,
+    body.dark-mode .pullquote p,
+    body.dark-mode blockquote,
+    body.dark-mode .about-card .caption,
+    body.dark-mode .pillar-item span,
+    body.dark-mode .hero-typewriter {
+      color: #bdbdbd !important;
+    }
+
+    body.dark-mode .feature-card,
+    body.dark-mode .latest-card,
+    body.dark-mode .article-card,
+    body.dark-mode .pullquote,
+    body.dark-mode .about-card,
+    body.dark-mode .pillar-item,
+    body.dark-mode .contact,
+    body.dark-mode .contact-container,
+    body.dark-mode .hero-stats {
+      background: #181818 !important;
+      border-color: #2b2b2b !important;
+      color: #e0e0e0 !important;
+    }
+
+    body.dark-mode .hero {
+      background: #121212 !important;
+      border-bottom-color: #242424 !important;
+    }
+    body.dark-mode .hero-stat {
+      border-right-color: #2b2b2b !important;
+    }
+
+    body.dark-mode .stats-container {
+      background: linear-gradient(135deg, rgba(24,24,24,0.92), rgba(36,28,12,0.92)) !important;
+    }
+
+    body.dark-mode .filter-btn {
+      background: #181818 !important;
+      border-color: #333 !important;
+      color: #ccc !important;
+    }
+    body.dark-mode .filter-btn.active {
+      background: #f2a900 !important;
+      border-color: #f2a900 !important;
+      color: #0a0a0a !important;
+    }
+
+    body.dark-mode .read-more {
+      color: #f2f2f2 !important;
+    }
+    body.dark-mode .read-more:hover {
+      color: #f2a900 !important;
+    }
+
+    body.dark-mode .social-links a {
+      background: #1e1e1e !important;
+      border-color: #333 !important;
+      color: #ddd !important;
+    }
   `;
   document.head.appendChild(style);
 
-  /* ── 2. Buat elemen overlay ── */
+  /* ── 2. Buat elemen overlay transisi ── */
   const overlay = document.createElement("div");
   overlay.id = "bv-transition";
   overlay.innerHTML = `
@@ -69,12 +181,38 @@
   `;
   document.body.appendChild(overlay);
 
-  /* ── 3. Fungsi helpers ── */
+  /* ── 3. Buat tombol Dark Mode (kecuali di 404 yang sudah gelap) ── */
+  if (!document.querySelector(".error-code")) {
+    const toggleBtn = document.createElement("button");
+    toggleBtn.id = "dark-toggle";
+    toggleBtn.setAttribute("aria-label", "Ganti Tema Gelap/Terang");
+    toggleBtn.title = "Ganti Tema";
+
+    const updateIcon = () => {
+      const isDark = document.body.classList.contains("dark-mode");
+      toggleBtn.innerHTML = isDark
+        ? '<i class="fas fa-sun"></i>'
+        : '<i class="fas fa-moon"></i>';
+    };
+    updateIcon();
+
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+      localStorage.setItem(
+        "bv_theme",
+        document.body.classList.contains("dark-mode") ? "dark" : "light"
+      );
+      updateIcon();
+    });
+
+    document.body.appendChild(toggleBtn);
+  }
+
+  /* ── 4. Helpers transisi cepat (240ms) ── */
   function fadeIn(cb) {
     overlay.classList.add("fade-in");
     overlay.classList.remove("fade-out");
-    // Tunggu animasi selesai (logo + bar ~550ms), lalu jalankan callback
-    setTimeout(cb, 580);
+    setTimeout(cb, 240);
   }
 
   function fadeOut() {
@@ -82,23 +220,18 @@
     overlay.classList.add("fade-out");
   }
 
-  /* ── 4. Saat halaman pertama kali dimuat → fade OUT overlay ── */
   window.addEventListener("pageshow", () => {
-    // Kalau kembali dari cache (tombol back), tetap fade out
     requestAnimationFrame(() => {
       overlay.classList.remove("fade-in");
       overlay.classList.add("fade-out");
     });
   });
 
-  /* ── 5. Intercept semua klik link internal ── */
   document.addEventListener("click", function (e) {
     const anchor = e.target.closest("a[href]");
     if (!anchor) return;
 
     const href = anchor.getAttribute("href");
-
-    // Abaikan: link eksternal, anchor (#), mailto, tel, target=_blank
     if (
       !href ||
       href.startsWith("http") ||
@@ -110,15 +243,12 @@
     ) return;
 
     e.preventDefault();
-
     fadeIn(() => {
       window.location.href = href;
     });
   });
 
-  /* ── 6. Tombol Back/Forward browser ── */
   window.addEventListener("popstate", () => {
     fadeOut();
   });
-
 })();

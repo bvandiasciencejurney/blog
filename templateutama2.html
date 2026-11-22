@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[JUDUL ARTIKEL] | Bvandia Science Journey</title>
+
+  <!-- SEO & Open Graph -->
+  <meta name="description" content="[DESKRIPSI SINGKAT ARTIKEL]">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bvandia Science Journey">
+  <meta property="og:title" content="[JUDUL ARTIKEL]">
+  <meta property="og:description" content="[DESKRIPSI SINGKAT ARTIKEL]">
+  <meta property="og:url" content="https://bvandiasciencejourney.github.io/[SLUG-ARTIKEL]">
+  <meta property="og:image" content="[URL GAMBAR COVER]">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="article.css">
+</head>
+<body>
+
+  <!-- ========== READING PROGRESS ========== -->
+  <div id="reading-progress"></div>
+
+  <!-- ========== HEADER ========== -->
+  <header>
+    <div class="header-inner">
+      <a class="logo-wrap" href="index.html">
+        <img src="logo.svg" alt="Logo Bvandia">
+        <span class="logo-text">Bvandia <span>Science</span> Journey</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <nav id="main-nav">
+        <a href="index.html">Home</a>
+        <a href="artikel.html" class="active">Articles</a>
+        <a href="about.html">About</a>
+        <a href="kontak.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== HERO IMAGE ========== -->
+  <div class="article-hero">
+    <div class="hero-image-wrap">
+      <!-- GANTI: src dengan URL gambar cover artikel -->
+      <img src="[URL_GAMBAR_COVER]" alt="[DESKRIPSI GAMBAR]" id="hero-img">
+      <span class="hero-caption">Illustration by [NAMA ILUSTRATOR]</span>
+    </div>
+  </div>
+
+  <!-- ========== ARTICLE META ========== -->
+  <div class="article-meta-header">
+    <!-- GANTI: teks kategori -->
+    <span class="article-category">
+      <i class="fas fa-globe-asia"></i>
+      Geopolitik &amp; Sains
+    </span>
+
+    <!-- GANTI: judul artikel -->
+    <h1 class="article-title">Judul Artikel Kamu Di Sini</h1>
+
+    <!-- GANTI: subjudul / deskripsi singkat -->
+    <p class="article-subtitle">
+      Satu kalimat pembuka yang menarik perhatian pembaca — bisa berupa pertanyaan, pernyataan kuat, atau paradoks yang relevan dengan isi artikel.
+    </p>
+
+    <div class="article-byline">
+      <div class="byline-avatar">B</div>
+      <div class="byline-info">
+        <div class="byline-name">Bvandia</div>
+        <div class="byline-meta">
+          <!-- GANTI: tanggal dan estimasi baca -->
+          <span><i class="fas fa-calendar-alt"></i> 10 Maret 2026</span>
+          <span><i class="fas fa-stopwatch"></i> <span id="reading-time">—</span> menit membaca</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== ARTICLE LAYOUT ========== -->
+  <div class="article-layout">
+
+    <!-- MAIN CONTENT -->
+    <article class="article-content">
+      <a href="artikel.html" class="back-link">
+        <i class="fas fa-arrow-left"></i> Kembali ke artikel
+      </a>
+
+      <div class="prose" id="article-prose">
+
+        <!-- ✏️ PARAGRAF PERTAMA: kata pertama akan jadi drop cap otomatis -->
+        <p>
+          Tuliskan paragraf pembuka di sini. Kata pertama akan otomatis muncul sebagai drop cap bergaya editorial. Gunakan paragraf ini untuk langsung masuk ke inti persoalan — jangan buang momentum pembaca dengan basa-basi.
+        </p>
+
+        <p>
+          Paragraf kedua. Lanjutkan narasi. Kamu bisa <strong>menebalkan konsep penting</strong>, menambahkan <em>penekanan dengan italic</em>, atau menggunakan <mark>highlight emas untuk frasa kunci</mark> yang ingin diingat pembaca.
+        </p>
+
+        <!-- ──────────────────────────────────────
+             CONTOH: PULL QUOTE
+             Gunakan untuk kalimat paling kuat dalam artikel
+        ────────────────────────────────────── -->
+        <blockquote class="pull-quote reveal">
+          <p>Kedamaian itu sunyi, perang itu gaduh. Yang terlihat adalah ancaman dan konflik, sementara keberhasilan menjaga stabilitas justru tidak memiliki panggung.</p>
+          <cite>— Nama Sumber / Penulis</cite>
+        </blockquote>
+
+        <p>
+          Lanjutkan narasi setelah pull quote. Bangun argumen secara bertahap. Hubungkan satu paragraf ke paragraf berikutnya dengan transisi yang alami.
+        </p>
+
+        <!-- ──────────────────────────────────────
+             CONTOH: CALLOUT BOX
+             Tersedia 3 jenis: callout-info, callout-insight, callout-warning
+        ────────────────────────────────────── -->
+        <div class="callout callout-insight reveal">
+          <span class="callout-icon"><i class="fas fa-lightbulb"></i></span>
+          <div class="callout-body">
+            <p><strong>Insight Utama:</strong> Gunakan callout box ini untuk menuliskan poin penting, fakta mengejutkan, atau kesimpulan yang ingin kamu sorot dari paragraf sebelumnya.</p>
+          </div>
+        </div>
+
+        <div class="callout callout-info reveal">
+          <span class="callout-icon"><i class="fas fa-circle-info"></i></span>
+          <div class="callout-body">
+            <p><strong>Konteks:</strong> Ini adalah callout biru — cocok untuk konteks tambahan, definisi, atau informasi latar belakang yang membantu pembaca memahami topik.</p>
+          </div>
+        </div>
+
+        <!-- ──────────────────────────────────────
+             CONTOH: SECTION HEADING H2
+        ────────────────────────────────────── -->
+        <h2 id="section-1">Nama Bagian Pertama</h2>
+
+        <p>
+          Isi paragraf setelah heading H2. Heading H2 akan otomatis muncul di daftar isi (sidebar kanan di desktop). Pastikan setiap H2 punya <code>id</code> yang unik.
+        </p>
+
+        <!-- ──────────────────────────────────────
+             CONTOH: TIMELINE
+             Cocok untuk sejarah, kronologi kejadian, dll.
+        ────────────────────────────────────── -->
+        <ul class="timeline reveal">
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="timeline-year">1945</span>
+            <div class="timeline-heading">Akhir Perang Dunia II</div>
+            <p class="timeline-body">Runtuhnya tatanan lama mendorong lahirnya institusi internasional baru. Dunia berjanji untuk tidak mengulangi tragedi yang sama.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="timeline-year">1947 – 1991</span>
+            <div class="timeline-heading">Era Perang Dingin</div>
+            <p class="timeline-body">Dua blok besar saling bersaing namun menahan diri dari konflik langsung karena kesadaran akan kehancuran bersama.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="timeline-year">1991</span>
+            <div class="timeline-heading">Runtuhnya Uni Soviet</div>
+            <p class="timeline-body">Berakhirnya Perang Dingin membuka era globalisasi dan ketergantungan antarnegara yang semakin dalam.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="timeline-year">Hari Ini</span>
+            <div class="timeline-heading">Era Ketidakpastian Baru</div>
+            <p class="timeline-body">Fondasi tatanan global mulai terasa goyah. Kepercayaan antarnegara diuji oleh berbagai konflik dan rivalitas strategis.</p>
+          </li>
+        </ul>
+
+        <!-- ──────────────────────────────────────
+             CONTOH: GAMBAR / ILUSTRASI
+             (Hapus blok <figure> ini jika artikel tidak memakai gambar tambahan)
+        ────────────────────────────────────── -->
+        <figure class="article-figure reveal">
+          <img src="" alt="[DESKRIPSI GAMBAR]">
+          <figcaption class="article-caption">Source: [Nama Sumber] | [URL atau Publikasi]</figcaption>
+        </figure>
+
+        <p>
+          Lanjutkan narasi setelah gambar. Kamu bisa menjelaskan apa yang terlihat di gambar atau menggunakannya sebagai jembatan ke argumen berikutnya.
+        </p>
+
+        <!-- ──────────────────────────────────────
+             CONTOH: KEY CONCEPT CARD
+             Cocok untuk istilah teknis / konsep kunci
+        ────────────────────────────────────── -->
+        <div class="concept-card reveal">
+          <div class="concept-label">Konsep Kunci</div>
+          <div class="concept-term">Security Dilemma</div>
+          <p class="concept-body">Situasi di mana tindakan defensif suatu negara (seperti memperkuat militer) justru diinterpretasikan sebagai ancaman oleh negara lain — sehingga memicu siklus ketidakpercayaan dan eskalasi yang tidak diinginkan oleh pihak manapun.</p>
+        </div>
+
+        <h2 id="section-2">Nama Bagian Kedua</h2>
+
+        <p>
+          Isi paragraf bagian kedua. Topik baru bisa dimulai dari sini. Ingat — setiap H2 akan muncul di daftar isi, jadi beri nama yang deskriptif.
+        </p>
+
+        <!-- ──────────────────────────────────────
+             CONTOH: PERCAKAPAN / DIALOG
+             Cocok untuk debat dua sudut pandang, tanya-jawab, wawancara singkat
+        ────────────────────────────────────── -->
+        <div class="dialog-box reveal">
+          <div class="dialog-header">
+            <i class="fas fa-comments"></i>
+            Dua Perspektif: Apakah diplomasi masih relevan?
+          </div>
+          <div class="dialog-body">
+            <div class="dialog-line">
+              <div class="dialog-avatar av-a">R</div>
+              <div>
+                <span class="dialog-speaker">Realist</span>
+                <div class="dialog-bubble">Di dunia tanpa "penjaga" yang netral, negara tidak bisa bergantung pada niat baik. Kekuatan militer adalah satu-satunya bahasa yang dipahami semua pihak.</div>
+              </div>
+            </div>
+            <div class="dialog-line right">
+              <div class="dialog-avatar av-b">L</div>
+              <div>
+                <span class="dialog-speaker">Liberalist</span>
+                <div class="dialog-bubble">Justru karena itu, institusi internasional ada. Kerja sama bukan utopia — ia adalah respons rasional terhadap ketergantungan. Perang merugikan semua pihak.</div>
+              </div>
+            </div>
+            <div class="dialog-line">
+              <div class="dialog-avatar av-a">R</div>
+              <div>
+                <span class="dialog-speaker">Realist</span>
+                <div class="dialog-bubble">Tapi institusi hanya kuat selama negara-negara kuat memilihnya. Lihat bagaimana PBB lumpuh ketika kepentingan P5 bertabrakan.</div>
+              </div>
+            </div>
+            <div class="dialog-line right">
+              <div class="dialog-avatar av-b">L</div>
+              <div>
+                <span class="dialog-speaker">Liberalist</span>
+                <div class="dialog-bubble">Benar. Tapi ketiadaan institusi bukan solusi — itu kemunduran. Perbaiki sistemnya, jangan buang fondasi yang sudah ada.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ──────────────────────────────────────
+             CONTOH: VIDEO EMBED
+        ────────────────────────────────────── -->
+        <div class="video-wrap reveal">
+          <div class="video-label"><i class="fas fa-play-circle"></i> Reference Video</div>
+          <div class="video-iframe-wrap">
+            <!-- GANTI: src dengan URL embed YouTube yang benar -->
+            <iframe
+              src="https://www.youtube.com/embed/VIDEO_ID_DISINI"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              title="Judul Video Referensi">
+            </iframe>
+          </div>
+        </div>
+
+        <h2 id="section-3">Penutup dan Refleksi</h2>
+
+        <p>
+          Bagian penutup. Jangan sekadar merangkum — bawa pembaca ke satu kesimpulan yang terasa seperti pencapaian. Apa yang berubah dalam cara berpikir setelah membaca artikel ini?
+        </p>
+
+        <blockquote class="pull-quote reveal">
+          <p>Kegelisahan bukan tanda kelemahan iman atau keputusasaan. Ia bisa menjadi tanda kesadaran — dan mungkin, kesadaran adalah langkah pertama yang paling berani.</p>
+        </blockquote>
+
+        <p>
+          Paragraf terakhir. Tutup dengan kalimat yang membuat pembaca berpikir, atau ajakan bertindak yang tulus.
+        </p>
+
+      </div><!-- /prose -->
+
+      <!-- ──────────────────────────────────────
+           REFERENCES
+      ────────────────────────────────────── -->
+      <div class="references-section reveal">
+        <div class="references-title"><i class="fas fa-book-open"></i> Referensi</div>
+        <ol class="references-list">
+          <li>
+            <div><strong>Nama Penulis.</strong> <em>Judul Buku/Artikel.</em> Penerbit, Tahun.</div>
+          </li>
+          <li>
+            <div><strong>Nama Lembaga.</strong> <a href="[URL]" target="_blank" rel="noopener"><em>"Judul Artikel Online."</em></a> Diakses Tahun.</div>
+          </li>
+          <li>
+            <div><strong>Nama Penulis Ketiga.</strong> <em>Judul Sumber Ketiga.</em> Publikasi, Tahun.</div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- ──────────────────────────────────────
+           FEEDBACK & SHARE
+      ────────────────────────────────────── -->
+      <div class="article-feedback reveal">
+        <div class="reaction-group">
+          <button class="reaction-btn" data-response="menyala">
+            <i class="fas fa-fire"></i> Menyala
+          </button>
+          <button class="reaction-btn" data-response="informatif">
+            <i class="fas fa-brain"></i> Informatif
+          </button>
+          <button class="reaction-btn" data-response="kurang">
+            <i class="far fa-face-meh"></i> Kurang
+          </button>
+        </div>
+        <button class="share-btn" id="share-btn">
+          <i class="fas fa-share-nodes"></i> Bagikan
+        </button>
+      </div>
+
+      <!-- ──────────────────────────────────────
+           RELATED ARTICLES (Otomatis dari database.js)
+      ────────────────────────────────────── -->
+      <div class="related-section reveal">
+        <div class="section-label"><i class="fas fa-layer-group"></i> Artikel Terkait</div>
+        <div class="related-grid" id="related-grid"></div>
+      </div>
+
+    </article><!-- /article-content -->
+
+    <!-- ========== SIDEBAR TOC ========== -->
+    <aside class="toc-sidebar">
+      <div class="toc-box">
+        <div class="toc-title"><i class="fas fa-list"></i> Daftar Isi</div>
+        <ul class="toc-list" id="toc-list">
+          <!-- Diisi otomatis oleh JS -->
+        </ul>
+      </div>
+    </aside>
+
+  </div><!-- /article-layout -->
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Bvandia <span>Science</span> Journey</div>
+      <p class="footer-tagline">Exploring science, ideas, and reflections about the world.</p>
+      <div class="footer-social">
+        <a href="mailto:bimasaktiawannn@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.instagram.com/bvandia" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@bvandia.science" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="https://www.linkedin.com/in/bima-saktiawan-502875352" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      </div>
+
+      <!-- Visitor Counter -->
+      <div class="visitor-counter">
+        <span class="counter-label">
+          <i class="fas fa-eye"></i> Total Kunjungan
+        </span>
+        <img 
+          src="https://hits.sh/bvandia-science-journeyrangkuman.netlify.app.svg?style=flat-square&color=f2a900&labelColor=0a0a0a&label=%20" 
+          alt="visitor counter"
+          class="counter-badge"
+        />
+      </div>
+
+      <p class="footer-copy">© 2026 Bvandia Science Journey · Built with curiosity</p>
+    </div>
+  </footer>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="database.js"></script>
+  <script src="article.js"></script>
+  <script src="transition.js"></script>
+
+</body>
+</html>

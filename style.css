@@ -753,3 +753,221 @@ margin-bottom:18px;
   background-color: #f2a900;
   z-index: 9999;
 }
+
+/* ===== DARK MODE ===== */
+body {
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+body.dark-mode {
+  --bg: #0f0f0f;
+  --text: #e0e0e0;
+  --dark: #000000;
+  background-color: #0f0f0f;
+  color: #e0e0e0;
+}
+
+body.dark-mode nav {
+  background-color: #111;
+}
+
+body.dark-mode .article-container {
+  background-color: #1a1a1a;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .article-header h2 {
+  color: #f0f0f0;
+}
+
+body.dark-mode .article-content p {
+  color: #ccc;
+}
+
+body.dark-mode .article-content h3 {
+  color: #f0f0f0;
+}
+
+body.dark-mode blockquote {
+  color: #bbb;
+  background: rgba(242, 169, 0, 0.08);
+}
+
+body.dark-mode .article-date,
+body.dark-mode .reading-time {
+  color: #888;
+}
+
+body.dark-mode .caption {
+  color: #888;
+}
+
+body.dark-mode .wisdom-section {
+  background: #111;
+  border-top-color: #222;
+}
+
+body.dark-mode .wisdom-text {
+  color: #ccc;
+}
+
+body.dark-mode .latin-quote {
+  color: #f0f0f0;
+}
+
+body.dark-mode .brain-icon {
+  color: #333;
+}
+
+body.dark-mode .timeline-content {
+  background: #1e1e1e;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+}
+
+body.dark-mode .timeline-item::before {
+  box-shadow: 0 0 0 4px #0f0f0f;
+}
+
+body.dark-mode .response-btn {
+  background: #1e1e1e;
+  border-color: #333;
+  color: #ccc;
+}
+
+body.dark-mode .response-btn span {
+  color: #aaa;
+}
+
+body.dark-mode .share-box {
+  border-top-color: #333;
+}
+
+body.dark-mode .share-text {
+  color: #999;
+}
+
+body.dark-mode #share-btn {
+  background: none;
+  border-color: #444;
+  color: #ccc;
+}
+
+body.dark-mode #share-btn:hover {
+  background-color: #f2a900;
+  border-color: #f2a900;
+  color: #000;
+}
+
+body.dark-mode .divider {
+  border-top-color: #333;
+}
+
+body.dark-mode .references {
+  color: #bbb;
+}
+
+body.dark-mode .references h3 {
+  color: #eee;
+}
+
+body.dark-mode .article-image {
+  border-bottom-color: #333;
+}
+
+/* Kartu artikel di halaman list */
+body.dark-mode .article-card {
+  background: #1a1a1a;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+}
+
+body.dark-mode .article-content {
+  background: #1a1a1a;
+  color: #ccc;
+}
+
+body.dark-mode .article-content h3 {
+  color: #f0f0f0;
+}
+
+body.dark-mode .article-content p {
+  color: #aaa;
+}
+
+body.dark-mode .hero {
+  background: #111;
+}
+
+body.dark-mode .hero h2 {
+  color: #f0f0f0;
+}
+
+body.dark-mode .hero p {
+  color: #aaa;
+}
+
+body.dark-mode .filter-btn {
+  background: #1e1e1e;
+  color: #ccc;
+  border-color: #333;
+}
+
+body.dark-mode .filter-btn.active,
+body.dark-mode .filter-btn:hover {
+  background: #f2a900;
+  color: #000;
+  border-color: #f2a900;
+}
+
+body.dark-mode #articleCount {
+  color: #888;
+}
+
+body.dark-mode .empty-state {
+  color: #666;
+}
+
+body.dark-mode .about-section,
+body.dark-mode .contact-section,
+body.dark-mode .contact-container {
+  background: #1a1a1a;
+  color: #ccc;
+}
+
+/* Dark Mode Toggle Button */
+#dark-toggle {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  background: #1a1a1a;
+  color: #f2a900;
+  border: 2px solid #f2a900;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+}
+
+#dark-toggle:hover {
+  background: #f2a900;
+  color: #000;
+  transform: scale(1.1) rotate(15deg);
+  box-shadow: 0 6px 20px rgba(242,169,0,0.4);
+}
+
+body.dark-mode #dark-toggle {
+  background: #f2a900;
+  color: #000;
+  border-color: #f2a900;
+}
+
+body.dark-mode #dark-toggle:hover {
+  background: #1a1a1a;
+  color: #f2a900;
+}

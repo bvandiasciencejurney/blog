@@ -890,6 +890,8 @@ header:hover .science-icon {
   .category-badge.ekonomi   { background: rgba(127,140,141,0.1);color: #7f8c8d; }
   .category-badge.sosbud    { background: rgba(160,82,45,0.1);  color: #a0522d; }
   .category-badge.sejarah   { background: rgba(25,42,86,0.12);  color: #192a56; border: 1px solid rgba(25,42,86,0.25); }
+  .category-badge.teknologi { background: rgba(108,61,199,0.1); color: #6c3dc7; }
+  .category-badge.filsafat  { background: rgba(45,106,79,0.1);  color: #2d6a4f; }
   .article-date { font-size: 0.8rem; color: #aaa; margin-bottom: 0.5rem; }
   .article-content h3 {
     margin: 0.5rem 0 1rem 0; color: var(--dark);
@@ -996,153 +998,11 @@ header:hover .science-icon {
   <h2 class="section-title">Tulisan Terbaru</h2>  
   
   <section class="articles" id="articleGrid">
-
-  <div class="article-card" data-categories="sains">
-    <img src="apaitusains(header1).png" alt="Apa Itu Sains">
-    <div class="article-content">
-      <div class="badges">
-        <span class="category-badge sains" data-filter="sains">Sains</span>
-      </div>
-      <div class="article-date">17 Juni 2026</div>
-      <h3>Apa Itu "Sains"?</h3>
-      <p>Sains bukan sekadar kumpulan fakta — ia adalah cara berpikir. Artikel ini mengupas metodologi ilmiah sebagai sistem operasi berpikir yang relevan untuk semua orang.</p>
-      <a href="apaitusains.html" class="read-more">Baca Selengkapnya</a>
+    <div class="empty-state" id="emptyState">
+      <i class="fas fa-search"></i>
+      <p>Belum ada artikel di kategori ini.<br>Nantikan tulisan berikutnya!</p>
     </div>
-  </div>
-
-  <div class="article-card" data-categories="filsafat">
-    <img src="keepingtheemberalive.png" alt="Keeping the Ember Alive">
-    <div class="article-content">
-      <div class="badges">
-        <span class="category-badge filsafat" data-filter="filsafat">Filsafat</span>
-        <span class="category-badge" style="background:rgba(45,106,79,0.08);color:#2d6a4f;" data-filter="filsafat">Kontemporer</span>
-      </div>
-      <div class="article-date">12 Juni 2026</div>
-      <h3>Keeping The Ember Alive</h3>
-      <p>Pemuda abad-21 yang menjadi penerus estafet peradaban dengan semangat keberanian dan keyakinannya akan berfikir adalah hal yang mutlak dan tak terbatas, sehingga ia tidak pernah takut untuk terus berfikir dan bertanya untuk mendapatkan secerca cahaya.</p>
-      <a href="keepingtheemberalive.html" class="read-more">Baca Selengkapnya</a>
-    </div>
-  </div>
-
-  <div class="article-card" data-categories="sains teknologi sejarah">
-    <img src="https://dnjpbxg2wcpr8.cloudfront.net/issue_cover/60104007ace1090010e00499/5d43f591d9e84062ddd5bcbe/60fc2012c350ab7eee05195b/1/cover.webp" alt="The Space Race">
-    <div class="article-content">
-      <div class="badges">
-        <span class="category-badge sains" data-filter="sains">Sains</span>
-        <span class="category-badge teknologi" data-filter="teknologi">Teknologi</span>
-        <span class="category-badge sejarah" data-filter="sejarah">Sejarah</span>
-      </div>
-      <div class="article-date">5 Mei 2026</div>
-      <h3>The Space Race</h3>
-      <p>Kisah lengkap persaingan Amerika Serikat dan Uni Soviet dalam menaklukkan ruang angkasa—dari Sputnik hingga pendaratan di Bulan—di tengah ketegangan Perang Dingin.</p>
-      <a href="spacerace.html" class="read-more">Baca Selengkapnya</a>
-    </div>
-  </div>
-
-  <div class="article-card" data-categories="sospol sejarah">
-    <img src="https://cdn.theatlantic.com/thumbor/u6qUcZBKf0f1vkof8iunjC7wb1k=/0x0:2880x1620/750x422/media/img/2025/04/29/2025_04_world_order_ben_jones/original.jpg" alt="Dunia">
-    <div class="article-content">
-      <div class="badges">
-        <span class="category-badge sospol" data-filter="sospol">Sosial-Politik</span>
-        <span class="category-badge sejarah" data-filter="sejarah">Sejarah</span>
-      </div>
-      <div class="article-date">10 Maret 2026</div>
-      <h3>Dunia Yang Tidak Lagi Hitam dan Putih</h3>
-      <p>Melihat bagaimana kompleksnya geopolitik global khususnya dalam kaca mata Hubungan Internasional.</p>
-      <a href="duniahitamputih.html" class="read-more">Baca Selengkapnya</a>
-    </div>
-  </div>
-
-  <div class="article-card" data-categories="sosbud sejarah">
-    <img src="https://cdn.oase.id/dynamic/2023/07/19/3376/CpVR7OQBqk.jpeg?w=500" alt="al-khwarizmi">
-    <div class="article-content">
-      <div class="badges">
-        <span class="category-badge sosbud" data-filter="sosbud">Sosial-Budaya</span>
-        <span class="category-badge sejarah" data-filter="sejarah">Sejarah</span>
-      </div>
-      <div class="article-date">3 Maret 2026</div>
-      <h3>Muhammad ibn Musa al-Khwarizmi</h3>
-      <p>Kisah seorang tokoh Islam paling berpengaruh khususnya di bidang matematika, karyanya yang menjadi dasar komputasi modern.</p>
-      <a href="al-khwarizmi.html" class="read-more">Baca Selengkapnya</a>
-    </div>
-  </div>
-
-  <div class="article-card" data-categories="sosbud opini ekonomi">
-    <img src="pasar.png" alt="Pasar Puraseda">
-    <div class="article-content">
-      <div class="badges">
-        <span class="category-badge sosbud" data-filter="sosbud">Sosial-Budaya</span>
-        <span class="category-badge opini" data-filter="opini">Opini</span>
-        <span class="category-badge ekonomi" data-filter="ekonomi">Ekonomi</span>
-      </div>
-      <div class="article-date">25 Februari 2026</div>
-      <h3>Ekonom Pasar</h3>
-      <p>Bagaimana pasar mampu menjadi representasi dari ekonomi alami?</p>
-      <a href="ekonompasar.html" class="read-more">Baca Selengkapnya</a>
-    </div>
-  </div>
-
-  <div class="article-card" data-categories="sosbud opini">
-    <img src="cringe.jpg" alt="meme fomo">
-    <div class="article-content">
-      <div class="badges">
-        <span class="category-badge sosbud" data-filter="sosbud">Sosial-Budaya</span>
-        <span class="category-badge opini" data-filter="opini">Opini</span>
-      </div>
-      <div class="article-date">8 Februari 2026</div>
-      <h3>The Reason Why: It's Okay to be "Alay"</h3>
-      <p>Sedikit kritikan terhadap dinamika sosial pada remaja, yang punya dampak konstruktif pada autentisitas seseorang.</p>
-      <a href="itsokeytobealay.html" class="read-more">Baca Selengkapnya</a>
-    </div>
-  </div>
-
-  <div class="article-card" data-categories="psikologi">
-    <img src="seninpagikesekian.jpg" alt="Pilosofi Senin Pagi">
-    <div class="article-content">
-      <div class="badges">
-        <span class="category-badge psikologi" data-filter="psikologi">Psikologi</span>
-      </div>
-      <div class="article-date">1 Januari 2026</div>
-      <h3>Senin Pagi Kesekian: Dibawah terik sinar matahari yang membakar kulit, disitu pun egoku ikut terbakar.</h3>
-      <p>Seringkali kita terjebak dalam rutinitas yang terasa mekanis hingga kehilangan arah. Lewat lensa psikologi Viktor Frankl, artikel ini mengulas bagaimana keberanian sejati bukan terletak pada ambisi besar, melainkan pada kesetiaan kita dalam memeluk kenyataan.</p>
-      <a href="seninkesekian.html" class="read-more">Baca Selengkapnya</a>
-    </div>
-  </div>
-
-  <div class="article-card" data-categories="sosbud psikologi">
-    <img src="linguistik.jpg" alt="Seni Mengumpat">
-    <div class="article-content">
-      <div class="badges">
-        <span class="category-badge sosbud" data-filter="sosbud">Sosial-Budaya</span>
-        <span class="category-badge psikologi" data-filter="psikologi">Psikologi</span>
-      </div>
-      <div class="article-date">19 Desember 2025</div>
-      <h3>Seni Mengumpat: Mengapa Kita Memaki? Mengapa Makian Justru Menjadi Perekat Persahabatan?</h3>
-      <p>Pernahkah kamu merasa lega setelah mengumpat? Ternyata, kata kasar bukan sekadar sampah bahasa. Dari ledakan hormon di otak hingga simbol solidaritas, mari bedah anatomi di balik 'pedasnya' lidah kita.</p>
-      <a href="senimengumpat.html" class="read-more">Baca Selengkapnya</a>
-    </div>
-  </div>
-
-  <div class="article-card" data-categories="psikologi">
-    <img src="analysisparalysis.jpg" alt="Analysis Paralysis">
-    <div class="article-content">
-      <div class="badges">
-        <span class="category-badge psikologi" data-filter="psikologi">Psikologi</span>
-      </div>
-      <div class="article-date">20 November 2025</div>
-      <h3>"Berpikir Terlalu Lama, Hidup Terlalu Singkat" Tentang Analysis Paralysis di Zaman Digital</h3>
-      <p>Pembahasan tentang apa itu analysis paralysis, dan bagaimana era informasi dan digital memperburuk keadaan.</p>
-      <a href="artikelanalisisparalisis.html" class="read-more">Baca Selengkapnya</a>
-    </div>
-  </div>
-
-  <div class="empty-state" id="emptyState">
-    <i class="fas fa-search"></i>
-    <p>Belum ada artikel di kategori ini.<br>Nantikan tulisan berikutnya!</p>
-  </div>
-
-</section>  
-
+  </section>
 
 <footer class="site-footer">
   <p class="footer-title"><em>Bvandia Blog's articles</em></p>
@@ -1155,26 +1015,24 @@ Exploring science, ideas, and reflections about the world.
     <a href="mailto:bimasaktiawannn@gmail.com" aria-label="Email">
       <i class="fas fa-envelope"></i>
     </a>
-    <a href="https://www.instagram.com/bvandia" target="_blank" aria-label="Instagram">
+    <a href="https://www.instagram.com/bvandia" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
       <i class="fab fa-instagram"></i>
     </a>
-    <a href="https://www.tiktok.com/@bvandia.science" target="blank" aria-label="TikTok">
+    <a href="https://www.tiktok.com/@bvandia.science" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
       <i class="fab fa-tiktok"></i>
     </a>
-    <a href="https://www.linkedin.com/in/bima-saktiawan-502875352" target="_blank" aria-label="LinkedIn">
+    <a href="https://www.linkedin.com/in/bima-saktiawan-502875352" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
       <i class="fab fa-linkedin"></i>
     </a>
   </div>
 
-  <p class="footer-copy">
- © 2026 
-  </p>
-  <p><p>Built with curiosity</p>
+  <p class="footer-copy">© 2026 · Built with curiosity</p>
 </footer>
   
 
+<script src="database.js"></script>
 <script>
-  /* === TYPEWRITER === */
+  /* === 1. TYPEWRITER === */
   const phrases = [
     "Tempat semua yappingan gw berada.",
     "so guys, kalo liat gw kalem, gw punya platformnya aja hehe...",
@@ -1197,35 +1055,30 @@ Exploring science, ideas, and reflections about the world.
   }
   typeLoop();
 
-  /* === TOMBOL ACAK === */
-  const articleLinks = [
-    'keepingtheemberalive.html','spacerace.html','duniahitamputih.html',
-    'al-khwarizmi.html','ekonompasar.html','itsokeytobealay.html',
-    'seninkesekian.html','senimengumpat.html','artikelanalisisparalisis.html'
-  ];
-  document.getElementById('btnRandom').addEventListener('click', () => {
-    window.location.href = articleLinks[Math.floor(Math.random() * articleLinks.length)];
-  });
-
-  /* Update stat count dari jumlah kartu aktual */
-  document.addEventListener('DOMContentLoaded', () => {
-    const total = document.querySelectorAll('.article-card[data-categories]').length;
-    document.getElementById('statCount').textContent = total;
-  });
-</script>
-
-<script>
-  // ===== FILTER SYSTEM =====
+  /* === 2. RENDER KARTU DARI DATABASE.JS === */
+  const grid       = document.getElementById("articleGrid");
   const filterBar  = document.getElementById("filterBar");
-  const cards      = document.querySelectorAll(".article-card[data-categories]");
   const emptyState = document.getElementById("emptyState");
   const countEl    = document.getElementById("articleCount");
 
+  emptyState.insertAdjacentHTML("beforebegin", daftarArtikel.map(createArticleCardHTML).join(""));
+  document.getElementById("statCount").textContent = daftarArtikel.length;
+
+  const cards = document.querySelectorAll(".article-card[data-categories]");
+
+  /* === 3. TOMBOL ARTIKEL ACAK === */
+  document.getElementById("btnRandom").addEventListener("click", () => {
+    const randomArt = daftarArtikel[Math.floor(Math.random() * daftarArtikel.length)];
+    window.location.href = randomArt.slug;
+  });
+
+  /* === 4. FILTER SYSTEM & URL PARAMETER (?cat=...) === */
   function updateCount(visible, total, cat) {
     if (cat === "semua") {
       countEl.innerHTML = `Menampilkan <span>${total}</span> artikel`;
     } else {
-      countEl.innerHTML = `Menampilkan <span>${visible}</span> dari ${total} artikel &mdash; kategori <span>${cat}</span>`;
+      const label = CATEGORY_LABELS[cat] || cat;
+      countEl.innerHTML = `Menampilkan <span>${visible}</span> dari ${total} artikel &mdash; kategori <span>${label}</span>`;
     }
   }
 
@@ -1247,29 +1100,28 @@ Exploring science, ideas, and reflections about the world.
     });
     emptyState.classList.toggle("show", visibleCount === 0);
     updateCount(visibleCount, cards.length, cat);
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.cat === cat);
+    });
   }
 
-  document.querySelectorAll(".category-badge[data-filter]").forEach(badge => {
-    badge.addEventListener("click", (e) => {
-      e.preventDefault();
-      const cat = badge.dataset.filter;
-      document.querySelectorAll(".filter-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.cat === cat);
-      });
-      filterCards(cat);
-      filterBar.scrollIntoView({ behavior: "smooth", block: "center" });
-    });
+  grid.addEventListener("click", (e) => {
+    const badge = e.target.closest(".category-badge[data-filter]");
+    if (!badge) return;
+    e.preventDefault();
+    filterCards(badge.dataset.filter);
+    filterBar.scrollIntoView({ behavior: "smooth", block: "center" });
   });
 
   filterBar.addEventListener("click", (e) => {
     const btn = e.target.closest(".filter-btn");
     if (!btn) return;
-    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
     filterCards(btn.dataset.cat);
   });
 
-  filterCards("semua");
+  const initialCat = new URLSearchParams(window.location.search).get("cat") || "semua";
+  filterCards(initialCat);
 </script>
 <script src="transition.js"></script>
 </body>  

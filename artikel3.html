@@ -1,0 +1,1127 @@
+<!DOCTYPE html>  
+<html lang="id">  
+<head>  
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L2EPS80RR9"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap" rel="stylesheet">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-L2EPS80RR9');
+</script>
+  <meta charset="UTF-8">  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+  <title>Artikel | Bvandia Science Journey</title>  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>  
+    :root {
+      --bg: #fafafa;
+      --text: #222;
+      --dark: #0a0a0a;
+      --accent: #f2a900;
+    }
+
+    body {  
+      font-family: 'Georgia', serif;  
+      margin: 0;  
+      padding: 0;  
+      background-color: var(--bg);  
+      color: var(--text);  
+      line-height: 1.6;  
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }  
+
+
+.logo-title-wrapper {
+  display: flex;
+  flex-direction: column; /* Logo di atas teks (Gaya Modern) */
+  align-items: center;
+  justify-content: center;
+  gap: 15px; /* Jarak antara logo dan teks */
+}
+
+.header-logo {
+  width: 60px; /* Ukuran logo di HP, sesuaikan jika kurang besar */
+  height: auto;
+  filter: drop-shadow(0 5px 15px rgba(242, 169, 0, 0.4)); /* Efek cahaya di sekitar logo */
+  animation: logoFloat 4s ease-in-out infinite;
+}
+
+/* Jika ingin logo di samping teks pada layar yang agak lebar */
+@media (min-width: 768px) {
+  .logo-title-wrapper {
+    flex-direction: row; /* Berjejer ke samping */
+    gap: 20px;
+  }
+}
+
+/* Animasi halus untuk logo */
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+
+header {  
+  background-color: var(--dark);  
+  padding: 1.5rem 1rem; 
+  text-align: center;
+  border-bottom: 1px solid rgba(242, 169, 0, 0.2); /* Warna emas samar */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); /* Shadow agar lebih depth */
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+
+header h1 {
+  margin: 0;
+  /* Menggunakan font Montserrat yang super tebal */
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.2rem; /* Ukuran sedikit naik agar gagah */
+  font-weight: 900; /* Ketebalan maksimal */
+  letter-spacing: -1px; /* Jarak antar huruf dirapatkan agar terlihat lebih solid/keren */
+  text-transform: uppercase;
+  position: relative;
+  z-index: 2;
+  line-height: 1.1;
+  
+  /* Animasi Kilau Gradien tetap dipertahankan */
+  background: linear-gradient(
+    to right, 
+    #ffffff 20%, 
+    var(--accent) 40%, 
+    var(--accent) 60%, 
+    #ffffff 80%
+  );
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shine 4s linear infinite;
+  
+  /* Tambahan: Shadow halus agar teks lebih "keluar" */
+  text-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* Penyesuaian untuk HP Layar Kecil */
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 1.8rem;
+    letter-spacing: -0.5px;
+  }
+}
+
+/* Dekorasi Sains Minimalis */
+.science-icon {
+  position: absolute;
+  color: rgba(242, 169, 0, 0.5); /* Sangat samar agar estetik */
+  font-size: 1.5rem;
+  animation: float 6s ease-in-out infinite;
+}
+
+.science-icon:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+.science-icon:nth-child(2) { top: 15%; right: 7%; animation-delay: 2s; }
+.science-icon:nth-child(3) { bottom: 10%; left: 8%; animation-delay: 4s; font-size: 2rem; }
+.science-icon:nth-child(4) { bottom: 15%; right: 5%; animation-delay: 4s; font-size: 1rem; }
+
+header:hover .science-icon {
+  color: var(--accent); /* Ikon berubah jadi emas terang saat header di-hover */
+  transform: scale(1.2);
+  transition: all 0.5s ease;
+}
+
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(15deg); }
+}
+
+/* Responsif untuk layar sangat kecil */
+@media (max-width: 768px) {
+  header h1 { font-size: 1.4rem; letter-spacing: 2px; }
+}
+
+@media (max-width: 480px) {
+  /* Memperkecil padding hero agar tidak memakan tempat */
+  .hero {
+    padding: 1.5rem 1rem;
+  }
+
+  /* Mengatur ulang grid agar kartu tidak terlalu 'lebar' secara visual */
+  .articles {
+    grid-template-columns: 1fr; /* Tetap 1 kolom, tapi kita atur paddingnya */
+    gap: 1.5rem;
+    padding: 0 1rem;
+    margin: 2rem auto;
+  }
+
+  /* Memperkecil tinggi gambar agar kartu lebih pendek */
+  .article-card img {
+    height: 180px;
+  }
+
+  /* Memperkecil ukuran teks di mobile */
+  .article-content {
+    padding: 1.2rem;
+  }
+
+  .article-content h3 {
+    font-size: 1.15rem; /* Ukuran judul yang lebih pas untuk jempol */
+    margin-bottom: 0.6rem;
+  }
+
+  .article-content p {
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+}
+
+/* Animasi untuk Quotes Descartes */
+.wisdom-section {
+  text-align: center;
+  padding: 5rem 2rem;
+  background: #fdfdfd;
+  border-top: 1px solid #eee;
+  overflow: hidden;
+}
+
+.wisdom-content {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.wisdom-content.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.brain-icon {
+  font-size: 2.5rem;
+  color: #eee;
+  margin-bottom: 1.5rem;
+  transition: all 0.5s ease;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.brain-icon:hover {
+  color: var(--accent);
+  transform: scale(1.2) rotate(10deg);
+  filter: drop-shadow(0 0 10px rgba(242, 169, 0, 0.3));
+}
+
+.wisdom-text {
+  font-family: 'Georgia', serif;
+  font-style: italic;
+  color: #333;
+  font-weight: normal;
+  line-height: 1.8;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.latin-quote {
+  font-size: 1.4rem;
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--dark);
+}
+
+.translation {
+  font-size: 1.1rem;
+  color: #777;
+}
+
+.author-line {
+  font-size: 0.8rem;
+  color: var(--accent);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-top: 20px;
+  display: block;
+}
+
+
+    /* ===== Nav ===== */
+    nav {  
+      display: flex;  
+      justify-content: center;  
+      background-color: #1a1a1a;  
+      padding: 0.5rem 0;  
+      gap: 18px;
+    }  
+
+    nav a {  
+      color: white;  
+      text-decoration: none;  
+      font-weight: 600;  
+      font-size: 0.98rem;  
+      transition: color 0.3s ease;  
+    }  
+
+    nav a:hover {  
+      color: var(--accent);
+      text-decoration: underline;
+    }  
+
+    nav a.active {
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 3px;
+    }  
+  
+    /* 🔹 Hero section */  
+    .hero {  
+      text-align: center;  
+      background-color: #f1f0ee;  
+      padding: 2rem 1rem;  
+      border-bottom: 1px solid #ddd;  
+    }  
+  
+    .hero h2 {  
+      font-size: 1.8rem;  
+      color: #222;  
+      margin-bottom: 0.5rem;  
+    }  
+  
+    .hero p {  
+      font-style: italic;  
+      color: #555;  
+      font-size: 1.1rem;  
+      max-width: 700px;  
+      margin: 0 auto;  
+    }  
+      /* ===== FILTER BAR ===== */
+  .filter-section {
+    max-width: 1200px;
+    margin: 2.5rem auto 0;
+    padding: 0 1.5rem;
+  }
+  .filter-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #aaa;
+    margin-bottom: 0.8rem;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    border-radius: 50px;
+    border: 2px solid #e0e0e0;
+    background: white;
+    color: #555;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: 'Georgia', serif;
+  }
+  .filter-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(242,169,0,0.15);
+  }
+  .filter-btn.active {
+    background: var(--dark);
+    border-color: var(--dark);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
+  .filter-btn.active .btn-dot { background: var(--accent); }
+  .btn-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.6;
+    transition: background 0.2s;
+  }
+
+  /* Warna dot per kategori */
+  .filter-btn[data-cat="psikologi"] .btn-dot { background: #f2a900; }
+  .filter-btn[data-cat="sains"] .btn-dot { background: #2980b9; }
+  .filter-btn[data-cat="opini"] .btn-dot { background: #27ae60; }
+  .filter-btn[data-cat="sospol"] .btn-dot { background: #c0392b; }
+  .filter-btn[data-cat="ekonomi"] .btn-dot { background: #7f8c8d; }
+  .filter-btn[data-cat="sosbud"] .btn-dot { background: #a0522d; }
+  .filter-btn[data-cat="sejarah"] .btn-dot { background: #192a56; }
+  .filter-btn[data-cat="teknologi"] .btn-dot { background: #6c3dc7; }
+  .filter-btn[data-cat="filsafat"] .btn-dot { background: #2d6a4f; }
+
+  /* ===== ARTICLE COUNT ===== */
+  .article-count {
+    max-width: 1200px;
+    margin: 1.2rem auto 0;
+    padding: 0 1.5rem;
+    font-size: 0.88rem;
+    color: #999;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    min-height: 1.4rem;
+  }
+  .article-count span {
+    color: var(--accent);
+  }
+
+  /* ===== SECTION TITLE ===== */
+  .section-title {
+    text-align: center;
+    margin-top: 3rem;
+    font-size: 1.5rem;
+    color: #333;
+    position: relative;
+  }
+  .section-title::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 3px;
+    background-color: #f2a900;
+    margin: 0.8rem auto 2rem auto;
+    border-radius: 2px;
+  }
+
+  /* ===== GRID ARTIKEL ===== */
+  .articles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+    max-width: 1200px;
+    margin: 2rem auto 4rem;
+    padding: 0 1.5rem;
+  }
+  
+    /* 🔹 Bagian judul artikel */  
+    .section-title {  
+      text-align: center;  
+      margin-top: 3rem;  
+      font-size: 1.5rem;  
+      color: #333;  
+      position: relative;  
+    }  
+  
+    .section-title::after {  
+      content: "";  
+      display: block;  
+      width: 80px;  
+      height: 3px;  
+      background-color: #f2a900;  
+      margin: 0.8rem auto 2rem auto;  
+      border-radius: 2px;  
+    }  
+  
+    /* 🔹 Grid Artikel */  
+    .articles {  
+      display: grid;  
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));  
+      gap: 2rem;  
+      max-width: 1100px;  
+      margin: 3rem auto;  
+      padding: 0 1.5rem;  
+      opacity: 0;  
+      transform: translateY(30px);  
+      transition: opacity 1.2s ease, transform 1.2s ease;  
+    }  
+  
+    .articles.visible {  
+      opacity: 1;  
+      transform: translateY(0);  
+    }  
+  
+/* 🔹 Grid Artikel yang Lebih Rapi */
+.articles {  
+  display: grid;  
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* Ukuran kartu lebih lebar sedikit */
+  gap: 2.5rem;  
+  max-width: 1200px;  
+  margin: 4rem auto;  
+  padding: 0 1.5rem;  
+}
+
+/* 🔹 Card Styling Modern */
+.article-card {  
+  background-color: white;  
+  border-radius: 20px; /* Lebih bulat agar modern */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.04); /* Shadow sangat tipis & luas */
+  overflow: hidden;  
+  display: flex;
+  flex-direction: column;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); /* Efek transisi smooth */
+  border: 1px solid rgba(0,0,0,0.03);
+}
+
+.article-card:hover {  
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  border-color: var(--accent);
+}
+
+/* 🔹 Image Container untuk Hover Zoom */
+.article-card img {  
+  width: 100%;  
+  height: 220px;  
+  object-fit: cover;  
+  transition: transform 0.6s ease;
+}
+
+.article-card:hover img {  
+  transform: scale(1.1);
+}
+
+/* 🔹 Content Padding */
+.article-content {  
+  padding: 2rem; /* Ruang lebih luas */
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 🔹 Kategori Badge (Tambahan) */
+.category-badge {
+  display: inline-block;
+  background: rgba(242, 169, 0, 0.1);
+  color: var(--accent);
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  width: fit-content;
+}
+
+.article-content h3 {  
+  margin: 0.5rem 0 1rem 0;  
+  color: var(--dark);  
+  font-size: 1.4rem;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  line-height: 1.4;
+  transition: color 0.3s ease;
+}
+
+.article-card:hover h3 {
+  color: var(--accent);
+}
+
+.article-content p {  
+  color: #666;  
+  font-size: 0.95rem;  
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  /* Membuat teks terpotong maksimal 3 baris agar rapi */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* --- Pengelompokan Warna Kategori Dinamis --- */
+
+/* Psikologi - Warna Utama (Emas) */
+.category-badge.psikologi { 
+  background: rgba(242, 169, 0, 0.1); 
+  color: #f2a900; 
+}
+
+/* Sains - Biru (Serasi dengan Emas) */
+.category-badge.sains { 
+  background: rgba(52, 152, 219, 0.1); 
+  color: #2980b9; 
+}
+
+/* Opini - Hijau (Sejuk) */
+.category-badge.opini { 
+  background: rgba(39, 174, 96, 0.1); 
+  color: #27ae60; 
+}
+
+/* Sosial-Politik - Merah (Bata/Muted Red) */
+.category-badge.sospol { 
+  background: rgba(192, 57, 43, 0.1); 
+  color: #c0392b; 
+}
+
+/* Ekonomi - Abu Modern (Slate) */
+.category-badge.ekonomi { 
+  background: rgba(127, 140, 141, 0.1); 
+  color: #7f8c8d; 
+}
+
+/* Sosial-Budaya - Coklat (Tan/Terracotta) */
+.category-badge.sosbud { 
+  background: rgba(160, 82, 45, 0.1); 
+  color: #a0522d; 
+}
+
+.category-badge.sejarah { 
+  background: rgba(25, 42, 86, 0.12); 
+  color: #192a56; 
+  border: 1px solid rgba(25, 42, 86, 0.25);
+}
+
+/* Teknologi - Ungu */
+.category-badge.teknologi { 
+  background: rgba(108, 61, 199, 0.1); 
+  color: #6c3dc7; 
+}
+
+/* Filsafat - Hijau Tua */
+.category-badge.filsafat { 
+  background: rgba(45, 106, 79, 0.1); 
+  color: #2d6a4f; 
+}
+
+/* 🔹 Link 'Read More' Minimalis */
+.read-more {  
+  margin-top: auto;
+  font-weight: 700;
+  color: var(--dark);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: gap 0.3s ease;
+}
+
+.read-more::after {
+  content: '→';
+  color: var(--accent);
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+.read-more:hover {
+  color: var(--accent);
+  gap: 12px;
+}
+
+  
+    /* 🔹 Footer */  
+    footer {
+      text-align: center;
+      background-color: #111;
+      color: #aaa;
+      padding: 2rem 1rem;
+      margin-top: 4rem;
+      font-size: 0.85rem;
+    }
+    
+.site-footer {
+  background-color: #111;
+  color: #aaa;
+  text-align: center;
+  padding: 1.4rem 1rem;
+  margin-top: 3rem;
+}
+
+.footer-title {
+  color: #fff;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.footer-social {
+  margin-bottom: 1.2rem;
+}
+
+.footer-social a {
+  text-decoration: none;
+  display: inline-block;
+}
+
+.footer-social a {
+  color: #aaa;
+  margin: 0 10px;
+  font-size: 1.2rem;
+  transition: color 0.3s ease;
+}
+
+.footer-social a:hover {
+  color: #f2a900;
+}
+
+.footer-copy {
+  font-size: 0.8rem;
+  color: #777;
+}
+
+    @media (max-width: 600px) {
+      .contact-container {
+        margin: 2rem 1rem;
+        padding: 1.5rem;
+      }
+      .social-links {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+    }  
+  
+  /* ===== FILTER BAR ===== */
+  .filter-section {
+    max-width: 1200px;
+    margin: 2.5rem auto 0;
+    padding: 0 1.5rem;
+  }
+  .filter-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #aaa;
+    margin-bottom: 0.8rem;
+  }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; }
+  .filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    border-radius: 50px;
+    border: 2px solid #e0e0e0;
+    background: white;
+    color: #555;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: 'Georgia', serif;
+  }
+  .filter-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(242,169,0,0.15);
+  }
+  .filter-btn.active {
+    background: var(--dark);
+    border-color: var(--dark);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
+  .filter-btn.active .btn-dot { background: var(--accent); }
+  .btn-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: currentColor; opacity: 0.6; transition: background 0.2s;
+  }
+  .filter-btn[data-cat="psikologi"] .btn-dot { background: #f2a900; }
+  .filter-btn[data-cat="sains"]     .btn-dot { background: #2980b9; }
+  .filter-btn[data-cat="opini"]     .btn-dot { background: #27ae60; }
+  .filter-btn[data-cat="sospol"]    .btn-dot { background: #c0392b; }
+  .filter-btn[data-cat="ekonomi"]   .btn-dot { background: #7f8c8d; }
+  .filter-btn[data-cat="sosbud"]    .btn-dot { background: #a0522d; }
+  .filter-btn[data-cat="sejarah"]   .btn-dot { background: #192a56; }
+
+  /* ===== ARTICLE COUNT ===== */
+  .article-count {
+    max-width: 1200px; margin: 1.2rem auto 0; padding: 0 1.5rem;
+    font-size: 0.88rem; color: #999;
+    font-family: 'Montserrat', sans-serif; font-weight: 700; min-height: 1.4rem;
+  }
+  .article-count span { color: var(--accent); }
+
+  /* ===== CARD SYSTEM ===== */
+  .articles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+    max-width: 1200px;
+    margin: 2rem auto 4rem;
+    padding: 0 1.5rem;
+    /* reset animasi lama hapus.html */
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .article-card {
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    border: 1px solid rgba(0,0,0,0.03);
+    animation: cardIn 0.4s ease forwards;
+    padding: 0;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .article-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    border-color: var(--accent);
+  }
+  .article-card.hidden { display: none; }
+  .article-card img {
+    width: 100%; height: 220px; object-fit: cover;
+    display: block; border-radius: 0;
+    transition: transform 0.6s ease;
+  }
+  .article-card:hover img { transform: scale(1.1); }
+  .article-content {
+    padding: 2rem; flex-grow: 1;
+    display: flex; flex-direction: column;
+  }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .category-badge {
+    display: inline-block; padding: 4px 12px; border-radius: 50px;
+    font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+    width: fit-content; cursor: pointer; transition: filter 0.2s;
+  }
+  .category-badge:hover { filter: brightness(0.85); }
+  .category-badge.psikologi { background: rgba(242,169,0,0.1); color: #f2a900; }
+  .category-badge.sains     { background: rgba(52,152,219,0.1); color: #2980b9; }
+  .category-badge.opini     { background: rgba(39,174,96,0.1);  color: #27ae60; }
+  .category-badge.sospol    { background: rgba(192,57,43,0.1);  color: #c0392b; }
+  .category-badge.ekonomi   { background: rgba(127,140,141,0.1);color: #7f8c8d; }
+  .category-badge.sosbud    { background: rgba(160,82,45,0.1);  color: #a0522d; }
+  .category-badge.sejarah   { background: rgba(25,42,86,0.12);  color: #192a56; border: 1px solid rgba(25,42,86,0.25); }
+  .article-date { font-size: 0.8rem; color: #aaa; margin-bottom: 0.5rem; }
+  .article-content h3 {
+    margin: 0.5rem 0 1rem 0; color: var(--dark);
+    font-size: 1.4rem; font-family: 'Montserrat', sans-serif;
+    font-weight: 800; line-height: 1.4; transition: color 0.3s ease;
+  }
+  .article-card:hover h3 { color: var(--accent); }
+  .article-content p {
+    color: #666; font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem;
+    display: -webkit-box; -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .read-more {
+    margin-top: auto; font-weight: 700; color: var(--dark);
+    text-decoration: none; display: flex; align-items: center;
+    gap: 8px; transition: gap 0.3s ease; width: fit-content;
+  }
+  .read-more::after { content: '→'; color: var(--accent); font-size: 1.2rem; }
+  .read-more:hover { color: var(--accent); gap: 12px; }
+
+  /* ===== EMPTY STATE ===== */
+  .empty-state {
+    display: none; text-align: center;
+    padding: 4rem 1rem; grid-column: 1 / -1;
+  }
+  .empty-state.show { display: block; }
+  .empty-state i { font-size: 3rem; color: #ddd; margin-bottom: 1rem; display: block; }
+  .empty-state p { color: #aaa; font-size: 1rem; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 480px) {
+    .articles { grid-template-columns: 1fr; gap: 1.5rem; padding: 0 1rem; }
+    .article-card img { height: 180px; }
+    .article-content { padding: 1.2rem; }
+    .article-content h3 { font-size: 1.15rem; }
+    .article-content p { font-size: 0.88rem; }
+    .filter-bar { gap: 8px; }
+    .filter-btn { font-size: 0.76rem; padding: 6px 12px; }
+  }
+</style>  
+  
+  </head>  
+  
+<body>  
+<header>  
+  <div class="header-decoration">
+    <i class="fas fa-atom science-icon"></i>
+    <i class="fas fa-dna science-icon"></i>
+    <i class="fas fa-microscope science-icon"></i>
+    <i class="fas fa-rocket science-icon"></i>
+  </div>
+  
+  <div class="header-content">
+    <div class="logo-title-wrapper">
+      <img src="logo.svg" alt="Logo Bvandia" class="header-logo">
+      <h1>Bvandia Science Journey</h1>  
+    </div>
+  </div>
+</header>
+
+  
+  <nav> 
+    <a href="index.html" > <strong> Home </strong> </a>  
+    <a href="artikel.html" class="active"  > <strong> Articles</strong> </a>  
+    <a href="about.html"> <strong> About </strong> </a>  
+    <a href="kontak.html"> <strong> Contact </strong>  </a>  
+  </nav>  
+  
+  <section class="hero">  
+    <h2>Masyarakat Baru</h2>  
+    <p>Tempat semua Yappingan gw berada. so guys, kalo kalian liat gw jarang ngoceh bukannya gw kalem, tapi gw punya platformnya ajaa hehe...</p>  
+  </section>  
+  <!-- ===== FILTER BAR ===== -->
+<div class="filter-section">
+  <div class="filter-label">Filter Kategori</div>
+  <div class="filter-bar" id="filterBar">
+    <button class="filter-btn active" data-cat="semua"><span class="btn-dot"></span> Semua</button>
+    <button class="filter-btn" data-cat="psikologi"><span class="btn-dot"></span> Psikologi</button>
+    <button class="filter-btn" data-cat="sains"><span class="btn-dot"></span> Sains</button>
+    <button class="filter-btn" data-cat="opini"><span class="btn-dot"></span> Opini</button>
+    <button class="filter-btn" data-cat="sospol"><span class="btn-dot"></span> Sosial-Politik</button>
+    <button class="filter-btn" data-cat="ekonomi"><span class="btn-dot"></span> Ekonomi</button>
+    <button class="filter-btn" data-cat="sosbud"><span class="btn-dot"></span> Sosial-Budaya</button>
+    <button class="filter-btn" data-cat="sejarah"><span class="btn-dot"></span> Sejarah</button>
+    <button class="filter-btn" data-cat="teknologi"><span class="btn-dot"></span> Teknologi</button>
+    <button class="filter-btn" data-cat="filsafat"><span class="btn-dot"></span> Filsafat</button>
+  </div>
+</div>
+<div class="article-count" id="articleCount"></div>
+
+  <h2 class="section-title">Tulisan Terbaru</h2>  
+  
+  <section class="articles" id="articleGrid">
+
+  <div class="article-card" data-categories="filsafat">
+    <img src="keepingtheemberalive.png" alt="Keeping the Ember Alive">
+    <div class="article-content">
+      <div class="badges">
+        <span class="category-badge filsafat" data-filter="filsafat">Filsafat</span>
+        <span class="category-badge" style="background:rgba(45,106,79,0.08);color:#2d6a4f;" data-filter="filsafat">Kontemporer</span>
+      </div>
+      <div class="article-date">12 Juni 2026</div>
+      <h3>Keeping The Ember Alive</h3>
+      <p>Pemuda abad-21 yang menjadi penerus estafet peradaban dengan semangat keberanian dan keyakinannya akan berfikir adalah hal yang mutlak dan tak terbatas, sehingga ia tidak pernah takut untuk terus berfikir dan bertanya untuk mendapatkan secerca cahaya.</p>
+      <a href="keepingtheemberalive.html" class="read-more">Baca Selengkapnya</a>
+    </div>
+  </div>
+
+  <div class="article-card" data-categories="sains teknologi sejarah">
+    <img src="https://dnjpbxg2wcpr8.cloudfront.net/issue_cover/60104007ace1090010e00499/5d43f591d9e84062ddd5bcbe/60fc2012c350ab7eee05195b/1/cover.webp" alt="The Space Race">
+    <div class="article-content">
+      <div class="badges">
+        <span class="category-badge sains" data-filter="sains">Sains</span>
+        <span class="category-badge teknologi" data-filter="teknologi">Teknologi</span>
+        <span class="category-badge sejarah" data-filter="sejarah">Sejarah</span>
+      </div>
+      <div class="article-date">5 Mei 2026</div>
+      <h3>The Space Race</h3>
+      <p>Kisah lengkap persaingan Amerika Serikat dan Uni Soviet dalam menaklukkan ruang angkasa—dari Sputnik hingga pendaratan di Bulan—di tengah ketegangan Perang Dingin.</p>
+      <a href="spacerace.html" class="read-more">Baca Selengkapnya</a>
+    </div>
+  </div>
+
+  <div class="article-card" data-categories="sospol sejarah">
+    <img src="https://cdn.theatlantic.com/thumbor/u6qUcZBKf0f1vkof8iunjC7wb1k=/0x0:2880x1620/750x422/media/img/2025/04/29/2025_04_world_order_ben_jones/original.jpg" alt="Dunia">
+    <div class="article-content">
+      <div class="badges">
+        <span class="category-badge sospol" data-filter="sospol">Sosial-Politik</span>
+        <span class="category-badge sejarah" data-filter="sejarah">Sejarah</span>
+      </div>
+      <div class="article-date">10 Maret 2026</div>
+      <h3>Dunia Yang Tidak Lagi Hitam dan Putih</h3>
+      <p>Melihat bagaimana kompleksnya geopolitik global khususnya dalam kaca mata Hubungan Internasional.</p>
+      <a href="duniahitamputih.html" class="read-more">Baca Selengkapnya</a>
+    </div>
+  </div>
+
+  <div class="article-card" data-categories="sosbud sejarah">
+    <img src="https://cdn.oase.id/dynamic/2023/07/19/3376/CpVR7OQBqk.jpeg?w=500" alt="al-khwarizmi">
+    <div class="article-content">
+      <div class="badges">
+        <span class="category-badge sosbud" data-filter="sosbud">Sosial-Budaya</span>
+        <span class="category-badge sejarah" data-filter="sejarah">Sejarah</span>
+      </div>
+      <div class="article-date">3 Maret 2026</div>
+      <h3>Muhammad ibn Musa al-Khwarizmi</h3>
+      <p>Kisah seorang tokoh Islam paling berpengaruh khususnya di bidang matematika, karyanya yang menjadi dasar komputasi modern.</p>
+      <a href="al-khwarizmi.html" class="read-more">Baca Selengkapnya</a>
+    </div>
+  </div>
+
+  <div class="article-card" data-categories="sosbud opini ekonomi">
+    <img src="pasar.png" alt="Pasar Puraseda">
+    <div class="article-content">
+      <div class="badges">
+        <span class="category-badge sosbud" data-filter="sosbud">Sosial-Budaya</span>
+        <span class="category-badge opini" data-filter="opini">Opini</span>
+        <span class="category-badge ekonomi" data-filter="ekonomi">Ekonomi</span>
+      </div>
+      <div class="article-date">25 Februari 2026</div>
+      <h3>Ekonom Pasar</h3>
+      <p>Bagaimana pasar mampu menjadi representasi dari ekonomi alami?</p>
+      <a href="ekonompasar.html" class="read-more">Baca Selengkapnya</a>
+    </div>
+  </div>
+
+  <div class="article-card" data-categories="sosbud opini">
+    <img src="cringe.jpg" alt="meme fomo">
+    <div class="article-content">
+      <div class="badges">
+        <span class="category-badge sosbud" data-filter="sosbud">Sosial-Budaya</span>
+        <span class="category-badge opini" data-filter="opini">Opini</span>
+      </div>
+      <div class="article-date">8 Februari 2026</div>
+      <h3>The Reason Why: It's Okay to be "Alay"</h3>
+      <p>Sedikit kritikan terhadap dinamika sosial pada remaja, yang punya dampak konstruktif pada autentisitas seseorang.</p>
+      <a href="itsokeytobealay.html" class="read-more">Baca Selengkapnya</a>
+    </div>
+  </div>
+
+  <div class="article-card" data-categories="psikologi">
+    <img src="seninpagikesekian.jpg" alt="Pilosofi Senin Pagi">
+    <div class="article-content">
+      <div class="badges">
+        <span class="category-badge psikologi" data-filter="psikologi">Psikologi</span>
+      </div>
+      <div class="article-date">1 Januari 2026</div>
+      <h3>Senin Pagi Kesekian: Dibawah terik sinar matahari yang membakar kulit, disitu pun egoku ikut terbakar.</h3>
+      <p>Seringkali kita terjebak dalam rutinitas yang terasa mekanis hingga kehilangan arah. Lewat lensa psikologi Viktor Frankl, artikel ini mengulas bagaimana keberanian sejati bukan terletak pada ambisi besar, melainkan pada kesetiaan kita dalam memeluk kenyataan.</p>
+      <a href="seninkesekian.html" class="read-more">Baca Selengkapnya</a>
+    </div>
+  </div>
+
+  <div class="article-card" data-categories="sosbud psikologi">
+    <img src="linguistik.jpg" alt="Seni Mengumpat">
+    <div class="article-content">
+      <div class="badges">
+        <span class="category-badge sosbud" data-filter="sosbud">Sosial-Budaya</span>
+        <span class="category-badge psikologi" data-filter="psikologi">Psikologi</span>
+      </div>
+      <div class="article-date">19 Desember 2025</div>
+      <h3>Seni Mengumpat: Mengapa Kita Memaki? Mengapa Makian Justru Menjadi Perekat Persahabatan?</h3>
+      <p>Pernahkah kamu merasa lega setelah mengumpat? Ternyata, kata kasar bukan sekadar sampah bahasa. Dari ledakan hormon di otak hingga simbol solidaritas, mari bedah anatomi di balik 'pedasnya' lidah kita.</p>
+      <a href="senimengumpat.html" class="read-more">Baca Selengkapnya</a>
+    </div>
+  </div>
+
+  <div class="article-card" data-categories="psikologi">
+    <img src="analysisparalysis.jpg" alt="Analysis Paralysis">
+    <div class="article-content">
+      <div class="badges">
+        <span class="category-badge psikologi" data-filter="psikologi">Psikologi</span>
+      </div>
+      <div class="article-date">20 November 2025</div>
+      <h3>"Berpikir Terlalu Lama, Hidup Terlalu Singkat" Tentang Analysis Paralysis di Zaman Digital</h3>
+      <p>Pembahasan tentang apa itu analysis paralysis, dan bagaimana era informasi dan digital memperburuk keadaan.</p>
+      <a href="artikelanalisisparalisis.html" class="read-more">Baca Selengkapnya</a>
+    </div>
+  </div>
+
+  <div class="empty-state" id="emptyState">
+    <i class="fas fa-search"></i>
+    <p>Belum ada artikel di kategori ini.<br>Nantikan tulisan berikutnya!</p>
+  </div>
+
+</section>  
+
+
+<footer class="site-footer">
+  <p class="footer-title"><em>Bvandia Blog's articles</em></p>
+  
+  <p class="footer-tagline">
+Exploring science, ideas, and reflections about the world.
+</p>
+
+  <div class="footer-social">
+    <a href="mailto:bimasaktiawannn@gmail.com" aria-label="Email">
+      <i class="fas fa-envelope"></i>
+    </a>
+    <a href="https://www.instagram.com/bvandia" target="_blank" aria-label="Instagram">
+      <i class="fab fa-instagram"></i>
+    </a>
+    <a href="https://www.tiktok.com/@bvandia.science" target="blank" aria-label="TikTok">
+      <i class="fab fa-tiktok"></i>
+    </a>
+    <a href="https://www.linkedin.com/in/bima-saktiawan-502875352" target="_blank" aria-label="LinkedIn">
+      <i class="fab fa-linkedin"></i>
+    </a>
+  </div>
+
+  <p class="footer-copy">
+ © 2026 
+  </p>
+  <p><p>Built with curiosity</p>
+</footer>
+  
+
+<script>
+  // ===== FILTER SYSTEM (transplant dari artikel.html) =====
+  const filterBar  = document.getElementById("filterBar");
+  const cards      = document.querySelectorAll(".article-card[data-categories]");
+  const emptyState = document.getElementById("emptyState");
+  const countEl    = document.getElementById("articleCount");
+
+  function updateCount(visible, total, cat) {
+    if (cat === "semua") {
+      countEl.innerHTML = `Menampilkan <span>${total}</span> artikel`;
+    } else {
+      countEl.innerHTML = `Menampilkan <span>${visible}</span> dari ${total} artikel &mdash; kategori <span>${cat}</span>`;
+    }
+  }
+
+  function filterCards(cat) {
+    let visibleCount = 0;
+    cards.forEach((card) => {
+      const cats = card.dataset.categories.split(" ");
+      const match = cat === "semua" || cats.includes(cat);
+      if (match) {
+        card.classList.remove("hidden");
+        card.style.animationDelay = `${visibleCount * 60}ms`;
+        card.style.animation = "none";
+        card.offsetHeight;
+        card.style.animation = "";
+        visibleCount++;
+      } else {
+        card.classList.add("hidden");
+      }
+    });
+    emptyState.classList.toggle("show", visibleCount === 0);
+    updateCount(visibleCount, cards.length, cat);
+  }
+
+  document.querySelectorAll(".category-badge[data-filter]").forEach(badge => {
+    badge.addEventListener("click", (e) => {
+      e.preventDefault();
+      const cat = badge.dataset.filter;
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cat === cat);
+      });
+      filterCards(cat);
+      filterBar.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  });
+
+  filterBar.addEventListener("click", (e) => {
+    const btn = e.target.closest(".filter-btn");
+    if (!btn) return;
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    filterCards(btn.dataset.cat);
+  });
+
+  filterCards("semua");
+</script>
+</body>  
+</html>

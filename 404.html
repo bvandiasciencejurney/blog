@@ -243,6 +243,8 @@
     /* ── Fun fact bawah ── */
     .fun-fact-box {
       margin-top: 1.8rem;
+      max-width: 510px;
+      width: calc(100% - 3rem);
       padding: 0.9rem 1.4rem;
       background: rgba(242,169,0,0.07);
       border: 1px solid rgba(242,169,0,0.2);
@@ -251,6 +253,8 @@
       align-items: flex-start;
       gap: 0.7rem;
       text-align: left;
+      position: relative;
+      z-index: 1;
     }
     .fun-fact-box i {
       color: var(--accent);

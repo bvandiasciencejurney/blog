@@ -589,6 +589,76 @@ header:hover .science-icon {
       transform: translateY(-3px);
       box-shadow: 0 8px 28px rgba(242,169,0,0.45);
     }
+
+    /* ===== Latest Articles di Beranda ===== */
+    .latest-section {
+      width: 100%;
+      margin: 3.5rem 0 1rem;
+      text-align: left;
+    }
+    .latest-heading {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--dark);
+      margin-bottom: 1.4rem;
+    }
+    .latest-heading span { color: var(--accent); }
+    .latest-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+    }
+    .latest-card {
+      background: #fff;
+      border: 1px solid #efefef;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.04);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .latest-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.09);
+      border-color: var(--accent);
+    }
+    .latest-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+    .latest-card-body {
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .latest-card-cat {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+    .latest-card-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1.35;
+      margin-bottom: 0.5rem;
+    }
+    .latest-card-date {
+      margin-top: auto;
+      font-size: 0.78rem;
+      color: #999;
+    }
   </style>  
 
   <!-- 🔸 Script untuk mendeteksi halaman aktif -->
@@ -689,9 +759,15 @@ header:hover .science-icon {
     <cite>— Marcus Aurelius</cite>
   </blockquote>
 
-  <div style="text-align:center; margin: 2.5rem 0 1rem;">
-    <a href="artikel.html" class="cta-btn">Baca Artikel Terbaru &rarr;</a>
+  <div class="latest-section">
+    <div class="latest-heading">Tulisan <span>Terbaru</span></div>
+    <div class="latest-grid" id="latest-grid"></div>
   </div>
+
+  <div style="text-align:center; margin: 2rem 0 1rem;">
+    <a href="artikel.html" class="cta-btn">Lihat Semua Artikel &rarr;</a>
+  </div>
+
   
 <div class="stats-container">
   <div class="stat-item">
@@ -726,72 +802,75 @@ Exploring science, ideas, and reflections about the world.
     <a href="mailto:bimasaktiawannn@gmail.com" aria-label="Email">
       <i class="fas fa-envelope"></i>
     </a>
-    <a href="https://www.instagram.com/bvandia" target="_blank" aria-label="Instagram">
+    <a href="https://www.instagram.com/bvandia" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
       <i class="fab fa-instagram"></i>
     </a>
-    <a href="https://www.tiktok.com/@bvandia.science" target="blank" aria-label="TikTok">
+    <a href="https://www.tiktok.com/@bvandia.science" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
       <i class="fab fa-tiktok"></i>
     </a>
-    <a href="https://www.linkedin.com/in/bima-saktiawan-502875352" target="_blank" aria-label="LinkedIn">
+    <a href="https://www.linkedin.com/in/bima-saktiawan-502875352" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
       <i class="fab fa-linkedin"></i>
     </a>
   </div>
 
-  <p class="footer-copy">
- © 2026 
-  </p>
-  <p><p>Built with curiosity</p>
+  <p class="footer-copy">© 2026 · Built with curiosity</p>
 </footer>
 
 <script>
-setTimeout(() => {
-  const intro = document.getElementById("intro");
-  if (intro) intro.remove();
-}, 3500);
-</script>
-
-  <script>
-      function notif(platform) {alert("kamu akan diarahkan ke " + platform);}
-  </script>
-  
-  <script>
   document.addEventListener("DOMContentLoaded", () => {
     const currentPage = location.pathname.split("/").pop() || "index.html";
-    const links = document.querySelectorAll("nav a");
-    links.forEach(link => {
+    document.querySelectorAll("nav a").forEach(link => {
       if (link.getAttribute("href") === currentPage) {
         link.classList.add("active");
       }
     });
-  });
-</script>
-<script>
-  window.addEventListener("load", () => {
+
     const introOverlay = document.getElementById("intro");
     const heroContent = document.getElementById("hero-section");
 
-    // Waktu tunggu layar hitam (3 detik)
-    setTimeout(() => {
-      // 1. Pudarkan layar hitam
-      introOverlay.style.opacity = "0";
-      introOverlay.style.visibility = "hidden";
-      
-      // 2. Munculkan konten utama setelah layar hitam mulai pudar
-      setTimeout(() => {
-        if(heroContent) {
-          heroContent.classList.add("visible");
-        }
-      }, 500); 
+    function revealHero() {
+      if (introOverlay) {
+        introOverlay.style.opacity = "0";
+        introOverlay.style.visibility = "hidden";
+        setTimeout(() => introOverlay.remove(), 600);
+      }
+      if (heroContent) heroContent.classList.add("visible");
+    }
 
-      // 3. Hapus elemen dari DOM agar tidak menghalangi klik
-      setTimeout(() => {
-        introOverlay.remove();
-      }, 1000);
-
-    }, 3000);
+    // Jika sudah pernah melihat splash screen di sesi ini, langsung tampilkan beranda
+    if (sessionStorage.getItem("bv_intro_seen")) {
+      if (introOverlay) introOverlay.remove();
+      if (heroContent) heroContent.classList.add("visible");
+    } else {
+      sessionStorage.setItem("bv_intro_seen", "true");
+      const timer = setTimeout(revealHero, 2800);
+      // Bisa diklik kapan saja untuk langsung melewati intro
+      introOverlay?.addEventListener("click", () => {
+        clearTimeout(timer);
+        revealHero();
+      });
+    }
   });
 </script>
 
+<script src="database.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const latestGrid = document.getElementById("latest-grid");
+    if (latestGrid && typeof daftarArtikel !== "undefined") {
+      latestGrid.innerHTML = daftarArtikel.slice(0, 3).map(art => `
+        <a href="${art.slug}" class="latest-card">
+          <img src="${art.image}" alt="${art.alt || art.title}" loading="lazy">
+          <div class="latest-card-body">
+            <span class="latest-card-cat">${CATEGORY_LABELS[art.categories[0]] || art.categories[0]}</span>
+            <div class="latest-card-title">${art.title}</div>
+            <div class="latest-card-date">${art.date}</div>
+          </div>
+        </a>
+      `).join("");
+    }
+  });
+</script>
 <script src="transition.js"></script>
   
 </body>  
