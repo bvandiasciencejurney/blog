@@ -12,9 +12,14 @@ const CATEGORY_LABELS = {
   filsafat: "Filsafat"
 };
 
+// relations = hubungan berarah ke artikel lain. type: "applies" (menerapkan), "builds" (melanjutkan),
+//   "contrasts" (berseberangan), "example" (contoh dari). Tanpa relations, hubungan tetap muncul dari konsep yang sama.
+// concepts = konsep yang dibahas tiap artikel. Artikel yang berbagi konsep akan tersambung di Galaksi.
 const daftarArtikel = [
   {
     slug: "cara-saintifik-memilih-pemimpin-politik.html",
+    concepts: ["berpikir ilmiah", "bias", "kepemimpinan"],
+    relations: [{ to: "apaitusains.html", type: "applies" }],
     title: "Cara Saintifik Memilih Pemimpin Politik",
     date: "19 November 2026",
     categories: ["sains", "sospol"],
@@ -24,6 +29,7 @@ const daftarArtikel = [
   },
   {
     slug: "apaitusains.html",
+    concepts: ["berpikir ilmiah", "berpikir kritis", "metodologi"],
     title: 'Apa Itu "Sains"?',
     date: "17 Juni 2026",
     categories: ["sains"],
@@ -33,6 +39,8 @@ const daftarArtikel = [
   },
   {
     slug: "keepingtheemberalive.html",
+    concepts: ["berpikir kritis", "peradaban", "keberanian"],
+    relations: [{ to: "apaitusains.html", type: "builds" }],
     title: "Keeping The Ember Alive",
     date: "12 Juni 2026",
     categories: ["filsafat"],
@@ -45,6 +53,8 @@ const daftarArtikel = [
   },
   {
     slug: "spacerace.html",
+    concepts: ["perang dingin", "antariksa", "peradaban"],
+    relations: [{ to: "duniahitamputih.html", type: "example" }],
     title: "The Space Race",
     date: "5 Mei 2026",
     categories: ["sains", "teknologi", "sejarah"],
@@ -54,6 +64,7 @@ const daftarArtikel = [
   },
   {
     slug: "duniahitamputih.html",
+    concepts: ["geopolitik", "perang dingin", "hubungan internasional"],
     title: "Dunia Yang Tidak Lagi Hitam dan Putih",
     date: "10 Maret 2026",
     categories: ["sospol", "sejarah"],
@@ -63,6 +74,7 @@ const daftarArtikel = [
   },
   {
     slug: "al-khwarizmi.html",
+    concepts: ["matematika", "peradaban", "komputasi"],
     title: "Muhammad ibn Musa al-Khwarizmi",
     date: "3 Maret 2026",
     categories: ["sosbud", "sejarah"],
@@ -72,6 +84,7 @@ const daftarArtikel = [
   },
   {
     slug: "ekonompasar.html",
+    concepts: ["pasar", "masyarakat"],
     title: "Ekonom Pasar",
     date: "25 Februari 2026",
     categories: ["sosbud", "opini", "ekonomi"],
@@ -81,6 +94,7 @@ const daftarArtikel = [
   },
   {
     slug: "itsokeytobealay.html",
+    concepts: ["autentisitas", "masyarakat", "remaja"],
     title: 'The Reason Why: It\'s Okay to be "Alay"',
     date: "8 Februari 2026",
     categories: ["sosbud", "opini"],
@@ -90,6 +104,7 @@ const daftarArtikel = [
   },
   {
     slug: "seninkesekian.html",
+    concepts: ["makna hidup", "keberanian"],
     title: "Senin Pagi Kesekian: Dibawah terik sinar matahari yang membakar kulit, disitu pun egoku ikut terbakar.",
     date: "1 Januari 2026",
     categories: ["psikologi"],
@@ -99,6 +114,7 @@ const daftarArtikel = [
   },
   {
     slug: "senimengumpat.html",
+    concepts: ["bahasa", "solidaritas", "masyarakat"],
     title: "Seni Mengumpat: Mengapa Kita Memaki? Mengapa Makian Justru Menjadi Perekat Persahabatan?",
     date: "19 Desember 2025",
     categories: ["sosbud", "psikologi"],
@@ -108,6 +124,7 @@ const daftarArtikel = [
   },
   {
     slug: "artikelanalisisparalisis.html",
+    concepts: ["pengambilan keputusan", "era digital", "bias"],
     title: '"Berpikir Terlalu Lama, Hidup Terlalu Singkat" Tentang Analysis Paralysis di Zaman Digital',
     date: "20 November 2025",
     categories: ["psikologi"],
@@ -157,3 +174,65 @@ function getArtikelTerkait(currentSlug, limit = 2) {
 
   return scored.slice(0, limit).map(item => item.artikel);
 }
+
+// ─────────────────────────────────────────────────────────────
+// RENCANA / CHECKPOINT: topik yang belum ditulis.
+// Tampil di Constellations sebagai bintang redup. Setelah kamu menulis artikelnya,
+// beri artikel itu properti  fulfills: "id-checkpoint"  maka bintangnya menyala.
+//  - requires : id checkpoint lain atau slug artikel yang harus ada dulu
+//               (semua terpenuhi = "siap ditulis", jika tidak = "terkunci")
+//  - path     : nama jalur eksplorasi, untuk menghitung kemajuan
+// Semua isi di bawah ini adalah DRAF usulan, ubah sesuai minatmu.
+// ─────────────────────────────────────────────────────────────
+const daftarRencana = [
+  // Jalur Manusia & Budaya
+  { id: "antropologi-dasar", path: "Jalur Manusia & Budaya", title: "Apa Itu Antropologi? Memahami Manusia dari Budayanya",
+    categories: ["sosbud"], concepts: ["antropologi", "masyarakat", "budaya"], requires: ["itsokeytobealay.html"],
+    question: "Bagaimana ilmuwan mempelajari manusia tanpa menghakimi budaya mereka?" },
+  { id: "ritual-dan-makna", path: "Jalur Manusia & Budaya", title: "Ritual dan Makna: Mengapa Manusia Butuh Upacara?",
+    categories: ["sosbud", "psikologi"], concepts: ["antropologi", "makna hidup", "ritual"], requires: ["antropologi-dasar", "seninkesekian.html"],
+    question: "Apa yang dilakukan ritual bagi pikiran dan kebersamaan manusia?" },
+  { id: "bahasa-dan-pikiran", path: "Jalur Manusia & Budaya", title: "Bahasa dan Cara Kita Berpikir",
+    categories: ["sosbud"], concepts: ["bahasa", "antropologi", "kognisi"], requires: ["antropologi-dasar", "senimengumpat.html"],
+    question: "Apakah bahasa yang kita pakai ikut membentuk cara kita memandang dunia?" },
+  // Jalur Pikiran
+  { id: "bias-kognitif", path: "Jalur Pikiran", title: "Bias Kognitif: Jebakan yang Dibuat Otak Kita Sendiri",
+    categories: ["psikologi", "sains"], concepts: ["bias", "berpikir kritis", "kognisi"], requires: ["artikelanalisisparalisis.html", "cara-saintifik-memilih-pemimpin-politik.html"],
+    question: "Mengapa pikiran yang cerdas pun sistematis keliru, dan bagaimana mengenalinya?" },
+  { id: "otak-dan-kebiasaan", path: "Jalur Pikiran", title: "Otak dan Kebiasaan: Bagaimana Rutinitas Terbentuk",
+    categories: ["psikologi", "sains"], concepts: ["kebiasaan", "otak"], requires: ["seninkesekian.html"],
+    question: "Apa yang terjadi di otak saat hidup terasa berjalan otomatis?" },
+  { id: "kesadaran", path: "Jalur Pikiran", title: "Apa Itu Kesadaran? Perdebatan Sains dan Filsafat",
+    categories: ["filsafat", "sains"], concepts: ["kesadaran", "filsafat pikiran"], requires: ["bias-kognitif", "otak-dan-kebiasaan"],
+    question: "Bisakah pengalaman sadar dijelaskan sepenuhnya oleh aktivitas otak?" },
+  // Jalur Metode Ilmiah
+  { id: "falsifikasi", path: "Jalur Metode Ilmiah", title: "Bisakah Sains Salah? Falsifikasi dan Batas Pengetahuan",
+    categories: ["sains", "filsafat"], concepts: ["berpikir ilmiah", "metodologi", "falsifikasi"], requires: ["apaitusains.html"],
+    question: "Apa yang membedakan klaim ilmiah dari klaim yang hanya terdengar ilmiah?" },
+  { id: "revolusi-ilmiah", path: "Jalur Metode Ilmiah", title: "Revolusi Ilmiah: Ketika Cara Pandang Dunia Berubah",
+    categories: ["sains", "sejarah"], concepts: ["berpikir ilmiah", "peradaban"], requires: ["falsifikasi", "al-khwarizmi.html"],
+    question: "Bagaimana pengetahuan lama digantikan, dan siapa yang menolaknya?" },
+  { id: "statistik-kehidupan", path: "Jalur Metode Ilmiah", title: "Statistik untuk Kehidupan Sehari-hari",
+    categories: ["sains"], concepts: ["metodologi", "berpikir kritis", "statistik"], requires: ["falsifikasi"],
+    question: "Bagaimana membaca angka tanpa mudah tertipu olehnya?" },
+  // Jalur Kosmos
+  { id: "bintang-lahir-mati", path: "Jalur Kosmos", title: "Bagaimana Bintang Lahir dan Mati?",
+    categories: ["sains"], concepts: ["antariksa", "astronomi"], requires: ["spacerace.html"],
+    question: "Dari awan gas menjadi cahaya: apa siklus hidup sebuah bintang?" },
+  { id: "saturnus-cincin", path: "Jalur Kosmos", title: "Saturnus dan Rahasia Cincinnya",
+    categories: ["sains"], concepts: ["antariksa", "astronomi"], requires: ["spacerace.html"],
+    question: "Apa cincin Saturnus sebenarnya, dan dari mana asalnya?" },
+  { id: "astronomi-dunia-islam", path: "Jalur Kosmos", title: "Astronomi di Dunia Islam: Dari Observatorium ke Peta Bintang",
+    categories: ["sains", "sejarah"], concepts: ["astronomi", "peradaban", "matematika"], requires: ["al-khwarizmi.html", "bintang-lahir-mati"],
+    question: "Bagaimana pengamatan langit pada masa itu mengubah ilmu pengetahuan?" },
+  // Jalur Kuasa & Masyarakat
+  { id: "ekonomi-perilaku", path: "Jalur Kuasa & Masyarakat", title: "Ekonomi Perilaku: Mengapa Manusia Tidak Selalu Rasional?",
+    categories: ["ekonomi", "psikologi"], concepts: ["pasar", "bias", "pengambilan keputusan"], requires: ["ekonompasar.html", "artikelanalisisparalisis.html"],
+    question: "Bagaimana psikologi mengubah cara kita memahami pasar dan keputusan?" },
+  { id: "teori-negara", path: "Jalur Kuasa & Masyarakat", title: "Mengapa Negara Ada? Teori-Teori Tentang Kekuasaan",
+    categories: ["sospol", "filsafat"], concepts: ["kepemimpinan", "geopolitik"], requires: ["duniahitamputih.html"],
+    question: "Dari mana kekuasaan memperoleh legitimasinya?" },
+  { id: "teknologi-masyarakat", path: "Jalur Kuasa & Masyarakat", title: "Teknologi dan Masyarakat: Siapa Membentuk Siapa?",
+    categories: ["teknologi", "sosbud"], concepts: ["era digital", "masyarakat"], requires: ["artikelanalisisparalisis.html", "spacerace.html"],
+    question: "Apakah teknologi mengikuti kebutuhan manusia, atau manusia yang menyesuaikan diri?" }
+];

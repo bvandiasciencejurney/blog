@@ -14,26 +14,49 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-// ── AUTO GENERATE TOC
+// ── AUTO GENERATE TOC (DESKTOP & MOBILE)
 document.addEventListener('DOMContentLoaded', () => {
   const headings = document.querySelectorAll('.prose h2');
   const tocList = document.getElementById('toc-list');
-  if (!tocList) return;
+  const mobileToc = document.getElementById('mobile-toc');
+  const mobileTocList = document.getElementById('mobile-toc-list');
+
+  if (!headings.length) {
+    mobileToc?.remove();
+    return;
+  }
 
   headings.forEach(h => {
     if (!h.id) {
       h.id = h.textContent.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
     }
-    const li = document.createElement('li');
-    li.innerHTML = `<a href="#${h.id}">${h.textContent}</a>`;
-    tocList.appendChild(li);
+    const itemHTML = `<a href="#${h.id}">${h.textContent}</a>`;
+
+    if (tocList) {
+      const li = document.createElement('li');
+      li.innerHTML = itemHTML;
+      tocList.appendChild(li);
+    }
+
+    if (mobileTocList) {
+      const liMobile = document.createElement('li');
+      liMobile.innerHTML = itemHTML;
+      mobileTocList.appendChild(liMobile);
+    }
+  });
+
+  // Tutup accordion TOC mobile setelah link diklik
+  mobileTocList?.addEventListener('click', e => {
+    if (e.target.tagName === 'A' && mobileToc) {
+      mobileToc.removeAttribute('open');
+    }
   });
 
   // TOC active highlight on scroll
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       const id = entry.target.getAttribute('id');
-      const link = tocList.querySelector(`a[href="#${id}"]`);
+      const link = tocList?.querySelector(`a[href="#${id}"]`);
       if (link) link.classList.toggle('active', entry.isIntersecting);
     });
   }, { rootMargin: '-20% 0% -70% 0%' });
@@ -120,19 +143,31 @@ document.querySelectorAll('.reaction-btn').forEach(btn => {
 });
 
 // ── SHARE BUTTON
-document.getElementById('share-btn')?.addEventListener('click', () => {
+document.getElementById('share-btn')?.addEventListener('click', async () => {
   if (navigator.share) {
-    navigator.share({
-      title: document.title,
-      text: 'Aku baru membaca tulisan ini, mungkin kamu juga tertarik.',
-      url: window.location.href
-    });
-  } else {
+    try {
+      await navigator.share({
+        title: document.title,
+        text: 'Aku baru membaca tulisan ini, mungkin kamu juga tertarik.',
+        url: window.location.href
+      });
+      return;
+    } catch (_) {
+      // Abaikan jika user membatalkan dialog share
+      return;
+    }
+  }
+
+  try {
+    await navigator.clipboard.writeText(window.location.href);
+    showToast('fas fa-link', 'Link artikel berhasil disalin!');
+  } catch (_) {
     const url = encodeURIComponent(window.location.href);
     const text = encodeURIComponent('Aku baru membaca tulisan ini:');
     window.open(`https://wa.me/?text=${text}%20${url}`, '_blank');
   }
 });
+
 
 // ── AUTO ACTIVE NAV
 document.addEventListener('DOMContentLoaded', () => {
@@ -162,4 +197,22 @@ document.addEventListener('DOMContentLoaded', () => {
       </a>
     `;
   }).join('');
+});
+// ── BACK TO TOP BUTTON
+document.addEventListener('DOMContentLoaded', () => {
+  const topBtn = document.createElement('button');
+  topBtn.id = 'back-to-top';
+  topBtn.type = 'button';
+  topBtn.setAttribute('aria-label', 'Kembali ke atas');
+  topBtn.title = 'Kembali ke atas';
+  topBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
+  document.body.appendChild(topBtn);
+
+  window.addEventListener('scroll', () => {
+    topBtn.classList.toggle('show', window.scrollY > 450);
+  }, { passive: true });
+
+  topBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 });

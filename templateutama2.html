@@ -22,6 +22,7 @@
   <!-- Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="article.css">
+
 </head>
 <body>
 
@@ -93,6 +94,14 @@
       <a href="artikel.html" class="back-link">
         <i class="fas fa-arrow-left"></i> Kembali ke artikel
       </a>
+
+      <details class="mobile-toc" id="mobile-toc">
+        <summary>
+          <span><i class="fas fa-list"></i> Daftar Isi</span>
+          <i class="fas fa-chevron-down toc-chevron"></i>
+        </summary>
+        <ul class="toc-list" id="mobile-toc-list"></ul>
+      </details>
 
       <div class="prose" id="article-prose">
 
@@ -323,6 +332,7 @@
         <div class="section-label"><i class="fas fa-layer-group"></i> Artikel Terkait</div>
         <div class="related-grid" id="related-grid"></div>
       </div>
+
 
     </article><!-- /article-content -->
 

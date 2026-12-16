@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L2EPS80RR9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L2EPS80RR9');
+</script>
+<title>Constellations | Bvandia Science Journey</title>
+<meta name="description" content="Tulisan Bvandia tentang sains, filsafat, dan masyarakat.">
+<meta property="og:title" content="Bvandia Science Journey">
+<meta property="og:description" content="Explore Science, Ideas & Knowledge.">
+<meta property="og:image" content="https://bvandiasciencejurney.github.io/blog/preview.png">
+<meta property="og:url" content="https://bvandiasciencejurney.github.io/blog/constellations.html">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="logo.svg" alt=""><span>Bvandia <b>Science</b> Journey</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="artikel.html">Articles</a>
+      <a href="constellations.html" class="active">Constellations</a>
+      <a href="about.html">About</a>
+      <a href="kontak.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Constellations of Thought</h1>
+    <p>Setiap bintang adalah sebuah tulisan. Garis emas muncul saat dua tulisan membahas konsep yang sama. Sentuh bintang untuk menjelajah.</p>
+  </section>
+  <div class="stage">
+    <svg class="atlas" id="atlas" viewBox="0 0 600 600" role="img" aria-label="Peta hubungan antar artikel"></svg>
+    <div class="zoombar"><button id="zin" aria-label="Perbesar">+</button><button id="zout" aria-label="Perkecil">−</button><button id="zreset" aria-label="Atur ulang" style="font-size:.8rem">⟲</button></div>
+  </div>
+  <div class="gpanel" id="panel" aria-live="polite"><p>Pilih sebuah bintang untuk melihat tulisannya.</p></div>
+</main>
+<footer>
+  <div>
+    <a href="mailto:bimasaktiawannn@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+    <a href="https://www.instagram.com/bvandia" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.tiktok.com/@bvandia.science" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+    <a href="https://www.linkedin.com/in/bima-saktiawan-502875352" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+  </div>
+  <p>© 2026 Bvandia Science Journey</p>
+</footer>
+<script src="database.js"></script>
+<script>
+const COLORS={sains:'#4a9be8',filsafat:'#3fb37f',sejarah:'#c98b52',psikologi:'#a77ad6',opini:'#e8695c',sospol:'#35b5b3',ekonomi:'#a3b02e',sosbud:'#dd6fa0',teknologi:'#7b8cf0'};
+const GOLD='#ffd36b',NS='http://www.w3.org/2000/svg',svg=document.getElementById('atlas'),panel=document.getElementById('panel');
+const el=(n,a={},p=svg)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
+const text=(t,c,css)=>{const e=document.createElement(t);if(c)e.className=c;if(css)Object.assign(e.style,css);return e;};
+
+/* 1) Simpul & hubungan dari database.js */
+const cats=Object.keys(CATEGORY_LABELS).map(k=>({id:k,type:'cat',label:CATEGORY_LABELS[k],deg:0}));
+const arts=daftarArtikel.map((a,i)=>({id:a.slug,type:'art',a,label:a.title,deg:0,newest:i===0}));
+const nodes=[...cats,...arts],byId=Object.fromEntries(nodes.map(n=>[n.id,n])),links=[];
+arts.forEach(n=>n.a.categories.forEach(c=>links.push({s:n,t:byId[c],kind:'cat',len:70,k:.08})));
+for(let i=0;i<arts.length;i++)for(let j=i+1;j<arts.length;j++){
+  const sh=(arts[i].a.concepts||[]).filter(c=>(arts[j].a.concepts||[]).includes(c));
+  if(sh.length){links.push({s:arts[i],t:arts[j],kind:'concept',shared:sh,len:95-sh.length*10,k:.05});arts[i].deg++;arts[j].deg++;}
+}
+
+/* 2) Tata letak deterministik (seed tetap) */
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+cats.forEach((c,i)=>{const a=i/cats.length*Math.PI*2;c.x=Math.cos(a)*200;c.y=Math.sin(a)*200;c.vx=c.vy=0;});
+arts.forEach(n=>{n.x=(rnd()-.5)*200;n.y=(rnd()-.5)*200;n.vx=n.vy=0;});
+for(let it=0;it<500;it++){
+  const cool=1-it/500;
+  for(const a of nodes)for(const b of nodes){if(a===b)continue;
+    const dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+.01,d=Math.sqrt(d2),f=(a.type==='cat'&&b.type==='cat'?9000:2600)/d2;a.vx+=dx/d*f;a.vy+=dy/d*f;}
+  for(const l of links){const dx=l.t.x-l.s.x,dy=l.t.y-l.s.y,d=Math.sqrt(dx*dx+dy*dy)||1,f=(d-l.len)*l.k;
+    l.s.vx+=dx/d*f;l.s.vy+=dy/d*f;l.t.vx-=dx/d*f;l.t.vy-=dy/d*f;}
+  for(const n of nodes){n.vx-=n.x*.01;n.vy-=n.y*.01;n.x+=n.vx*.5*cool;n.y+=n.vy*.5*cool;n.vx*=.6;n.vy*=.6;}
+}
+const R=Math.max(...nodes.map(n=>Math.abs(n.x)),...nodes.map(n=>Math.abs(n.y)))||1;
+nodes.forEach(n=>{n.px=300+n.x/R*240;n.py=300+n.y/R*240;});
+
+/* 3) Latar nebula + bintang latar berkedip halus */
+const defs=el('defs');
+const rg=(id,stops,attrs={})=>{const g=el('radialGradient',{id,...attrs},defs);stops.forEach(([o,c,a])=>el('stop',{offset:o,'stop-color':c,'stop-opacity':a},g));};
+el('rect',{width:600,height:600,fill:'#080916'});
+rg('nb1',[[0,'#5b3fa8',.55],[1,'#5b3fa8',0]],{cx:.25,cy:.3,r:.6});
+rg('nb2',[[0,'#1f5fa8',.5],[1,'#1f5fa8',0]],{cx:.78,cy:.72,r:.6});
+rg('nb3',[[0,'#f2a900',.28],[1,'#f2a900',0]],{cx:.9,cy:.1,r:.5});
+['nb1','nb2','nb3'].forEach(id=>el('rect',{width:600,height:600,fill:`url(#${id})`}));
+for(let i=0;i<90;i++)el('circle',{cx:rnd()*600,cy:rnd()*600,r:rnd()*1.1+.3,fill:'#fff','fill-opacity':rnd()*.4+.1,class:i%3?'':'tw',style:`animation-delay:${(rnd()*5).toFixed(1)}s`});
+const world=el('g');
+const glowId=c=>'gl'+c.replace('#','');
+[...new Set([GOLD,...Object.values(COLORS)])].forEach(c=>rg(glowId(c),[[0,c,.55],[1,c,0]]));
+
+/* 4) Garis & simpul */
+const gl=el('g',{},world),gn=el('g',{},world);
+links.forEach((l,i)=>{
+  if(l.kind==='concept'){
+    const g=el('linearGradient',{id:'lg'+i,gradientUnits:'userSpaceOnUse',x1:l.s.px,y1:l.s.py,x2:l.t.px,y2:l.t.py},defs);
+    el('stop',{offset:0,'stop-color':'#f2a900'},g);el('stop',{offset:.5,'stop-color':'#fff1c4'},g);el('stop',{offset:1,'stop-color':'#f2a900'},g);
+    l.e=el('line',{x1:l.s.px,y1:l.s.py,x2:l.t.px,y2:l.t.py,stroke:`url(#lg${i})`,'stroke-width':1.6,'stroke-opacity':.85,'stroke-linecap':'round'},gl);
+  }else l.e=el('line',{x1:l.s.px,y1:l.s.py,x2:l.t.px,y2:l.t.py,stroke:COLORS[l.t.id],'stroke-width':1,'stroke-opacity':.35,'stroke-dasharray':'3 4'},gl);
+});
+nodes.forEach(n=>{
+  const col=n.type==='cat'?COLORS[n.id]:GOLD,r=n.type==='cat'?13:Math.min(10,5+n.deg*1.1);
+  n.g=el('g',{class:'n',tabindex:0,role:'button','aria-label':n.label},gn);
+  el('circle',{cx:n.px,cy:n.py,r:r*3.2,fill:`url(#${glowId(col)})`},n.g);
+  if(n.newest)el('circle',{cx:n.px,cy:n.py,r:r*1.8,fill:'none',stroke:col,'stroke-opacity':.7,class:'pulse'},n.g);
+  el('circle',{cx:n.px,cy:n.py,r,fill:col},n.g);
+  el('circle',{cx:n.px-r*.3,cy:n.py-r*.3,r:r*.35,fill:'#fff','fill-opacity':.7},n.g);
+  el('circle',{cx:n.px,cy:n.py,r:Math.max(r*2,16),fill:'transparent'},n.g);
+  const t=el('text',{x:n.px,y:n.type==='cat'?n.py-r-9:n.py+r+14,fill:n.type==='cat'?col:'#fff','font-size':n.type==='cat'?12:10.5,'font-weight':700,'text-anchor':'middle'},n.g);
+  t.textContent=n.type==='cat'?n.label:(n.label.length>26?n.label.slice(0,25)+'…':n.label);
+  n.t=t;if(n.type==='art')t.style.opacity=0;
+  n.g.addEventListener('click',()=>{if(!dragged)select(n);});
+  n.g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(n);}});
+});
+
+/* 5) Pilih simpul: sorot jaringan, tampilkan panel */
+function reset(){nodes.forEach(m=>{m.g.style.opacity=1;if(m.type==='art')m.t.style.opacity=0;});links.forEach(l=>l.e.style.opacity='');}
+function select(n){
+  const near=new Set([n]);
+  links.forEach(l=>{if(l.s===n)near.add(l.t);if(l.t===n)near.add(l.s);});
+  if(n.type==='cat')arts.forEach(a=>{if(a.a.categories.includes(n.id))near.add(a);});
+  nodes.forEach(m=>{m.g.style.opacity=near.has(m)?1:.18;if(m.type==='art')m.t.style.opacity=near.has(m)?1:0;});
+  links.forEach(l=>l.e.style.opacity=(near.has(l.s)&&near.has(l.t)&&(l.s===n||l.t===n||n.type==='cat'))?1:.06);
+  panel.textContent='';
+  const h=text('h2');h.textContent=n.type==='cat'?n.label:n.a.title;panel.appendChild(h);
+  if(n.type==='cat'){
+    const mine=arts.filter(a=>a.a.categories.includes(n.id));
+    const p=text('p');p.textContent=mine.length+' tulisan di rasi ini:';panel.appendChild(p);
+    mine.forEach(a=>{const b=text('a','go',{display:'block',marginBottom:'4px'});b.href=a.a.slug;b.textContent=a.a.title;panel.appendChild(b);});
+  }else{
+    const p=text('p');p.textContent=n.a.excerpt;panel.appendChild(p);
+    const tg=text('div');
+    n.a.categories.forEach(c=>{const s=text('span','tag');s.textContent=CATEGORY_LABELS[c];tg.appendChild(s);});
+    (n.a.concepts||[]).forEach(c=>{const s=text('span','tag');s.textContent='# '+c;tg.appendChild(s);});
+    panel.appendChild(tg);
+    const rel=links.filter(l=>l.kind==='concept'&&(l.s===n||l.t===n));
+    if(rel.length){const q=text('p',null,{marginTop:'10px'});q.textContent='Tersambung lewat konsep: '+rel.map(l=>(l.s===n?l.t:l.s).label+' ('+l.shared.join(', ')+')').join('; ');panel.appendChild(q);}
+    const go=text('a','go');go.href=n.a.slug;go.textContent='Baca tulisan ini';panel.appendChild(go);
+  }
+}
+
+/* 6) Zoom & geser: tombol, roda mouse, seret, cubit */
+const vb={x:0,y:0,w:600,h:600};let dragged=false;
+const apply=()=>{svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);svg.style.touchAction=vb.w<600?'none':'pan-y';};
+function zoom(f,cx=vb.x+vb.w/2,cy=vb.y+vb.h/2){
+  const w=Math.min(600,Math.max(150,vb.w/f)),k=w/vb.w;
+  vb.x=cx-(cx-vb.x)*k;vb.y=cy-(cy-vb.y)*k;vb.w=vb.h=w;
+  vb.x=Math.min(Math.max(0,vb.x),600-w);vb.y=Math.min(Math.max(0,vb.y),600-w);apply();
+}
+const toSvg=(e)=>{const r=svg.getBoundingClientRect();return [vb.x+(e.clientX-r.left)/r.width*vb.w,vb.y+(e.clientY-r.top)/r.height*vb.h];};
+document.getElementById('zin').onclick=()=>zoom(1.4);
+document.getElementById('zout').onclick=()=>zoom(1/1.4);
+document.getElementById('zreset').onclick=()=>{vb.x=vb.y=0;vb.w=vb.h=600;apply();reset();};
+svg.addEventListener('wheel',e=>{e.preventDefault();const [cx,cy]=toSvg(e);zoom(e.deltaY<0?1.15:1/1.15,cx,cy);},{passive:false});
+const ptrs=new Map();let last=0,start=null;
+svg.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,e);dragged=false;start={x:e.clientX,y:e.clientY};if(ptrs.size===2)last=dist();});
+const dist=()=>{const [a,b]=[...ptrs.values()];return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);};
+window.addEventListener('pointermove',e=>{
+  if(!ptrs.has(e.pointerId))return;const prev=ptrs.get(e.pointerId);ptrs.set(e.pointerId,e);
+  if(ptrs.size===2){const d=dist();if(last){const [cx,cy]=toSvg({clientX:[...ptrs.values()].reduce((s,p)=>s+p.clientX,0)/2,clientY:[...ptrs.values()].reduce((s,p)=>s+p.clientY,0)/2});zoom(d/last,cx,cy);}last=d;dragged=true;return;}
+  if(start&&Math.hypot(e.clientX-start.x,e.clientY-start.y)>6)dragged=true;
+  if(dragged&&vb.w<600){const r=svg.getBoundingClientRect(),s=vb.w/r.width;
+    vb.x=Math.min(Math.max(0,vb.x-(e.clientX-prev.clientX)*s),600-vb.w);vb.y=Math.min(Math.max(0,vb.y-(e.clientY-prev.clientY)*s),600-vb.h);apply();}
+});
+const up=e=>{ptrs.delete(e.pointerId);last=0;setTimeout(()=>{if(!ptrs.size)dragged=false;},0);};
+window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+svg.addEventListener('click',e=>{if(!dragged&&!e.target.closest('.n'))reset();});
+apply();
+
+</script>
+<script src="transition.js"></script>
+</body>
+</html>

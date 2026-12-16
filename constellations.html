@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L2EPS80RR9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L2EPS80RR9');
+</script>
+<title>Constellations | Bvandia Science Journey</title>
+<meta name="description" content="Tulisan Bvandia tentang sains, filsafat, dan masyarakat.">
+<meta property="og:title" content="Bvandia Science Journey">
+<meta property="og:description" content="Explore Science, Ideas & Knowledge.">
+<meta property="og:image" content="https://bvandiasciencejurney.github.io/blog/preview.png">
+<meta property="og:url" content="https://bvandiasciencejurney.github.io/blog/constellations.html">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="logo.svg" alt=""><span>Bvandia <b>Science</b> Journey</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="artikel.html">Articles</a>
+      <a href="constellations.html" class="active">Constellations</a>
+      <a href="about.html">About</a>
+      <a href="kontak.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Constellations of Thought</h1>
+    <p>Setiap bintang adalah sebuah tulisan. Garis emas menghubungkan tulisan yang membahas konsep yang sama, sedangkan garis berpanah menunjukkan jenis hubungannya. Bintang redup berlingkar putus-putus adalah checkpoint yang menunggu untuk dibuka. Sentuh bintang untuk menjelajah.</p>
+  </section>
+  <div class="stage">
+    <svg class="atlas" id="atlas" viewBox="0 0 600 600" role="img" aria-label="Peta hubungan antar artikel"></svg>
+    <div class="peek" id="peek" hidden></div>
+    <div class="zoombar"><button id="zin" aria-label="Perbesar">+</button><button id="zout" aria-label="Perkecil">−</button><button id="zreset" aria-label="Atur ulang" style="font-size:.8rem">⟲</button></div>
+  </div>
+  <div class="legend" id="legend"></div>
+  <p class="meta" id="progress" style="margin:10px 2px 0"></p>
+  <label class="lg-toggle"><input type="checkbox" id="showplan" checked> Tampilkan checkpoint yang belum terbuka</label>
+  <div class="gpanel" id="panel" aria-live="polite"><p>Pilih sebuah bintang untuk melihat tulisannya.</p></div>
+</main>
+<footer>
+  <div>
+    <a href="mailto:bimasaktiawannn@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+    <a href="https://www.instagram.com/bvandia" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.tiktok.com/@bvandia.science" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+    <a href="https://www.linkedin.com/in/bima-saktiawan-502875352" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+  </div>
+  <p>© 2026 Bvandia Science Journey</p>
+</footer>
+<script src="database.js"></script>
+<script>
+const COLORS={sains:'#4a9be8',filsafat:'#3fb37f',sejarah:'#c98b52',psikologi:'#a77ad6',opini:'#e8695c',sospol:'#35b5b3',ekonomi:'#a3b02e',sosbud:'#dd6fa0',teknologi:'#7b8cf0'};
+const REL={applies:{label:'Menerapkan',inv:'Diterapkan oleh',color:'#7dd3fc',dash:''},builds:{label:'Melanjutkan',inv:'Dilanjutkan oleh',color:'#ffffff',dash:''},contrasts:{label:'Berseberangan dengan',inv:'Berseberangan dengan',color:'#ff8a7a',dash:'6 4'},example:{label:'Contoh dari',inv:'Memiliki contoh',color:'#8ef0b0',dash:'2 4'}};
+const GOLD='#ffd36b',NS='http://www.w3.org/2000/svg',svg=document.getElementById('atlas'),panel=document.getElementById('panel');
+const el=(n,a={},p=svg)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
+const text=(t,c,css)=>{const e=document.createElement(t);if(c)e.className=c;if(css)Object.assign(e.style,css);return e;};
+
+/* 1) Simpul & hubungan dari database.js */
+const cats=Object.keys(CATEGORY_LABELS).map(k=>({id:k,type:'cat',label:CATEGORY_LABELS[k],deg:0}));
+const arts=daftarArtikel.map((a,i)=>({id:a.slug,type:'art',a,label:a.title,deg:0,newest:i===0}));
+const pubSlug=new Set(daftarArtikel.map(a=>a.slug));
+const fulfilled=Object.fromEntries(daftarArtikel.filter(a=>a.fulfills).map(a=>[a.fulfills,a.slug]));
+const RENCANA=typeof daftarRencana!=='undefined'?daftarRencana:[];
+const resolve=id=>fulfilled[id]||(pubSlug.has(id)?id:'plan:'+id);
+const plans=RENCANA.filter(p=>!fulfilled[p.id]).map(p=>({id:'plan:'+p.id,type:'plan',p,label:p.title,deg:0,reqs:(p.requires||[]).map(resolve)}));
+plans.forEach(n=>{n.ready=n.reqs.every(r=>pubSlug.has(r));});
+const nodes=[...cats,...arts,...plans],byId=Object.fromEntries(nodes.map(n=>[n.id,n])),links=[];
+arts.forEach(n=>n.a.categories.forEach(c=>links.push({s:n,t:byId[c],kind:'cat',len:70,k:.08})));
+plans.forEach(n=>{n.p.categories.forEach(c=>byId[c]&&links.push({s:n,t:byId[c],kind:'cat',len:90,k:.05}));
+  n.reqs.forEach(r=>byId[r]&&links.push({s:byId[r],t:n,kind:'req',len:80,k:.06}));});
+const sharedOf=(a,b)=>(a.a.concepts||[]).filter(c=>(b.a.concepts||[]).includes(c));
+const relPair=new Set();
+arts.forEach(n=>(n.a.relations||[]).forEach(r=>{const t=byId[r.to];if(!t||!REL[r.type])return;
+  links.push({s:n,t,kind:'rel',type:r.type,shared:sharedOf(n,t),len:80,k:.06});n.deg++;t.deg++;relPair.add([n.id,t.id].sort().join('|'));}));
+for(let i=0;i<arts.length;i++)for(let j=i+1;j<arts.length;j++){
+  if(relPair.has([arts[i].id,arts[j].id].sort().join('|')))continue;
+  const sh=sharedOf(arts[i],arts[j]);
+  if(sh.length){links.push({s:arts[i],t:arts[j],kind:'concept',shared:sh,len:95-sh.length*10,k:.05});arts[i].deg++;arts[j].deg++;}
+}
+
+/* 2) Tata letak deterministik (seed tetap) */
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+cats.forEach((c,i)=>{const a=i/cats.length*Math.PI*2;c.x=Math.cos(a)*200;c.y=Math.sin(a)*200;c.vx=c.vy=0;});
+[...arts,...plans].forEach(n=>{n.x=(rnd()-.5)*200;n.y=(rnd()-.5)*200;n.vx=n.vy=0;});
+for(let it=0;it<500;it++){
+  const cool=1-it/500;
+  for(const a of nodes)for(const b of nodes){if(a===b)continue;
+    const dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+.01,d=Math.sqrt(d2),f=(a.type==='cat'&&b.type==='cat'?9000:2600)/d2;a.vx+=dx/d*f;a.vy+=dy/d*f;}
+  for(const l of links){const dx=l.t.x-l.s.x,dy=l.t.y-l.s.y,d=Math.sqrt(dx*dx+dy*dy)||1,f=(d-l.len)*l.k;
+    l.s.vx+=dx/d*f;l.s.vy+=dy/d*f;l.t.vx-=dx/d*f;l.t.vy-=dy/d*f;}
+  for(const n of nodes){n.vx-=n.x*.01;n.vy-=n.y*.01;n.x+=n.vx*.5*cool;n.y+=n.vy*.5*cool;n.vx*=.6;n.vy*=.6;}
+}
+const R=Math.max(...nodes.map(n=>Math.abs(n.x)),...nodes.map(n=>Math.abs(n.y)))||1;
+nodes.forEach(n=>{n.px=300+n.x/R*240;n.py=300+n.y/R*240;});
+
+/* 3) Latar nebula + bintang latar berkedip halus */
+const defs=el('defs');
+const rg=(id,stops,attrs={})=>{const g=el('radialGradient',{id,...attrs},defs);stops.forEach(([o,c,a])=>el('stop',{offset:o,'stop-color':c,'stop-opacity':a},g));};
+const world=el('g');
+const glowId=c=>'gl'+c.replace('#','');
+[...new Set([GOLD,...Object.values(COLORS)])].forEach(c=>rg(glowId(c),[[0,c,.55],[1,c,0]]));
+
+/* 4) Garis & simpul */
+nodes.forEach(n=>{n.r=n.type==='cat'?13:n.type==='plan'?7:Math.min(10,5+n.deg*1.1);});
+Object.entries(REL).forEach(([k,v])=>{const m=el('marker',{id:'ar-'+k,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,markerUnits:'userSpaceOnUse',orient:'auto'},defs);el('path',{d:'M0 0L10 5L0 10z',fill:v.color},m);});
+const gl=el('g',{},world),gn=el('g',{},world);
+links.forEach((l,i)=>{
+  if(l.kind==='concept'){
+    const g=el('linearGradient',{id:'lg'+i,gradientUnits:'userSpaceOnUse',x1:l.s.px,y1:l.s.py,x2:l.t.px,y2:l.t.py},defs);
+    el('stop',{offset:0,'stop-color':'#f2a900'},g);el('stop',{offset:.5,'stop-color':'#fff1c4'},g);el('stop',{offset:1,'stop-color':'#f2a900'},g);
+    l.e=el('line',{x1:l.s.px,y1:l.s.py,x2:l.t.px,y2:l.t.py,stroke:`url(#lg${i})`,'stroke-width':1.6,'stroke-opacity':.85,'stroke-linecap':'round'},gl);
+  }else if(l.kind==='rel'){
+    const v=REL[l.type],dx=l.t.px-l.s.px,dy=l.t.py-l.s.py,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d;
+    l.e=el('line',{x1:l.s.px+ux*(l.s.r+2),y1:l.s.py+uy*(l.s.r+2),x2:l.t.px-ux*(l.t.r+7),y2:l.t.py-uy*(l.t.r+7),stroke:v.color,'stroke-width':1.8,'stroke-opacity':.95,'stroke-dasharray':v.dash,'marker-end':`url(#ar-${l.type})`},gl);
+  }else if(l.kind==='req'){
+    l.e=el('line',{x1:l.s.px,y1:l.s.py,x2:l.t.px,y2:l.t.py,stroke:'#9fb0ff','stroke-width':1,'stroke-opacity':.3,'stroke-dasharray':'2 5'},gl);
+  }else l.e=el('line',{x1:l.s.px,y1:l.s.py,x2:l.t.px,y2:l.t.py,stroke:COLORS[l.t.id],'stroke-width':1,'stroke-opacity':.35,'stroke-dasharray':'3 4'},gl);
+});
+nodes.forEach(n=>{
+  const col=n.type==='cat'?COLORS[n.id]:GOLD,r=n.r;
+  n.g=el('g',{class:'n',tabindex:0,role:'button','aria-label':n.label},gn);
+  if(n.type!=='plan'||n.ready)el('circle',{cx:n.px,cy:n.py,r:r*(n.type==='plan'?2.6:3.2),fill:`url(#${glowId(col)})`,'fill-opacity':n.type==='plan'?.5:1},n.g);
+  if(n.newest)el('circle',{cx:n.px,cy:n.py,r:r*1.8,fill:'none',stroke:col,'stroke-opacity':.7,'stroke-width':1.2},n.g);
+  if(n.type==='plan'){
+    el('circle',{cx:n.px,cy:n.py,r,fill:'#14162b','fill-opacity':.9,stroke:n.ready?GOLD:'#7d86b8','stroke-width':1.4,'stroke-dasharray':'3 2.5','stroke-opacity':n.ready?.95:.6},n.g);
+    const q=el('text',{x:n.px,y:n.py+3.5,fill:n.ready?GOLD:'#8e97c8','font-size':10,'font-weight':700,'text-anchor':'middle'},n.g);q.textContent=n.ready?'?':'🔒';
+  }else{
+    el('circle',{cx:n.px,cy:n.py,r,fill:col},n.g);
+    el('circle',{cx:n.px-r*.3,cy:n.py-r*.3,r:r*.35,fill:'#fff','fill-opacity':.7},n.g);
+  }
+  el('circle',{cx:n.px,cy:n.py,r:Math.max(r*2,16),fill:'transparent'},n.g);
+  const t=el('text',{x:n.px,y:n.type==='cat'?n.py-r-9:n.py+r+14,fill:n.type==='cat'?col:'#fff','font-size':n.type==='cat'?12:10.5,'font-weight':700,'text-anchor':'middle'},n.g);
+  t.textContent=n.type==='cat'?n.label:(n.label.length>26?n.label.slice(0,25)+'…':n.label);
+  n.t=t;if(n.type!=='cat')t.style.opacity=0;
+  n.g.addEventListener('click',()=>{if(!dragged)select(n);});
+  n.g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(n);}});
+});
+
+/* 5) Pilih simpul: sorot jaringan, tampilkan panel */
+function reset(){nodes.forEach(m=>{m.g.style.opacity=1;if(m.type!=='cat')m.t.style.opacity=0;});links.forEach(l=>l.e.style.opacity='');layoutLabels(nodes.filter(m=>m.type==='cat'));peek.hidden=true;}
+function select(n){
+  const near=new Set([n]);
+  links.forEach(l=>{if(l.s===n)near.add(l.t);if(l.t===n)near.add(l.s);});
+  if(n.type==='cat')arts.forEach(a=>{if(a.a.categories.includes(n.id))near.add(a);});
+  nodes.forEach(m=>{m.g.style.opacity=near.has(m)?1:.18;if(m.type!=='cat')m.t.style.opacity=near.has(m)?1:0;});
+  links.forEach(l=>l.e.style.opacity=(near.has(l.s)&&near.has(l.t)&&(l.s===n||l.t===n||n.type==='cat'))?1:.06);
+  layoutLabels(nodes.filter(m=>m.g.style.display!=='none'&&(m.type==='cat'||near.has(m))),n);
+  peekFor(n);focusOn(n);
+  panel.textContent='';
+  const h=text('h2');h.textContent=n.type==='art'?n.a.title:n.label;panel.appendChild(h);
+  if(n.type==='cat'){
+    const mine=arts.filter(a=>a.a.categories.includes(n.id));
+    const p=text('p');p.textContent=mine.length+' tulisan di rasi ini:';panel.appendChild(p);
+    mine.forEach(a=>{const b=text('a','go',{display:'block',marginBottom:'4px'});b.href=a.a.slug;b.textContent=a.a.title;panel.appendChild(b);});
+  }else if(n.type==='plan'){planPanel(n);
+  }else{
+    const p=text('p');p.textContent=n.a.excerpt;panel.appendChild(p);
+    const tg=text('div');
+    n.a.categories.forEach(c=>{const s=text('span','tag');s.textContent=CATEGORY_LABELS[c];tg.appendChild(s);});
+    (n.a.concepts||[]).forEach(c=>{const s=text('span','tag');s.textContent='# '+c;tg.appendChild(s);});
+    panel.appendChild(tg);
+    const jump=(o)=>{const b=text('a','go');b.href='#';b.textContent=o.label;b.onclick=e=>{e.preventDefault();select(o);};return b;};
+    const rels=links.filter(l=>l.kind==='rel'&&(l.s===n||l.t===n));
+    if(rels.length){const box=text('div',null,{margin:'10px 0'});
+      rels.forEach(l=>{const out=l.s===n,o=out?l.t:l.s,v=REL[l.type],row=text('p',null,{margin:'0 0 4px'});
+        const k=text('strong',null,{color:v.color==='#ffffff'?'inherit':v.color});k.textContent=(out?v.label:v.inv)+': ';row.appendChild(k);row.appendChild(jump(o));box.appendChild(row);});
+      panel.appendChild(box);}
+    const cons=links.filter(l=>l.kind==='concept'&&(l.s===n||l.t===n));
+    if(cons.length){const q=text('p',null,{marginTop:'10px'});q.textContent='Berkaitan lewat konsep: ';
+      cons.forEach((l,i)=>{const o=l.s===n?l.t:l.s;if(i)q.appendChild(document.createTextNode('; '));q.appendChild(jump(o));q.appendChild(document.createTextNode(' ('+l.shared.join(', ')+')'));});panel.appendChild(q);}
+    const unl=links.filter(l=>l.kind==='req'&&l.s===n);
+    if(unl.length){const u=text('p',null,{marginTop:'10px'});u.appendChild(document.createTextNode('Membuka checkpoint: '));unl.forEach((l,i)=>{if(i)u.appendChild(document.createTextNode(', '));u.appendChild(jump(l.t));});panel.appendChild(u);}
+    const go=text('a','go');go.href=n.a.slug;go.textContent='Baca tulisan ini';panel.appendChild(go);
+  }
+}
+
+/* Penempatan label: pilih posisi yang paling sedikit menimpa bintang dan label lain */
+const peek=document.getElementById('peek');
+function layoutLabels(items,first){
+  const ov=(a,b)=>Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x))*Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y));
+  const boxes=nodes.filter(m=>m.g.style.display!=='none').map(m=>({o:m,x:m.px-m.r-3,y:m.py-m.r-3,w:2*m.r+6,h:2*m.r+6}));
+  const placed=[];
+  [...items].sort((p,q)=>(q===first)-(p===first)||(q.type!=='cat')-(p.type!=='cat')).forEach(n=>{
+    const fs=n.type==='cat'?12:10.5,w=n.t.textContent.length*fs*.62,hh=fs*1.25,r=n.r,g=4,dx=r+g+w/2,dy=r+g+hh/2;
+    const cands=[[0,dy],[0,-dy],[dx,0],[-dx,0],[w*.35+r,dy],[-w*.35-r,dy],[w*.35+r,-dy],[-w*.35-r,-dy]];
+    let best=null,score=1e12;
+    cands.forEach(([cx,cy],i)=>{
+      const rc={x:n.px+cx-w/2,y:n.py+cy-hh/2,w,h:hh};
+      let s=i*.6+((rc.x<6||rc.x+rc.w>594||rc.y<6||rc.y+rc.h>594)?600:0);
+      boxes.forEach(b=>{if(b.o!==n)s+=ov(rc,b)*5;});placed.forEach(p=>s+=ov(rc,p)*8);
+      if(s<score){score=s;best={cx,cy,rc};}
+    });
+    n.t.setAttribute('x',n.px+best.cx);n.t.setAttribute('y',n.py+best.cy+fs*.35);placed.push(best.rc);
+  });
+  return placed;
+}
+function peekFor(n){
+  peek.textContent='';peek.hidden=false;
+  const t=text('strong');t.textContent=n.label;peek.appendChild(t);
+  const s=text('span');s.textContent=n.type==='cat'?'Kategori':n.type==='art'?'Tulisan terbuka':(n.ready?'Checkpoint siap ditulis':'Checkpoint terkunci');peek.appendChild(s);
+  const row=text('div','peek-actions');
+  const d=text('button');d.textContent='Detail ↓';d.onclick=()=>panel.scrollIntoView({behavior:'smooth',block:'start'});row.appendChild(d);
+  if(n.type==='art'){const a=text('a');a.href=n.a.slug;a.textContent='Baca';row.appendChild(a);}
+  peek.appendChild(row);
+}
+let anim=0,gcur=null,pend=0;
+const reduced=()=>typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,lo,hi)=>Math.min(Math.max(v,lo),hi);
+const schedule=()=>{if(!pend)pend=requestAnimationFrame(()=>{pend=0;apply();});};
+function commitGlide(v){
+  vb.x=v.x;vb.y=v.y;vb.w=vb.h=v.w;gcur=null;
+  svg.style.transform='';svg.style.willChange='';svg.classList.remove('moving');apply();
+}
+function stopGlide(){cancelAnimationFrame(anim);if(gcur)commitGlide(gcur.v);}
+/* Selama bergerak, peta digambar sekali lalu hanya digeser dan diskalakan lewat transform (GPU).
+   Di akhir gerakan, peta digambar ulang sekali dengan tajam. */
+function glideTo(cx,cy,w){
+  stopGlide();
+  w=clamp(w,150,600);
+  const v0={x:vb.x,y:vb.y,w:vb.w},v1={x:clamp(cx-w/2,0,600-w),y:clamp(cy-w/2,0,600-w),w};
+  const dist=Math.hypot(v1.x-v0.x,v1.y-v0.y)+Math.abs(w-v0.w);
+  const dur=reduced()?0:Math.min(900,Math.max(450,350+dist*1.2));
+  if(!dur||dist<1){commitGlide(v1);return;}
+  const l=Math.min(v0.x,v1.x),t=Math.min(v0.y,v1.y),r=Math.max(v0.x+v0.w,v1.x+v1.w),bt=Math.max(v0.y+v0.w,v1.y+v1.w);
+  const L=Math.max(r-l,bt-t),R={x:clamp((l+r)/2-L/2,0,600-L),y:clamp((t+bt)/2-L/2,0,600-L),w:L};
+  const S=svg.clientWidth||600;
+  const show=v=>{const s=R.w/v.w;svg.style.transform=`translate3d(${-(v.x-R.x)/R.w*S*s}px,${-(v.y-R.y)/R.w*S*s}px,0) scale(${s})`;};
+  svg.setAttribute('viewBox',`${R.x} ${R.y} ${L} ${L}`);
+  svg.style.transformOrigin='0 0';svg.style.willChange='transform';svg.classList.add('moving');
+  gcur={R,v:v0};show(v0);
+  const t0=performance.now(),ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+  const step=now=>{
+    const k=Math.min(1,(now-t0)/dur),e=ease(k);
+    const v={x:v0.x+(v1.x-v0.x)*e,y:v0.y+(v1.y-v0.y)*e,w:v0.w+(w-v0.w)*e};
+    gcur.v=v;
+    if(k<1){show(v);anim=requestAnimationFrame(step);}else commitGlide(v1);
+  };
+  anim=requestAnimationFrame(step);
+}
+function focusOn(n){glideTo(n.px,n.py,Math.min(vb.w,n.type==='cat'?420:330));}
+layoutLabels(nodes.filter(m=>m.type==='cat'));
+const lg=document.getElementById('legend');
+const used=[...new Set(links.filter(l=>l.kind==='rel').map(l=>l.type))];
+const item=(color,dash,label)=>{const s=text('span','lg-item');const i=text('i','lg-line',{borderTopColor:color,borderTopStyle:dash?'dashed':'solid'});s.appendChild(i);s.appendChild(document.createTextNode(label));lg.appendChild(s);};
+item('#f2a900','','Konsep sama');
+used.forEach(k=>item(REL[k].color,REL[k].dash,REL[k].label+' →'));
+if(plans.length)item('#9fb0ff','dashed','Jalur menuju checkpoint');
+function planPanel(n){
+  const p=n.p,add=(t,css)=>{const e=text('p',null,css);e.textContent=t;panel.appendChild(e);return e;};
+  add(n.ready?'Siap ditulis: semua prasyaratnya sudah terbuka.':'Terkunci: buka prasyaratnya dulu.',{fontWeight:'700',color:n.ready?'#d18f00':''});
+  add('Pertanyaan penuntun: '+p.question);
+  const tg=text('div');[p.path,...p.categories.map(c=>CATEGORY_LABELS[c]),...(p.concepts||[]).map(c=>'# '+c)].forEach(t=>{const s=text('span','tag');s.textContent=t;tg.appendChild(s);});panel.appendChild(tg);
+  const q=text('p',null,{marginTop:'10px'});q.appendChild(document.createTextNode('Prasyarat: '));
+  n.reqs.forEach((r,i)=>{const o=byId[r];if(i)q.appendChild(document.createTextNode(', '));if(o){q.appendChild(document.createTextNode(pubSlug.has(r)?'✓ ':'○ '));const b=text('a','go');b.href='#';b.textContent=o.label;b.onclick=e=>{e.preventDefault();select(o);};q.appendChild(b);}});
+  panel.appendChild(q);
+  const all=RENCANA.filter(x=>x.path===p.path),done=all.filter(x=>fulfilled[x.id]).length;
+  add(p.path+': '+done+' dari '+all.length+' checkpoint terbuka.',{marginTop:'10px'});
+}
+const prog=document.getElementById('progress');
+prog.textContent=arts.length+' tulisan terbuka · '+plans.filter(n=>n.ready).length+' checkpoint siap ditulis · '+plans.filter(n=>!n.ready).length+' masih terkunci';
+const setPlan=on=>{nodes.forEach(n=>{if(n.type==='plan')n.g.style.display=on?'':'none';});links.forEach(l=>{if(l.s.type==='plan'||l.t.type==='plan')l.e.style.display=on?'':'none';});};
+document.getElementById('showplan').onchange=e=>{setPlan(e.target.checked);reset();};
+/* 6) Zoom & geser: tombol, roda mouse, seret, cubit */
+const vb={x:0,y:0,w:600,h:600};let dragged=false;
+const apply=()=>{svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);svg.style.touchAction=vb.w<600?'none':'pan-y';};
+function zoom(f,cx=vb.x+vb.w/2,cy=vb.y+vb.h/2){
+  const w=Math.min(600,Math.max(150,vb.w/f)),k=w/vb.w;
+  vb.x=cx-(cx-vb.x)*k;vb.y=cy-(cy-vb.y)*k;vb.w=vb.h=w;
+  vb.x=Math.min(Math.max(0,vb.x),600-w);vb.y=Math.min(Math.max(0,vb.y),600-w);schedule();
+}
+const toSvg=(e)=>{const r=svg.getBoundingClientRect();return [vb.x+(e.clientX-r.left)/r.width*vb.w,vb.y+(e.clientY-r.top)/r.height*vb.h];};
+document.getElementById('zin').onclick=()=>glideTo(vb.x+vb.w/2,vb.y+vb.h/2,vb.w/1.4);
+document.getElementById('zout').onclick=()=>glideTo(vb.x+vb.w/2,vb.y+vb.h/2,vb.w*1.4);
+document.getElementById('zreset').onclick=()=>{glideTo(300,300,600);reset();};
+svg.addEventListener('wheel',e=>{e.preventDefault();stopGlide();const [cx,cy]=toSvg(e);zoom(e.deltaY<0?1.15:1/1.15,cx,cy);},{passive:false});
+const ptrs=new Map();let last=0,start=null;
+svg.addEventListener('pointerdown',e=>{stopGlide();ptrs.set(e.pointerId,e);dragged=false;start={x:e.clientX,y:e.clientY};if(ptrs.size===2)last=dist();});
+const dist=()=>{const [a,b]=[...ptrs.values()];return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);};
+window.addEventListener('pointermove',e=>{
+  if(!ptrs.has(e.pointerId))return;const prev=ptrs.get(e.pointerId);ptrs.set(e.pointerId,e);
+  if(ptrs.size===2){const d=dist();if(last){const [cx,cy]=toSvg({clientX:[...ptrs.values()].reduce((s,p)=>s+p.clientX,0)/2,clientY:[...ptrs.values()].reduce((s,p)=>s+p.clientY,0)/2});zoom(d/last,cx,cy);}last=d;dragged=true;return;}
+  if(start&&Math.hypot(e.clientX-start.x,e.clientY-start.y)>6)dragged=true;
+  if(dragged&&vb.w<600){const r=svg.getBoundingClientRect(),s=vb.w/r.width;
+    vb.x=Math.min(Math.max(0,vb.x-(e.clientX-prev.clientX)*s),600-vb.w);vb.y=Math.min(Math.max(0,vb.y-(e.clientY-prev.clientY)*s),600-vb.h);schedule();}
+});
+const up=e=>{ptrs.delete(e.pointerId);last=0;setTimeout(()=>{if(!ptrs.size)dragged=false;},0);};
+window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+svg.addEventListener('click',e=>{if(!dragged&&!e.target.closest('.n'))reset();});
+apply();
+
+</script>
+<script src="transition.js"></script>
+</body>
+</html>

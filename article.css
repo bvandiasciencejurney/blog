@@ -5,6 +5,8 @@
   --bg:          #fafafa;
   --bg-card:     #ffffff;
   --bg-hover:    #f0f0f0;
+  --dot:         #e5e5e5;
+  --hero-fade:   rgba(250, 250, 250, 0.6);
   --text:        #222222;
   --text-muted:  #555555;
   --text-dim:    #888888;
@@ -25,6 +27,18 @@
   --transition:   0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+body.dark-mode {
+  --bg:          #0f0f0f;
+  --bg-card:     #181818;
+  --bg-hover:    #242424;
+  --dot:         #222222;
+  --hero-fade:   rgba(15, 15, 15, 0.65);
+  --text:        #e6e6e6;
+  --text-muted:  #a3a3a3;
+  --text-dim:    #777777;
+  --divider:     rgba(255, 255, 255, 0.10);
+}
+
 /* ============================================
    RESET & BASE
 ============================================ */
@@ -39,10 +53,12 @@ body {
   font-weight: 400;
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
-  background-image: radial-gradient(#e5e5e5 1px, transparent 1px);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
   background-size: 30px 30px;
   overflow-x: clip;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
+
 
 ::selection {
   background: rgba(242, 169, 0, 0.3);
@@ -194,7 +210,7 @@ nav a.active {
   background: linear-gradient(
     to bottom,
     transparent 40%,
-    rgba(250,250,250,0.6) 70%,
+    var(--hero-fade) 70%,
     var(--bg) 100%
   );
 }
@@ -205,9 +221,10 @@ nav a.active {
   right: 1.25rem;
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  color: rgba(34,34,34,0.5);
+  color: var(--text-muted);
   z-index: 1;
 }
+
 
 /* ARTICLE META HEADER */
 .article-meta-header {
@@ -389,6 +406,60 @@ nav a.active {
   border-left-color: var(--gold);
   text-decoration: none;
 }
+
+/* Mobile Collapsible TOC */
+.mobile-toc {
+  display: none;
+  max-width: var(--max-prose);
+  background: var(--bg-card);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-md);
+  margin: 0.5rem 0 2rem;
+  overflow: hidden;
+}
+
+.mobile-toc summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.9rem 1.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+
+.mobile-toc summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-toc summary .toc-chevron {
+  transition: transform 0.25s ease;
+}
+
+.mobile-toc[open] summary .toc-chevron {
+  transform: rotate(180deg);
+}
+
+.mobile-toc .toc-list {
+  padding: 0 1rem 1rem;
+  border-top: 1px solid var(--divider);
+  padding-top: 0.75rem;
+}
+
+@media (max-width: 960px) {
+  .mobile-toc {
+    display: block;
+  }
+  .mobile-toc:empty {
+    display: none;
+  }
+}
+
 
 /* ============================================
    ARTICLE CONTENT — PROSE
@@ -1134,7 +1205,7 @@ nav a.active {
 footer {
   background: var(--bg-card);
   border-top: 1px solid var(--divider);
-  padding: 2.5rem 2rem;
+  padding: 2.5rem 2rem 5.5rem;
   margin-top: auto;
   text-align: center;
   position: relative;
@@ -1143,6 +1214,42 @@ footer {
   box-sizing: border-box;
   transform: none !important;
 }
+
+/* Back to Top Floating Button */
+#back-to-top {
+  position: fixed;
+  bottom: 78px;
+  right: 22px;
+  z-index: 9997;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--divider);
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+#back-to-top.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+#back-to-top:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
 
 .footer-inner {
   max-width: 1140px;

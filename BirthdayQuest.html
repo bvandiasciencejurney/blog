@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Level Up: Birthday Quest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Press+Start+2P&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     KONFIGURASI WARNA & FONT
+     ============================================================ */
+  :root{
+    --cream:#faf7f5;
+    --cream-soft:#f2ece8;
+    --rose:#b85c6c;
+    --rose-deep:#964553;
+    --gold:#c9a15a;
+    --plum:#2c2623;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Quicksand', sans-serif;
+    background:var(--cream);
+    color:var(--plum);
+    overflow-x:hidden;
+  }
+  .wrap{ padding-left:1rem; padding-right:1rem; }
+  @media (min-width:768px){ .wrap{ padding-left:3rem; padding-right:3rem; } }
+  .container{ max-width:56rem; margin:0 auto; width:100%; }
+  .container-sm{ max-width:40rem; margin:0 auto; width:100%; }
+  .container-md{ max-width:48rem; margin:0 auto; width:100%; }
+
+  section{ min-height:100vh; display:flex; align-items:center; padding-top:5rem; padding-bottom:5rem; }
+
+  h1,h2{ font-family:'Cinzel', serif; margin:0; }
+  .eyebrow{ font-family:'Press Start 2P', monospace; letter-spacing:0.2em; font-size:10px; }
+  @media (min-width:768px){ .eyebrow{ font-size:12px; } }
+
+  /* -------- HUD -------- */
+  #hud{
+    position:fixed; top:0; left:0; right:0; z-index:40;
+    display:flex; align-items:center; gap:.5rem;
+    padding:.4rem .75rem;
+    background:rgba(250,247,245,0.85);
+    backdrop-filter:blur(4px);
+    border-bottom:1px solid var(--cream-soft);
+  }
+  #hud .lv{
+    font-family:'Press Start 2P', monospace; font-size:10px;
+    background:var(--plum); color:var(--cream);
+    padding:2px 8px; border-radius:999px; flex-shrink:0;
+  }
+  #hud .track{ flex:1; height:10px; border-radius:999px; background:var(--cream-soft); overflow:hidden; }
+  #hud .fill{ height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,var(--rose),var(--gold)); transition:width .15s ease-out; }
+  #hud .lbl{ font-size:11px; opacity:.6; flex-shrink:0; display:none; }
+  @media (min-width:640px){ #hud .lbl{ display:block; } }
+
+  /* -------- confetti canvas -------- */
+  #confetti-canvas{ position:fixed; inset:0; pointer-events:none; z-index:50; }
+
+  /* -------- HERO -------- */
+  #hero{ position:relative; flex-direction:column; text-align:center; overflow:hidden; background:var(--cream); }
+  .sparkle{ position:absolute; border-radius:50%; opacity:.4; animation:pulse 3s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{opacity:.15;} 50%{opacity:.5;} }
+  .badge-tag{
+    display:inline-flex; align-items:center; gap:.5rem;
+    background:var(--cream-soft); color:var(--rose-deep);
+    padding:.4rem .9rem; border-radius:999px; margin-bottom:1rem;
+  }
+  h1.title{ font-size:2.2rem; line-height:1.2; max-width:48rem; color:var(--plum); }
+  h1.title .accent{ color:var(--rose); }
+  @media (min-width:640px){ h1.title{ font-size:3rem; } }
+  @media (min-width:768px){ h1.title{ font-size:4.2rem; } }
+  .subtitle{ margin-top:1.2rem; max-width:32rem; opacity:.75; font-size:1rem; }
+  @media (min-width:768px){ .subtitle{ font-size:1.1rem; } }
+
+  .countdown{ margin-top:2.5rem; display:grid; grid-template-columns:repeat(4,1fr); gap:.6rem; width:100%; max-width:26rem; }
+  .countdown .box{ background:#fff; border:1px solid var(--cream-soft); border-radius:1rem; padding:.9rem 0; display:flex; flex-direction:column; align-items:center; }
+  .countdown .num{ font-size:1.4rem; font-weight:700; color:var(--rose-deep); font-variant-numeric:tabular-nums; }
+  @media (min-width:768px){ .countdown .num{ font-size:1.9rem; } }
+  .countdown .lab{ font-size:9px; letter-spacing:.15em; opacity:.6; margin-top:.25rem; }
+
+  .btn-start{
+    margin-top:2.5rem; display:inline-flex; align-items:center; gap:.6rem;
+    background:var(--rose); color:#fff; border:none; border-radius:999px;
+    padding:1rem 2rem; font-size:1.05rem; font-weight:600; cursor:pointer;
+    font-family:'Quicksand',sans-serif;
+    box-shadow:0 10px 25px -8px rgba(184,92,108,.6);
+    transition:transform .2s ease;
+  }
+  .btn-start:hover{ transform:scale(1.05); }
+  .btn-start:active{ transform:scale(.95); }
+  .chevron{ margin-top:2rem; opacity:.4; animation:bounce 1.6s infinite; }
+  @keyframes bounce{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(6px);} }
+
+  /* -------- GIFT PICKER -------- */
+  #giftpicker{ background:var(--cream); flex-direction:column; }
+  .gift-header{ text-align:center; margin-bottom:.75rem; }
+  .gift-sub{ text-align:center; opacity:.65; font-size:.95rem; margin-bottom:2.5rem; }
+  .gift-grid{
+    display:grid; grid-template-columns:1fr; gap:1.75rem; width:100%; max-width:44rem; margin:0 auto;
+  }
+  @media (min-width:768px){
+    .gift-grid{ grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+  }
+  .gift-box{
+    position:relative; background:linear-gradient(160deg,#fff, var(--cream-soft));
+    border:2px solid var(--cream-soft); border-radius:1.5rem;
+    padding:2.2rem 1rem; display:flex; flex-direction:column; align-items:center; gap:.6rem;
+    cursor:pointer; text-align:center;
+    box-shadow:0 16px 30px -18px rgba(184,92,108,.35);
+    opacity:0; transition:opacity .6s ease, box-shadow .25s ease;
+  }
+  .gift-box.reveal{ opacity:1; }
+  .gift-box .gift-emoji{ font-size:3rem; line-height:1; animation:shake 2.4s ease-in-out infinite; }
+  .gift-box:nth-child(2) .gift-emoji{ animation-delay:.3s; }
+  .gift-box:nth-child(3) .gift-emoji{ animation-delay:.6s; }
+  .gift-box .gift-label{ font-family:'Press Start 2P', monospace; font-size:10px; letter-spacing:.1em; color:var(--rose-deep); }
+  .gift-box .gift-hint{ font-size:.8rem; opacity:.55; }
+  .gift-box:hover{ box-shadow:0 20px 36px -16px rgba(184,92,108,.5); }
+  @keyframes shake{
+    0%,100%{ transform:rotate(0deg) translateY(0); }
+    20%{ transform:rotate(-8deg) translateY(-2px); }
+    40%{ transform:rotate(7deg) translateY(0); }
+    60%{ transform:rotate(-6deg) translateY(-2px); }
+    80%{ transform:rotate(5deg) translateY(0); }
+  }
+  @keyframes giftPop{
+    0%{ transform:scale(1) rotate(0deg); }
+    45%{ transform:scale(1.25) rotate(-8deg); }
+    100%{ transform:scale(.85) rotate(4deg); opacity:.45; }
+  }
+  .gift-box.opened{ animation:giftPop .55s ease forwards; pointer-events:none; }
+  .gift-box.gift-disabled{ opacity:.35; pointer-events:none; filter:grayscale(55%); }
+  .gift-box.gift-disabled .gift-emoji{ animation-play-state:paused; }
+
+  /* modal */
+  .modal-overlay{
+    position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center;
+    background:rgba(44,38,35,.55); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+    opacity:0; pointer-events:none; transition:opacity .3s ease; padding:1.5rem;
+  }
+  .modal-overlay.show{ opacity:1; pointer-events:auto; }
+  .modal-box{
+    width:90%; max-width:32rem; background:#fff; border-radius:1.75rem;
+    padding:2.2rem 1.8rem; text-align:center; box-shadow:0 30px 60px -20px rgba(44,38,35,.4);
+    transform:scale(.8) translateY(10px); transition:transform .4s cubic-bezier(.34,1.56,.64,1);
+  }
+  .modal-overlay.show .modal-box{ transform:scale(1) translateY(0); }
+  .modal-overlay.closing .modal-box{ transform:scale(.7) translateY(20px); opacity:0; transition:transform .35s ease, opacity .35s ease; }
+  .modal-overlay.closing{ opacity:0; }
+  .modal-emoji{ font-size:3rem; margin-bottom:.5rem; }
+  .modal-box h3{ font-family:'Cinzel',serif; font-size:1.6rem; color:var(--plum); margin:0 0 .8rem; }
+  .modal-box p{ font-size:1rem; line-height:1.6; color:var(--plum); opacity:.85; margin:0 0 1.6rem; }
+  .modal-close-btn{
+    background:var(--rose); color:#fff; border:none; border-radius:999px;
+    padding:.85rem 1.8rem; font-size:1rem; font-weight:600; cursor:pointer;
+    font-family:'Quicksand',sans-serif; transition:transform .2s ease;
+  }
+  .modal-close-btn:hover{ transform:scale(1.05); }
+  .modal-close-btn:active{ transform:scale(.95); }
+
+  /* -------- MEMORY LANE -------- */
+  #memories{ background:var(--cream-soft); flex-direction:column; }
+  .memory-header{ text-align:center; margin-bottom:2.5rem; }
+  .memory-grid{
+    display:grid; grid-template-columns:1fr; gap:1.5rem; width:100%;
+  }
+  @media (min-width:768px){
+    .memory-grid{ grid-template-columns:repeat(2,1fr); gap:1.75rem; }
+  }
+  @media (min-width:1100px){
+    .memory-grid{ grid-template-columns:repeat(3,1fr); }
+  }
+  .memory-card{
+    position:relative; border-radius:1.25rem; overflow:hidden;
+    background:#fff; box-shadow:0 14px 30px -18px rgba(44,38,35,.25);
+    opacity:0; transform:translateY(2rem); transition:opacity .7s ease, transform .7s ease;
+  }
+  .memory-card.reveal{ opacity:1; transform:translateY(0); }
+  .memory-photo{
+    width:100%; aspect-ratio:4/3; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg,var(--rose),var(--gold));
+    position:relative;
+  }
+  .memory-photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .memory-photo svg{ width:36px; height:36px; color:rgba(255,255,255,.85); }
+  .memory-caption-static{
+    padding:.9rem 1.1rem; font-size:.9rem; color:var(--plum); opacity:.75;
+  }
+  /* overlay untuk desktop (hover) */
+  .memory-overlay{
+    position:absolute; inset:0; display:flex; align-items:flex-end;
+    background:linear-gradient(180deg, rgba(44,38,35,0) 40%, rgba(44,38,35,.85) 100%);
+    opacity:0; transition:opacity .35s ease;
+    padding:1.2rem; pointer-events:none;
+  }
+  .memory-overlay p{ color:#fff; font-size:.9rem; margin:0; transform:translateY(8px); transition:transform .35s ease; }
+  @media (min-width:768px){
+    .memory-caption-static{ display:none; }
+    .memory-card:hover .memory-overlay{ opacity:1; }
+    .memory-card:hover .memory-overlay p{ transform:translateY(0); }
+  }
+
+  /* -------- WISH WALL -------- */
+  #wishwall{ background:var(--cream); flex-direction:column; }
+  .wish-header{ text-align:center; margin-bottom:2.5rem; }
+  .wish-board{
+    display:flex; flex-direction:column; gap:1.1rem; width:100%;
+    max-height:70vh; overflow-y:auto; padding:.5rem .25rem 1.5rem;
+  }
+  @media (min-width:768px){
+    .wish-board{
+      display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem;
+      max-height:none; overflow-y:visible; padding:1rem 0 2rem;
+    }
+  }
+  @media (min-width:1100px){
+    .wish-board{ grid-template-columns:repeat(4,1fr); }
+  }
+  .sticky-note{
+    border-radius:.4rem; padding:1.3rem 1.2rem 1.1rem;
+    box-shadow:0 10px 20px -10px rgba(44,38,35,.3);
+    position:relative; opacity:0; transform:translateY(1.5rem);
+    transition:opacity .6s ease, transform .6s ease;
+    font-size:.92rem; line-height:1.5;
+  }
+  .sticky-note.reveal{ opacity:1; }
+  @media (min-width:768px){
+    .sticky-note.reveal{ transform:translateY(0) rotate(var(--rot,0deg)); }
+    .sticky-note{ transform:translateY(1.5rem) rotate(var(--rot,0deg)); }
+    .sticky-note:hover{ transform:translateY(-4px) rotate(0deg) scale(1.03); box-shadow:0 18px 28px -14px rgba(44,38,35,.35); z-index:2; }
+  }
+  .sticky-note.reveal:not(:hover){ transform:translateY(0) rotate(var(--rot,0deg)); }
+  .sticky-pin{
+    position:absolute; top:-8px; left:50%; transform:translateX(-50%);
+    width:16px; height:16px; border-radius:50%;
+    background:var(--rose-deep); box-shadow:0 2px 4px rgba(0,0,0,.25);
+  }
+  .sticky-note .wish-msg{ color:var(--plum); }
+  .sticky-note .wish-from{
+    display:block; margin-top:.7rem; font-size:.78rem; font-weight:700; opacity:.6;
+  }
+
+  /* -------- PROFILE -------- */
+  #profile{ background:var(--cream-soft); }
+  .card{
+    background:#fff; border:1px solid var(--cream); border-radius:1.5rem;
+    padding:1.75rem; box-shadow:0 20px 40px -20px rgba(44,38,35,.15);
+    opacity:0; transform:translateY(2rem); transition:all .7s ease;
+  }
+  .card.reveal{ opacity:1; transform:translateY(0); }
+  @media (min-width:768px){ .card{ padding:2.5rem; } }
+  .profile-head{ display:flex; flex-direction:column; gap:1.1rem; margin-bottom:2rem; }
+  @media (min-width:640px){ .profile-head{ flex-direction:row; align-items:center; } }
+  .avatar{
+    width:80px; height:80px; border-radius:50%; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg,var(--rose),var(--gold));
+    box-shadow:inset 0 2px 6px rgba(0,0,0,.15);
+  }
+  .avatar svg{ width:34px; height:34px; color:#fff; }
+  .stat-row{ margin-bottom:1.2rem; }
+  .stat-row:last-child{ margin-bottom:0; }
+  .stat-top{ display:flex; justify-content:space-between; font-size:.85rem; margin-bottom:.4rem; }
+  .stat-top .v{ color:var(--rose-deep); font-weight:600; font-variant-numeric:tabular-nums; }
+  .stat-track{ height:10px; border-radius:999px; background:var(--cream-soft); overflow:hidden; }
+  .stat-fill{ height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,var(--rose),var(--gold)); transition:width 1.2s ease-out; }
+  .card-footer{ margin-top:2rem; padding-top:1.4rem; border-top:1px dashed var(--cream-soft); display:flex; align-items:center; gap:.5rem; font-size:.85rem; opacity:.65; }
+
+  /* -------- QUESTS -------- */
+  #quests{ background:var(--cream); }
+  .quest-item{
+    position:relative; padding-left:2.6rem; padding-bottom:2.4rem;
+    opacity:0; transform:translateX(-1.5rem); transition:all .7s ease;
+  }
+  .quest-item.reveal{ opacity:1; transform:translateX(0); }
+  .quest-item:last-child{ padding-bottom:0; }
+  .quest-dot{
+    position:absolute; left:0; top:0; width:28px; height:28px; border-radius:50%;
+    background:var(--rose); display:flex; align-items:center; justify-content:center;
+    box-shadow:0 4px 10px rgba(184,92,108,.4);
+  }
+  .quest-dot svg{ width:14px; height:14px; color:#fff; }
+  .quest-line{ position:absolute; left:13px; top:28px; bottom:0; width:1px; background:var(--cream-soft); }
+  .quest-tag{ font-family:'Press Start 2P',monospace; font-size:9px; color:var(--gold); margin-bottom:.4rem; }
+  .quest-title{ font-family:'Cinzel',serif; font-size:1.2rem; margin-bottom:.3rem; }
+  @media (min-width:768px){ .quest-title{ font-size:1.4rem; } }
+  .quest-desc{ opacity:.7; max-width:34rem; font-size:.95rem; }
+  .quest-done{
+    display:inline-flex; align-items:center; gap:.3rem; margin-top:.6rem;
+    font-size:.75rem; font-weight:600; background:var(--cream-soft); color:var(--rose-deep);
+    padding:.3rem .7rem; border-radius:999px;
+  }
+  .quest-done svg{ width:12px; height:12px; }
+
+  /* -------- FINALE -------- */
+  #finale{ background:linear-gradient(180deg,var(--cream-soft),var(--cream)); text-align:center; flex-direction:column; }
+  .gift-btn{
+    display:inline-flex; flex-direction:column; align-items:center; gap:.7rem;
+    background:#fff; border:2px dashed var(--rose); border-radius:1.5rem;
+    padding:2rem 2.5rem; cursor:pointer; transition:transform .3s ease;
+    font-family:'Quicksand',sans-serif; font-weight:600; color:var(--plum);
+  }
+  .gift-btn:hover{ transform:scale(1.05); }
+  .gift-btn:active{ transform:scale(.95); }
+  .gift-btn svg{ width:44px; height:44px; color:var(--rose); }
+  .letter{
+    background:#fff; border-radius:1.5rem; padding:2rem; text-align:left;
+    box-shadow:0 20px 40px -20px rgba(44,38,35,.2);
+    animation:fadeIn .6s ease;
+  }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+  .level-badge{
+    display:inline-flex; align-items:center; gap:.5rem; margin-bottom:1rem;
+    background:var(--rose); color:#fff; font-size:.8rem; font-weight:700;
+    padding:.4rem .8rem; border-radius:999px;
+  }
+  .level-badge svg{ width:14px; height:14px; }
+  .letter p{ line-height:1.7; font-size:1rem; }
+  .letter .footer-line{ margin-top:1.4rem; display:flex; align-items:center; gap:.5rem; font-size:.9rem; color:var(--rose-deep); }
+  .letter .footer-line svg{ width:16px; height:16px; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<div id="hud">
+  <span class="lv" id="hud-lv">LV.1</span>
+  <div class="track"><div class="fill" id="hud-fill"></div></div>
+  <span class="lbl">Birthday Quest</span>
+</div>
+
+<!-- ============ SECTION 1: HERO ============ -->
+<section id="hero" class="wrap">
+  <div class="sparkles" id="sparkles"></div>
+
+  <span class="badge-tag">✨ QUEST BARU TERSEDIA</span>
+
+  <h1 class="title">Level Up:<br><span class="accent">Birthday Quest</span></h1>
+
+  <p class="subtitle">Untuk <span id="nama-1"></span> — pemain terbaik dalam permainan hidupku. Satu quest spesial menantimu di bawah sini.</p>
+
+  <div class="countdown">
+    <div class="box"><span class="num" id="cd-days">00</span><span class="lab">HARI</span></div>
+    <div class="box"><span class="num" id="cd-hours">00</span><span class="lab">JAM</span></div>
+    <div class="box"><span class="num" id="cd-min">00</span><span class="lab">MENIT</span></div>
+    <div class="box"><span class="num" id="cd-sec">00</span><span class="lab">DETIK</span></div>
+  </div>
+  <p id="arrived-msg" style="display:none;margin-top:.8rem;font-weight:600;color:var(--rose);">Hari H sudah tiba! 🎉</p>
+
+  <button class="btn-start" id="start-btn">⚔️ Start Quest</button>
+
+  <div class="chevron">⌄</div>
+</section>
+
+<!-- ============ SECTION 2: MEMORY LANE ============ -->
+<section id="memories" class="wrap">
+  <div class="container">
+    <div class="memory-header">
+      <p class="eyebrow" style="color:var(--rose-deep);margin-bottom:.5rem;">MEMORY LANE</p>
+      <h2 style="font-size:1.9rem;color:var(--plum);">Save Point Kenangan Kita</h2>
+    </div>
+    <div class="memory-grid" id="memory-grid"></div>
+  </div>
+</section>
+
+<!-- ============ SECTION 3: GIFT PICKER ============ -->
+<section id="giftpicker" class="wrap">
+  <div class="container">
+    <div class="gift-header">
+      <p class="eyebrow" style="color:var(--rose-deep);margin-bottom:.5rem;">GACHA KADO</p>
+      <h2 style="font-size:1.9rem;color:var(--plum);">Pilih Hadiah Spesialmu!</h2>
+    </div>
+    <p class="gift-sub">Ketuk salah satu kotak misterius ini. Cuma bisa pilih satu, jadi pilih yang menurutmu paling menggoda 👀</p>
+    <div class="gift-grid" id="gift-grid"></div>
+  </div>
+</section>
+
+<!-- popup modal -->
+<div class="modal-overlay" id="gift-modal">
+  <div class="modal-box">
+    <div class="modal-emoji">🎉</div>
+    <h3>Selamat!</h3>
+    <p id="modal-message"></p>
+    <button class="modal-close-btn" id="claim-btn">Klaim Sekarang</button>
+  </div>
+</div>
+
+<!-- ============ SECTION 4: PROFILE ============ -->
+<section id="profile" class="wrap">
+  <div class="container-md">
+    <div class="card" id="profile-card">
+      <div class="profile-head">
+        <div class="avatar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8l4 4 6-8 6 8 4-4-2 10H4L2 8z"/></svg>
+        </div>
+        <div>
+          <p class="eyebrow" style="color:var(--rose-deep);margin-bottom:.25rem;">PLAYER CARD</p>
+          <h2 style="font-size:1.6rem;color:var(--plum);" id="nama-2"></h2>
+          <p style="color:var(--rose);margin-top:.2rem;" id="gelar"></p>
+        </div>
+      </div>
+      <div id="stats-container"></div>
+      <div class="card-footer">
+        ⭐ Status: Sudah Max Level di hatiku, tapi terus naik terus tiap hari.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 5: WISH WALL ============ -->
+<section id="wishwall" class="wrap">
+  <div class="container">
+    <div class="wish-header">
+      <p class="eyebrow" style="color:var(--rose-deep);margin-bottom:.5rem;">WISH WALL</p>
+      <h2 style="font-size:1.9rem;color:var(--plum);">Mading Ucapan</h2>
+    </div>
+    <div class="wish-board" id="wish-board"></div>
+  </div>
+</section>
+
+<!-- ============ SECTION 6: QUESTS ============ -->
+<section id="quests" class="wrap">
+  <div class="container-sm">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <p class="eyebrow" style="color:var(--rose-deep);margin-bottom:.5rem;">QUEST LOG</p>
+      <h2 style="font-size:1.9rem;color:var(--plum);">Perjalanan Kita Sejauh Ini</h2>
+    </div>
+    <div id="quest-list"></div>
+  </div>
+</section>
+
+<!-- ============ SECTION 7: FINALE ============ -->
+<section id="finale" class="wrap">
+  <div class="container-sm">
+    <p class="eyebrow" style="color:var(--rose-deep);margin-bottom:.5rem;">FINAL QUEST</p>
+    <h2 style="font-size:2.2rem;color:var(--plum);margin-bottom:1.5rem;">Buka Hadiahmu</h2>
+
+    <div id="gift-wrap">
+      <button class="gift-btn" id="gift-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 8h18M12 8c-2 0-4-1.5-4-3.5S9.5 1 12 3c2.5-2 6-.5 6 1.5S14 8 12 8zM12 8c2 0 4-1.5 4-3.5"/></svg>
+        <span>Ketuk untuk membuka</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ============================================================
+   KONFIGURASI — ubah bagian ini sesuai pacarmu
+   ============================================================ */
+const CONFIG = {
+  namaPacar: "Sayangku",
+  levelBaru: 21, // umur baru dia
+  tanggalUlangTahun: new Date("2026-08-20T00:00:00"), // ganti ke tanggal ulang tahunnya
+  gelar: "Ratu Hatiku — Rank S",
+  stats: [
+    { label: "Kecantikan", value: 100 },
+    { label: "Kebaikan Hati", value: 98 },
+    { label: "Kesabaran (ke aku)", value: 95 },
+    { label: "Kecerdasan", value: 97 },
+    { label: "Rasa Sayang", value: 100 },
+  ],
+  quests: [
+    { tag: "MAIN QUEST", title: "Pertemuan Pertama", desc: "Awal dari semua achievement. Dunia berubah sejak hari itu." },
+    { tag: "SIDE QUEST", title: "Kencan Pertama yang Canggung", desc: "Gugup, banyak diam, tapi berhasil diselesaikan dengan senyum." },
+    { tag: "BOSS FIGHT", title: "Melewati Masa Sulit Bareng", desc: "Ujian terberat, dimenangkan bukan sendirian — tapi berdua." },
+    { tag: "DLC", title: "Liburan & Momen Konyol", desc: "Konten bonus terbaik yang nggak ada di quest manapun." },
+    { tag: "FINAL QUEST", title: "Hari Ini", desc: "Level up ke chapter baru. Achievement unlocked: satu tahun lebih hebat." },
+  ],
+  suratFinal: `Selamat ulang tahun, {nama}. Dari semua achievement yang pernah aku raih, menemukanmu adalah yang paling nggak pernah aku sesali. Makasih udah jadi partner player terbaik di co-op mode kehidupan ini — lewatin quest gampang, boss fight susah, sampai side quest random yang bikin ketawa. Semoga tahun ini penuh XP kebahagiaan, achievement baru, dan drop rate keberuntungan yang tinggi. Aku sayang kamu. 💛`,
+
+  // Memory Lane — isi image dengan URL foto asli kalian (kosongkan "" kalau belum ada)
+  memories: [
+    { image: "", caption: "Waktu pertama kali jalan bareng, masih malu-malu." },
+    { image: "", caption: "Momen paling absurd tapi paling banyak ketawanya." },
+    { image: "", caption: "Liburan kecil yang berasa healing banget." },
+    { image: "", caption: "Random selfie pas lagi di jalan, tetep gemes." },
+    { image: "", caption: "Ngerayain hal kecil yang ternyata berkesan besar." },
+    { image: "", caption: "Foto favoritku sejauh ini. Alasan gaperlu ditanya." },
+  ],
+
+  // Wish Wall — ganti dengan ucapan asli dari kamu / orang lain
+  wishes: [
+    { message: "Semoga makin bahagia, makin dikasih kesehatan, dan makin sayang aku hehe.", from: "Aku" },
+    { message: "Happy birthday! Semoga semua rencana tahun ini kesampaian ya.", from: "Aku" },
+    { message: "Terima kasih udah selalu ada. Semoga umur panjang dan berkah.", from: "Aku" },
+    { message: "Selamat menjadi satu tahun lebih bijak (tapi tetep gemesin).", from: "Aku" },
+    { message: "Semoga tahun ini lebih banyak ketawa daripada capeknya.", from: "Aku" },
+    { message: "Sehat-sehat terus ya sayang, biar bisa jalan-jalan bareng terus.", from: "Aku" },
+    { message: "Kamu pantas dapat semua hal baik di dunia ini. Selamat ulang tahun!", from: "Aku" },
+    { message: "Makasih udah jadi rumah paling nyaman buat pulang.", from: "Aku" },
+  ],
+
+  // Gift Picker — 3 kotak kado, tiap kotak boleh beda isi (surprise) atau disamakan semua
+  gifts: [
+    { message: "Selamat! Kamu berhak mendapatkan: Tiket Konser Bersama + Sesi Ice Cream Date Seharian dibayarin aku!" },
+    { message: "Selamat! Hadiahmu adalah: Movie Marathon Semalaman + Dinner di Tempat Favoritmu, aku yang traktir!" },
+    { message: "Selamat! Kamu dapat: One Day Trip Dadakan ke Tempat Impianmu, full itinerary sama aku!" },
+  ],
+};
+
+/* ------------- isi konten dari CONFIG ------------- */
+document.getElementById("nama-1").textContent = CONFIG.namaPacar;
+document.getElementById("nama-2").textContent = CONFIG.namaPacar;
+document.getElementById("gelar").textContent = CONFIG.gelar;
+
+const statsContainer = document.getElementById("stats-container");
+CONFIG.stats.forEach((s, i) => {
+  const row = document.createElement("div");
+  row.className = "stat-row";
+  row.innerHTML = `
+    <div class="stat-top"><span>${s.label}</span><span class="v" data-val="${s.value}">0%</span></div>
+    <div class="stat-track"><div class="stat-fill" data-val="${s.value}" style="transition-delay:${i*150}ms"></div></div>
+  `;
+  statsContainer.appendChild(row);
+});
+
+const questList = document.getElementById("quest-list");
+CONFIG.quests.forEach((q, i) => {
+  const item = document.createElement("div");
+  item.className = "quest-item";
+  item.style.transitionDelay = (i * 150) + "ms";
+  item.innerHTML = `
+    <span class="quest-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12l4 4v12H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></span>
+    ${i !== CONFIG.quests.length - 1 ? '<span class="quest-line"></span>' : ''}
+    <p class="quest-tag">${q.tag}</p>
+    <h3 class="quest-title">${q.title}</h3>
+    <p class="quest-desc">${q.desc}</p>
+    <span class="quest-done">🏆 Completed</span>
+  `;
+  questList.appendChild(item);
+});
+
+/* ------------- gift picker (gacha kado) ------------- */
+const giftGrid = document.getElementById("gift-grid");
+const giftModal = document.getElementById("gift-modal");
+const modalMessage = document.getElementById("modal-message");
+const claimBtn = document.getElementById("claim-btn");
+let giftChosen = false;
+
+CONFIG.gifts.forEach((g, i) => {
+  const box = document.createElement("div");
+  box.className = "gift-box";
+  box.dataset.index = i;
+  box.innerHTML = `
+    <span class="gift-emoji">🎁</span>
+    <span class="gift-label">KOTAK MISTERI #${i + 1}</span>
+    <span class="gift-hint">ketuk untuk membuka</span>
+  `;
+  box.addEventListener("click", () => {
+    if (giftChosen) return;
+    giftChosen = true;
+
+    box.classList.add("opened");
+
+    document.querySelectorAll(".gift-box").forEach((b) => {
+      if (b !== box) b.classList.add("gift-disabled");
+    });
+
+    setTimeout(() => {
+      modalMessage.textContent = g.message;
+      giftModal.classList.add("show");
+      document.body.style.overflow = "hidden";
+    }, 550);
+  });
+  giftGrid.appendChild(box);
+});
+
+claimBtn.addEventListener("click", () => {
+  giftModal.classList.add("closing");
+  fireConfetti();
+  setTimeout(() => {
+    giftModal.classList.remove("show", "closing");
+    document.body.style.overflow = "";
+  }, 380);
+});
+
+/* ------------- memory lane ------------- */
+const memoryGrid = document.getElementById("memory-grid");
+CONFIG.memories.forEach((m) => {
+  const card = document.createElement("div");
+  card.className = "memory-card";
+  card.innerHTML = `
+    <div class="memory-photo">
+      ${
+        m.image
+          ? `<img src="${m.image}" alt="${m.caption}" />`
+          : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5-9 9"/></svg>`
+      }
+      <div class="memory-overlay"><p>${m.caption}</p></div>
+    </div>
+    <div class="memory-caption-static">${m.caption}</div>
+  `;
+  memoryGrid.appendChild(card);
+});
+
+/* ------------- wish wall ------------- */
+const wishBoard = document.getElementById("wish-board");
+const noteRotations = [-2, 1.5, -1, 2, -1.5, 1, -2.5, 2.5];
+const noteColors = ["#fbe6d4", "#f6d9de", "#fdf1c7", "#e3ecd9", "#f0e2e9"];
+CONFIG.wishes.forEach((w, i) => {
+  const note = document.createElement("div");
+  note.className = "sticky-note";
+  note.style.setProperty("--rot", noteRotations[i % noteRotations.length] + "deg");
+  note.style.background = noteColors[i % noteColors.length];
+  note.style.transitionDelay = (i * 90) + "ms";
+  note.innerHTML = `
+    <span class="sticky-pin"></span>
+    <p class="wish-msg">${w.message}</p>
+    <span class="wish-from">— ${w.from}</span>
+  `;
+  wishBoard.appendChild(note);
+});
+
+/* ------------- sparkles ambient ------------- */
+const sparkleWrap = document.getElementById("sparkles");
+sparkleWrap.style.position = "absolute";
+sparkleWrap.style.inset = "0";
+sparkleWrap.style.pointerEvents = "none";
+for (let i = 0; i < 18; i++) {
+  const s = document.createElement("span");
+  s.className = "sparkle";
+  const size = i % 3 === 0 ? 6 : 3;
+  s.style.left = ((i * 37) % 100) + "%";
+  s.style.top = ((i * 53) % 100) + "%";
+  s.style.width = size + "px";
+  s.style.height = size + "px";
+  s.style.background = i % 2 === 0 ? "var(--rose)" : "var(--gold)";
+  s.style.animationDuration = (2 + (i % 4)) + "s";
+  sparkleWrap.appendChild(s);
+}
+
+/* ------------- countdown ------------- */
+function updateCountdown() {
+  const remaining = Math.max(CONFIG.tanggalUlangTahun.getTime() - Date.now(), 0);
+  const days = Math.floor(remaining / 86400000);
+  const hours = Math.floor((remaining / 3600000) % 24);
+  const mins = Math.floor((remaining / 60000) % 60);
+  const secs = Math.floor((remaining / 1000) % 60);
+  document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+  document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+  document.getElementById("cd-min").textContent = String(mins).padStart(2, "0");
+  document.getElementById("cd-sec").textContent = String(secs).padStart(2, "0");
+  if (remaining <= 0) document.getElementById("arrived-msg").style.display = "block";
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* ------------- confetti (canvas custom) ------------- */
+const canvas = document.getElementById("confetti-canvas");
+const ctx = canvas.getContext("2d");
+let particles = [];
+let rafId = null;
+const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+function fireConfetti() {
+  const palette = ["#b85c6c", "#964553", "#c9a15a", "#ffffff", "#f2ece8"];
+  const count = reducedMotion ? 30 : 140;
+  for (let i = 0; i < count; i++) {
+    particles.push({
+      x: canvas.width / 2 + (Math.random() - 0.5) * 120,
+      y: canvas.height * 0.35,
+      vx: (Math.random() - 0.5) * 14,
+      vy: -Math.random() * 10 - 4,
+      size: Math.random() * 8 + 5,
+      rotation: Math.random() * 360,
+      vr: (Math.random() - 0.5) * 10,
+      color: palette[Math.floor(Math.random() * palette.length)],
+      shape: Math.random() > 0.5 ? "circle" : "rect",
+      life: 130 + Math.random() * 40,
+      maxLife: 170,
+    });
+  }
+  if (!rafId) rafId = requestAnimationFrame(loop);
+}
+
+function loop() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach((p) => {
+    p.vy += 0.12;
+    p.x += p.vx;
+    p.y += p.vy;
+    p.rotation += p.vr;
+    p.life -= 1;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate((p.rotation * Math.PI) / 180);
+    ctx.globalAlpha = Math.max(p.life / p.maxLife, 0);
+    ctx.fillStyle = p.color;
+    if (p.shape === "circle") {
+      ctx.beginPath();
+      ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+    }
+    ctx.restore();
+  });
+  particles = particles.filter((p) => p.life > 0 && p.y < canvas.height + 40);
+  if (particles.length > 0) {
+    rafId = requestAnimationFrame(loop);
+  } else {
+    rafId = null;
+  }
+}
+
+/* ------------- start quest button ------------- */
+document.getElementById("start-btn").addEventListener("click", () => {
+  fireConfetti();
+  setTimeout(() => {
+    document.getElementById("profile").scrollIntoView({ behavior: "smooth" });
+  }, 450);
+});
+
+/* ------------- gift box ------------- */
+let opened = false;
+document.getElementById("gift-btn").addEventListener("click", function () {
+  if (opened) return;
+  opened = true;
+  fireConfetti();
+  const wrap = document.getElementById("gift-wrap");
+  const letterText = CONFIG.suratFinal.replace("{nama}", CONFIG.namaPacar);
+  wrap.innerHTML = `
+    <div class="letter">
+      <span class="level-badge">🏆 LEVEL UP! Sekarang Level ${CONFIG.levelBaru}</span>
+      <p>${letterText}</p>
+      <div class="footer-line">❤️ Achievement Unlocked: Dicintai Sepenuh Hati</div>
+    </div>
+  `;
+});
+
+/* ------------- HUD scroll progress ------------- */
+const hudFill = document.getElementById("hud-fill");
+const hudLv = document.getElementById("hud-lv");
+window.addEventListener("scroll", () => {
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+  hudFill.style.width = pct + "%";
+  hudLv.textContent = "LV." + Math.min(4, Math.floor(pct / 25) + 1);
+}, { passive: true });
+
+/* ------------- reveal on scroll (IntersectionObserver) ------------- */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("reveal");
+      if (entry.target.id === "profile-card") {
+        document.querySelectorAll(".stat-fill").forEach((el) => {
+          el.style.width = el.dataset.val + "%";
+        });
+        document.querySelectorAll(".stat-top .v").forEach((el) => {
+          el.textContent = el.dataset.val + "%";
+        });
+      }
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.2 });
+
+revealObserver.observe(document.getElementById("profile-card"));
+document.querySelectorAll(".quest-item").forEach((el) => revealObserver.observe(el));
+document.querySelectorAll(".memory-card").forEach((el) => revealObserver.observe(el));
+document.querySelectorAll(".sticky-note").forEach((el) => revealObserver.observe(el));
+document.querySelectorAll(".gift-box").forEach((el) => revealObserver.observe(el));
+</script>
+</body>
+</html>

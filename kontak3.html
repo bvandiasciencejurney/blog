@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L2EPS80RR9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L2EPS80RR9');
+</script>
+<title>Kontak | Bvandia Science Journey</title>
+<meta name="description" content="Tulisan Bvandia tentang sains, filsafat, dan masyarakat.">
+<meta property="og:title" content="Bvandia Science Journey">
+<meta property="og:description" content="Explore Science, Ideas & Knowledge.">
+<meta property="og:image" content="https://bvandiasciencejurney.github.io/blog/preview.png">
+<meta property="og:url" content="https://bvandiasciencejurney.github.io/blog/kontak.html">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="main.css">
+
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="logo.svg" alt=""><span>Bvandia <b>Science</b> Journey</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="artikel.html">Articles</a>
+      <a href="about.html">About</a>
+      <a href="kontak.html" class="active">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap narrow wide">
+<section class="hero"><svg class="atom" viewBox="0 0 220 220" aria-hidden="true"><g transform="rotate(0 110 110)"><path d="M10,110a100,36 0 1,0 200,0a100,36 0 1,0 -200,0"/><circle class="e" r="5.5"><animateMotion dur="3.6s" begin="-0s" repeatCount="indefinite" path="M10,110a100,36 0 1,0 200,0a100,36 0 1,0 -200,0"/></circle></g><g transform="rotate(60 110 110)"><path d="M10,110a100,36 0 1,0 200,0a100,36 0 1,0 -200,0"/><circle class="e" r="5.5"><animateMotion dur="4.4s" begin="-1.5s" repeatCount="indefinite" path="M10,110a100,36 0 1,0 200,0a100,36 0 1,0 -200,0"/></circle></g><g transform="rotate(120 110 110)"><path d="M10,110a100,36 0 1,0 200,0a100,36 0 1,0 -200,0"/><circle class="e" r="5.5"><animateMotion dur="5.2s" begin="-3s" repeatCount="indefinite" path="M10,110a100,36 0 1,0 200,0a100,36 0 1,0 -200,0"/></circle></g><circle class="n" cx="110" cy="110" r="10"/></svg><h1>Cerita ke gw</h1><p>Punya pertanyaan, ide, atau beda pendapat? Kirim aja.</p></section>
+<div class="split">
+<div><h2>Mari ngobrol</h2><p>Bisa lewat formulir, atau sapa gw di sini:</p>
+<div class="links"><a href="mailto:bimasaktiawannn@gmail.com">Email</a><a href="https://www.instagram.com/bvandia">Instagram</a><a href="https://www.tiktok.com/@bvandia.science">TikTok</a><a href="https://www.linkedin.com/in/bima-saktiawan-502875352">LinkedIn</a></div></div>
+<form id="form">
+  <label>Nama<input name="nama" required></label>
+  <label>Email<input name="email" type="email" required></label>
+  <label>Pesan<textarea name="pesan" rows="5" required></textarea></label>
+  <button class="send">Kirim pesan</button>
+  <p id="status" role="status"></p>
+</form>
+</div>
+</main>
+<footer>
+  <div>
+    <a href="mailto:bimasaktiawannn@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+    <a href="https://www.instagram.com/bvandia" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.tiktok.com/@bvandia.science" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+    <a href="https://www.linkedin.com/in/bima-saktiawan-502875352" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+  </div>
+  <p>© 2026 Bvandia Science Journey</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  const form = document.getElementById('form'), note = document.getElementById('status');
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const d = new FormData(form), button = form.querySelector('button');
+    button.disabled = true;
+    note.textContent = 'Mengirim...';
+    try {
+      emailjs.init('iBzBlCz0Yz5iIT_gW');
+      await emailjs.send('service_26uhlsy', 'template_dowhmdr', {
+        article_title: 'Pesan dari halaman Kontak',
+        reader_response: `${d.get('nama')} (${d.get('email')}): ${d.get('pesan')}`,
+        page_url: location.href,
+        time: new Date().toLocaleString('id-ID')
+      });
+      form.reset();
+      note.textContent = 'Pesan terkirim. Makasih!';
+    } catch (err) {
+      note.textContent = 'Pesan gagal terkirim. Coba lagi atau kirim lewat link Email.';
+    }
+    button.disabled = false;
+  };
+</script>
+<script src="transition.js"></script>
+</body>
+</html>
