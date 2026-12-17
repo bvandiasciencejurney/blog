@@ -216,3 +216,73 @@ document.addEventListener('DOMContentLoaded', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 });
+
+
+// ── TANGGA PEMAHAMAN: prasyarat, koneksi, dan langkah berikutnya (membutuhkan database.js)
+document.addEventListener('DOMContentLoaded', () => {
+  if (typeof daftarArtikel === 'undefined') return;
+  const page = location.pathname.split('/').pop() || 'index.html';
+  const me = daftarArtikel.find(a => a.slug === page);
+  if (!me) return;
+
+  const plans = typeof daftarRencana !== 'undefined' ? daftarRencana : [];
+  const bySlug = Object.fromEntries(daftarArtikel.map(a => [a.slug, a]));
+  const fulfilled = Object.fromEntries(daftarArtikel.filter(a => a.fulfills).map(a => [a.fulfills, a.slug]));
+  const resolve = id => bySlug[id] || (fulfilled[id] ? bySlug[fulfilled[id]] : null);
+  const myPlan = me.fulfills ? plans.find(p => p.id === me.fulfills) : null;
+  const INV = { applies: 'Diterapkan oleh', builds: 'Dilanjutkan oleh', contrasts: 'Berseberangan dengan', example: 'Memiliki contoh' };
+  const OUT = { applies: 'Menerapkan', builds: 'Melanjutkan', contrasts: 'Berseberangan dengan', example: 'Contoh dari' };
+
+  const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+  const link = a => { const l = mk('a', null, a.title); l.href = a.slug; return l; };
+  const row = (prefix, node, extra) => {
+    const li = mk('li');
+    if (prefix) li.appendChild(document.createTextNode(prefix + ': '));
+    li.appendChild(node);
+    if (extra) li.appendChild(mk('span', 'why', extra));
+    return li;
+  };
+
+  // 1) Sebelum membaca
+  const reqIds = me.requires || (myPlan && myPlan.requires) || [];
+  const prereqBox = document.getElementById('prereq-box'), prereqList = document.getElementById('prereq-list');
+  if (prereqBox && prereqList && reqIds.length) {
+    reqIds.forEach(id => {
+      const a = resolve(id);
+      if (a) prereqList.appendChild(row('', link(a)));
+      else {
+        const p = plans.find(x => x.id === id);
+        const li = mk('li', 'soon', (p ? p.title : id) + ' (segera hadir)');
+        prereqList.appendChild(li);
+      }
+    });
+    prereqBox.hidden = false;
+  }
+
+  // 2) Menyambung ke pengetahuan lain
+  const connectList = document.getElementById('connect-list');
+  if (connectList) {
+    const mine = me.concepts || [];
+    (me.relations || []).forEach(r => { const a = bySlug[r.to]; if (a) connectList.appendChild(row(OUT[r.type] || 'Terkait', link(a))); });
+    daftarArtikel.forEach(a => {
+      if (a === me) return;
+      const shared = (a.concepts || []).filter(c => mine.includes(c));
+      const already = (me.relations || []).some(r => r.to === a.slug);
+      if (shared.length && !already) connectList.appendChild(row('Konsep sama', link(a), shared.map(c => '# ' + c).join('  ')));
+    });
+    if (!connectList.children.length) connectList.appendChild(mk('li', 'soon', 'Belum ada tulisan yang terhubung. Tulisan ini membuka jalur baru.'));
+  }
+
+  // 3) Selanjutnya
+  const nextBox = document.getElementById('next-box'), nextList = document.getElementById('next-list');
+  if (nextBox && nextList) {
+    daftarArtikel.forEach(a => {
+      (a.relations || []).filter(r => r.to === page).forEach(r => nextList.appendChild(row(INV[r.type] || 'Terkait', link(a))));
+    });
+    plans.filter(p => !fulfilled[p.id] && (p.requires || []).some(id => resolve(id) === me)).forEach(p => {
+      const ready = (p.requires || []).every(id => resolve(id));
+      nextList.appendChild(row('Segera hadir', mk('span', null, p.title), p.question + (ready ? '' : ' (menunggu prasyarat lain)')));
+    });
+    if (nextList.children.length) nextBox.hidden = false;
+  }
+});

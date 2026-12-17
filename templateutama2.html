@@ -42,6 +42,7 @@
       <nav id="main-nav">
         <a href="index.html">Home</a>
         <a href="artikel.html" class="active">Articles</a>
+        <a href="constellations.html">Constellations</a>
         <a href="about.html">About</a>
         <a href="kontak.html">Contact</a>
       </nav>
@@ -74,12 +75,12 @@
     </p>
 
     <div class="article-byline">
-      <div class="byline-avatar">B</div>
+      <div class="byline-avatar"><img src="profile.png" alt="Bima Saktiawan"></div>
       <div class="byline-info">
-        <div class="byline-name">Bvandia</div>
+        <div class="byline-name">Bima Saktiawan</div>
         <div class="byline-meta">
           <!-- GANTI: tanggal dan estimasi baca -->
-          <span><i class="fas fa-calendar-alt"></i> 10 Maret 2026</span>
+          <span><i class="fas fa-calendar-alt"></i>[Tanggal Penerbitan]</span>
           <span><i class="fas fa-stopwatch"></i> <span id="reading-time">—</span> menit membaca</span>
         </div>
       </div>
@@ -103,57 +104,67 @@
         <ul class="toc-list" id="mobile-toc-list"></ul>
       </details>
 
+      <!-- ========== TANGGA PEMAHAMAN (1): SEBELUM MEMBACA + INTISARI ========== -->
+      <!-- "Sebelum membaca" terisi otomatis dari  requires  di database.js (atau dari checkpoint yang kamu selesaikan lewat  fulfills). -->
+      <div class="learn-box prereq-box" id="prereq-box" hidden>
+        <div class="section-label"><i class="fas fa-compass"></i> Sebelum membaca</div>
+        <ul class="learn-list" id="prereq-list"></ul>
+      </div>
+
+      <!-- GANTI: 3 butir intisari. Tulis terakhir, setelah artikelnya selesai. Harus bisa dibaca sendiri tanpa isi artikel. -->
+      <div class="learn-box summary-box">
+        <div class="section-label"><i class="fas fa-bolt"></i> Intisari 1 menit</div>
+        <ul class="learn-list">
+          <li>Jawaban singkat atas pertanyaan penuntun, satu kalimat.</li>
+          <li>Gagasan kunci kedua yang perlu pembaca bawa pulang.</li>
+          <li>Satu hal yang sering disalahpahami, atau satu pertanyaan yang masih terbuka.</li>
+        </ul>
+      </div>
+
       <div class="prose" id="article-prose">
 
-        <!-- ✏️ PARAGRAF PERTAMA: kata pertama akan jadi drop cap otomatis -->
+        <!-- ═══════════════ TANGGA PEMAHAMAN ═══════════════
+             Satu anak tangga per bagian. Tidak ada bagian yang butuh bagian setelahnya untuk dimengerti.
+             Komponen lain (timeline, dialog, video, gambar) boleh dipakai di bagian mana saja yang cocok. -->
+
+        <!-- 1. PINTU MASUK: satu pertanyaan atau adegan nyata. Kata pertama otomatis jadi drop cap. -->
         <p>
-          Tuliskan paragraf pembuka di sini. Kata pertama akan otomatis muncul sebagai drop cap bergaya editorial. Gunakan paragraf ini untuk langsung masuk ke inti persoalan — jangan buang momentum pembaca dengan basa-basi.
+          Mulai dengan satu adegan atau pertanyaan yang dekat dengan hidup pembaca. Jangan langsung ke istilah teknis. Akhiri paragraf ini dengan pertanyaan penuntun yang akan dijawab artikel ini.
         </p>
 
-        <p>
-          Paragraf kedua. Lanjutkan narasi. Kamu bisa <strong>menebalkan konsep penting</strong>, menambahkan <em>penekanan dengan italic</em>, atau menggunakan <mark>highlight emas untuk frasa kunci</mark> yang ingin diingat pembaca.
-        </p>
-
-        <!-- ──────────────────────────────────────
-             CONTOH: PULL QUOTE
-             Gunakan untuk kalimat paling kuat dalam artikel
-        ────────────────────────────────────── -->
-        <blockquote class="pull-quote reveal">
-          <p>Kedamaian itu sunyi, perang itu gaduh. Yang terlihat adalah ancaman dan konflik, sementara keberhasilan menjaga stabilitas justru tidak memiliki panggung.</p>
-          <cite>— Nama Sumber / Penulis</cite>
-        </blockquote>
+        <!-- 2. DEFINISI SEDERHANA -->
+        <h2 id="apa-itu">Apa Itu [Topik]?</h2>
 
         <p>
-          Lanjutkan narasi setelah pull quote. Bangun argumen secara bertahap. Hubungkan satu paragraf ke paragraf berikutnya dengan transisi yang alami.
+          Jelaskan dalam satu kalimat tanpa istilah sulit, lalu beri satu analogi dari kehidupan sehari-hari.
         </p>
 
-        <!-- ──────────────────────────────────────
-             CONTOH: CALLOUT BOX
-             Tersedia 3 jenis: callout-info, callout-insight, callout-warning
-        ────────────────────────────────────── -->
-        <div class="callout callout-insight reveal">
-          <span class="callout-icon"><i class="fas fa-lightbulb"></i></span>
-          <div class="callout-body">
-            <p><strong>Insight Utama:</strong> Gunakan callout box ini untuk menuliskan poin penting, fakta mengejutkan, atau kesimpulan yang ingin kamu sorot dari paragraf sebelumnya.</p>
-          </div>
+        <div class="concept-card reveal">
+          <div class="concept-label">Definisi Singkat</div>
+          <div class="concept-term">[Nama Konsep]</div>
+          <p class="concept-body">Definisi satu kalimat. Tulis juga apa yang <strong>bukan</strong> konsep ini, karena batasan membuat definisi lebih cepat dipahami.</p>
         </div>
 
-        <div class="callout callout-info reveal">
-          <span class="callout-icon"><i class="fas fa-circle-info"></i></span>
-          <div class="callout-body">
-            <p><strong>Konteks:</strong> Ini adalah callout biru — cocok untuk konteks tambahan, definisi, atau informasi latar belakang yang membantu pembaca memahami topik.</p>
-          </div>
-        </div>
-
-        <!-- ──────────────────────────────────────
-             CONTOH: SECTION HEADING H2
-        ────────────────────────────────────── -->
-        <h2 id="section-1">Nama Bagian Pertama</h2>
+        <!-- 3. MENGAPA PENTING -->
+        <h2 id="mengapa-penting">Mengapa Ini Penting?</h2>
 
         <p>
-          Isi paragraf setelah heading H2. Heading H2 akan otomatis muncul di daftar isi (sidebar kanan di desktop). Pastikan setiap H2 punya <code>id</code> yang unik.
+          Dua sampai tiga kalimat tentang hubungan topik ini dengan hidup atau cara berpikir pembaca.
         </p>
 
+        <!-- 4. KOMPONEN INTI: 3 sampai 5 bagian, dari yang paling dasar ke yang paling rumit.
+             Satu gagasan = satu contoh konkret. Pakai h3 untuk tiap komponen. -->
+        <h2 id="komponen-inti">Bagian-Bagian Intinya</h2>
+
+        <h3>1. Komponen paling dasar</h3>
+        <p>Jelaskan, lalu beri satu contoh nyata.</p>
+
+        <h3>2. Komponen yang dibangun di atasnya</h3>
+        <p>Hubungkan dengan komponen 1 secara eksplisit: "Setelah memahami X, kita bisa melihat Y."</p>
+
+        <h3>3. Komponen yang lebih rumit</h3>
+        <p>Tempat yang tepat untuk timeline, dialog dua perspektif, atau gambar pendukung.</p>
+        
         <!-- ──────────────────────────────────────
              CONTOH: TIMELINE
              Cocok untuk sejarah, kronologi kejadian, dll.
@@ -186,76 +197,6 @@
         </ul>
 
         <!-- ──────────────────────────────────────
-             CONTOH: GAMBAR / ILUSTRASI
-             (Hapus blok <figure> ini jika artikel tidak memakai gambar tambahan)
-        ────────────────────────────────────── -->
-        <figure class="article-figure reveal">
-          <img src="" alt="[DESKRIPSI GAMBAR]">
-          <figcaption class="article-caption">Source: [Nama Sumber] | [URL atau Publikasi]</figcaption>
-        </figure>
-
-        <p>
-          Lanjutkan narasi setelah gambar. Kamu bisa menjelaskan apa yang terlihat di gambar atau menggunakannya sebagai jembatan ke argumen berikutnya.
-        </p>
-
-        <!-- ──────────────────────────────────────
-             CONTOH: KEY CONCEPT CARD
-             Cocok untuk istilah teknis / konsep kunci
-        ────────────────────────────────────── -->
-        <div class="concept-card reveal">
-          <div class="concept-label">Konsep Kunci</div>
-          <div class="concept-term">Security Dilemma</div>
-          <p class="concept-body">Situasi di mana tindakan defensif suatu negara (seperti memperkuat militer) justru diinterpretasikan sebagai ancaman oleh negara lain — sehingga memicu siklus ketidakpercayaan dan eskalasi yang tidak diinginkan oleh pihak manapun.</p>
-        </div>
-
-        <h2 id="section-2">Nama Bagian Kedua</h2>
-
-        <p>
-          Isi paragraf bagian kedua. Topik baru bisa dimulai dari sini. Ingat — setiap H2 akan muncul di daftar isi, jadi beri nama yang deskriptif.
-        </p>
-
-        <!-- ──────────────────────────────────────
-             CONTOH: PERCAKAPAN / DIALOG
-             Cocok untuk debat dua sudut pandang, tanya-jawab, wawancara singkat
-        ────────────────────────────────────── -->
-        <div class="dialog-box reveal">
-          <div class="dialog-header">
-            <i class="fas fa-comments"></i>
-            Dua Perspektif: Apakah diplomasi masih relevan?
-          </div>
-          <div class="dialog-body">
-            <div class="dialog-line">
-              <div class="dialog-avatar av-a">R</div>
-              <div>
-                <span class="dialog-speaker">Realist</span>
-                <div class="dialog-bubble">Di dunia tanpa "penjaga" yang netral, negara tidak bisa bergantung pada niat baik. Kekuatan militer adalah satu-satunya bahasa yang dipahami semua pihak.</div>
-              </div>
-            </div>
-            <div class="dialog-line right">
-              <div class="dialog-avatar av-b">L</div>
-              <div>
-                <span class="dialog-speaker">Liberalist</span>
-                <div class="dialog-bubble">Justru karena itu, institusi internasional ada. Kerja sama bukan utopia — ia adalah respons rasional terhadap ketergantungan. Perang merugikan semua pihak.</div>
-              </div>
-            </div>
-            <div class="dialog-line">
-              <div class="dialog-avatar av-a">R</div>
-              <div>
-                <span class="dialog-speaker">Realist</span>
-                <div class="dialog-bubble">Tapi institusi hanya kuat selama negara-negara kuat memilihnya. Lihat bagaimana PBB lumpuh ketika kepentingan P5 bertabrakan.</div>
-              </div>
-            </div>
-            <div class="dialog-line right">
-              <div class="dialog-avatar av-b">L</div>
-              <div>
-                <span class="dialog-speaker">Liberalist</span>
-                <div class="dialog-bubble">Benar. Tapi ketiadaan institusi bukan solusi — itu kemunduran. Perbaiki sistemnya, jangan buang fondasi yang sudah ada.</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ──────────────────────────────────────
              CONTOH: VIDEO EMBED
         ────────────────────────────────────── -->
         <div class="video-wrap reveal">
@@ -270,19 +211,47 @@
             </iframe>
           </div>
         </div>
+        
+        <!-- ──────────────────────────────────────
+             CONTOH: GAMBAR / ILUSTRASI
+        ────────────────────────────────────── -->
+        <figure class="article-figure reveal">
+          <!-- GANTI: src dan alt -->
+          <img src="https://cdn.oase.id/dynamic/2023/07/19/3376/CpVR7OQBqk.jpeg?w=500" alt="[DESKRIPSI GAMBAR]">
+          <figcaption class="article-caption">Source: [Nama Sumber] | [URL atau Publikasi]</figcaption>
+        </figure>
 
-        <h2 id="section-3">Penutup dan Refleksi</h2>
+        <!-- 5. SALAH KAPRAH UMUM -->
+        <h2 id="salah-kaprah">Salah Kaprah yang Sering Terjadi</h2>
+
+        <div class="callout callout-warning reveal">
+          <span class="callout-icon"><i class="fas fa-triangle-exclamation"></i></span>
+          <div class="callout-body">
+            <p><strong>Banyak orang mengira:</strong> [anggapan keliru]. <strong>Padahal:</strong> [yang sebenarnya, beserta alasannya].</p>
+          </div>
+        </div>
+
+        <!-- 6. MENYAMBUNG: daftar di bawah terisi otomatis dari konsep dan relations di database.js -->
+        <h2 id="menyambung">Menyambung ke Pengetahuan Lain</h2>
 
         <p>
-          Bagian penutup. Jangan sekadar merangkum — bawa pembaca ke satu kesimpulan yang terasa seperti pencapaian. Apa yang berubah dalam cara berpikir setelah membaca artikel ini?
+          Jelaskan dengan kata-katamu sendiri bagaimana topik ini terhubung dengan tulisan lain di sini.
         </p>
+        <ul class="learn-list connect-list" id="connect-list"></ul>
 
-        <blockquote class="pull-quote reveal">
-          <p>Kegelisahan bukan tanda kelemahan iman atau keputusasaan. Ia bisa menjadi tanda kesadaran — dan mungkin, kesadaran adalah langkah pertama yang paling berani.</p>
-        </blockquote>
+        <!-- 7. UNTUK YANG INGIN LEBIH DALAM: lapisan ketiga, boleh dilipat -->
+        <h2 id="lebih-dalam">Untuk yang Ingin Lebih Dalam</h2>
+
+        <details class="deep-dive">
+          <summary>Nuansa, perdebatan, dan sumber lanjutan</summary>
+          <p>Bagian untuk pembaca yang penasaran: perbedaan pendapat para ahli, batas-batas penjelasan di atas, atau bacaan lanjutan.</p>
+        </details>
+
+        <!-- 8. PENUTUP -->
+        <h2 id="penutup">Penutup: Satu Pertanyaan Berikutnya</h2>
 
         <p>
-          Paragraf terakhir. Tutup dengan kalimat yang membuat pembaca berpikir, atau ajakan bertindak yang tulus.
+          Rangkum dalam satu paragraf, jawab pertanyaan penuntun, lalu akhiri dengan pertanyaan yang belum terjawab. Itulah checkpoint berikutnya.
         </p>
 
       </div><!-- /prose -->
@@ -328,6 +297,13 @@
       <!-- ──────────────────────────────────────
            RELATED ARTICLES (Otomatis dari database.js)
       ────────────────────────────────────── -->
+      <!-- ========== TANGGA PEMAHAMAN (2): SELANJUTNYA (otomatis) ========== -->
+      <div class="learn-box next-box" id="next-box" hidden>
+        <div class="section-label"><i class="fas fa-route"></i> Selanjutnya</div>
+        <ul class="learn-list" id="next-list"></ul>
+        <a class="next-map" href="constellations.html"><i class="fas fa-star"></i> Lihat posisi tulisan ini di Constellations</a>
+      </div>
+
       <div class="related-section reveal">
         <div class="section-label"><i class="fas fa-layer-group"></i> Artikel Terkait</div>
         <div class="related-grid" id="related-grid"></div>

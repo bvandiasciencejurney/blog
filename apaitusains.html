@@ -6,12 +6,12 @@
   <title>Apa Itu "Sains"? | Bvandia Science Journey</title>
 
   <!-- SEO & Open Graph -->
-  <meta name="description" content="Sains bukan sekadar kumpulan fakta — ia adalah cara berpikir. Berdasarkan podcast Cania Cita &amp; Sabda, artikel ini mengupas metodologi ilmiah sebagai sistem operasi berpikir yang relevan untuk semua orang.">
+  <meta name="description" content="Sains bukan sekadar kumpulan fakta di buku pelajaran, melainkan sistem operasi berpikir untuk menguji kebenaran realitas. Edisi diperdalam dari diskusi Cania Citta dan Sabda PS, diperkaya filsafat sains, sejarah metode ilmiah, psikologi kognitif, dan implikasinya bagi kebijakan publik hingga hubungan sains dan nilai.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bvandia Science Journey">
-  <meta property="og:title" content='Apa Itu "Sains"?'>
-  <meta property="og:description" content="Sains bukan sekadar kumpulan fakta — ia adalah cara berpikir. Berdasarkan podcast Cania Cita &amp; Sabda, artikel ini mengupas metodologi ilmiah sebagai sistem operasi berpikir yang relevan untuk semua orang.">
-  <meta property="og:url" content="https://bvandiasciencejurney.github.io/apaitusains.html">
+  <meta property="og:title" content='Apa Itu "Sains"? Memahami Sistem Operasi Berpikir di Balik Pengetahuan'>
+  <meta property="og:description" content="Sains bukan sekadar kumpulan fakta di buku pelajaran, melainkan cara mengetahui sesuatu secara terukur, terbuka untuk disangkal, dan terus mengoreksi diri.">
+  <meta property="og:url" content="https://bvandiasciencejourney.github.io/apaitusains.html">
   <meta property="og:image" content="apaitusains.png">
 
   <!-- Fonts -->
@@ -21,1288 +21,210 @@
 
   <!-- Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="article.css">
 
+  <!-- Tambahan komponen lokal yang selaras dengan mode terang & gelap article.css -->
   <style>
-    /* ============================================
-       DESIGN TOKENS — synced with index.html palette
-    ============================================ */
-    :root {
-      --bg:          #fafafa;
-      --bg-card:     #ffffff;
-      --bg-hover:    #f0f0f0;
-      --text:        #222222;
-      --text-muted:  #555555;
-      --text-dim:    #888888;
-      --gold:        #f2a900;
-      --gold-light:  #f5bc33;
-      --blue:        #2e7aad;
-      --blue-light:  #4a9ed4;
-      --mark-bg:     rgba(242, 169, 0, 0.15);
-      --mark-border: rgba(242, 169, 0, 0.4);
-      --divider:     rgba(10, 10, 10, 0.10);
-      --radius-sm:   6px;
-      --radius-md:   12px;
-      --radius-lg:   20px;
-      --font-display: 'Playfair Display', Georgia, serif;
-      --font-body:    'Inter', system-ui, sans-serif;
-      --font-mono:    'JetBrains Mono', 'Courier New', monospace;
-      --max-prose:    680px;
-      --transition:   0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    .prose mark {
+      color: #8a5f00;
+    }
+    body.dark-mode .prose mark {
+      color: var(--gold-light);
     }
 
-    /* ============================================
-       RESET & BASE
-    ============================================ */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; font-size: 16px; }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: var(--font-body);
-      font-weight: 400;
-      line-height: 1.75;
-      -webkit-font-smoothing: antialiased;
-      background-image: radial-gradient(#e5e5e5 1px, transparent 1px);
-      background-size: 30px 30px;
-      overflow-x: clip;
+    .table-wrap {
+      margin: 2.25rem 0;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--divider);
+      background: var(--bg-card);
     }
-
-    ::selection {
-      background: rgba(242, 169, 0, 0.3);
-      color: var(--text);
-    }
-
-    img { max-width: 100%; display: block; }
-    a { color: var(--blue); text-decoration: none; }
-    a:hover { color: var(--blue-light); text-decoration: underline; }
-
-    /* ============================================
-       READING PROGRESS BAR
-    ============================================ */
-    #reading-progress {
-      position: fixed;
-      top: 0; left: 0;
-      height: 3px;
-      width: 0%;
-      background: linear-gradient(90deg, var(--gold), var(--blue));
-      z-index: 9999;
-      transition: width 0.1s linear;
-    }
-
-    /* ============================================
-       HEADER
-    ============================================ */
-    header {
-      background: linear-gradient(180deg, #0a0a0a 0%, #111111 100%);
-      border-bottom: 1px solid rgba(242, 169, 0, 0.2);
-      padding: 1.25rem 2rem;
-      position: sticky;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-    }
-
-    .header-inner {
-      max-width: 1140px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      min-width: 0;
-    }
-
-    .logo-wrap {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      text-decoration: none;
-    }
-
-    .logo-wrap img {
-      width: 32px;
-      height: 32px;
-    }
-
-    .logo-text {
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #ffffff;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      min-width: 0;
-    }
-
-    .logo-text span { color: var(--gold); }
-
-    /* NAV */
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
-    }
-
-    nav a {
-      font-family: var(--font-body);
-      font-size: 0.825rem;
-      font-weight: 500;
-      color: #aaaaaa;
-      text-decoration: none;
-      padding: 0.4rem 0.85rem;
-      border-radius: var(--radius-sm);
-      transition: color var(--transition), background var(--transition);
-      letter-spacing: 0.03em;
-    }
-
-    nav a:hover {
-      color: #ffffff;
-      background: rgba(255,255,255,0.08);
-      text-decoration: none;
-    }
-
-    nav a.active {
-      color: var(--gold);
-      background: rgba(242, 169, 0, 0.1);
-    }
-
-    /* Hamburger */
-    .hamburger {
-      display: none;
-      background: none;
-      border: none;
-      cursor: pointer;
-      color: #ffffff;
-      font-size: 1.2rem;
-      padding: 0.25rem;
-    }
-
-    /* ============================================
-       HERO / ARTICLE HEADER
-    ============================================ */
-    .article-hero {
-      position: relative;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .hero-image-wrap {
-      position: relative;
+    .comparison-table {
       width: 100%;
-      aspect-ratio: 21/9;
+      border-collapse: collapse;
+      min-width: 580px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+    .comparison-table thead th {
+      background: rgba(242, 169, 0, 0.12);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--divider);
+    }
+    .comparison-table tbody td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--divider);
+      color: var(--text-muted);
+      vertical-align: top;
+    }
+    .comparison-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .comparison-table tbody td:first-child {
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .comparison-table tbody tr:hover td {
+      background: rgba(242, 169, 0, 0.04);
+    }
+
+    .diagram-card {
+      margin: 2.5rem 0;
+      background: var(--bg-card);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1rem 1rem;
+      overflow: hidden;
+    }
+    .diagram-card svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .diagram-card .article-caption {
+      margin-top: 0.75rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--divider);
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    .checklist-item {
+      background: var(--bg-card);
+      border: 1px solid var(--divider);
+      border-left: 3px solid var(--blue);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+    }
+    .checklist-num {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+    .checklist-q {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+      line-height: 1.35;
+    }
+    .checklist-desc {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin: 0 !important;
+    }
+
+    .deep-dive {
+      padding: 0.95rem 1.25rem;
+      background: var(--bg-card);
+      border: 1px dashed var(--divider);
+      border-left: 3px solid var(--gold);
+    }
+    .deep-dive summary {
+      color: var(--text);
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      padding: 0.15rem 0;
+    }
+    .deep-dive[open] summary {
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--divider);
+    }
+    .deep-dive p:last-child {
+      margin-bottom: 0.25rem;
+    }
+
+    .references-intro {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 1.25rem;
+    }
+    .ref-link {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      word-break: break-all;
+      margin-left: 0.2rem;
+    }
+    .ref-note {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      margin-top: 0.15rem;
+    }
+    .references-list li > div {
+      flex: 1;
+      min-width: 0;
+    }
+        .byline-avatar {
       overflow: hidden;
     }
 
-    @media (max-width: 768px) {
-      .hero-image-wrap { aspect-ratio: 16/9; }
-    }
-
-    .hero-image-wrap img {
+    .byline-avatar img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.6s ease;
     }
 
-    .hero-image-wrap::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to bottom,
-        transparent 40%,
-        rgba(250,250,250,0.6) 70%,
-        var(--bg) 100%
-      );
-    }
-
-    .hero-caption {
-      position: absolute;
-      bottom: 1rem;
-      right: 1.25rem;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: rgba(34,34,34,0.5);
-      z-index: 1;
-    }
-
-    /* ARTICLE META HEADER */
-    .article-meta-header {
-      max-width: var(--max-prose);
-      margin: 0 auto;
-      padding: 2.5rem 1.5rem 0;
-    }
-
-    @media (max-width: 640px) {
-      .article-meta-header {
-        padding: 1.75rem 1rem 0;
-      }
-    }
-
-    .article-category {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--gold);
-      background: rgba(242, 169, 0, 0.1);
-      border: 1px solid rgba(242, 169, 0, 0.2);
-      padding: 0.3rem 0.75rem;
-      border-radius: 99px;
-      margin-bottom: 1.25rem;
-    }
-
-    .article-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.9rem, 5vw, 3rem);
-      font-weight: 900;
-      line-height: 1.2;
-      color: var(--text);
-      margin-bottom: 1rem;
-      letter-spacing: -0.02em;
-    }
-
-    .article-subtitle {
-      font-size: 1.1rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-      margin-bottom: 1.75rem;
-      font-weight: 300;
-    }
-
-    .article-byline {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: 1rem 0;
-      border-top: 1px solid var(--divider);
-      border-bottom: 1px solid var(--divider);
-      margin-bottom: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .byline-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--gold), var(--blue));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--bg);
-      flex-shrink: 0;
-    }
-
-    .byline-info {
-      flex: 1;
-    }
-
-    .byline-name {
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--text);
-    }
-
-    .byline-meta {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      margin-top: 0.15rem;
-    }
-
-    .byline-meta span {
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
-    }
-
-    .byline-meta i { font-size: 0.7rem; color: var(--gold); }
-
-    /* ============================================
-       LAYOUT: PROSE + STICKY TOC
-    ============================================ */
-    .article-layout {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 1.5rem 4rem;
-      display: grid;
-      grid-template-columns: 1fr 220px;
-      gap: 3rem;
-      align-items: start;
-      box-sizing: border-box;
-    }
-
-    @media (max-width: 960px) {
-      .article-layout {
-        grid-template-columns: 1fr;
-      }
-      .toc-sidebar { display: none; }
-    }
-
-    @media (max-width: 640px) {
-      .article-layout {
-        padding: 0 1rem 3rem;
-      }
-    }
-
-    /* ============================================
-       TABLE OF CONTENTS (Sidebar)
-    ============================================ */
-    .toc-sidebar {
-      position: sticky;
-      top: 80px;
-    }
-
-    .toc-box {
-      background: var(--bg-card);
-      border: 1px solid var(--divider);
-      border-radius: var(--radius-md);
-      padding: 1.25rem;
-    }
-
-    .toc-title {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.875rem;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .toc-list {
-      list-style: none;
-    }
-
-    .toc-list li + li { margin-top: 0.1rem; }
-
-    .toc-list a {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      text-decoration: none;
-      display: block;
-      padding: 0.3rem 0.5rem;
-      border-radius: var(--radius-sm);
-      border-left: 2px solid transparent;
-      transition: all var(--transition);
-      line-height: 1.4;
-    }
-
-    .toc-list a:hover,
-    .toc-list a.active {
-      color: var(--gold);
-      background: rgba(242, 169, 0, 0.08);
-      border-left-color: var(--gold);
-      text-decoration: none;
-    }
-
-    /* ============================================
-       ARTICLE CONTENT — PROSE
-    ============================================ */
-    .article-content {
-      min-width: 0;
-    }
-
-    .prose {
-      max-width: var(--max-prose);
-    }
-
-    .prose p {
-      font-size: 1.0625rem;
-      line-height: 1.85;
-      color: var(--text);
-      margin-bottom: 1.5rem;
-    }
-
-    /* Drop cap for first paragraph */
-    .prose > p:first-of-type::first-letter {
-      font-family: var(--font-display);
-      font-size: 4rem;
-      font-weight: 900;
-      float: left;
-      line-height: 0.85;
-      margin-right: 0.1em;
-      margin-top: 0.08em;
-      color: var(--gold);
-    }
-
-    .prose h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.4rem, 3vw, 1.75rem);
-      font-weight: 700;
-      color: var(--text);
-      margin-top: 3rem;
-      margin-bottom: 1rem;
-      letter-spacing: -0.02em;
-      padding-top: 1rem;
-      border-top: 1px solid var(--divider);
-    }
-
-    .prose h3 {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-top: 2rem;
-      margin-bottom: 0.75rem;
-      font-style: italic;
-    }
-
-    .prose strong { color: var(--text); font-weight: 600; }
-
-    .prose em { color: var(--text-muted); }
-
-    .prose mark {
-      background: var(--mark-bg);
-      color: var(--gold-light);
-      padding: 0.1em 0.3em;
-      border-radius: 3px;
-      border-bottom: 1px solid var(--mark-border);
-    }
-
-    .prose a {
-      color: var(--blue);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      text-decoration-color: rgba(74,158,191,0.4);
-    }
-
-    .prose a:hover {
-      color: var(--blue-light);
-      text-decoration-color: var(--blue-light);
-    }
-
-    /* ============================================
-       ARTICLE ILLUSTRATION & CAPTION
-    ============================================ */
-    .article-figure {
-      margin: 2.5rem 0;
-    }
-
-    .article-figure img {
+    .article-figure svg {
       width: 100%;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--divider);
-    }
-
-    .article-caption {
-      margin-top: 0.6rem;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-dim);
-      text-align: center;
-    }
-
-    /* ============================================
-       PULL QUOTE (Blockquote)
-    ============================================ */
-    .pull-quote {
-      position: relative;
-      margin: 2.5rem 0;
-      padding: 1.75rem 2rem 1.75rem 2.5rem;
-      background: var(--bg-card);
-      border-left: 3px solid var(--gold);
-      border-radius: 0 var(--radius-md) var(--radius-md) 0;
-      overflow: hidden;
-      word-break: break-word;
-    }
-
-    @media (max-width: 640px) {
-      .pull-quote {
-        padding: 1.25rem 1.25rem 1.25rem 1.75rem;
-        margin: 1.75rem 0;
-      }
-    }
-
-    .pull-quote::before {
-      content: '\201C';
-      font-family: var(--font-display);
-      font-size: 6rem;
-      color: rgba(242, 169, 0, 0.12);
-      position: absolute;
-      top: -0.5rem;
-      left: 0.75rem;
-      line-height: 1;
-      pointer-events: none;
-    }
-
-    .pull-quote p {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      font-style: italic;
-      line-height: 1.65;
-      color: var(--text);
-      margin: 0 0 0.5rem;
-    }
-
-    .pull-quote cite {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--gold);
-      font-style: normal;
-      letter-spacing: 0.05em;
-    }
-
-    /* ============================================
-       HIGHLIGHT BOX / CALLOUT
-    ============================================ */
-    .callout {
-      display: flex;
-      gap: 1rem;
-      padding: 1.25rem 1.5rem;
-      border-radius: var(--radius-md);
-      margin: 2rem 0;
-      align-items: flex-start;
-    }
-
-    .callout-info {
-      background: rgba(74, 158, 191, 0.08);
-      border: 1px solid rgba(74, 158, 191, 0.2);
-    }
-
-    .callout-insight {
-      background: rgba(242, 169, 0, 0.08);
-      border: 1px solid rgba(242, 169, 0, 0.2);
-    }
-
-    .callout-warning {
-      background: rgba(220, 100, 80, 0.08);
-      border: 1px solid rgba(220, 100, 80, 0.2);
-    }
-
-    .callout-icon {
-      font-size: 1.1rem;
-      flex-shrink: 0;
-      margin-top: 0.1rem;
-    }
-
-    .callout-info .callout-icon { color: var(--blue); }
-    .callout-insight .callout-icon { color: var(--gold); }
-    .callout-warning .callout-icon { color: #DC6450; }
-
-    .callout-body p {
-      font-size: 0.925rem;
-      margin: 0;
-      line-height: 1.65;
-      color: var(--text);
-    }
-
-    .callout-body strong { font-weight: 600; }
-
-    /* ============================================
-       TIMELINE COMPONENT
-    ============================================ */
-    .timeline {
-      position: relative;
-      margin: 2.5rem 0;
-      padding-left: 0;
-      list-style: none;
-    }
-
-    .timeline::before {
-      content: '';
-      position: absolute;
-      left: 1.4rem;
-      top: 0.5rem;
-      bottom: 0.5rem;
-      width: 1px;
-      background: linear-gradient(to bottom, var(--gold), transparent);
-    }
-
-    .timeline-item {
-      position: relative;
-      padding-left: 3.75rem;
-      margin-bottom: 2rem;
-    }
-
-    .timeline-item:last-child { margin-bottom: 0; }
-
-    .timeline-dot {
-      position: absolute;
-      left: 0.95rem;
-      top: 0.4rem;
-      width: 0.9rem;
-      height: 0.9rem;
-      background: var(--bg);
-      border: 2px solid var(--gold);
-      border-radius: 50%;
-      transition: background var(--transition);
-    }
-
-    .timeline-item:hover .timeline-dot {
-      background: var(--gold);
-    }
-
-    .timeline-year {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--gold);
-      letter-spacing: 0.08em;
-      margin-bottom: 0.3rem;
+      height: auto;
       display: block;
-    }
-
-    .timeline-heading {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--text);
-      margin-bottom: 0.4rem;
-    }
-
-    .timeline-body {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      line-height: 1.65;
-    }
-
-    /* ============================================
-       DIALOG / CONVERSATION COMPONENT
-    ============================================ */
-    .dialog-box {
-      margin: 2.5rem 0;
-      background: var(--bg-card);
-      border: 1px solid var(--divider);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-    }
-
-    .dialog-header {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.75rem 1.25rem;
-      background: rgba(0,0,0,0.03);
-      border-bottom: 1px solid var(--divider);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-dim);
-      letter-spacing: 0.06em;
-    }
-
-    .dialog-header i { color: var(--gold); }
-
-    .dialog-body {
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-
-    .dialog-line {
-      display: flex;
-      gap: 0.875rem;
-      align-items: flex-start;
-    }
-
-    .dialog-line.right {
-      flex-direction: row-reverse;
-    }
-
-    .dialog-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.8rem;
-      flex-shrink: 0;
-      font-family: var(--font-display);
-      font-weight: 700;
-    }
-
-    .dialog-avatar.av-a {
-      background: linear-gradient(135deg, #2e7aad, #1a5a8a);
-      color: white;
-    }
-
-    .dialog-avatar.av-b {
-      background: linear-gradient(135deg, var(--gold), #c08800);
-      color: var(--bg);
-    }
-
-    .dialog-bubble {
-      max-width: 78%;
-      background: rgba(0,0,0,0.04);
       border-radius: var(--radius-md);
-      padding: 0.75rem 1rem;
-      font-size: 0.9rem;
-      line-height: 1.65;
-      color: var(--text);
-      border: 1px solid var(--divider);
-      word-break: break-word;
-      overflow-wrap: break-word;
-    }
-
-    @media (max-width: 640px) {
-      .dialog-bubble {
-        max-width: 85%;
-        font-size: 0.85rem;
-      }
-      .dialog-body {
-        padding: 1rem;
-      }
-    }
-
-    .dialog-line.right .dialog-bubble {
-      background: rgba(242, 169, 0, 0.08);
-      border-color: rgba(242, 169, 0, 0.15);
-    }
-
-    .dialog-speaker {
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      color: var(--text-dim);
-      margin-bottom: 0.3rem;
-      display: block;
-      letter-spacing: 0.05em;
-    }
-
-    .dialog-line.right .dialog-speaker {
-      text-align: right;
-      color: rgba(242, 169, 0, 0.6);
-    }
-
-    /* ============================================
-       VIDEO EMBED
-    ============================================ */
-    .video-wrap {
-      margin: 2.5rem 0;
-    }
-
-    .video-label {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .video-label::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--divider);
-    }
-
-    .video-iframe-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16/9;
-      border-radius: var(--radius-md);
-      overflow: hidden;
       border: 1px solid var(--divider);
     }
+    /* Tema adaptif Light & Dark Mode untuk SVG Diagram 2 */
+    .venn-diagram .svg-bg { fill: #faf9f6; }
+    .venn-diagram .svg-title { fill: #1e1e1e; }
+    .venn-diagram .svg-subtitle { fill: #5f5f5f; }
+    .venn-diagram .svg-heading { fill: #1f1f1f; }
+    .venn-diagram .svg-body { fill: #444444; }
+    .venn-diagram .svg-center-text { fill: #1f2933; }
+    .venn-diagram .svg-label-blue { fill: #1f6a99; }
+    .venn-diagram .svg-label-gold { fill: #9a6800; }
+    .venn-diagram .svg-circle-blue { fill: #2e7aad; fill-opacity: 0.10; stroke: #2e7aad; }
+    .venn-diagram .svg-circle-gold { fill: #f2a900; fill-opacity: 0.13; stroke: #d99400; }
+    .venn-diagram .svg-trap-box { fill: #fdf2f0; stroke: #dc6450; }
+    .venn-diagram .svg-trap-text { fill: #9c2f20; }
+    .venn-diagram .svg-trap-desc { fill: #7c382e; }
+    .venn-diagram .svg-connector { stroke: #c96c5b; }
+    .venn-diagram .svg-connector-dot { fill: #c96c5b; }
 
-    .video-iframe-wrap iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
+    body.dark-mode .venn-diagram .svg-bg { fill: #171717; }
+    body.dark-mode .venn-diagram .svg-title { fill: #f2f2f2; }
+    body.dark-mode .venn-diagram .svg-subtitle { fill: #a8a8a8; }
+    body.dark-mode .venn-diagram .svg-heading { fill: #f5f5f5; }
+    body.dark-mode .venn-diagram .svg-body { fill: #cfcfcf; }
+    body.dark-mode .venn-diagram .svg-center-text { fill: #ffffff; }
+    body.dark-mode .venn-diagram .svg-label-blue { fill: #6cb4e8; }
+    body.dark-mode .venn-diagram .svg-label-gold { fill: #f5c14d; }
+    body.dark-mode .venn-diagram .svg-circle-blue { fill: #4aa3e0; fill-opacity: 0.14; stroke: #5aaae0; }
+    body.dark-mode .venn-diagram .svg-circle-gold { fill: #f2a900; fill-opacity: 0.14; stroke: #f2a900; }
+    body.dark-mode .venn-diagram .svg-trap-box { fill: #2b1a18; stroke: #c95f4e; }
+    body.dark-mode .venn-diagram .svg-trap-text { fill: #f39a8c; }
+    body.dark-mode .venn-diagram .svg-trap-desc { fill: #dfb0a8; }
+    body.dark-mode .venn-diagram .svg-connector { stroke: #c95f4e; }
+    body.dark-mode .venn-diagram .svg-connector-dot { fill: #c95f4e; }
 
-    /* ============================================
-       KEY CONCEPT CARD
-    ============================================ */
-    .concept-card {
-      background: var(--bg-card);
-      border: 1px solid var(--divider);
-      border-radius: var(--radius-md);
-      padding: 1.5rem;
-      margin: 2rem 0;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .concept-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 3px;
-      background: linear-gradient(90deg, var(--gold), var(--blue));
-    }
-
-    .concept-label {
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.5rem;
-    }
-
-    .concept-term {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 0.6rem;
-    }
-
-    .concept-body {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      line-height: 1.65;
-    }
-
-    /* ============================================
-       REFERENCES
-    ============================================ */
-    .references-section {
-      max-width: var(--max-prose);
-      margin: 3rem 0 2rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--divider);
-    }
-
-    .references-title {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      margin-bottom: 1.25rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .references-title::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--divider);
-    }
-
-    .references-list {
-      list-style: none;
-      counter-reset: ref;
-    }
-
-    .references-list li {
-      counter-increment: ref;
-      display: flex;
-      gap: 1rem;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 0.875rem;
-      line-height: 1.55;
-    }
-
-    .references-list li::before {
-      content: counter(ref);
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--gold);
-      background: rgba(242, 169, 0, 0.1);
-      border-radius: 4px;
-      width: 1.4rem;
-      height: 1.4rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 0.05rem;
-    }
-
-    .references-list a {
-      color: var(--blue);
-    }
-
-    /* ============================================
-       REACTION + SHARE
-    ============================================ */
-    .article-feedback {
-      max-width: var(--max-prose);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin: 2rem 0;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .reaction-group {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .reaction-btn {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.85rem;
-      font-family: var(--font-body);
-      font-weight: 500;
-      color: var(--text-muted);
-      background: var(--bg-card);
-      border: 1px solid var(--divider);
-      border-radius: 99px;
-      padding: 0.45rem 1rem;
-      cursor: pointer;
-      transition: all var(--transition);
-    }
-
-    .reaction-btn:hover {
-      color: var(--text);
-      border-color: rgba(0,0,0,0.15);
-      background: var(--bg-hover);
-    }
-
-    .reaction-btn.active {
-      color: var(--gold);
-      border-color: rgba(242, 169, 0, 0.5);
-      background: rgba(242, 169, 0, 0.12);
-      transform: scale(1.05);
-      box-shadow: 0 0 0 3px rgba(242, 169, 0, 0.15);
-    }
-
-    .reaction-btn.active i {
-      animation: icon-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    @keyframes icon-pop {
-      0%   { transform: scale(1); }
-      50%  { transform: scale(1.5); }
-      100% { transform: scale(1); }
-    }
-
-    .reaction-btn.disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-      pointer-events: none;
-      transform: scale(1);
-    }
-
-    /* Toast notification */
-    .feedback-toast {
-      position: fixed;
-      bottom: 2rem;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #1a1a1a;
-      color: #fff;
-      font-family: var(--font-body);
-      font-size: 0.875rem;
-      font-weight: 500;
-      padding: 0.7rem 1.4rem;
-      border-radius: 99px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
-      z-index: 9999;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease, transform 0.3s ease;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      white-space: nowrap;
-    }
-
-    .feedback-toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .feedback-toast i { color: var(--gold); }
-
-    .share-btn {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.85rem;
-      font-family: var(--font-body);
-      font-weight: 500;
-      color: var(--bg);
-      background: var(--gold);
-      border: none;
-      border-radius: 99px;
-      padding: 0.45rem 1.25rem;
-      cursor: pointer;
-      transition: background var(--transition), transform var(--transition);
-    }
-
-    .share-btn:hover {
-      background: var(--gold-light);
-      transform: translateY(-1px);
-    }
-
-    /* ============================================
-       RELATED ARTICLES
-    ============================================ */
-    .related-section {
-      max-width: var(--max-prose);
-      margin: 3rem 0;
-    }
-
-    .section-label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .section-label::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--divider);
-    }
-
-    .related-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
-    }
-
-    @media (max-width: 560px) {
-      .related-grid { grid-template-columns: 1fr; }
-    }
-
-    .related-card {
-      background: var(--bg-card);
-      border: 1px solid var(--divider);
-      border-radius: var(--radius-md);
-      padding: 1.25rem;
-      text-decoration: none;
-      display: block;
-      transition: border-color var(--transition), transform var(--transition);
-    }
-
-    .related-card:hover {
-      border-color: rgba(242, 169, 0, 0.25);
-      transform: translateY(-2px);
-      text-decoration: none;
-    }
-
-    .related-card-category {
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      color: var(--gold);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 0.5rem;
-      display: block;
-    }
-
-    .related-card-title {
-      font-family: var(--font-display);
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.35;
-    }
-
-    /* BACK LINK */
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      text-decoration: none;
-      padding: 0.5rem 0;
-      transition: color var(--transition);
-      margin-bottom: 1rem;
-    }
-
-    .back-link:hover {
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    /* ============================================
-       FOOTER
-    ============================================ */
-    footer {
-      background: var(--bg-card);
-      border-top: 1px solid var(--divider);
-      padding: 2.5rem 2rem;
-      text-align: center;
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      box-sizing: border-box;
-      transform: none !important;
-    }
-
-    .footer-inner {
-      max-width: 1140px;
-      margin: 0 auto;
-    }
-
-    .footer-logo {
-      font-family: var(--font-display);
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 0.4rem;
-    }
-
-    .footer-logo span { color: var(--gold); }
-
-    .footer-tagline {
-      font-size: 0.85rem;
-      color: var(--text-dim);
-      margin-bottom: 1.25rem;
-    }
-
-    .footer-social {
-      display: flex;
-      justify-content: center;
-      gap: 0.5rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .footer-social a {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: rgba(0,0,0,0.05);
-      border: 1px solid var(--divider);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      transition: all var(--transition);
-      text-decoration: none;
-    }
-
-    .footer-social a:hover {
-      color: var(--gold);
-      border-color: rgba(242, 169, 0, 0.3);
-      background: rgba(242, 169, 0, 0.08);
-    }
-
-    .footer-copy {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-dim);
-    }
-
-    /* ============================================
-       SCROLL REVEAL ANIMATION
-    ============================================ */
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; }
-    }
-
-    /* ============================================
-       MOBILE NAV
-    ============================================ */
-    @media (max-width: 640px) {
-      .hamburger { display: flex; }
-
-      header {
-        position: sticky;
-        top: 0;
-        overflow: visible;
-        padding: 1rem 1.25rem;
-      }
-
-      nav {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0; right: 0;
-        background: #111111;
-        border-bottom: 1px solid rgba(242, 169, 0, 0.2);
-        flex-direction: column;
-        align-items: stretch;
-        padding: 0.5rem;
-        width: 100%;
-        box-sizing: border-box;
-      }
-
-      nav.open { display: flex; }
-
-      nav a {
-        padding: 0.65rem 1rem;
-        font-size: 0.9rem;
-      }
-
-      .logo-wrap img {
-        width: 28px;
-        height: 28px;
-      }
-
-      .logo-text {
-        font-size: 0.9rem;
-      }
-    }
-
-    /* ============================================
-       UTILITY
-    ============================================ */
-    hr.divider {
-      border: none;
-      border-top: 1px solid var(--divider);
-      margin: 2.5rem 0;
-    }
-
-    /* ============================================
-       VISITOR COUNTER
-    ============================================ */
-    .visitor-counter {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.6rem;
-      margin: 0.8rem 0;
-      font-size: 0.82rem;
-      color: #777;
-    }
-
-    .visitor-counter i {
-      color: #f2a900;
-    }
-
-    .counter-badge {
-      height: 20px;
-      border-radius: 4px;
-    }
   </style>
 </head>
 <body>
@@ -1323,6 +245,7 @@
       <nav id="main-nav">
         <a href="index.html">Home</a>
         <a href="artikel.html" class="active">Articles</a>
+        <a href="constellations.html">Constellations</a>
         <a href="about.html">About</a>
         <a href="kontak.html">Contact</a>
       </nav>
@@ -1332,8 +255,7 @@
   <!-- ========== HERO IMAGE ========== -->
   <div class="article-hero">
     <div class="hero-image-wrap">
-      <!-- GANTI: src dengan URL gambar cover artikel -->
-      <img src="apaitusains(header1).png" alt="Ilustrasi konsep Scientific Thinking" id="hero-img">
+      <img src="apaitusains(header1).png" alt="Ilustrasi konsep Scientific Thinking dan cara mengetahui sesuatu secara ilmiah" id="hero-img">
       <span class="hero-caption"></span>
     </div>
   </div>
@@ -1348,11 +270,10 @@
     <h1 class="article-title">Apa Itu &ldquo;Sains&rdquo;?</h1>
 
     <p class="article-subtitle">
-      Wawasan mendalam dari Podcast Cania Cita &amp; Sabda yang membahas tentang apa itu sains? pemahaman tentang bagiamana sains adalah sebuah <em>cara mengetahui sesuatu</em> — sistem operasi berpikir yang bisa dipakai semua orang, di semua bidang kehidupan.
+      Berangkat dari percakapan Cania Citta dan Sabda PS dalam podcast <em>Pahami Ini Dulu Sebelum Bahas Agama dan Sains</em>, tulisan ini membedah sains sebagai <em>cara mengetahui sesuatu</em>: sebuah sistem operasi berpikir yang bisa dipakai siapa saja, mulai dari membaca berita viral hingga mengevaluasi kebijakan publik dan perdebatan nilai.
     </p>
-
     <div class="article-byline">
-      <div class="byline-avatar">B</div>
+      <div class="byline-avatar"><img src="profile.png" alt="Bima Saktiawan"></div>
       <div class="byline-info">
         <div class="byline-name">Bima Saktiawan</div>
         <div class="byline-meta">
@@ -1363,6 +284,7 @@
     </div>
   </div>
 
+
   <!-- ========== ARTICLE LAYOUT ========== -->
   <div class="article-layout">
 
@@ -1372,138 +294,397 @@
         <i class="fas fa-arrow-left"></i> Kembali ke artikel
       </a>
 
+      <details class="mobile-toc" id="mobile-toc">
+        <summary>
+          <span><i class="fas fa-list"></i> Daftar Isi</span>
+          <i class="fas fa-chevron-down toc-chevron"></i>
+        </summary>
+        <ul class="toc-list" id="mobile-toc-list"></ul>
+      </details>
+
+      <!-- ========== TANGGA PEMAHAMAN (1): SEBELUM MEMBACA + INTISARI ========== -->
+      <div class="learn-box prereq-box" id="prereq-box" hidden>
+        <div class="section-label"><i class="fas fa-compass"></i> Sebelum membaca</div>
+        <ul class="learn-list" id="prereq-list"></ul>
+      </div>
+
+      <div class="learn-box summary-box">
+        <div class="section-label"><i class="fas fa-bolt"></i> Intisari 1 menit</div>
+        <ul class="learn-list">
+          <li>Sains bukan sekadar tumpukan fakta hafalan, melainkan <strong>metodologi</strong> untuk menguji kebenaran realitas sekaligus kumpulan pengetahuan (<em>body of knowledge</em>) yang selalu terbuka untuk diperbarui.</li>
+          <li>Kekuatan utama metode ilmiah terletak pada definisi yang terukur, pengujian yang terkontrol, keterbukaan untuk dibuktikan salah (falsifiabilitas), replikasi independen, serta sikap rendah hati melawan <em>tribal spirit</em>.</li>
+          <li>Fakta tidak sama dengan nilai: sains membantu memetakan &ldquo;apa adanya&rdquo;, sementara agama, etika, filsafat, dan ideologi menuntun arah &ldquo;apa yang seharusnya&rdquo;. Keduanya bekerja paling jernih saat batasnya dipahami dan tidak saling memaksakan dogma.</li>
+        </ul>
+      </div>
+
       <div class="prose" id="article-prose">
 
-        <!-- PARAGRAF PEMBUKA -->
+        <!-- 1. PINTU MASUK -->
         <p>
-          Sains seringkali disalahpahami sebagai sekumpulan fakta atau benda-benda alam. Namun dalam percakapan Cania Cita &amp; Sabda dalam sebuah podcast bertajuk <em>Pahami Ini Dulu Sebelum Bahas Agama dan Sains</em>, dijelaskan bahwa sains didefinisikan secara jauh lebih mendasar — yaitu sebagai <strong>cara untuk mengetahui sesuatu</strong> (<em>the way to know</em>) atau <strong>sistem operasi berpikir</strong> (<em>operating system of thought</em>).
+          Bayangkan sebuah percakapan santai di grup keluarga atau warung kopi. Seseorang membagikan tautan tentang suplemen baru yang diklaim &ldquo;terbukti secara ilmiah menyembuhkan kelelahan&rdquo;, lalu orang lain membalas bahwa neneknya sehat sampai usia sembilan puluh tahun tanpa pernah menyentuh suplemen itu. Tak lama berselang, perdebatan bergeser ke soal pendidikan, politik, bahkan hubungan antara sains dan agama. Masing-masing kubu merasa paling rasional, tetapi entah bagaimana percakapan itu selalu berputar di tempat yang sama: semua orang melempar kesimpulan tanpa pernah sepakat bagaimana cara mengujinya.
         </p>
 
         <p>
-          Podcast ini menekankan bahwa sains bukanlah kumpulan kesimpulan, melainkan sebuah metodologi untuk memperoleh pengetahuan yang paling benar dan <em>reliable</em>. Memahami metode ilmiah sangat berguna di kehidupan sehari-hari — bukan hanya di laboratorium. Dan tujuan utamanya adalah membangun <mark>budaya berpikir ilmiah</mark> (<em>scientific thinking</em>) agar keputusan kita lebih baik, baik secara pribadi maupun kolektif.
+          Situasi seperti itulah yang membuat diskusi antara <strong>Cania Citta</strong> dan <strong>Sabda PS</strong> dalam episode podcast <em>Pahami Ini Dulu Sebelum Bahas Agama dan Sains</em> terasa sangat relevan. Sebelum membahas topik besar apa pun, mereka mengajak kita mundur satu langkah dan memeriksa definisi paling dasar: apa sebenarnya sains itu? Jawabannya ternyata jauh lebih mendasar daripada gambar tabung reaksi, rumus fisika, atau daftar nama planet di buku sekolah. Sains adalah <strong>cara untuk mengetahui sesuatu</strong> (<em>the way to know</em>), semacam <mark>sistem operasi berpikir</mark> (<em>operating system of thought</em>) untuk memastikan bahwa apa yang kita yakini benar memang selaras dengan realitas. Dari sana lahir pertanyaan penuntun tulisan ini: <strong>apa yang membedakan pengetahuan ilmiah dari sekadar informasi, opini, atau keyakinan yang terdengar meyakinkan, dan bagaimana cara menggunakan sistem operasi tersebut di luar laboratorium?</strong>
         </p>
 
         <blockquote class="pull-quote reveal">
-          <p>jadi Sains tuh kata dasarnya adalah "<em>scientia</em>" the way to know lah gitu untuk mengetahui sesuatu, nah cuman untuk mengetahui suatu itu kan enggak cuman eh gua tahu ini, gua tahu itu gitu. Oh, gua tahu informasi ini. Informasi itu ada. Cuman penting banget adalah <strong>oh gua pengin tahu sesuatu, tapi gua pengen make sure yang gua tahu tuh benar gitu</strong>. Jadi ada banyak pengetahuan apa yang perlu gua tahu dan gua mau make sure pengetahuan yang gua tahu ini benar.</p>
-          <cite>— Sabda PS</cite>
+          <p>Jadi sains tuh kata dasarnya adalah &ldquo;<em>scientia</em>&rdquo;, the way to know lah gitu, untuk mengetahui sesuatu. Nah, cuman untuk mengetahui sesuatu itu kan enggak cuman &ldquo;eh gua tahu ini, gua tahu itu gitu, oh gua tahu informasi ini&rdquo;. Informasi itu ada. Cuman penting banget adalah <strong>oh gua pengin tahu sesuatu, tapi gua pengen make sure yang gua tahu tuh benar gitu</strong>. Jadi ada banyak pengetahuan apa yang perlu gua tahu dan gua mau make sure pengetahuan yang gua tahu ini benar.</p>
+          <cite>Sabda PS, dalam podcast bersama Cania Citta</cite>
         </blockquote>
 
-        <!-- SECTION 1 -->
-        <h2 id="inti-sains">1. Inti dari Sains</h2>
+        <!-- 2. DEFINISI SEDERHANA -->
+        <h2 id="apa-itu">Apa Itu Sains? Dua Elemen yang Tidak Terpisahkan</h2>
 
         <p>
-          Dalam percakapan antara <em>Cania &amp; Sabda</em> mereka memaparkan bahwa Sains terdiri dari dua elemen utama yang saling berkaitan dan tidak bisa dipisahkan satu sama lain.
+          Jika diringkas tanpa istilah rumit, sains adalah disiplin kolektif umat manusia untuk membangun peta realitas seakurat mungkin melalui bukti yang bisa diperiksa bersama. Analogi paling mudah adalah membedakan antara <strong>peta</strong> dan <strong>ilmu kartografi</strong>. Kebanyakan dari kita diajari sains di sekolah seolah sains hanyalah peta yang sudah jadi: bumi mengelilingi matahari, air terdiri atas hidrogen dan oksigen, sel memiliki mitokondria. Padahal, peta bisa usang ketika pantai bergeser atau wilayah baru disurvei. Yang membuat peta modern begitu dapat diandalkan bukanlah karena kartografer tidak pernah salah, melainkan karena <em>metode survei</em> mereka memiliki standar pengukuran dan mekanisme koreksi yang ketat.
+        </p>
+
+        <p>
+          Begitu pula sains. Ia terdiri dari dua elemen yang saling menghidupi dan tidak boleh dipisahkan.
         </p>
 
         <div class="concept-card reveal">
           <div class="concept-label">Elemen Pertama</div>
-          <div class="concept-term">Metodologi</div>
-          <p class="concept-body">Menentukan <em>bagaimana</em> kita tahu bahwa sesuatu yang kita ketahui itu benar. Fokus utamanya adalah mencari kebenaran realita seakurat mungkin — bukan membenarkan apa yang sudah kita percayai.</p>
+          <div class="concept-term">Metodologi Ilmiah (Proses)</div>
+          <p class="concept-body">Aturan main tentang <em>bagaimana</em> kita menguji apakah suatu klaim benar atau keliru. Fokusnya bukan membela kepercayaan awal kita, melainkan mencari kebenaran realitas seakurat mungkin lewat observasi, definisi terukur, pengujian terkontrol, dan koreksi diri. Inilah yang <strong>bukan</strong> sekadar kumpulan opini cerdas atau retorika persuasif.</p>
         </div>
 
         <div class="concept-card reveal">
           <div class="concept-label">Elemen Kedua</div>
-          <div class="concept-term">Body of Knowledge</div>
-          <p class="concept-body">Kumpulan pengetahuan yang dibangun berdasarkan metode tersebut, yang terus diperbarui seiring adanya data, eksperimen, atau observasi baru. Ini bukan sesuatu yang statis — ia hidup dan berkembang.</p>
+          <div class="concept-term">Body of Knowledge (Hasil Sementara)</div>
+          <p class="concept-body">Kumpulan teori, hukum, dan temuan yang telah dibangun lewat metodologi tersebut. Sifatnya dinamis dan <strong>bukan</strong> dogma abadi: ia terus diperbarui, diperhalus, atau bahkan diganti ketika muncul data dan eksperimen baru yang lebih kuat.</p>
         </div>
+
+        <p>
+          Membedakan kedua elemen ini juga membantu kita menetapkan batasan yang tegas mengenai apa yang <strong>bukan</strong> sains. Pertama, sains bukan sekadar teknologi. Ponsel pintar, satelit, dan vaksin adalah <em>aplikasi</em> dari pengetahuan ilmiah, bukan sains itu sendiri. Kedua, sains bukan lembaga otoritas yang kebal kritik. Seruan &ldquo;percaya saja pada sains tanpa bertanya&rdquo; justru berlawanan dengan semangat ilmiah, karena kepercayaan dalam sains bersifat bersyarat pada keterbukaan bukti dan metode. Ketiga, penting juga membedakan <strong>sains empiris</strong> (fisika, biologi, psikologi, sosiologi, ekonomi) yang menguji klaim terhadap data dunia nyata dengan <strong>sains formal</strong> (matematika dan logika) yang bergerak lewat pembuktian deduktif dari aksioma. Matematika menjadi bahasa yang luar biasa kuat bagi sains empiris, tetapi pengujian terhadap realitas fisik tetaplah hakim terakhir bagi teori empiris.
+        </p>
 
         <div class="callout callout-insight reveal">
           <span class="callout-icon"><i class="fas fa-lightbulb"></i></span>
           <div class="callout-body">
-            <p><strong>Perbedaan Penting Kesimpulan VS metode:</strong> “Informasi negatif tentang cewek lain bisa memperkuat bonding antar cewek” adalah <strong>kesimpulan</strong>. Sains adalah <strong>proses</strong> bagaimana kita mendefinisikan, mengukur, menguji, dan memvalidasi klaim tersebut.</p>
+            <p><strong>Kesimpulan vs. Metode:</strong> Mengatakan &ldquo;berbagi informasi negatif tentang orang lain dapat memperkuat keakraban dalam sebuah kelompok pertemanan&rdquo; barulah sebuah <strong>kesimpulan</strong>. Sains adalah <strong>proses</strong> di baliknya: bagaimana kita mendefinisikan &ldquo;informasi negatif&rdquo; dan &ldquo;keakraban&rdquo;, bagaimana cara mengukurnya tanpa memengaruhi perilaku subjek, serta bagaimana kita memvalidasi apakah pola itu tetap muncul ketika diuji ulang oleh tim lain.</p>
           </div>
         </div>
 
         <p>
-          Sains juga menghasilkan <strong>model</strong> yang mampu menjelaskan masa lalu (retrodiksi), memahami kondisi sekarang, dan memprediksi masa depan (<em>predictability</em>). Jadi sains bukan sekadar mengumpulkan fakta — ia membangun peta realita yang bisa kita andalkan.
+          Dari proses tersebut, sains menghasilkan <strong>model</strong> yang menjalankan tiga tugas sekaligus: menjelaskan apa yang sudah terjadi di masa lalu (<em>retrodiksi</em>), memahami mekanisme kondisi saat ini, dan memperkirakan apa yang mungkin terjadi di masa depan (<em>prediktabilitas</em>). Namun, model tetaplah penyederhanaan dari realitas yang luar biasa kompleks. Ahli statistik <strong>George E. P. Box</strong> mengingatkan dalam makalah klasiknya <em>Science and Statistics</em> (1976) bahwa semua model pada dasarnya hanyalah aproksimasi terhadap alam. Gagasan yang kemudian populer sebagai aforisme &ldquo;<em>all models are wrong, but some are useful</em>&rdquo; (Box, 1979; Box &amp; Draper, 1987) ini penting kita pegang: kita tidak mencari model yang seratus persen identik dengan seluruh alam semesta, melainkan peta yang cukup akurat untuk memandu navigasi dan prediksi dengan batas kesalahan yang kita ketahui.
         </p>
 
-        <!-- SECTION 2 -->
-        <h2 id="elemen-metodologi">2. Elemen Kunci Metodologi Ilmiah</h2>
+        <!-- 3. MENGAPA PENTING -->
+        <h2 id="mengapa-penting">Mengapa Ini Penting di Dunia yang Banjir Informasi?</h2>
 
-        <p>Ada lima elemen kunci yang membentuk metodologi ilmiah. Masing-masing memiliki peran yang tidak bisa diabaikan.</p>
-
-        <h3>a. Observasi Empiris</h3>
         <p>
-          Informasi harus <em>observable</em> — bisa diindrakan atau dideteksi, baik secara langsung maupun dengan alat seperti mikroskop atau teleskop. Pengukuran diupayakan seobjektif mungkin; misalnya menggunakan frekuensi gelombang cahaya daripada sekadar menyebut "warna merah".
+          Mungkin ada yang bertanya: jika saya bukan peneliti, dokter, atau fisikawan, mengapa saya perlu peduli pada epistemologi dan metodologi ilmiah? Jawabannya sederhana: karena setiap hari kita hidup sebagai pengambil keputusan di tengah lautan klaim yang bersaing memperebutkan perhatian kita. Mulai dari memilih pola makan, menilai efektivitas vitamin atau investasi keuangan, membaca tajuk berita kesehatan, hingga menimbang program pemerintah, kita terus dihadapkan pada pertanyaan yang sama: <em>apakah klaim ini benar, atau hanya terdengar meyakinkan?</em>
         </p>
 
-        <h3>b. Definisi yang Jelas &amp; Terukur</h3>
         <p>
-          Banyak perdebatan kusir terjadi karena masing-masing pihak menggunakan definisi yang kabur. Metodologi saintifik memaksa kita mendefinisikan setiap variabel secara konkret dan <em>measurable</em>.
+          Otak manusia evolusioner sangat lihai mengenali pola, tetapi justru karena terlalu bersemangat mencari pola, kita sering melihat hubungan sebab akibat di tempat yang sebenarnya hanya kebetulan. Astronom sekaligus komunikator sains <strong>Carl Sagan</strong> dalam <em>The Demon-Haunted World</em> (1995) menyebut bahwa sains berfungsi seperti lilin di ruang gelap yang membekali kita dengan <em>baloney detection kit</em>, yaitu perangkat kritis untuk menyaring klaim tanpa kehilangan rasa takjub terhadap dunia. Inti dari disiplin ini dirangkum secara tajam oleh fisikawan <strong>Richard Feynman</strong> dalam pidato kelulusan Caltech tahun 1974 berjudul <em>Cargo Cult Science</em>: prinsip pertama integritas ilmiah adalah jangan membodohi diri sendiri, sebab diri sendirilah orang yang paling mudah kita bodohi.
+        </p>
+
+        <!-- SVG DIAGRAM 1: SIKLUS METODOLOGI ILMIAH -->
+        <figure class="diagram-card reveal">
+          <svg viewBox="0 0 760 320" role="img" aria-label="Diagram siklus metodologi ilmiah dan mekanisme koreksi diri">
+            <rect x="0" y="0" width="760" height="320" rx="12" fill="#faf9f6"/>
+            <text x="380" y="30" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="16" font-weight="700" fill="#1e1e1e">Siklus Metodologi Ilmiah sebagai Mesin Koreksi Diri</text>
+            <text x="380" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#666666">Pengetahuan ilmiah tidak berhenti di satu kesimpulan, melainkan terus kembali ke realitas untuk diuji ulang</text>
+
+            <defs>
+              <marker id="arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d99400"/>
+              </marker>
+              <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e7aad"/>
+              </marker>
+            </defs>
+
+            <!-- Baris Atas -->
+            <rect x="36" y="84" width="196" height="72" rx="10" fill="#ffffff" stroke="#d99400" stroke-width="1.6"/>
+            <text x="50" y="105" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#b37a00" font-weight="600">01. OBSERVASI EMPIRIS</text>
+            <text x="50" y="123" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#222222">Amati fenomena terukur</text>
+            <text x="50" y="140" font-family="Inter, sans-serif" font-size="10" fill="#555555">Data, alat ukur, tribal knowledge</text>
+
+            <line x1="232" y1="120" x2="278" y2="120" stroke="#d99400" stroke-width="2" marker-end="url(#arrow-gold)"/>
+
+            <rect x="282" y="84" width="196" height="72" rx="10" fill="#ffffff" stroke="#d99400" stroke-width="1.6"/>
+            <text x="296" y="105" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#b37a00" font-weight="600">02. DEFINISI OPERASIONAL</text>
+            <text x="296" y="123" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#222222">Perjelas variabel &amp; konteks</text>
+            <text x="296" y="140" font-family="Inter, sans-serif" font-size="10" fill="#555555">Sepakati indikator yang konkret</text>
+
+            <line x1="478" y1="120" x2="524" y2="120" stroke="#d99400" stroke-width="2" marker-end="url(#arrow-gold)"/>
+
+            <rect x="528" y="84" width="196" height="72" rx="10" fill="#ffffff" stroke="#d99400" stroke-width="1.6"/>
+            <text x="542" y="105" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#b37a00" font-weight="600">03. HIPOTESIS</text>
+            <text x="542" y="123" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#222222">Rumuskan prediksi spesifik</text>
+            <text x="542" y="140" font-family="Inter, sans-serif" font-size="10" fill="#555555">Harus terbuka untuk disangkal</text>
+
+            <!-- Panah turun ke baris bawah -->
+            <path d="M 626 156 L 626 184" stroke="#2e7aad" stroke-width="2" fill="none" marker-end="url(#arrow-blue)"/>
+
+            <!-- Baris Bawah (kanan ke kiri) -->
+            <rect x="528" y="188" width="196" height="72" rx="10" fill="#ffffff" stroke="#2e7aad" stroke-width="1.6"/>
+            <text x="542" y="209" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#2e7aad" font-weight="600">04. PENGUJIAN TERKONTROL</text>
+            <text x="542" y="227" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#222222">Uji &amp; kurangi bias</text>
+            <text x="542" y="244" font-family="Inter, sans-serif" font-size="10" fill="#555555">Kontrol perancu, blinding, RCT</text>
+
+            <line x1="528" y1="224" x2="482" y2="224" stroke="#2e7aad" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+            <rect x="282" y="188" width="196" height="72" rx="10" fill="#ffffff" stroke="#2e7aad" stroke-width="1.6"/>
+            <text x="296" y="209" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#2e7aad" font-weight="600">05. REPLIKASI &amp; REVIEW</text>
+            <text x="296" y="227" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#222222">Verifikasi independen</text>
+            <text x="296" y="244" font-family="Inter, sans-serif" font-size="10" fill="#555555">Ulangi di tim &amp; sampel berbeda</text>
+
+            <line x1="282" y1="224" x2="236" y2="224" stroke="#2e7aad" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+            <rect x="36" y="188" width="196" height="72" rx="10" fill="#fff8e6" stroke="#d99400" stroke-width="1.8"/>
+            <text x="50" y="209" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#9a6800" font-weight="600">06. PEMBARUAN MODEL</text>
+            <text x="50" y="227" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#222222">Revisi body of knowledge</text>
+            <text x="50" y="244" font-family="Inter, sans-serif" font-size="10" fill="#555555">Perbarui keyakinan sesuai bukti</text>
+
+            <!-- Panah balik ke observasi -->
+            <path d="M 134 188 L 134 160" stroke="#d99400" stroke-width="2" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow-gold)"/>
+
+            <text x="380" y="294" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555555">Bukti baru atau anomali memicu putaran revisi berikutnya (bukan menyembunyikan hasil gagal)</text>
+          </svg>
+          <figcaption class="article-caption">Diagram 1: Alur iteratif metodologi ilmiah. Dalam praktik nyata, para peneliti sering melompat maju mundur antara tahap observasi, perbaikan definisi, dan pengujian ulang.</figcaption>
+        </figure>
+
+        <!-- 4. KOMPONEN INTI -->
+        <h2 id="elemen-metodologi">Lima Pilar Metodologi Ilmiah (Plus Satu Pembaruan Modern)</h2>
+
+        <p>
+          Jika kita membuka kap mesin &ldquo;sistem operasi&rdquo; bernama sains, ada lima pilar klasik yang menopang keandalannya, ditambah satu cara pandang probabilistik yang menjadi tulang punggung riset modern. Semuanya saling menumpu: jika satu pilar rapuh, seluruh kesimpulan ikut goyah.
+        </p>
+
+        <h3>1. Observasi Empiris dan Perluasan Indera</h3>
+        <p>
+          Pilar paling dasar adalah bahwa klaim ilmiah harus berakar pada sesuatu yang <em>observable</em>, yakni dapat diindrakan atau dideteksi secara objektif, baik langsung maupun melalui instrumen seperti mikroskop, teleskop, spektrometer, atau survei terstandar. Alasan mengapa sains mengutamakan pengukuran kuantitatif sangat praktis: persepsi manusia rentan terhadap ilusi, kelelahan, dan perbedaan tafsir. Menyebut suatu cahaya &ldquo;merah menyala&rdquo; menyisakan ruang tafsir yang lebar antarindividu, sedangkan mencatatnya sebagai panjang gelombang sekitar 650 nanometer memungkinkan peneliti di Jakarta, Tokyo, dan London membicarakan objek fisik yang persis sama.
+        </p>
+        <p>
+          Satu catatan penting dari sejarah sains: tidak semua observasi sepenuhnya &ldquo;polos&rdquo; tanpa konsep. Sejak <strong>Ibn al-Haytham</strong> menguraikan ilusi optik dan proses inferensi dalam persepsi visual pada abad ke-11, hingga para filsuf sains abad ke-20 menyadari bahwa alat ukur dan teori kita ikut memengaruhi apa yang kita perhatikan (<em>theory-ladenness of observation</em>), ilmuwan tahu bahwa instrumen pun harus dikalibrasi secara rutin dan diperiksa asumsi di baliknya.
+        </p>
+
+        <h3>2. Definisi Operasional yang Jelas dan Terukur</h3>
+        <p>
+          Setelah memiliki fenomena yang ingin diamati, rintangan berikutnya adalah bahasa. Banyak perdebatan di ruang publik berlangsung berjam-jam bukan karena kedua pihak benar-benar bertentangan soal data, melainkan karena mereka memakai kata yang sama dengan arti yang berbeda. Fisikawan peraih Nobel <strong>Percy W. Bridgman</strong> dalam <em>The Logic of Modern Physics</em> (1927) merumuskan prinsip <em>operasionalisme</em>: makna sebuah konsep ilmiah semestinya terikat pada prosedur atau operasi konkret yang dipakai untuk mengukurnya.
         </p>
 
         <div class="callout callout-info reveal">
           <span class="callout-icon"><i class="fas fa-circle-info"></i></span>
           <div class="callout-body">
-            <p><strong>Contoh:</strong> Alih-alih bertanya <em>"Apakah dia orang baik?"</em>, sains mengubahnya menjadi: <em>"Apakah dia memenuhi kriteria tindakan X, Y, dan Z secara konsisten dalam situasi A?"</em> — dengan standar penilaian yang jauh lebih objektif dan bisa disepakati bersama.</p>
+            <p><strong>Contoh Sehari-hari:</strong> Pertanyaan kabur seperti <em>&ldquo;Apakah dia orang baik?&rdquo;</em> hampir mustahil dijawab secara objektif karena standar &ldquo;baik&rdquo; tiap orang berbeda. Sains menerjemahkannya menjadi definisi operasional: <em>&ldquo;Apakah dia memenuhi kriteria tindakan X, Y, dan Z secara konsisten dalam situasi A, diukur selama rentang waktu tertentu?&rdquo;</em> Begitu pula kata &ldquo;produktif&rdquo; di kantor atau &ldquo;berkualitas&rdquo; dalam pendidikan: semuanya harus diturunkan menjadi indikator yang dapat diamati.</p>
           </div>
         </div>
 
         <p>
-          Metode ini hanya bekerja jika semua pihak <strong>sepakat terlebih dahulu</strong> mengenai definisi variabel-variabel tersebut. Tanpa kesepakatan di awal, tidak ada kesimpulan objektif yang bisa dicapai. Selain itu, perilaku konsisten di situasi A belum tentu berlaku di situasi B, sains selalu mempertimbangkan <em>context-dependent</em>.
+          Mekanisme ini hanya bekerja jika semua pihak <strong>sepakat terlebih dahulu</strong> atas definisi variabel sebelum melihat hasilnya. Tanpa kesepakatan di awal, siapa pun bisa menggeser tiang gawang sesuka hati agar klaimnya selalu tampak menang. Selain itu, sains selalu peka terhadap sifat <strong>bergantung konteks</strong> (<em>context-dependent</em>): air memang mendidih pada 100 derajat Celsius di permukaan laut, tetapi mendidih lebih rendah di puncak gunung karena tekanan udara berubah. Demikian pula dalam psikologi dan ilmu sosial, pola perilaku manusia yang konsisten di situasi A belum tentu berlaku identik di situasi B.
         </p>
 
-        <h3>c. Hipotesis yang Berkualitas</h3>
+        <h3>3. Hipotesis Berkualitas dan Kriteria Falsifiabilitas</h3>
         <p>
-          Hipotesis adalah tebakan yang baik — bukan sembarang dugaan. Hipotesis berkualitas tinggi harus memenuhi empat ciri: spesifik &amp; jelas, dapat diuji (<em>testable</em>), dapat dikonfirmasi atau difalsifikasi, dan memiliki ukuran keberhasilan yang jelas.
+          Setelah definisi disepakati, kita masuk ke perumusan dugaan sementara atau <strong>hipotesis</strong>. Hipotesis bukan sembarang tebakan asal jadi, melainkan dugaan terinformasi yang memenuhi empat syarat utama: spesifik dan tidak bermakna ganda, dapat diuji (<em>testable</em>), punya ukuran keberhasilan atau kegagalan yang jelas, serta <strong>dapat dibuktikan salah</strong> (<em>falsifiable</em>).
         </p>
-
-        <h3>d. Pengujian &amp; Reliabilitas</h3>
         <p>
-          Inovasi metode pengujian sangat penting agar hasil benar-benar <em>reliable</em> — bukan hanya bergantung pada <em>self-report</em> yang bisa bias atau perilaku yang berubah karena sedang diamati. Yang tak kalah penting adalah <strong>replikasi</strong>: orang lain harus bisa mengulang eksperimen dengan definisi yang sama dan mendapatkan hasil serupa.
+          Kriteria terakhir ini diangkat oleh filsuf sains <strong>Karl Popper</strong> dalam <em>The Logic of Scientific Discovery</em> (1959; terbit perdana dalam bahasa Jerman <em>Logik der Forschung</em> tahun 1934). Popper menyadari bahwa hampir setiap teori apa pun bisa &ldquo;ditemukan bukti pendukungnya&rdquo; jika kita cukup kreatif mencari kebetulan. Astrologi yang menulis ramalan serba lentur hampir tidak pernah bisa disalahkan: kalau ramalan meleset, selalu ada alasan pelindung seperti &ldquo;posisi planet lain menetralkannya&rdquo;. Sebaliknya, ketika Albert Einstein mengajukan teori relativitas umum, ia membuat prediksi yang berisiko besar tentang pembelokan cahaya bintang di sekitar matahari saat gerhana 1919. Jika pengamatan tidak cocok dengan angka prediksi itu, teorinya akan menghadapi masalah serius. Itulah garis pemisah yang vital: pernyataan yang tidak memberi ruang sedikit pun untuk kemungkinan salah tidak sedang berada di ranah sains, melainkan berada di ranah dogma.
         </p>
-
-        <h3>e. Falsifiabilitas — Bisa Disangkal</h3>
 
         <div class="callout callout-insight reveal">
           <span class="callout-icon"><i class="fas fa-lightbulb"></i></span>
           <div class="callout-body">
-            <p><strong>Jebakan Terbesar:</strong> <em>Confirmation bias</em> — kecenderungan hanya mencari pembenaran atas apa yang sudah kita percayai. Hipotesis yang baik memberikan ruang untuk kemungkinan salah. Jika sebuah pernyataan tidak bisa dibuktikan salah, ia bukan berada di ranah sains — melainkan ranah dogma.</p>
+            <p><strong>Jebakan Terbesar:</strong> <em>Confirmation bias</em>, yakni kecenderungan alami pikiran untuk mencari, mengingat, dan menafsirkan informasi dengan cara yang membenarkan keyakinan awal kita. Falsifiabilitas memaksa kita membalik insting itu: alih-alih bertanya &ldquo;bukti apa yang membuat saya terlihat benar?&rdquo;, seorang pemikir ilmiah bertanya &ldquo;bukti konkret apa yang akan memaksa saya mengubah pikiran?&rdquo;</p>
           </div>
         </div>
 
-        <p>
-          Fokusnya adalah mencari kebenaran, bukan mempertahankan siapa yang benar. Jika ada bukti baru yang lebih baik, hipotesis lama harus direvisi. Ini bukan kekalahan — ini adalah bagaimana sains maju.
-        </p>
         <blockquote class="pull-quote reveal">
-          <p>Scientific Community itu justru the spirit-nya adalah finding the truth. <strong>Bukan gua benar</strong>. Ini penting banget nih. Jadi, kita spiritnya justru ya <strong>kita sama-sama satu spirit untuk finding the truth</strong>. Jadinya if someone bisa membuktikan tebakan gua salah atau tebakan gua kurang kurang bagus nih akurasinya atau apa, that's a good thing.</p>
-   <cite>— Sabda PS</cite>
+          <p>Scientific community itu justru the spirit-nya adalah finding the truth. <strong>Bukan gua benar</strong>. Ini penting banget nih. Jadi, kita spiritnya justru ya <strong>kita sama-sama satu spirit untuk finding the truth</strong>. Jadinya if someone bisa membuktikan tebakan gua salah atau tebakan gua kurang bagus nih akurasinya atau apa, that&rsquo;s a good thing.</p>
+          <cite>Sabda PS, dalam podcast bersama Cania Citta</cite>
         </blockquote>
-        <!-- SECTION 3 -->
-        <h2 id="melawan-tribal-spirit">3. Mentalitas: Melawan Tribal Spirit</h2>
 
+        <h3>4. Pengujian Terkontrol, Kontrol Bias, dan Kausalitas</h3>
         <p>
-          Salah satu poin paling menarik dari diskusi ini adalah kritik terhadap <strong>tribal spirit</strong> — mentalitas suku yang membuat orang mempertahankan argumen bukan karena argumennya benar, tetapi karena "kelompok saya" yang mengucapkannya.
+          Setelah memiliki hipotesis falsifiabel, tantangan selanjutnya adalah merancang pengujian yang benar-benar <strong>reliabel</strong>. Di sinilah banyak klaim populer tersandung. Sekadar melihat bahwa dua hal terjadi bersamaan (<strong>korelasi</strong>) tidak otomatis membuktikan bahwa yang satu menyebabkan yang lain (<strong>kausalitas</strong>). Penjualan es krim dan angka orang tenggelam sering naik bersamaan, bukan karena es krim menyebabkan tenggelam, melainkan karena keduanya dipicu oleh <em>variabel perancu</em> (<em>confounding variable</em>) yang sama, yaitu suhu musim panas.
+        </p>
+        <p>
+          Pengujian yang baik juga waspada terhadap kelemahan metode pelaporan diri (<em>self-report</em>) yang rawan bias ingatan atau keinginan untuk terlihat baik, serta <em>efek Hawthorne</em> ketika seseorang mengubah perilakunya hanya karena tahu sedang diamati. Di bidang medis dan kebijakan sosial, para peneliti memanfaatkan instrumen seperti <strong>uji acak terkontrol</strong> (<em>Randomized Controlled Trial</em> atau RCT) dan penyamaran ganda (<em>double-blind</em>) agar baik peserta maupun pengamat tidak secara tidak sadar memengaruhi hasil, sekaligus memisahkan efek sejati suatu intervensi dari <em>efek plasebo</em>. Inovasi metodologi semacam inilah yang menjaga sains agar tidak jatuh ke perangkap <em>p-hacking</em> (mengotak-atik data hingga kebetulan tampak signifikan) atau <em>publication bias</em> (hanya menerbitkan hasil positif dan mengubur hasil gagal di laci).
         </p>
 
- 
-        
-     <p>Tribal spirit ini berbahaya karena membuat orang jadi defensif, sulit menerima koreksi, dan mengubah perdebatan menjadi pertarungan “siapa yang menang” bukan “apa yang paling benar”. Akibatnya muncul echo chamber, konfirmasi bias, dan polarisasi yang semakin parah di masyarakat, terutama di politik, media sosial, ideologi, hingga diskusi agama dan sains. </p><p>Spirit sejati <em>scientific thinking</em> justru berbeda. Tujuannya adalah mencari kebenaran, bukan membela ego atau identitas kelompok. Ketika ada bukti atau argumen yang lebih baik, kita seharusnya senang menerimanya karena itu berarti peta realitas kita menjadi lebih akurat. Kesalahan bukanlah kekalahan pribadi, melainkan kesempatan untuk berkembang.</p>
+        <h3>5. Replikasi, Peer Review, dan Pelajaran dari Krisis Replikasi</h3>
+        <p>
+          Sebuah eksperimen tunggal, sekeren apa pun hasilnya, belum cukup untuk menjadi pijakan kokoh. Ia harus melalui <strong>penelaahan sejawat</strong> (<em>peer review</em>) dan terutama <strong>replikasi independen</strong>: tim peneliti lain di tempat berbeda, memakai definisi operasional yang sama, harus dapat mengulang pengujian itu dan memperoleh hasil yang sejalan. Replikasi menyaring hasil kebetulan, kesalahan perhitungan, hingga manipulasi data.
+        </p>
+        <p>
+          Sejarah mutakhir sains justru memberikan bukti yang jujur sekaligus menginspirasi tentang pentingnya pilar ini. Pada tahun 2005, peneliti epidemiologi <strong>John P. A. Ioannidis</strong> menerbitkan makalah berpengaruh di <em>PLoS Medicine</em> berjudul <em>Why Most Published Research Findings Are False</em>, yang secara matematis menunjukkan bagaimana sampel kecil, ukuran efek tipis, dan fleksibilitas analisis dapat membanjiri literatur ilmiah dengan temuan positif palsu. Satu dekade kemudian, proyek kolaborasi besar <strong>Open Science Collaboration</strong> (2015) yang dipublikasikan di jurnal <em>Science</em> menguji ulang 100 studi psikologi terbitan jurnal papan atas. Hasilnya mengejutkan dunia akademik: meskipun 97 persen studi awal melaporkan hasil signifikan secara statistik, hanya sekitar 36 persen replikasi yang mencapai signifikansi serupa, dan rata-rata besar efeknya menyusut menjadi kurang lebih setengah dari laporan awal.
+        </p>
+        <p>
+          Sebagian orang sinis melihat temuan tersebut sebagai tanda bahwa sains gagal. Padahal justru sebaliknya: fakta bahwa komunitas ilmiah berani mengaudit dirinya sendiri secara terbuka, memublikasikan kegagalan replikasi di jurnal paling bergengsi, lalu merombak praktik risetnya melalui <em>pre-registration</em> dan keterbukaan data adalah bukti paling hidup bahwa mekanisme koreksi diri sains bekerja.
+        </p>
+
+        <!-- TABEL PERBANDINGAN -->
+        <div class="table-wrap reveal">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Aspek</th>
+                <th>Sains</th>
+                <th>Pseudosains</th>
+                <th>Dogma</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Sumber Otoritas</td>
+                <td>Bukti empiris terbuka, konsensus hasil uji yang bisa diaudit siapa saja.</td>
+                <td>Aura istilah teknis, anekdot dramatis, atau klaim otoritas tunggal tanpa uji ketat.</td>
+                <td>Doktrin baku, teks sakral, atau tokoh otoritatif yang tidak boleh digugat.</td>
+              </tr>
+              <tr>
+                <td>Definisi Klaim</td>
+                <td>Operasional, spesifik, terukur, dan terikat batas konteks.</td>
+                <td>Sering kabur, elastis, dan bergeser setiap kali bukti mulai menyudutkan.</td>
+                <td>Normatif atau metafisik, tidak dirancang untuk diukur secara empiris.</td>
+              </tr>
+              <tr>
+                <td>Bukti Berlawanan</td>
+                <td>Dicari dan diperlakukan sebagai sinyal berharga untuk memperbaiki model.</td>
+                <td>Dihindari, dipelintir dengan alasan <em>ad hoc</em>, atau disaring keluar (<em>cherry-picking</em>).</td>
+                <td>Ditolak atau ditafsirkan ulang agar keyakinan inti tetap utuh.</td>
+              </tr>
+              <tr>
+                <td>Replikasi &amp; Transparansi</td>
+                <td>Data dan metode didokumentasikan agar pihak independen bisa mengulanginya.</td>
+                <td>Metode sering dirahasiakan atau mengklaim efek hilang saat ada pengamat skeptis.</td>
+                <td>Tidak menggunakan mekanisme replikasi eksperimental.</td>
+              </tr>
+              <tr>
+                <td>Sikap terhadap Salah</td>
+                <td>Koreksi dianggap kemajuan dan bukti integritas.</td>
+                <td>Dianggap serangan pribadi atau konspirasi pihak luar.</td>
+                <td>Revisi prinsip dasar dianggap penyimpangan atau pengkhianatan.</td>
+              </tr>
+              <tr>
+                <td>Tujuan Utama</td>
+                <td>Memetakan realitas empiris seakurat mungkin.</td>
+                <td>Membangun kesan ilmiah demi meyakinkan, menjual, atau membenarkan klaim.</td>
+                <td>Menjaga kemurnian keyakinan, makna, atau kohesi nilai kelompok.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>6. Berpikir Probabilistik: Pembaruan Bayesian</h3>
+        <p>
+          Jika lima pilar klasik di atas menggambarkan kerangka dasarnya, sains kontemporer melengkapinya dengan satu nuansa penting: di dunia nyata, bukti jarang mengantar kita langsung ke pilihan biner 100 persen benar atau 0 persen salah. Mengikuti logika <strong>pembaruan Bayesian</strong>, seorang pemikir ilmiah memperlakukan keyakinannya sebagai tingkat kepercayaan (<em>degree of confidence</em>) yang bergerak secara bertahap. Kita berangkat dari peluang awal yang masuk akal (<em>prior</em>), lalu memperbaruinya sesuai bobot dan kekuatan bukti baru. Semakin luar biasa sebuah klaim dan semakin bertentangan ia dengan pengetahuan mapan yang telah diuji ribuan kali, semakin luar biasa pula bukti yang diperlukan sebelum kita menggeser keyakinan. Prinsip ini menjaga kita dari dua ekstrem sekaligus: tidak terlalu keras kepala menolak data baru, tetapi juga tidak mudah terguncang oleh satu studi tunggal yang sensasional.
+        </p>
+
+        <!-- TIMELINE SEJARAH -->
+        <h2 id="evolusi-metode">Jejak Evolusi: Bagaimana Manusia Membangun Mesin Koreksi Diri Ini?</h2>
 
         <p>
-          Kita perlu melepaskan ego “ide saya harus menang” dan menggantinya dengan sikap “ide yang paling sesuai dengan realita yang harus menang”. </p>
-          
-                  <blockquote class="pull-quote reveal">
-          <p>Tribal Spirit Mentality adalah hal yang usang gitu, untuk di ranah science. Karena ranah Sains tuh <strong>it's not about siapa yang benarnya</strong>, tapi kita bareng-bareng kolaborasi "at scale globally", untuk mencapai kebenaran-kebenaran realita dengan berbagai macam metodologi yang pas gitu ya, dan dengan input-input dari segala macam praktis-praktis yang ada atau Tribal Knowledge yang ada. itu semua bisa menjadi input karena the goal is <strong>to find peta realitas yang seakurat mungkin</strong> bareng-bareng gitu. </p>
-   <cite>— Sabda PS</cite>
+          Metodologi ilmiah tidak jatuh dari langit dalam satu malam, bukan pula milik satu bangsa atau satu peradaban saja. Ia adalah bangunan lintas zaman yang disusun sedikit demi sedikit oleh manusia yang mulai curiga terhadap kelemahan indera, prasangka, dan otoritas buta mereka sendiri.
+        </p>
+
+        <ul class="timeline reveal">
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="timeline-year">Abad ke-11 (~1021–1030)</span>
+            <div class="timeline-heading">Ibn al-Haytham dan Skeptisisme terhadap Persepsi</div>
+            <p class="timeline-body">Dalam karya monumentalnya <em>Kitab al-Manazir</em> (<em>Book of Optics</em>), Ibn al-Haytham membedah bagaimana mata dan otak kerap melakukan inferensi bawah sadar hingga memicu ilusi optik. Ia menekankan pengujian terstruktur dan mengkritik penerimaan membabi buta terhadap naskah otoritas masa lalu tanpa verifikasi eksperimental.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="timeline-year">1620</span>
+            <div class="timeline-heading">Francis Bacon dan <em>Novum Organum</em></div>
+            <p class="timeline-body">Bacon merumuskan pentingnya induksi sistematis berbasis pengamatan alam serta memetakan &ldquo;berhala-berhala pikiran&rdquo; (<em>idols of the mind</em>), mulai dari bias bawaan manusia, keterbatasan bahasa, hingga kesetiaan berlebihan pada aliran filsafat tertentu yang merusak objektivitas.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="timeline-year">1660</span>
+            <div class="timeline-heading">Berdirinya Royal Society: <em>Nullius in Verba</em></div>
+            <p class="timeline-body">Lembaga ilmiah modern tertua yang masih aktif ini mengangkat semboyan Latin <em>Nullius in verba</em> (&ldquo;jangan percaya begitu saja pada kata siapa pun&rdquo;). Mulai abad ini, klaim pengetahuan mulai dituntut dipublikasikan secara terbuka melalui jurnal berkala (<em>Philosophical Transactions</em>, 1665) agar bisa disaksikan dan diuji ulang bersama.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="timeline-year">1934–1962</span>
+            <div class="timeline-heading">Karl Popper, Robert K. Merton, dan Thomas Kuhn</div>
+            <p class="timeline-body">Popper menegaskan falsifiabilitas sebagai ujian ketajaman teori; sosiolog Robert K. Merton merumuskan etos komunal sains (CUDOS) agar kritik bekerja lintas identitas; sedangkan sejarawan Thomas Kuhn menyingkap bahwa sains dalam sejarah tidak selalu tumbuh linear, melainkan melewati fase sains normal, krisis anomali, dan pergeseran paradigma.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="timeline-year">2005–Sekarang</span>
+            <div class="timeline-heading">Era Sains Terbuka dan Audit Diri</div>
+            <p class="timeline-body">Didorong oleh kritik statistik Ioannidis dan proyek replikasi massal, komunitas riset global mendorong keterbukaan data mentah, kode analisis, <em>pre-registration</em> hipotesis sebelum data dikumpulkan, hingga meta-analisis berskala besar untuk mempersempit ruang bias dan manipulasi.</p>
+          </li>
+        </ul>
+
+        <!-- 5. MENTALITAS ILMIAH -->
+        <h2 id="melawan-tribal-spirit">Mentalitas Ilmiah: Melawan Tribal Spirit dan Bias Kognitif</h2>
+
+        <p>
+          Memahami lima pilar metodologi saja belum cukup jika karakter berpikir kita masih dikuasai ego. Salah satu poin paling tajam dalam perbincangan Cania Citta dan Sabda PS adalah kritik terhadap <strong>tribal spirit</strong>: mentalitas kesukuan yang membuat kita membela sebuah argumen bukan karena bukti mendukungnya, melainkan karena &ldquo;kelompok saya&rdquo; yang mengatakannya, atau karena ide itu sudah telanjur menyatu dengan identitas diri kita.
+        </p>
+
+        <p>
+          Secara psikologis, kecenderungan ini bukan sekadar sifat buruk segelintir orang, melainkan bawaan manusiawi. <strong>Ziva Kunda</strong> dalam tinjauan klasiknya <em>The Case for Motivated Reasoning</em> (1990) menjelaskan bahwa ketika seseorang memiliki <em>directional goal</em> (keinginan agar kesimpulan tertentu menang), otak kita secara diam-diam memilih ingatan, standar bukti, dan jalur logika yang menguntungkan kesimpulan yang diinginkannya. Fenomena itu diperparah oleh apa yang <strong>Daniel Kahneman</strong> (2011) sebut sebagai dominasi Sistem 1 yang serba cepat, asosiatif, dan emosional sebelum Sistem 2 yang analitis sempat mengambil kendali. Hasilnya di ruang publik sangat akrab di mata kita: ruang gema (<em>echo chamber</em>), polarisasi tajam di media sosial, debat politik yang lebih mirip pertandingan sepak bola, hingga sikap defensif yang menganggap koreksi faktual sebagai penghinaan pribadi.
+        </p>
+
+        <p>
+          Sebaliknya, sosiolog sains <strong>Robert K. Merton</strong> (1942) menjelaskan bahwa komunitas ilmiah ideal bertumpu pada empat norma sosial yang diringkas sebagai <strong>CUDOS</strong>: <em>Communalism</em> (awalnya ia tulis <em>Communism</em>, yaitu pengetahuan adalah milik bersama, bukan rahasia pribadi), <em>Universalism</em> (kualitas klaim dinilai dari bukti, bukan ras, agama, jabatan, atau kewarganegaraan penuturnya), <em>Disinterestedness</em> (peneliti menundukkan ambisi pribadi di bawah protokol pemeriksaan publik), dan <em>Organized Skepticism</em> (tidak ada klaim yang kebal dari pengujian ulang). Semangat itulah yang oleh penulis <strong>Julia Galef</strong> (2021) disebut sebagai <em>scout mindset</em> (mentalitas pengintai yang ingin melihat medan apa adanya), berlawanan dengan <em>soldier mindset</em> (mentalitas prajurit yang membela benteng keyakinannya). Psikolog <strong>Adam Grant</strong> (2021) merumuskan kontras serupa: alih-alih selalu berpikir dalam mode pendakwah, jaksa, atau politisi, cobalah beralih ke mode ilmuwan yang merasa lega justru ketika kesalahannya ditemukan lebih dini.
+        </p>
+
+        <blockquote class="pull-quote reveal">
+          <p>Tribal spirit mentality adalah hal yang usang gitu, untuk di ranah science. Karena ranah sains tuh <strong>it&rsquo;s not about siapa yang benarnya</strong>, tapi kita bareng-bareng kolaborasi &ldquo;at scale globally&rdquo;, untuk mencapai kebenaran-kebenaran realita dengan berbagai macam metodologi yang pas gitu ya, dan dengan input-input dari segala macam praktik-praktik yang ada atau Tribal Knowledge yang ada. Itu semua bisa menjadi input karena the goal is <strong>to find peta realitas yang seakurat mungkin</strong> bareng-bareng gitu.</p>
+          <cite>Sabda PS, dalam podcast bersama Cania Citta</cite>
         </blockquote>
-        
+
         <div class="callout callout-info reveal">
           <span class="callout-icon"><i class="fas fa-circle-info"></i></span>
           <div class="callout-body">
-            <p><strong>Konteks:</strong> Dalam podcast ini, istilah tribal digunakan dalam dua konteks yang berbeda. <strong>Tribal knowledge</strong> adalah pengetahuan lokal atau kearifan tradisional suatu komunitas yang sering kali sangat efektif di lingkungannya. Ini adalah harta budaya yang berharga. Sedangkan <strong>tribal spirit</strong> (mentalitas suku) adalah sikap negatif di mana seseorang mempertahankan suatu pandangan atau ide bukan karena kebenarannya, melainkan karena “ini berasal dari kelompok saya”. Inilah yang dikritik keras. <strong>Scientific thinking</strong> justru mengajak kita keluar dari tribal spirit tersebut — mengganti ego “kelompok saya harus menang” dengan semangat bersama mencari kebenaran, di mana bukti dan akurasi lebih penting daripada identitas kelompok.</p>
+            <p><strong>Jangan Tertukar: Tribal Knowledge vs. Tribal Spirit.</strong> Dalam podcast ini, kata <em>tribal</em> dipakai dalam dua makna yang sangat berbeda. <strong>Tribal knowledge</strong> adalah pengetahuan lokal atau kearifan tradisional yang terasah dari generasi ke generasi di lingkungan tertentu, misalnya teknik navigasi laut, penanggalan musim tanam tradisional seperti <em>pranata mangsa</em>, atau ramuan herbal empiris. Pengetahuan ini justru sangat berharga sebagai <em>hipotesis dan masukan awal</em> yang layak diteliti lebih jauh dengan metode ilmiah. Sebaliknya, <strong>tribal spirit</strong> adalah sikap defensif yang menolak bukti hanya demi melindungi gengsi atau kesetiaan pada kelompok. Sains menghargai <em>tribal knowledge</em> sebagai bahan baku, sembari menolak keras <em>tribal spirit</em> sebagai penghalang kebenaran.</p>
           </div>
         </div>
-        
-          <p>Sains pada hakikatnya adalah proyek kolaborasi umat manusia lintas batas suku, bangsa, agama, dan zaman. Setiap orang bisa berkontribusi selama inputnya memenuhi standar metodologi yang dapat dipertanggungjawabkan — <em>jelas, terukur, dapat diuji,</em> dan <em>transparan</em>. Pengetahuan lokal, kearifan tradisional, dan pengalaman pribadi pun sangat berharga sebagai bahan masukan.
-        </p>
 
-        <!-- SECTION 4 -->
-        <h2 id="mengapa-scientific-thinking">4. Mengapa Kita Harus Mengadopsi Cara Berpikir Ini?</h2>
+        <!-- DIALOG DUA MENTALITAS -->
+        <div class="dialog-box reveal">
+          <div class="dialog-header">
+            <i class="fas fa-comments"></i> ILUSTRASI: MENTALITAS PRAJURIT VS. MENTALITAS PENGINTAI
+          </div>
+          <div class="dialog-body">
+            <div class="dialog-line">
+              <div class="dialog-avatar av-a">R</div>
+              <div class="dialog-bubble">
+                <span class="dialog-speaker">Raka (Tribal Spirit / Prajurit)</span>
+                Penelitian baru itu pasti pesanan pihak lawan! Dari dulu kelompok kita sudah percaya bahwa metode belajar lama paling manjur. Kalau saya ubah pendapat, nanti semua kerja keras kita selama ini terlihat konyol.
+              </div>
+            </div>
+            <div class="dialog-line right">
+              <div class="dialog-avatar av-b">N</div>
+              <div class="dialog-bubble">
+                <span class="dialog-speaker">Nadia (Scientific Spirit / Pengintai)</span>
+                Tahan dulu soal siapa yang membiayai sebelum kita baca metodenya. Coba kita lihat ukuran sampel, definisi &ldquo;manjur&rdquo; yang dipakai, dan apakah ada replikasi independennya. Kalau ternyata metode mereka memang lebih akurat di konteks kita, justru kita untung karena peta kita makin tepat.
+              </div>
+            </div>
+            <div class="dialog-line">
+              <div class="dialog-avatar av-a">R</div>
+              <div class="dialog-bubble">
+                <span class="dialog-speaker">Raka</span>
+                Tapi kalau saya keliru setelah bertahun-tahun yakin, bukankah itu memalukan?
+              </div>
+            </div>
+            <div class="dialog-line right">
+              <div class="dialog-avatar av-b">N</div>
+              <div class="dialog-bubble">
+                <span class="dialog-speaker">Nadia</span>
+                Yang memalukan bukan pernah punya peta yang kurang presisi. Yang merugikan adalah tetap berjalan memakai peta lama setelah tahu ada jurang di depan. Memperbarui pikiran itu bukan kekalahan, itu fitur utama dari belajar.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. SPEKTRUM SCIENTIFIC THINKING -->
+        <h2 id="mengapa-scientific-thinking">Spektrum Scientific Thinking: Menjadi <em>Amateur Scientist</em></h2>
 
         <p>
-          <em>Scientific thinking</em> bukan hanya untuk ilmuwan profesional. Ini adalah spektrum yang bisa dilakukan semua orang — apa yang Cania &amp; Sabda sebut sebagai <em>amateur scientist</em>. Berikut manfaat konkretnya:
+          Berpikir ilmiah bukanlah hak eksklusif pemilik gelar doktor atau pekerja laboratorium. Cania Citta dan Sabda PS menggambarkannya sebagai sebuah spektrum yang bisa dilatih oleh siapa saja sebagai <strong><em>amateur scientist</em></strong> dalam urusan harian. Anda tidak perlu membeli mikroskop untuk mengadopsi disiplin epistemologinya; Anda cukup membiasakan empat manfaat praktis berikut:
         </p>
 
         <ul class="timeline reveal">
@@ -1511,123 +692,253 @@
             <div class="timeline-dot"></div>
             <span class="timeline-year">Manfaat 1</span>
             <div class="timeline-heading">Klaim yang Lebih Bertanggung Jawab</div>
-            <p class="timeline-body">Ketika kita membuat klaim, kita dipaksa untuk menyertakan definisi yang jelas dan bukti — bukan hanya opini atau anekdot yang ambigu.</p>
+            <p class="timeline-body">Saat menyampaikan pendapat, kita terdorong menyertakan definisi yang terang dan bukti yang proporsional, bukan sekadar melempar opini tajam atau anekdot tunggal yang mengaburkan diskusi.</p>
           </li>
           <li class="timeline-item">
             <div class="timeline-dot"></div>
             <span class="timeline-year">Manfaat 2</span>
-            <div class="timeline-heading">Pengambilan Keputusan yang Lebih Baik</div>
-            <p class="timeline-body">Keputusan karir, pertemanan, kebiasaan kesehatan — semua bisa lebih baik jika didasarkan pada model konsekuensi yang logis, bukan emosi sesaat.</p>
+            <div class="timeline-heading">Pengambilan Keputusan yang Lebih Jernih</div>
+            <p class="timeline-body">Pilihan karier, pengelolaan uang, relasi pertemanan, hingga kebiasaan tidur dan olahraga membaik ketika kita menguji model sebab akibat yang masuk akal, bukan hanya mengikuti dorongan emosi sesaat atau tren media sosial.</p>
           </li>
           <li class="timeline-item">
             <div class="timeline-dot"></div>
             <span class="timeline-year">Manfaat 3</span>
             <div class="timeline-heading">Ketenangan Intelektual</div>
-            <p class="timeline-body">Saat dikritik dengan bukti yang kuat, kita tidak merasa "kalah" — kita merasa "beruntung" karena peta realitas kita sekarang lebih akurat.</p>
+            <p class="timeline-body">Ketika argumen kita dikoreksi oleh bukti yang lebih kokoh, rasa terancam perlahan digantikan rasa lega. Harga diri tidak lagi digantungkan pada &ldquo;saya selalu benar&rdquo;, melainkan pada &ldquo;saya bersedia memperbarui pemahaman&rdquo;.</p>
           </li>
           <li class="timeline-item">
             <div class="timeline-dot"></div>
             <span class="timeline-year">Manfaat 4</span>
-            <div class="timeline-heading">Penyelesaian Masalah yang Efektif</div>
-            <p class="timeline-body">Masalah besar dipecah menjadi hipotesis-hipotesis kecil yang bisa diuji satu per satu — sehingga yang tampak rumit menjadi terasa lebih terkelola.</p>
+            <div class="timeline-heading">Pemecahan Masalah yang Terukur</div>
+            <p class="timeline-body">Masalah besar yang tampak melumpuhkan dipecah menjadi hipotesis kecil yang bisa diuji satu per satu. Misalnya, alih-alih menyimpulkan &ldquo;saya memang pemalas&rdquo;, kita menguji apakah penurunan fokus disebabkan kurang tidur, gangguan notifikasi, atau target tugas yang terlalu kabur.</p>
           </li>
         </ul>
 
-        <!-- SECTION 5 -->
-        <h2 id="implikasi-lebih-luas">5. Implikasi Lebih Luas dari Scientific Thinking</h2>
+        <p>
+          Untuk mempraktikkannya langsung hari ini, simpan lima pertanyaan penyaring berikut setiap kali Anda menemukan berita viral, saran kesehatan, atau klaim besar dalam diskusi:
+        </p>
 
- 
+        <div class="checklist-grid reveal">
+          <div class="checklist-item">
+            <span class="checklist-num">Filter 01</span>
+            <div class="checklist-q">Apa definisi tepatnya?</div>
+            <p class="checklist-desc">Minta penjelasan operasional atas kata besar seperti &ldquo;efektif&rdquo;, &ldquo;toksik&rdquo;, &ldquo;sukses&rdquo;, atau &ldquo;berbahaya&rdquo;, beserta cara mengukurnya.</p>
+          </div>
+          <div class="checklist-item">
+            <span class="checklist-num">Filter 02</span>
+            <div class="checklist-q">Bukti apa dan bagaimana kualitasnya?</div>
+            <p class="checklist-desc">Bedakan antara cerita satu orang, survei acak, uji acak terkontrol, dan meta-analisis dari banyak penelitian independen.</p>
+          </div>
+          <div class="checklist-item">
+            <span class="checklist-num">Filter 03</span>
+            <div class="checklist-q">Korelasi atau kausalitas?</div>
+            <p class="checklist-desc">Tanyakan apakah mungkin ada faktor ketiga (variabel perancu) yang diam-diam menggerakkan kedua fenomena bersamaan.</p>
+          </div>
+          <div class="checklist-item">
+            <span class="checklist-num">Filter 04</span>
+            <div class="checklist-q">Apa yang bisa membuktikannya salah?</div>
+            <p class="checklist-desc">Jika tidak ada satu pun kondisi dunia nyata yang dapat menyanggah klaim tersebut, ia bukan klaim empiris yang bisa diuji.</p>
+          </div>
+          <div class="checklist-item">
+            <span class="checklist-num">Filter 05</span>
+            <div class="checklist-q">Apakah konteksnya cocok dengan saya?</div>
+            <p class="checklist-desc">Temuan yang valid di populasi tertentu, negara beriklim dingin, atau kondisi laboratorium belum tentu berlaku persis sama di lingkungan lokal kita.</p>
+          </div>
+        </div>
 
-<h3>Kebijakan Publik</h3>
+        <!-- 7. IMPLIKASI LEBIH LUAS -->
+        <h2 id="implikasi-lebih-luas">Implikasi Lebih Luas: Kebijakan Publik, Ideologi, dan Agama</h2>
 
-<p>
-Scientific thinking mendorong kita untuk tidak lagi menerima suatu kebijakan hanya karena “terlihat bagus”, terdengar idealis, atau sesuai dengan ideologi tertentu. Setiap kebijakan publik yang serius harus memiliki <strong>metrik keberhasilan yang jelas dan terukur</strong>.
-</p>
+        <p>
+          Dampak paling besar dari budaya berpikir ilmiah terasa justru ketika kita mengangkatnya dari level pribadi ke level masyarakat. Tiga arena berikut sering kali menjadi tempat benturan keras akibat kaburnya batas antara fakta, metode, dan nilai.
+        </p>
 
-<p>
-Contoh paling sering dibahas adalah bidang pendidikan. Ketika kita mengatakan ingin “pendidikan yang bagus”, pertanyaannya adalah: bagus seperti apa? Apakah diukur dari nilai ujian nasional, tingkat literasi, kreativitas siswa, kesiapan memasuki dunia kerja, pembentukan karakter, atau kombinasi dari semuanya? Tanpa definisi dan indikator yang konkret, kita tidak akan pernah tahu apakah program pendidikan yang sudah berjalan puluhan tahun itu berhasil atau justru gagal.
-</p>
+        <h3>Kebijakan Publik dan Jebakan <em>Goodhart&rsquo;s Law</em></h3>
+        <p>
+          <em>Scientific thinking</em> mengajak kita berhenti menilai kebijakan publik hanya karena terdengar mulia, populer, atau cocok dengan selera politik tertentu. Setiap program serius wajib menjawab dua pertanyaan: <em>apa indikator keberhasilannya</em> (<em>proof of success</em>), dan <em>bukti empiris apa yang menunjukkan program itu bekerja lebih baik daripada alternatifnya?</em>
+        </p>
+        <p>
+          Bidang pendidikan menjadi contoh klasik. Hampir semua orang sepakat menginginkan &ldquo;pendidikan yang bagus&rdquo;, tetapi tanpa definisi operasional, frase itu kosong. Apakah &ldquo;bagus&rdquo; berarti kenaikan skor literasi dasar, daya nalar kritis, kesiapan kerja, kesehatan mental siswa, atau pembentukan karakter? Di titik ini kita juga perlu mewaspadai apa yang dikenal sebagai <strong>Hukum Goodhart</strong> (berakar dari pengamatan ekonom Charles Goodhart pada 1975 dan diringkas antropolog <strong>Marilyn Strathern</strong> tahun 1997): <em>&ldquo;Ketika sebuah ukuran berubah menjadi target, ia berhenti menjadi ukuran yang baik.&rdquo;</em> Begitu skor ujian dijadikan satu-satunya target yang menentukan nasib sekolah, orang mudah terjebak mengoptimalkan teknik menghafal soal demi mengejar angka, sementara tujuan asli pendidikan (pemahaman sejati) justru tergerus.
+        </p>
+        <p>
+          Di bidang pengentasan kemiskinan dan pembangunan, pendekatan berbasis bukti dipelopori secara luas oleh <strong>Abhijit V. Banerjee</strong> dan <strong>Esther Duflo</strong> (peraih Nobel Ekonomi 2019) dalam buku <em>Poor Economics</em> (2011). Lewat uji acak terkontrol di lapangan, mereka menunjukkan bahwa solusi yang terdengar brilian di atas kertas tidak selalu berjalan sesuai asumsi di masyarakat nyata; terkadang perbaikan kecil yang peka terhadap insentif lokal justru memberi dampak jauh lebih besar daripada proyek raksasa yang dirancang dari jauh.
+        </p>
 
-<p>
-Hal yang sama berlaku untuk kesehatan, ekonomi, pertanian, hingga reformasi birokrasi. Scientific thinking menuntut adanya <em>proof of success</em> — bukti nyata bahwa kebijakan tersebut benar-benar menghasilkan perubahan positif sesuai tujuan yang didefinisikan di awal.
-</p>
-   <div class="callout callout-warning reveal">
+        <div class="callout callout-warning reveal">
           <span class="callout-icon"><i class="fas fa-triangle-exclamation"></i></span>
           <div class="callout-body">
-            <p><strong>Peringatan:</strong> Hindari <em>copy-paste</em> kebijakan dari negara lain tanpa mengecek variabel atau konteks lokal — seperti iklim, budaya, dan kondisi ekonomi. Tanpa kerangka ilmiah, kebijakan mudah menjadi eksperimen buta yang membuang sumber daya selama puluhan tahun.</p>
+            <p><strong>Peringatan Konteks Lokal:</strong> Hindari kebiasaan <em>copy-paste</em> kebijakan dari negara lain tanpa menguji variabel lokal seperti budaya, struktur ekonomi, demografi, infrastruktur, dan kapasitas birokrasi. Tanpa evaluasi bertahap dan metrik awal yang jelas, kebijakan besar berisiko menjadi eksperimen buta yang menyedot anggaran puluhan tahun tanpa kepastian hasil.</p>
           </div>
         </div>
 
- 
+        <h3>Ideologi dan Preferensi: Antara Arah dan Peta</h3>
+        <p>
+          Ideologi sering dicap sebagai musuh sains, dan kekhawatiran itu memang berdasar apabila sebuah ideologi memaksakan nilai atau kepentingannya masuk ke ranah <strong>fakta objektif</strong>. Ketika narasi politik atau dogma kelompok menolak bukti kuat mengenai perubahan iklim, teori evolusi, atau efektivitas kesehatan masyarakat semata demi mengamankan identitas kelompoknya, di situlah ideologi menghambat pencarian kebenaran.
+        </p>
+        <p>
+          Namun, seperti ditekankan dalam podcast Cania Citta dan Sabda PS, pada dasarnya ideologi tidak selalu bertentangan dengan sains. Ideologi berbicara tentang <strong>nilai, tujuan, dan preferensi</strong>: masyarakat seperti apa yang ingin kita bangun, apa yang kita anggap adil, dan ke mana kita hendak melangkah. Sains tidak memiliki kewenangan menentukan preferensi itu. Yang dilakukan <em>scientific thinking</em> adalah menjaga agar ideologi tetap jujur dan akuntabel saat diterjemahkan ke dunia nyata. Pertanyaan penentunya sederhana: <em>&ldquo;Kondisi terukur seperti apa yang bisa disepakati sebagai tanda bahwa tujuan ideologi ini sudah tercapai?&rdquo;</em>
+        </p>
+        <p>
+          Salah satu contoh yang dibahas dalam podcast adalah feminisme, namun logika yang sama berlaku untuk semua gagasan besar mulai dari kesejahteraan sosial hingga pelestarian lingkungan. Alih-alih hanya berdebat secara abstrak tentang prinsip, pertanyaan ilmiahnya adalah metrik konkret apa yang ingin dievaluasi: kesetaraan akses pendidikan, partisipasi ekonomi, tingkat kesejahteraan, atau penurunan angka kekerasan? Dengan indikator yang jelas, kita bisa menguji secara jujur apakah suatu aturan benar-benar mendekatkan masyarakat ke tujuan itu atau justru menimbulkan efek samping yang bertentangan. Ideologi memberi <em>tujuan perjalanan</em>, sedangkan berpikir ilmiah memberi <em>peta dan kompas</em> agar perjalanan itu tidak tersesat.
+        </p>
 
-<h3>Ideologi dan Preferensi</h3>
-
-<p>
-Ideologi bukanlah musuh sains. Justru sebaliknya, ideologi bisa menjadi jauh lebih efektif dan powerful apabila didukung oleh kerangka scientific thinking.
-</p>
-        <div class="callout callout-info reveal">
-          <span class="callout-icon"><i class="fas fa-circle-info"></i></span>
-          <div class="callout-body">
-            <p><strong>Konteks:</strong> Ideologi sering dianggap musuh sains karena cenderung memaksakan nilai dan preferensi (apa yang seharusnya terjadi) ke dalam ranah <strong>fakta objektif</strong> yang menjadi wilayah sains. Ketika sebuah ideologi menolak bukti ilmiah, memanipulasi data, atau mempertahankan keyakinan meskipun bertentangan dengan hasil penelitian yang kuat, sains melihatnya sebagai penghambat objektivitas dan kemajuan pengetahuan. Contoh klasiknya adalah ketika ideologi politik atau agama menolak teori evolusi, data perubahan iklim, atau temuan genetika demi mempertahankan narasi kelompoknya. Inilah yang membuat banyak ilmuwan menganggap ideologi bersifat dogmatis dan anti-bukti.</p>
-          </div>
-        </div>
-<p>
-Ideologi pada dasarnya berbicara tentang nilai, tujuan, dan preferensi — yaitu seperti apa masyarakat yang kita inginkan, apa yang dianggap baik dan buruk, serta arah yang hendak dituju. Sains tidak bisa menentukan nilai-nilai ini karena sains berfokus pada ranah fakta dan realitas objektif. Namun, scientific thinking sangat membantu dalam pelaksanaan dan evaluasi ideologi tersebut.
-</p>
-
-<p>
-Pertanyaan kunci yang selalu diajukan dalam podcast adalah: “Proof of success-nya apa? Kondisi masyarakat seperti apa yang bisa dikatakan tujuan ideologi ini sudah tercapai?” Tanpa jawaban yang jelas dan terukur, sebuah ideologi mudah menjadi kabur, ambigu, dan sulit dievaluasi. Akibatnya, orang bisa terus berdebat puluhan tahun tanpa tahu apakah sedang maju atau justru mundur.
-</p>
-
-<p>
-Scientific thinking membantu mengubah konsep abstrak seperti keadilan, kesetaraan, atau kemajuan menjadi sesuatu yang lebih konkret sehingga bisa diukur dan diuji. Dengan begitu, kita bisa melihat apakah program atau kebijakan yang dijalankan benar-benar mendekatkan kita ke tujuan yang diinginkan atau malah menjauh. Perdebatan antarideologi pun menjadi lebih produktif karena tidak lagi hanya soal emosi dan identitas, melainkan juga soal bukti dan hasil nyata.
-</p>
-
-<p>
-Contoh yang diangkat dalam podcast adalah feminisme. Alih-alih hanya berdebat secara prinsip, pertanyaan ilmiahnya adalah: kondisi seperti apa yang bisa kita sepakati sebagai “feminisme sudah tercapai”? Apakah tingkat pendidikan perempuan, partisipasi kerja, kesejahteraan, atau penurunan kekerasan? Tanpa definisi yang jelas, sulit menilai apakah suatu kebijakan mendukung atau justru bertentangan dengan tujuan tersebut.
-</p>
-
-<p>
-Intinya, scientific thinking tidak mengubah nilai inti ideologi Anda, tetapi membuatnya lebih efektif, accountable, dan adaptif terhadap realitas. Ideologi memberi arah, sementara scientific thinking memberi peta dan kompas yang akurat agar arah tersebut benar-benar bisa dicapai.
-</p>
-
-
-        <h3>Hubungan Sains dengan Agama &amp; Ranah Nilai</h3>
+        <h3>Hubungan Sains dengan Agama, Filsafat, dan Ranah Nilai</h3>
+        <p>
+          Ketegangan klasik antara sains dan agama kerap berakar dari pencampuran dua ranah pertanyaan yang secara logis berbeda. Filsuf Skotlandia <strong>David Hume</strong> dalam <em>A Treatise of Human Nature</em> (Buku III, 1740) merumuskan masalah yang kini dikenal sebagai <strong>jurang &ldquo;is&ndash;ought&rdquo;</strong> (<em>is&ndash;ought problem</em>): kita tidak dapat menurunkan kesimpulan moral tentang <em>apa yang seharusnya dilakukan</em> (<em>ought</em>) semata-mata dari pernyataan faktual tentang <em>apa yang terjadi di alam</em> (<em>is</em>) tanpa menyisipkan premis nilai terlebih dahulu. Fakta biologis tentang bagaimana manusia berevolusi tidak dengan sendirinya mendikte apakah kita harus bersikap kejam atau berbelas kasih; keputusan itu masuk ke wilayah etika, filsafat, dan keyakinan nilai.
+        </p>
 
         <div class="concept-card reveal">
           <div class="concept-label">Pembedaan Ranah</div>
-          <div class="concept-term">Fakta vs. Nilai</div>
-          <p class="concept-body"><strong>Ranah Realitas (Fakta):</strong> Sains beroperasi di sini. Fokusnya mendeskripsikan "apa adanya" melalui metode empiris.<br><br><strong>Ranah Preferensi/Nilai:</strong> Domain agama, filsafat, etika, dan moral. Sains tidak bisa menjawab "apa yang seharusnya" atau "mana yang baik secara moral".</p>
+          <div class="concept-term">Fakta (&ldquo;Is&rdquo;) vs. Nilai (&ldquo;Ought&rdquo;)</div>
+          <p class="concept-body"><strong>Ranah Realitas (Fakta):</strong> Wilayah kerja sains empiris. Fokusnya mendeskripsikan dan memodelkan bagaimana dunia bekerja berdasarkan bukti yang dapat diamati dan diuji ulang.<br><br><strong>Ranah Nilai dan Makna (Preferensi):</strong> Wilayah kerja etika, filsafat, seni, dan agama. Fokusnya menjawab pertanyaan tentang tujuan hidup, mana yang adil, mana yang bermakna, dan bagaimana pengetahuan seharusnya digunakan secara bertanggung jawab.</p>
         </div>
 
         <p>
-          Hubungan yang ideal bukan "versus", melainkan <strong>saling melengkapi</strong>. Sains memberikan peta realitas yang akurat, sehingga membantu kita membuat keputusan nilai yang lebih <em>informed</em>. Agama dan filsafat memberikan arah dan batasan nilai — mencegah sains digunakan secara tidak bertanggung jawab. Banyak ilmuwan beragama yang justru melihat sains sebagai cara memahami ciptaan Tuhan.
+          Pemikir biologi evolusi <strong>Stephen Jay Gould</strong> (1997) mempopulerkan pemisahan ini melalui prinsip <strong><em>Non-Overlapping Magisteria</em> (NOMA)</strong>: sains mengkaji struktur empiris semesta (usia batuan), sementara agama dan etika mengkaji makna moral serta tujuan akhir (batuan usia). Kendati demikian, para pemikir lain juga memberi catatan kritis bahwa dalam kenyataan sehari-hari kedua ranah ini tidak selalu terpisah rapat di balik tembok kedap suara. Sebagaimana dipetakan teolog sekaligus fisikawan <strong>Ian G. Barbour</strong> (1997), hubungan agama dan sains secara historis menampilkan setidaknya empat pola: <em>konflik</em>, <em>independensi</em>, <em>dialog</em>, dan <em>integrasi</em>. Konflik biasanya memuncak ketika dua ekstrem terjadi sekaligus: ketika dogma memaksakan klaim faktual tanpa bukti empiris, atau ketika <strong>saintisme</strong> (<em>scientism</em>) mengklaim secara berlebihan bahwa sains adalah satu-satunya sumber kebenaran tentang cinta, estetika, dan moralitas.
         </p>
 
-        <!-- PENUTUP -->
-        <h2 id="penutup">Penutup: Sains adalah Proses, Bukan Hasil</h2>
+        <!-- SVG DIAGRAM 2: PETA FAKTA VS NILAI -->
+        <figure class="diagram-card reveal">
+          <svg class="venn-diagram" viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram dua ranah fakta empiris dan nilai normatif yang bertemu dalam keputusan manusia">
+            <!-- Latar belakang -->
+            <rect class="svg-bg" x="0" y="0" width="760" height="400" rx="12" fill="#faf9f6"/>
+
+            <!-- Judul & Subjudul -->
+            <text class="svg-title" x="380" y="34" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="18" font-weight="700" fill="#1e1e1e">Dua Ranah yang Saling Melengkapi: Fakta vs. Nilai</text>
+            <text class="svg-subtitle" x="380" y="55" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#5f5f5f">Sains menjelaskan konsekuensi dan mekanisme; etika, filsafat, dan agama menuntun pilihan tujuan</text>
+
+            <!-- Elips Kiri: Sains / Fakta (x: 30..466, y: 86..314) -->
+            <ellipse class="svg-circle-blue" cx="248" cy="200" rx="218" ry="114" fill="#2e7aad" fill-opacity="0.10" stroke="#2e7aad" stroke-width="2"/>
+
+            <!-- Elips Kanan: Nilai (x: 294..730, y: 86..314) -->
+            <ellipse class="svg-circle-gold" cx="512" cy="200" rx="218" ry="114" fill="#f2a900" fill-opacity="0.13" stroke="#d99400" stroke-width="2"/>
+
+            <!-- Teks Ranah Kiri -->
+            <text class="svg-label-blue" x="176" y="144" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" letter-spacing="0.04em" fill="#1f6a99">RANAH &#8220;IS&#8221; (FAKTA)</text>
+            <text class="svg-heading" x="176" y="169" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="15" font-weight="700" fill="#1f1f1f">Sains Empiris</text>
+            <text class="svg-body" x="176" y="195" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#444444">Apa adanya dunia?</text>
+            <text class="svg-body" x="176" y="214" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#444444">Bagaimana cara kerjanya?</text>
+            <text class="svg-body" x="176" y="233" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#444444">Apa konsekuensi X?</text>
+
+            <!-- Teks Ranah Kanan -->
+            <text class="svg-label-gold" x="584" y="144" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" letter-spacing="0.04em" fill="#9a6800">RANAH &#8220;OUGHT&#8221; (NILAI)</text>
+            <text class="svg-heading" x="584" y="169" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="15" font-weight="700" fill="#1f1f1f">Agama, Etika &amp; Filsafat</text>
+            <text class="svg-body" x="584" y="195" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#444444">Apa yang seharusnya?</text>
+            <text class="svg-body" x="584" y="214" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#444444">Mana yang adil &amp; bermakna?</text>
+            <text class="svg-body" x="584" y="233" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#444444">Tujuan apa yang dipilih?</text>
+
+            <!-- Teks Irisan Tengah (area irisan x: 294..466, lebar 172px) -->
+            <text class="svg-center-text" x="380" y="176" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" letter-spacing="0.05em" fill="#1f2933">TITIK TEMU</text>
+            <text class="svg-center-text" x="380" y="199" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#1f2933">Keputusan</text>
+            <text class="svg-center-text" x="380" y="217" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1f2933">Manusia &amp;</text>
+            <text class="svg-center-text" x="380" y="234" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1f2933">Kebijakan</text>
+
+            <!-- Garis penghubung ke kotak jebakan -->
+            <line class="svg-connector" x1="198" y1="311" x2="198" y2="334" stroke="#c96c5b" stroke-width="1.3" stroke-dasharray="3 3"/>
+            <line class="svg-connector" x1="562" y1="311" x2="562" y2="334" stroke="#c96c5b" stroke-width="1.3" stroke-dasharray="3 3"/>
+            <circle class="svg-connector-dot" cx="198" cy="311" r="2.8" fill="#c96c5b"/>
+            <circle class="svg-connector-dot" cx="562" cy="311" r="2.8" fill="#c96c5b"/>
+
+            <!-- Kotak Jebakan Kiri -->
+            <rect class="svg-trap-box" x="30" y="334" width="336" height="46" rx="8" fill="#fdf2f0" stroke="#dc6450" stroke-width="1.2"/>
+            <text class="svg-trap-text" x="198" y="353" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#9c2f20">
+              <tspan font-weight="700">Jebakan Saintisme</tspan>
+            </text>
+            <text class="svg-trap-desc" x="198" y="370" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#7c382e">Fakta dianggap satu-satunya nilai</text>
+
+            <!-- Kotak Jebakan Kanan -->
+            <rect class="svg-trap-box" x="394" y="334" width="336" height="46" rx="8" fill="#fdf2f0" stroke="#dc6450" stroke-width="1.2"/>
+            <text class="svg-trap-text" x="562" y="353" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#9c2f20">
+              <tspan font-weight="700">Jebakan Dogmatisme</tspan>
+            </text>
+            <text class="svg-trap-desc" x="562" y="370" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#7c382e">Nilai dipaksa menimpa fakta</text>
+          </svg>
+          <figcaption class="article-caption">Diagram 2: Peta relasi fakta dan nilai. Teknologi nuklir, rekayasa genetika, atau kecerdasan buatan membutuhkan keduanya: sains menyingkap kemampuannya, sedangkan etika dan nilai menentukan batas pemanfaatannya.</figcaption>
+        </figure>
+
+
+        <!-- 8. SALAH KAPRAH UMUM -->
+        <h2 id="salah-kaprah">Salah Kaprah yang Sering Terjadi</h2>
 
         <p>
-          Pada akhirnya, sains adalah sebuah perjalanan. Ia menuntut kita untuk selalu skeptis terhadap diri sendiri sebelum skeptis terhadap orang lain. Pengetahuan kita selalu bisa direvisi dengan bukti baru — dan itu bukan kelemahan, itu adalah kekuatan terbesar metodologi ilmiah.
+          Bahkan di kalangan masyarakat terdidik, tiga salah paham mengenai sains berikut ini masih sangat sering beredar dan mengacaukan diskusi publik.
+        </p>
+
+        <div class="callout callout-warning reveal">
+          <span class="callout-icon"><i class="fas fa-triangle-exclamation"></i></span>
+          <div class="callout-body">
+            <p><strong>Banyak orang mengira:</strong> &ldquo;Evolusi atau gravitasi itu kan <em>cuma teori</em>, artinya sama saja dengan tebakan.&rdquo; <strong>Padahal:</strong> Dalam bahasa sehari-hari, kata &ldquo;teori&rdquo; memang sering berarti dugaan lepas. Namun dalam sains, dugaan awal disebut <em>hipotesis</em>. <strong>Teori ilmiah</strong> justru merupakan tingkat penjelasan tertinggi: sebuah kerangka komprehensif yang telah bertahan dari ribuan pengujian ketat, merangkum fakta, dan menghasilkan prediksi yang akurat (seperti teori kuman penyakit atau teori relativitas).</p>
+          </div>
+        </div>
+
+        <div class="callout callout-warning reveal">
+          <span class="callout-icon"><i class="fas fa-triangle-exclamation"></i></span>
+          <div class="callout-body">
+            <p><strong>Banyak orang mengira:</strong> &ldquo;Kalau kesimpulan sains bisa berubah dari waktu ke waktu, berarti sains tidak bisa dipercaya.&rdquo; <strong>Padahal:</strong> Revisi bukanlah tanda kebingungan, melainkan bukti ketepatan yang semakin tajam. Penulis sains <strong>Isaac Asimov</strong> dalam esainya <em>The Relativity of Wrong</em> (1989) menunjukkan bahwa menganggap bumi datar keliru, menganggapnya bola sempurna juga sedikit keliru, dan menganggapnya sferoid pepat lebih presisi lagi. Namun tingkat kesalahan di setiap lompatan menyusut drastis. Justru sistem yang tidak pernah mau merevisi diri padahal bukti sudah berubah yang paling patut diragukan.</p>
+          </div>
+        </div>
+
+        <div class="callout callout-warning reveal">
+          <span class="callout-icon"><i class="fas fa-triangle-exclamation"></i></span>
+          <div class="callout-body">
+            <p><strong>Banyak orang mengira:</strong> &ldquo;Mengutip ucapan ilmuwan terkenal otomatis membuat argumen kita ilmiah.&rdquo; <strong>Padahal:</strong> Otoritas perorangan tidak menggantikan kekuatan bukti. Dalam sejarah sains, bahkan tokoh sekaliber Isaac Newton atau Albert Einstein pernah keliru pada gagasan tertentu. Yang menentukan mutu sebuah klaim adalah kualitas data, ketahanan metode, dan hasil verifikasi komunitas ilmiah yang terbuka, bukan panjangnya gelar di belakang nama pembicaranya.</p>
+          </div>
+        </div>
+
+        <!-- 9. MENYAMBUNG KE PENGETAHUAN LAIN -->
+        <h2 id="menyambung">Menyambung ke Pengetahuan Lain</h2>
+
+        <p>
+          Begitu kita memandang sains sebagai sistem operasi berpikir, benang merahnya ke topik lain di situs ini menjadi terang sekali. Dalam membahas cara menilai isu politik atau memilih pemimpin secara lebih rasional, kerangka definisi operasional dan <em>proof of success</em> mencegah kita terjebak pada slogan semata. Saat menengok sejarah intelektual Baghdad dan warisan al-Khwarizmi, kita melihat bahwa pemikiran algoritmik dan verifikasi sistematis memiliki akar lintas peradaban jauh sebelum Revolusi Ilmiah Eropa. Dan ketika berhadapan dengan isu sosial-politik yang tampak serba hitam putih atau kecemasan mengambil keputusan (<em>analysis paralysis</em>), pola pikir probabilistik ala Bayesian membantu kita tetap bergerak bijak di tengah ketidakpastian tanpa harus menunggu kepastian mutlak yang hampir tak pernah ada.
+        </p>
+        <ul class="learn-list connect-list" id="connect-list"></ul>
+
+        <!-- 10. UNTUK YANG INGIN LEBIH DALAM -->
+        <h2 id="lebih-dalam">Untuk yang Ingin Lebih Dalam</h2>
+
+        <details class="deep-dive">
+          <summary>Popper vs. Kuhn vs. Lakatos: Bagaimana Sains Sebenarnya Berubah?</summary>
+          <p>
+            Sekilas, gambaran <strong>Karl Popper</strong> tentang ilmuwan yang selalu siap membuang teorinya begitu muncul satu anomali tampak sangat rapi. Namun sejarawan sains <strong>Thomas S. Kuhn</strong> dalam <em>The Structure of Scientific Revolutions</em> (1962) menunjukkan bahwa kenyataan sejarahnya jauh lebih rumit dan manusiawi. Dalam keseharian (<em>normal science</em>), para ilmuwan justru bekerja di dalam satu payung besar atau <strong>paradigma</strong> sembari menyelesaikan teka-teki kecil. Anomali tidak langsung membunuh paradigma; anomali sering ditahan dulu sampai jumlahnya menumpuk memicu krisis dan akhirnya melahirkan <strong>pergeseran paradigma</strong> (seperti dari mekanika Newton ke relativitas dan mekanika kuantum).
+          </p>
+          <p>
+            Filsuf <strong>Imre Lakatos</strong> (1970) menjembatani keduanya lewat konsep <em>scientific research programmes</em>. Menurutnya, teori sains punya &ldquo;inti keras&rdquo; (<em>hard core</em>) yang dikelilingi &ldquo;sabuk pelindung&rdquo; (<em>protective belt</em>) berisi asumsi tambahan. Saat ada hasil tak terduga, ilmuwan biasanya memodifikasi sabuk pelindung lebih dahulu (mirip gagasan tesis Duhem&ndash;Quine bahwa kita jarang menguji satu hipotesis sendirian). Sebuah program riset tetap dianggap sehat (<em>progressive</em>) bila penyesuaian itu melahirkan prediksi baru yang terbukti, dan mulai sakit (<em>degenerative</em>) bila penyesuaian itu hanya sibuk menambal kebocoran tanpa prediksi baru.
+          </p>
+        </details>
+
+        <details class="deep-dive">
+          <summary>Masalah Induksi, Batas Demarkasi, dan Bahaya Saintisme</summary>
+          <p>
+            Salah satu persoalan tertua dalam filsafat sains adalah <strong>masalah induksi</strong> yang diajukan David Hume (1739): dari fakta bahwa matahari selalu terbit setiap pagi sejak kita hidup, secara logis murni tidak ada jaminan mutlak bahwa besok pasti demikian tanpa mengasumsikan bahwa masa depan akan menyerupai masa lalu. Karena itulah sains empiris tidak pernah mengklaim kepastian absolut layaknya teorema matematika, melainkan keandalan terbaik berdasarkan akumulasi bukti dan keterbukaan untuk direvisi.
+          </p>
+          <p>
+            Demikian pula, filsuf <strong>Larry Laudan</strong> (1983) mengingatkan bahwa tidak ada satu garis batas tunggal yang seratus persen tajam untuk memisahkan sains dari non-sains di setiap zaman. Karena itu, filsuf biologi <strong>Massimo Pigliucci</strong> dalam <em>Nonsense on Stilts</em> (2010; edisi kedua 2018) menyarankan kita melihat sains dan pseudosains lebih sebagai ruang berdimensi majemuk (ketajaman teori sekaligus kekuatan bukti empiris) daripada sekadar kotak hitam putih. Kerendahan hati epistemik ini sekaligus melindungi kita dari <em>saintisme</em>: pengagungan berlebih terhadap sains yang melupakan bahwa keputusan manusia tetap memerlukan etika, empati, sejarah, sastra, dan kearifan hidup.
+          </p>
+        </details>
+
+        <!-- 11. PENUTUP -->
+        <h2 id="penutup">Penutup: Sains adalah Perjalanan Memperbaiki Peta</h2>
+
+        <p>
+          Kembali ke pertanyaan penuntun kita di awal: apa yang membedakan pengetahuan ilmiah dari sekadar informasi atau keyakinan yang terdengar meyakinkan? Jawabannya bukan karena sains selalu mengetahui segalanya dengan pasti, melainkan karena sains membangun disiplin jujur untuk menguji apa yang kita kira kita ketahui. Ia meminta kita skeptis terhadap bias diri sendiri sebelum skeptis terhadap orang lain, menyepakati definisi sebelum berdebat, menghargai bukti di atas gengsi kelompok, dan merayakan koreksi sebagai jalan maju.
         </p>
 
         <blockquote class="pull-quote reveal">
-          <p>Budaya berpikir ilmiah membantu kita menjadi lebih bijak — bukan karena kita tahu segalanya, tetapi karena kita tahu cara membuktikan dan memastikan bahwa sesutu itu benar atau salah.</p>
+          <p>Budaya berpikir ilmiah membantu kita menjadi lebih bijak, bukan karena kita tahu segalanya, tetapi karena kita tahu cara membuktikan dan memastikan bahwa sesuatu itu benar atau salah.</p>
         </blockquote>
 
         <p>
-          Tiga poin paling penting untuk dibawa pulang: pertama, selalu bedakan metode dan kesimpulan. Kedua, tanya selalu — definisi apa? Diukur bagaimana? Bisa diuji? Bisa diprediksi? Dan ketiga, budaya berpikir ilmiah bermanfaat untuk semua orang, di semua bidang kehidupan — bukan hanya di laboratorium.
+          Tiga bekal sederhana yang layak dibawa pulang dari tulisan ini: pertama, selalu pisahkan antara <em>metode</em> dan <em>kesimpulan</em>. Kedua, biasakan melontarkan pertanyaan kunci: apa definisinya, diukur bagaimana, bisa diuji atau dibuktikan salah tidak, dan apakah konteksnya cocok? Ketiga, perlakukan budaya berpikir ilmiah sebagai kompas bersama di ranah fakta, sembari menjaga percakapan yang matang dengan nilai, etika, dan kemanusiaan di ranah makna. Dan kini muncul satu pertanyaan berikutnya yang layak kita renungkan bersama: <strong>jika sains sangat lihai memberi tahu bagaimana dunia bekerja, tetapi tidak pernah bisa memutuskan sendiri masa depan seperti apa yang layak kita perjuangkan, mekanisme apa yang seharusnya kita pakai untuk memilih nilai ketika dua kelompok sama-sama memegang data yang akurat namun memiliki tujuan hidup yang berbeda?</strong>
         </p>
-        
+
         <div class="video-wrap reveal">
           <div class="video-label"><i class="fas fa-play-circle"></i> Reference Video</div>
           <div class="video-iframe-wrap">
-            <!-- GANTI: src dengan URL embed YouTube yang benar -->
             <iframe
               src="https://www.youtube.com/embed/9kWsciuCUio"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowfullscreen
-              title="Judul Video Referensi">
+              title="Pahami Ini Dulu Sebelum Bahas Agama dan Sains - Cania Citta &amp; Sabda PS">
             </iframe>
           </div>
         </div>
@@ -1639,15 +950,87 @@ Intinya, scientific thinking tidak mengubah nilai inti ideologi Anda, tetapi mem
       ────────────────────────────────────── -->
       <div class="references-section reveal">
         <div class="references-title"><i class="fas fa-book-open"></i> Referensi</div>
+        <p class="references-intro">
+          Daftar rujukan berikut mencakup sumber utama diskusi podcast, karya klasik dan kontemporer filsafat sains, sejarah metode ilmiah, psikologi kognitif, riset reproduksibilitas, kebijakan berbasis bukti, serta telaah relasi sains dan nilai.
+        </p>
         <ol class="references-list">
           <li>
-            <div><strong>Cania Cita &amp; Sabda.</strong> <em>Pahami Ini Dulu Sebelum Bahas Agama dan Sains.</em> Podcast, 2024–2025.</div>
+            <div><strong>Cania Citta &amp; Sabda PS.</strong> <em>Pahami Ini Dulu Sebelum Bahas Agama dan Sains.</em> Video podcast, YouTube, Juni 2026. <a class="ref-link" href="https://www.youtube.com/watch?v=9kWsciuCUio" target="_blank" rel="noopener">youtube.com/watch?v=9kWsciuCUio</a></div>
           </li>
           <li>
-            <div><strong>Popper, Karl.</strong> <em>The Logic of Scientific Discovery.</em> Routledge, 1959. — Sumber konsep falsifiabilitas.</div>
+            <div><strong>Popper, Karl.</strong> <em>The Logic of Scientific Discovery</em> (terjemahan Inggris dari <em>Logik der Forschung</em>, 1934/1935). Routledge, 1959. <a class="ref-link" href="https://doi.org/10.4324/9780203994627" target="_blank" rel="noopener">doi:10.4324/9780203994627</a><span class="ref-note">Landasan konsep falsifiabilitas dan kritik terhadap sikap dogmatis dalam verifikasi teori.</span></div>
           </li>
           <li>
-            <div><strong>Kuhn, Thomas S.</strong> <em>The Structure of Scientific Revolutions.</em> University of Chicago Press, 1962. — Konteks pergeseran paradigma ilmiah.</div>
+            <div><strong>Kuhn, Thomas S.</strong> <em>The Structure of Scientific Revolutions</em> (edisi peringatan 50 tahun, cet. pertama 1962). University of Chicago Press, 2012. <a class="ref-link" href="https://press.uchicago.edu/ucp/books/book/chicago/S/bo13179781.html" target="_blank" rel="noopener">press.uchicago.edu</a><span class="ref-note">Analisis sains normal, akumulasi anomali, dan pergeseran paradigma ilmiah.</span></div>
+          </li>
+          <li>
+            <div><strong>Lakatos, Imre.</strong> &ldquo;Falsification and the Methodology of Scientific Research Programmes,&rdquo; dalam I. Lakatos &amp; A. Musgrave (ed.), <em>Criticism and the Growth of Knowledge</em>, hlm. 91&ndash;196. Cambridge University Press, 1970. <a class="ref-link" href="https://doi.org/10.1017/CBO9781139171434.009" target="_blank" rel="noopener">doi:10.1017/CBO9781139171434.009</a></div>
+          </li>
+          <li>
+            <div><strong>Laudan, Larry.</strong> &ldquo;The Demise of the Demarcation Problem,&rdquo; dalam R. S. Cohen &amp; L. Laudan (ed.), <em>Physics, Philosophy and Psychoanalysis</em>, hlm. 111&ndash;127. Springer, 1983. <a class="ref-link" href="https://doi.org/10.1007/978-94-009-7055-7_6" target="_blank" rel="noopener">doi:10.1007/978-94-009-7055-7_6</a></div>
+          </li>
+          <li>
+            <div><strong>Pigliucci, Massimo.</strong> <em>Nonsense on Stilts: How to Tell Science from Bunk</em> (ed. ke-1 2010; ed. ke-2 2018). University of Chicago Press, 2018. <a class="ref-link" href="https://press.uchicago.edu/ucp/books/book/chicago/N/bo28300772.html" target="_blank" rel="noopener">press.uchicago.edu</a></div>
+          </li>
+          <li>
+            <div><strong>Ibn al-Haytham (ca. 1021&ndash;1030).</strong> <em>Kitab al-Manazir</em> (<em>Book of Optics</em>), dibahas dalam &ldquo;Medieval Skepticism,&rdquo; <em>Stanford Encyclopedia of Philosophy</em> (edisi Winter 2025). <a class="ref-link" href="https://plato.stanford.edu/archives/win2025/entries/skepticism-medieval/" target="_blank" rel="noopener">plato.stanford.edu</a></div>
+          </li>
+          <li>
+            <div><strong>Bacon, Francis.</strong> <em>The New Organon</em> (<em>Novum Organum</em>, 1620; ed. Lisa Jardine &amp; Michael Silverthorne). Cambridge University Press, 2000.</div>
+          </li>
+          <li>
+            <div><strong>The Royal Society.</strong> &ldquo;History of the Royal Society&rdquo; (didirikan 28 November 1660, semboyan <em>Nullius in verba</em>). <a class="ref-link" href="https://royalsociety.org/about-us/who-we-are/history/" target="_blank" rel="noopener">royalsociety.org</a></div>
+          </li>
+          <li>
+            <div><strong>Bridgman, Percy W.</strong> <em>The Logic of Modern Physics.</em> Macmillan, 1927. <a class="ref-link" href="https://archive.org/details/logicofmodernphy00brid" target="_blank" rel="noopener">archive.org</a><span class="ref-note">Sumber klasik gagasan definisi operasional (<em>operationalism</em>) dalam pengukuran ilmiah.</span></div>
+          </li>
+          <li>
+            <div><strong>Merton, Robert K.</strong> &ldquo;Science and Technology in a Democratic Order,&rdquo; <em>Journal of Legal and Political Sociology</em>, 1, 115&ndash;126 (1942); diterbitkan ulang sebagai &ldquo;The Normative Structure of Science&rdquo; dalam <em>The Sociology of Science</em>, hlm. 267&ndash;278, University of Chicago Press, 1973.</div>
+          </li>
+          <li>
+            <div><strong>Feynman, Richard P.</strong> &ldquo;Cargo Cult Science,&rdquo; pidato kelulusan Caltech 1974, <em>Engineering and Science</em>, 37(7), 10&ndash;13 (Juni 1974). <a class="ref-link" href="https://calteches.library.caltech.edu/3043" target="_blank" rel="noopener">calteches.library.caltech.edu/3043</a></div>
+          </li>
+          <li>
+            <div><strong>Box, George E. P.</strong> &ldquo;Science and Statistics,&rdquo; <em>Journal of the American Statistical Association</em>, 71(356), 791&ndash;799 (1976). <a class="ref-link" href="https://doi.org/10.1080/01621459.1976.10480949" target="_blank" rel="noopener">doi:10.1080/01621459.1976.10480949</a><span class="ref-note">Formulasi penuh &ldquo;all models are wrong, but some are useful&rdquo; muncul dalam Box (1979) dan Box &amp; Draper (1987, hlm. 424).</span></div>
+          </li>
+          <li>
+            <div><strong>Ioannidis, John P. A.</strong> &ldquo;Why Most Published Research Findings Are False,&rdquo; <em>PLoS Medicine</em>, 2(8), e124 (2005). <a class="ref-link" href="https://doi.org/10.1371/journal.pmed.0020124" target="_blank" rel="noopener">doi:10.1371/journal.pmed.0020124</a></div>
+          </li>
+          <li>
+            <div><strong>Open Science Collaboration.</strong> &ldquo;Estimating the Reproducibility of Psychological Science,&rdquo; <em>Science</em>, 349(6251), aac4716 (2015). <a class="ref-link" href="https://doi.org/10.1126/science.aac4716" target="_blank" rel="noopener">doi:10.1126/science.aac4716</a></div>
+          </li>
+          <li>
+            <div><strong>Kunda, Ziva.</strong> &ldquo;The Case for Motivated Reasoning,&rdquo; <em>Psychological Bulletin</em>, 108(3), 480&ndash;498 (1990). <a class="ref-link" href="https://doi.org/10.1037/0033-2909.108.3.480" target="_blank" rel="noopener">doi:10.1037/0033-2909.108.3.480</a></div>
+          </li>
+          <li>
+            <div><strong>Kahneman, Daniel.</strong> <em>Thinking, Fast and Slow.</em> Farrar, Straus and Giroux, 2011. <a class="ref-link" href="https://us.macmillan.com/books/9780374533557/thinkingfastandslow" target="_blank" rel="noopener">us.macmillan.com</a></div>
+          </li>
+          <li>
+            <div><strong>Sagan, Carl.</strong> <em>The Demon-Haunted World: Science as a Candle in the Dark.</em> Random House, 1995 (ISBN 978-0-394-53512-8).</div>
+          </li>
+          <li>
+            <div><strong>Asimov, Isaac.</strong> &ldquo;The Relativity of Wrong,&rdquo; <em>Skeptical Inquirer</em>, 14(1), 35&ndash;44 (Musim Gugur 1989). <a class="ref-link" href="https://skepticalinquirer.org/1989/10/the-relativity-of-wrong/" target="_blank" rel="noopener">skepticalinquirer.org</a></div>
+          </li>
+          <li>
+            <div><strong>Galef, Julia.</strong> <em>The Scout Mindset: Why Some People See Things Clearly and Others Don&rsquo;t.</em> Portfolio / Penguin Publishing Group, 2021 (ISBN 978-0-7352-1756-0).</div>
+          </li>
+          <li>
+            <div><strong>Grant, Adam.</strong> <em>Think Again: The Power of Knowing What You Don&rsquo;t Know.</em> Viking, 2021 (ISBN 978-1-9848-7810-6).</div>
+          </li>
+          <li>
+            <div><strong>Banerjee, Abhijit V., &amp; Duflo, Esther.</strong> <em>Poor Economics: A Radical Rethinking of the Way to Fight Global Poverty.</em> PublicAffairs, 2011 (ISBN 978-1-58648-798-0).</div>
+          </li>
+          <li>
+            <div><strong>Strathern, Marilyn.</strong> &ldquo;&lsquo;Improving Ratings&rsquo;: Audit in the British University System,&rdquo; <em>European Review</em>, 5(3), 305&ndash;321 (1997). <a class="ref-link" href="https://doi.org/10.1002/(SICI)1234-981X(199707)5:3%3C305::AID-EURO184%3E3.0.CO;2-4" target="_blank" rel="noopener">doi:10.1002/(SICI)1234-981X...</a><span class="ref-note">Ringkasan populer atas prinsip yang dikemukakan ekonom Charles Goodhart pada 1975.</span></div>
+          </li>
+          <li>
+            <div><strong>Hume, David.</strong> <em>A Treatise of Human Nature</em> (1739&ndash;1740; Buku III mengenai moral dan pemisahan fakta&ndash;nilai, 1740). Dibahas dalam <em>Stanford Encyclopedia of Philosophy</em>: &ldquo;Hume&rsquo;s Moral Philosophy&rdquo; (<a class="ref-link" href="https://plato.stanford.edu/entries/hume-moral/" target="_blank" rel="noopener">plato.stanford.edu/entries/hume-moral/</a>) dan &ldquo;The Problem of Induction&rdquo; (<a class="ref-link" href="https://plato.stanford.edu/entries/induction-problem/" target="_blank" rel="noopener">plato.stanford.edu/entries/induction-problem/</a>).</div>
+          </li>
+          <li>
+            <div><strong>Gould, Stephen Jay.</strong> &ldquo;Nonoverlapping Magisteria,&rdquo; <em>Natural History</em>, 106 (Maret 1997), hlm. 16&ndash;22.<span class="ref-note">Diperluas dalam buku <em>Rocks of Ages</em> (Ballantine Books, 1999/2002).</span></div>
+          </li>
+          <li>
+            <div><strong>Barbour, Ian G.</strong> <em>Religion and Science: Historical and Contemporary Issues.</em> HarperSanFrancisco, 1997 (ISBN 978-0-06-060938-2).</div>
           </li>
         </ol>
       </div>
@@ -1672,21 +1055,19 @@ Intinya, scientific thinking tidak mengubah nilai inti ideologi Anda, tetapi mem
         </button>
       </div>
 
+      <!-- ========== TANGGA PEMAHAMAN (2): SELANJUTNYA (otomatis) ========== -->
+      <div class="learn-box next-box" id="next-box" hidden>
+        <div class="section-label"><i class="fas fa-route"></i> Selanjutnya</div>
+        <ul class="learn-list" id="next-list"></ul>
+        <a class="next-map" href="constellations.html"><i class="fas fa-star"></i> Lihat posisi tulisan ini di Constellations</a>
+      </div>
+
       <!-- ──────────────────────────────────────
-           RELATED ARTICLES
+           RELATED ARTICLES (Otomatis dari database.js)
       ────────────────────────────────────── -->
       <div class="related-section reveal">
         <div class="section-label"><i class="fas fa-layer-group"></i> Artikel Terkait</div>
-        <div class="related-grid">
-          <a href="keepingtheemberalive.html" class="related-card">
-            <span class="related-card-category">Filsafat &amp; Kontemporer</span>
-            <div class="related-card-title">Keeping the Ember Alive</div>
-          </a>
-          <a href="duniahitamputih.html" class="related-card">
-            <span class="related-card-category">Sosial-Politik</span>
-            <div class="related-card-title">Dunia Hitam Putih</div>
-          </a>
-        </div>
+        <div class="related-grid" id="related-grid"></div>
       </div>
 
     </article><!-- /article-content -->
@@ -1720,8 +1101,8 @@ Intinya, scientific thinking tidak mengubah nilai inti ideologi Anda, tetapi mem
         <span class="counter-label">
           <i class="fas fa-eye"></i> Total Kunjungan
         </span>
-        <img 
-          src="https://hits.sh/bvandi34a-science-journey.netlify.app/apaitusains.svg?style=flat-square&color=f2a900&labelColor=0a0a0a&label=%20" 
+        <img
+          src="https://hits.sh/bvandi34a-science-journey.netlify.app/apaitusains.svg?style=flat-square&color=f2a900&labelColor=0a0a0a&label=%20"
           alt="visitor counter"
           class="counter-badge"
         />
@@ -1731,149 +1112,11 @@ Intinya, scientific thinking tidak mengubah nilai inti ideologi Anda, tetapi mem
     </div>
   </footer>
 
-  <!-- ========== EmailJS SDK ========== -->
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-
   <!-- ========== SCRIPTS ========== -->
-  <script>
-    // ── READING PROGRESS BAR
-    window.addEventListener('scroll', () => {
-      const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
-      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      document.getElementById('reading-progress').style.width = ((scrollTop / scrollHeight) * 100) + '%';
-    });
-
-    // ── READING TIME
-    document.addEventListener('DOMContentLoaded', () => {
-      const prose = document.getElementById('article-prose');
-      if (prose) {
-        const words = prose.innerText.trim().split(/\s+/).length;
-        document.getElementById('reading-time').textContent = Math.ceil(words / 200);
-      }
-    });
-
-    // ── AUTO GENERATE TOC
-    document.addEventListener('DOMContentLoaded', () => {
-      const headings = document.querySelectorAll('.prose h2');
-      const tocList = document.getElementById('toc-list');
-      if (!tocList) return;
-
-      headings.forEach(h => {
-        if (!h.id) {
-          h.id = h.textContent.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
-        }
-        const li = document.createElement('li');
-        li.innerHTML = `<a href="#${h.id}">${h.textContent}</a>`;
-        tocList.appendChild(li);
-      });
-
-      // TOC active highlight on scroll
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          const id = entry.target.getAttribute('id');
-          const link = tocList.querySelector(`a[href="#${id}"]`);
-          if (link) link.classList.toggle('active', entry.isIntersecting);
-        });
-      }, { rootMargin: '-20% 0% -70% 0%' });
-
-      headings.forEach(h => observer.observe(h));
-    });
-
-    // ── SCROLL REVEAL
-    document.addEventListener('DOMContentLoaded', () => {
-      const reveals = document.querySelectorAll('.reveal');
-      const revealObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.1 });
-      reveals.forEach(el => revealObserver.observe(el));
-    });
-
-    // ── HAMBURGER MENU
-    document.getElementById('hamburger')?.addEventListener('click', () => {
-      document.getElementById('main-nav').classList.toggle('open');
-    });
-
-    // ── EMAILJS INIT
-    emailjs.init('iBzBlCz0Yz5iIT_gW');
-
-    // ── TOAST HELPER
-    function showToast(icon, message) {
-      let toast = document.getElementById('feedback-toast');
-      if (!toast) {
-        toast = document.createElement('div');
-        toast.id = 'feedback-toast';
-        toast.className = 'feedback-toast';
-        document.body.appendChild(toast);
-      }
-      toast.innerHTML = `<i class="${icon}"></i> ${message}`;
-      toast.classList.add('show');
-      clearTimeout(toast._timer);
-      toast._timer = setTimeout(() => toast.classList.remove('show'), 3000);
-    }
-
-    // ── REACTION BUTTONS
-    let reactionSent = false;
-    document.querySelectorAll('.reaction-btn').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        if (reactionSent) return;
-        reactionSent = true;
-
-        const response = btn.dataset.response;
-        const labels = { menyala: '🔥 Menyala', informatif: '🧠 Informatif', kurang: '😑 Kurang' };
-
-        // Visual feedback langsung
-        document.querySelectorAll('.reaction-btn').forEach(b => {
-          b.classList.toggle('active', b === btn);
-          b.classList.toggle('disabled', b !== btn);
-        });
-
-        showToast('fas fa-paper-plane', 'Mengirim feedback...');
-
-        try {
-          await emailjs.send('service_26uhlsy', 'template_dowhmdr', {
-            article_title: document.title,
-            reader_response: labels[response] || response,
-            page_url: window.location.href,
-            time: new Date().toLocaleString('id-ID', { dateStyle: 'full', timeStyle: 'short' })
-          });
-
-          showToast('fas fa-check-circle', `Terima kasih! Kamu memilih "${labels[response] || response}"`);
-        } catch (err) {
-          showToast('fas fa-heart', `Feedback "${labels[response] || response}" tercatat!`);
-          console.warn('EmailJS error:', err);
-        }
-      });
-    });
-
-    // ── SHARE BUTTON
-    document.getElementById('share-btn')?.addEventListener('click', () => {
-      if (navigator.share) {
-        navigator.share({
-          title: document.title,
-          text: 'Aku baru membaca tulisan ini, mungkin kamu juga tertarik.',
-          url: window.location.href
-        });
-      } else {
-        const url = encodeURIComponent(window.location.href);
-        const text = encodeURIComponent('Aku baru membaca tulisan ini:');
-        window.open(`https://wa.me/?text=${text}%20${url}`, '_blank');
-      }
-    });
-
-    // ── AUTO ACTIVE NAV
-    document.addEventListener('DOMContentLoaded', () => {
-      const currentPage = location.pathname.split('/').pop() || 'index.html';
-      document.querySelectorAll('nav a').forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === currentPage);
-      });
-    });
-  </script>
-<script src="transition.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="database.js"></script>
+  <script src="article.js"></script>
+  <script src="transition.js"></script>
 
 </body>
 </html>

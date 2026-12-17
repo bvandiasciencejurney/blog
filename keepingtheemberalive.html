@@ -6,23 +6,17 @@
   <title>Keeping the Ember Alive | Bvandia Science Journey</title>
 
   <!-- SEO & Open Graph -->
-  <meta name="description" content="Pemuda abad-21 yang menjadi penerus estafet peradaban dengan semangat keberanian  dan keyakinannya akan berfikir adalah hal yang mutlak dan tak terbatas, sehingga ia tidak pernah takut untuk terus berfikir dan bertanya untuk mendapatkan secerca cahaya.">
+  <meta name="description" content="Fiksi filosofis tentang seorang pemuda abad ke-21 dan lelaki tua di beranda sawah yang membedah teodisi, etika, mati rasa moral, akselerasi modern, dan keberanian untuk tetap berpikir lewat dialog filsafat Barat, Islam, dan Nusantara.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bvandia Science Journey">
   <meta property="og:title" content="Keeping the Ember Alive">
-  <meta property="og:description" content="Pemuda abad-21 yang menjadi penerus estafet peradaban dengan semangat keberanian  dan keyakinannya akan berfikir adalah hal yang mutlak dan tak terbatas, sehingga ia tidak pernah takut untuk terus berfikir dan bertanya untuk mendapatkan secerca cahaya.">
-  <meta property="og:url" content="https://bvandiasciencejurney.github.io/keepingtheemberalive.html">
-
-<!-- Sesudah -->
-<meta property="og:image" content="https://bvandiasciencejurney.github.io/blog/keepingtheemberalive.png">
-
-<!-- Ukuran gambar (wajib agar WhatsApp mau load) -->
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-
-<!-- Untuk Twitter/X -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://bvandiasciencejurney.github.io/keepingtheemberalive.png">
+  <meta property="og:description" content="Di antara cahaya dingin layar ponsel dan bara hangat di beranda sawah, seorang pemuda merajut nalar Barat, hikmah Islam, dan kearifan Nusantara untuk menjaga api pertanyaan tetap menyala di abad ke-21.">
+  <meta property="og:url" content="https://bvandiasciencejourney.github.io/keepingtheemberalive.html">
+  <meta property="og:image" content="https://bvandiasciencejourney.github.io/blog/keepingtheemberalive.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bvandiasciencejourney.github.io/keepingtheemberalive.png">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,1288 +25,276 @@
 
   <!-- Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="article.css">
 
+  <!-- Tambahan komponen lokal yang selaras dengan mode terang & gelap article.css -->
   <style>
-    /* ============================================
-       DESIGN TOKENS — synced with index.html palette
-    ============================================ */
-    :root {
-      --bg:          #fafafa;
-      --bg-card:     #ffffff;
-      --bg-hover:    #f0f0f0;
-      --text:        #222222;
-      --text-muted:  #555555;
-      --text-dim:    #888888;
-      --gold:        #f2a900;
-      --gold-light:  #f5bc33;
-      --blue:        #2e7aad;
-      --blue-light:  #4a9ed4;
-      --mark-bg:     rgba(242, 169, 0, 0.15);
-      --mark-border: rgba(242, 169, 0, 0.4);
-      --divider:     rgba(10, 10, 10, 0.10);
-      --radius-sm:   6px;
-      --radius-md:   12px;
-      --radius-lg:   20px;
-      --font-display: 'Playfair Display', Georgia, serif;
-      --font-body:    'Inter', system-ui, sans-serif;
-      --font-mono:    'JetBrains Mono', 'Courier New', monospace;
-      --max-prose:    680px;
-      --transition:   0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    .prose mark {
+      color: #8a5f00;
+    }
+    body.dark-mode .prose mark {
+      color: var(--gold-light);
     }
 
-    /* ============================================
-       RESET & BASE
-    ============================================ */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; font-size: 16px; }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: var(--font-body);
-      font-weight: 400;
-      line-height: 1.75;
-      -webkit-font-smoothing: antialiased;
-      background-image: radial-gradient(#e5e5e5 1px, transparent 1px);
-      background-size: 30px 30px;
-      overflow-x: clip;
+    .scene-break {
+      text-align: center;
+      margin: 2.25rem 0;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.55em;
+      color: var(--gold);
+      opacity: 0.75;
     }
 
-    ::selection {
-      background: rgba(242, 169, 0, 0.3);
-      color: var(--text);
+    .closing-whisper {
+      text-align: center !important;
+      font-family: var(--font-display) !important;
+      font-size: 1.25rem !important;
+      font-style: italic;
+      color: var(--gold) !important;
+      margin: 2rem auto 2.5rem !important;
+      letter-spacing: 0.01em;
+    }
+    body.dark-mode .closing-whisper {
+      color: var(--gold-light) !important;
     }
 
-    img { max-width: 100%; display: block; }
-    a { color: var(--blue); text-decoration: none; }
-    a:hover { color: var(--blue-light); text-decoration: underline; }
-
-    /* ============================================
-       READING PROGRESS BAR
-    ============================================ */
-    #reading-progress {
-      position: fixed;
-      top: 0; left: 0;
-      height: 3px;
-      width: 0%;
-      background: linear-gradient(90deg, var(--gold), var(--blue));
-      z-index: 9999;
-      transition: width 0.1s linear;
-    }
-
-    /* ============================================
-       HEADER
-    ============================================ */
-    header {
-      background: linear-gradient(180deg, #0a0a0a 0%, #111111 100%);
-      border-bottom: 1px solid rgba(242, 169, 0, 0.2);
-      padding: 1.25rem 2rem;
-      position: sticky;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-      width: 100%;
-    }
-
-    .header-inner {
-      max-width: 1140px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .branch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 1rem;
-      min-width: 0;
+      margin: 1.75rem 0 2.25rem;
     }
-
-    .logo-wrap {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      text-decoration: none;
+    .tradition-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0 2rem;
     }
-
-    .logo-wrap img {
-      width: 32px;
-      height: 32px;
+    .branch-card {
+      background: var(--bg-card);
+      border: 1px solid var(--divider);
+      border-top: 3px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
     }
-
-    .logo-text {
+    .branch-card.accent-blue {
+      border-top-color: var(--blue);
+    }
+    .branch-card.accent-green {
+      border-top-color: #2d6a4f;
+    }
+    .branch-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+    .branch-card.accent-blue .branch-label {
+      color: var(--blue);
+    }
+    .branch-card.accent-green .branch-label {
+      color: #2d6a4f;
+    }
+    body.dark-mode .branch-card.accent-green .branch-label {
+      color: #74c69d;
+    }
+    .branch-title {
       font-family: var(--font-display);
       font-size: 1.05rem;
       font-weight: 700;
-      color: #ffffff;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      min-width: 0;
-    }
-
-    .logo-text span { color: var(--gold); }
-
-    /* NAV */
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
-    }
-
-    nav a {
-      font-family: var(--font-body);
-      font-size: 0.825rem;
-      font-weight: 500;
-      color: #aaaaaa;
-      text-decoration: none;
-      padding: 0.4rem 0.85rem;
-      border-radius: var(--radius-sm);
-      transition: color var(--transition), background var(--transition);
-      letter-spacing: 0.03em;
-    }
-
-    nav a:hover {
-      color: #ffffff;
-      background: rgba(255,255,255,0.08);
-      text-decoration: none;
-    }
-
-    nav a.active {
-      color: var(--gold);
-      background: rgba(242, 169, 0, 0.1);
-    }
-
-    /* Hamburger */
-    .hamburger {
-      display: none;
-      background: none;
-      border: none;
-      cursor: pointer;
-      color: #ffffff;
-      font-size: 1.2rem;
-      padding: 0.25rem;
-    }
-
-    /* ============================================
-       HERO / ARTICLE HEADER
-    ============================================ */
-    .article-hero {
-      position: relative;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .hero-image-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 21/9;
-      overflow: hidden;
-    }
-
-    @media (max-width: 768px) {
-      .hero-image-wrap { aspect-ratio: 16/9; }
-    }
-
-    .hero-image-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.6s ease;
-    }
-
-    .hero-image-wrap::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to bottom,
-        transparent 40%,
-        rgba(250,250,250,0.6) 70%,
-        var(--bg) 100%
-      );
-    }
-
-    .hero-caption {
-      position: absolute;
-      bottom: 1rem;
-      right: 1.25rem;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: rgba(34,34,34,0.5);
-      z-index: 1;
-    }
-
-    /* ARTICLE META HEADER */
-    .article-meta-header {
-      max-width: var(--max-prose);
-      margin: 0 auto;
-      padding: 2.5rem 1.5rem 0;
-    }
-
-    @media (max-width: 640px) {
-      .article-meta-header {
-        padding: 1.75rem 1rem 0;
-      }
-    }
-
-    .article-category {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--gold);
-      background: rgba(242, 169, 0, 0.1);
-      border: 1px solid rgba(242, 169, 0, 0.2);
-      padding: 0.3rem 0.75rem;
-      border-radius: 99px;
-      margin-bottom: 1.25rem;
-    }
-
-    .article-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.9rem, 5vw, 3rem);
-      font-weight: 900;
-      line-height: 1.2;
       color: var(--text);
-      margin-bottom: 1rem;
-      letter-spacing: -0.02em;
+      margin-bottom: 0.45rem;
+    }
+    .branch-desc {
+      font-size: 0.88rem !important;
+      line-height: 1.6 !important;
+      color: var(--text-muted) !important;
+      margin: 0 !important;
     }
 
-    .article-subtitle {
-      font-size: 1.1rem;
+    .table-wrap {
+      margin: 2rem 0 2.25rem;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--divider);
+      background: var(--bg-card);
+    }
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+    .comparison-table thead th {
+      background: rgba(242, 169, 0, 0.12);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: 0.85rem 0.9rem;
+      border-bottom: 1px solid var(--divider);
+    }
+    .comparison-table tbody td {
+      padding: 0.78rem 0.9rem;
+      border-bottom: 1px solid var(--divider);
+      color: var(--text-muted);
+      vertical-align: top;
+    }
+    .comparison-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .comparison-table tbody td:first-child {
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .comparison-table tbody tr:hover td {
+      background: rgba(242, 169, 0, 0.04);
+    }
+
+    .tradition-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    .pill-barat {
+      background: rgba(46, 122, 173, 0.12);
+      color: var(--blue);
+    }
+    body.dark-mode .pill-barat {
+      color: var(--blue-light);
+    }
+    .pill-islam {
+      background: rgba(45, 106, 79, 0.12);
+      color: #2d6a4f;
+    }
+    body.dark-mode .pill-islam {
+      color: #74c69d;
+    }
+    .pill-nusantara {
+      background: rgba(242, 169, 0, 0.15);
+      color: #9b6b00;
+    }
+    body.dark-mode .pill-nusantara {
+      color: var(--gold-light);
+    }
+
+    .table-footnote {
+      font-size: 0.78rem !important;
+      color: var(--text-dim) !important;
+      margin: -1.4rem 0 2rem !important;
+      line-height: 1.55 !important;
+    }
+
+    .deep-dive {
+      padding: 0.95rem 1.25rem;
+      background: var(--bg-card);
+      border: 1px dashed var(--divider);
+      border-left: 3px solid var(--gold);
+      margin-bottom: 1rem;
+    }
+    .deep-dive summary {
+      color: var(--text);
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      padding: 0.15rem 0;
+    }
+    .deep-dive[open] summary {
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--divider);
+    }
+    .deep-dive p:last-child {
+      margin-bottom: 0.25rem;
+    }
+
+    .author-note-box {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--divider);
+      border-left: 3px solid var(--blue);
+      border-radius: var(--radius-md);
+      padding: 1.2rem 1.4rem;
+    }
+    .author-note-box p + p {
+      margin-top: 0.65rem;
+    }
+
+    .references-intro {
+      font-size: 0.86rem;
       color: var(--text-muted);
       line-height: 1.6;
-      margin-bottom: 1.75rem;
-      font-weight: 300;
+      margin-bottom: 1.15rem;
     }
-
-    .article-byline {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: 1rem 0;
-      border-top: 1px solid var(--divider);
-      border-bottom: 1px solid var(--divider);
-      margin-bottom: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .byline-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--gold), var(--blue));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--bg);
-      flex-shrink: 0;
-    }
-
-    .byline-info {
-      flex: 1;
-    }
-
-    .byline-name {
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--text);
-    }
-
-    .byline-meta {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      margin-top: 0.15rem;
-    }
-
-    .byline-meta span {
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
-    }
-
-    .byline-meta i { font-size: 0.7rem; color: var(--gold); }
-
-    /* ============================================
-       LAYOUT: PROSE + STICKY TOC
-    ============================================ */
-    .article-layout {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 1.5rem 4rem;
-      display: grid;
-      grid-template-columns: 1fr 220px;
-      gap: 3rem;
-      align-items: start;
-      box-sizing: border-box;
-    }
-
-    @media (max-width: 960px) {
-      .article-layout {
-        grid-template-columns: 1fr;
-      }
-      .toc-sidebar { display: none; }
-    }
-
-    @media (max-width: 640px) {
-      .article-layout {
-        padding: 0 1rem 3rem;
-      }
-    }
-
-    /* ============================================
-       TABLE OF CONTENTS (Sidebar)
-    ============================================ */
-    .toc-sidebar {
-      position: sticky;
-      top: 80px;
-    }
-
-    .toc-box {
-      background: var(--bg-card);
-      border: 1px solid var(--divider);
-      border-radius: var(--radius-md);
-      padding: 1.25rem;
-    }
-
-    .toc-title {
+    .references-group-label {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 0.875rem;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .toc-list {
-      list-style: none;
-    }
-
-    .toc-list li + li { margin-top: 0.1rem; }
-
-    .toc-list a {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      text-decoration: none;
+      margin: 1.4rem 0 0.65rem;
       display: block;
-      padding: 0.3rem 0.5rem;
-      border-radius: var(--radius-sm);
-      border-left: 2px solid transparent;
-      transition: all var(--transition);
-      line-height: 1.4;
     }
-
-    .toc-list a:hover,
-    .toc-list a.active {
-      color: var(--gold);
-      background: rgba(242, 169, 0, 0.08);
-      border-left-color: var(--gold);
-      text-decoration: none;
-    }
-
-    /* ============================================
-       ARTICLE CONTENT — PROSE
-    ============================================ */
-    .article-content {
+    .references-list li > div {
+      flex: 1;
       min-width: 0;
     }
-
-    .prose {
-      max-width: var(--max-prose);
-    }
-
-    .prose p {
-      font-size: 1.0625rem;
-      line-height: 1.85;
-      color: var(--text);
-      margin-bottom: 1.5rem;
-    }
-
-    /* Drop cap for first paragraph */
-    .prose > p:first-of-type::first-letter {
-      font-family: var(--font-display);
-      font-size: 4rem;
-      font-weight: 900;
-      float: left;
-      line-height: 0.85;
-      margin-right: 0.1em;
-      margin-top: 0.08em;
-      color: var(--gold);
-    }
-
-    .prose h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.4rem, 3vw, 1.75rem);
-      font-weight: 700;
-      color: var(--text);
-      margin-top: 3rem;
-      margin-bottom: 1rem;
-      letter-spacing: -0.02em;
-      padding-top: 1rem;
-      border-top: 1px solid var(--divider);
-    }
-
-    .prose h3 {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-top: 2rem;
-      margin-bottom: 0.75rem;
-      font-style: italic;
-    }
-
-    .prose strong { color: var(--text); font-weight: 600; }
-
-    .prose em { color: var(--text-muted); }
-
-    .prose mark {
-      background: var(--mark-bg);
-      color: var(--gold-light);
-      padding: 0.1em 0.3em;
-      border-radius: 3px;
-      border-bottom: 1px solid var(--mark-border);
-    }
-
-    .prose a {
-      color: var(--blue);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      text-decoration-color: rgba(74,158,191,0.4);
-    }
-
-    .prose a:hover {
-      color: var(--blue-light);
-      text-decoration-color: var(--blue-light);
-    }
-
-    /* ============================================
-       ARTICLE ILLUSTRATION & CAPTION
-    ============================================ */
-    .article-figure {
-      margin: 2.5rem 0;
-    }
-
-    .article-figure img {
-      width: 100%;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--divider);
-    }
-
-    .article-caption {
-      margin-top: 0.6rem;
+    .ref-link {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-dim);
-      text-align: center;
+      font-size: 0.74rem;
+      word-break: break-all;
+      margin-left: 0.2rem;
     }
-
-    /* ============================================
-       PULL QUOTE (Blockquote)
-    ============================================ */
-    .pull-quote {
-      position: relative;
-      margin: 2.5rem 0;
-      padding: 1.75rem 2rem 1.75rem 2.5rem;
-      background: var(--bg-card);
-      border-left: 3px solid var(--gold);
-      border-radius: 0 var(--radius-md) var(--radius-md) 0;
-      overflow: hidden;
-      word-break: break-word;
-    }
-
-    @media (max-width: 640px) {
-      .pull-quote {
-        padding: 1.25rem 1.25rem 1.25rem 1.75rem;
-        margin: 1.75rem 0;
-      }
-    }
-
-    .pull-quote::before {
-      content: '\201C';
-      font-family: var(--font-display);
-      font-size: 6rem;
-      color: rgba(242, 169, 0, 0.12);
-      position: absolute;
-      top: -0.5rem;
-      left: 0.75rem;
-      line-height: 1;
-      pointer-events: none;
-    }
-
-    .pull-quote p {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      font-style: italic;
-      line-height: 1.65;
-      color: var(--text);
-      margin: 0 0 0.5rem;
-    }
-
-    .pull-quote cite {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--gold);
-      font-style: normal;
-      letter-spacing: 0.05em;
-    }
-
-    /* ============================================
-       HIGHLIGHT BOX / CALLOUT
-    ============================================ */
-    .callout {
-      display: flex;
-      gap: 1rem;
-      padding: 1.25rem 1.5rem;
-      border-radius: var(--radius-md);
-      margin: 2rem 0;
-      align-items: flex-start;
-    }
-
-    .callout-info {
-      background: rgba(74, 158, 191, 0.08);
-      border: 1px solid rgba(74, 158, 191, 0.2);
-    }
-
-    .callout-insight {
-      background: rgba(242, 169, 0, 0.08);
-      border: 1px solid rgba(242, 169, 0, 0.2);
-    }
-
-    .callout-warning {
-      background: rgba(220, 100, 80, 0.08);
-      border: 1px solid rgba(220, 100, 80, 0.2);
-    }
-
-    .callout-icon {
-      font-size: 1.1rem;
-      flex-shrink: 0;
-      margin-top: 0.1rem;
-    }
-
-    .callout-info .callout-icon { color: var(--blue); }
-    .callout-insight .callout-icon { color: var(--gold); }
-    .callout-warning .callout-icon { color: #DC6450; }
-
-    .callout-body p {
-      font-size: 0.925rem;
-      margin: 0;
-      line-height: 1.65;
-      color: var(--text);
-    }
-
-    .callout-body strong { font-weight: 600; }
-
-    /* ============================================
-       TIMELINE COMPONENT
-    ============================================ */
-    .timeline {
-      position: relative;
-      margin: 2.5rem 0;
-      padding-left: 0;
-      list-style: none;
-    }
-
-    .timeline::before {
-      content: '';
-      position: absolute;
-      left: 1.4rem;
-      top: 0.5rem;
-      bottom: 0.5rem;
-      width: 1px;
-      background: linear-gradient(to bottom, var(--gold), transparent);
-    }
-
-    .timeline-item {
-      position: relative;
-      padding-left: 3.75rem;
-      margin-bottom: 2rem;
-    }
-
-    .timeline-item:last-child { margin-bottom: 0; }
-
-    .timeline-dot {
-      position: absolute;
-      left: 0.95rem;
-      top: 0.4rem;
-      width: 0.9rem;
-      height: 0.9rem;
-      background: var(--bg);
-      border: 2px solid var(--gold);
-      border-radius: 50%;
-      transition: background var(--transition);
-    }
-
-    .timeline-item:hover .timeline-dot {
-      background: var(--gold);
-    }
-
-    .timeline-year {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--gold);
-      letter-spacing: 0.08em;
-      margin-bottom: 0.3rem;
+    .ref-note {
       display: block;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      margin-top: 0.15rem;
     }
-
-    .timeline-heading {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--text);
-      margin-bottom: 0.4rem;
-    }
-
-    .timeline-body {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      line-height: 1.65;
-    }
-
-    /* ============================================
-       DIALOG / CONVERSATION COMPONENT
-    ============================================ */
-    .dialog-box {
-      margin: 2.5rem 0;
-      background: var(--bg-card);
-      border: 1px solid var(--divider);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-    }
-
-    .dialog-header {
+    .afterword-banner {
+      margin: 3rem 0 1.25rem;
+      padding: 0.85rem 1.15rem;
+      background: rgba(46, 122, 173, 0.08);
+      border: 1px solid rgba(46, 122, 173, 0.22);
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue);
       display: flex;
       align-items: center;
       gap: 0.6rem;
-      padding: 0.75rem 1.25rem;
-      background: rgba(0,0,0,0.03);
-      border-bottom: 1px solid var(--divider);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-dim);
-      letter-spacing: 0.06em;
     }
-
-    .dialog-header i { color: var(--gold); }
-
-    .dialog-body {
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
+    body.dark-mode .afterword-banner {
+      color: var(--blue-light);
     }
-
-    .dialog-line {
-      display: flex;
-      gap: 0.875rem;
-      align-items: flex-start;
-    }
-
-    .dialog-line.right {
-      flex-direction: row-reverse;
-    }
-
-    .dialog-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.8rem;
-      flex-shrink: 0;
-      font-family: var(--font-display);
-      font-weight: 700;
-    }
-
-    .dialog-avatar.av-a {
-      background: linear-gradient(135deg, #2e7aad, #1a5a8a);
-      color: white;
-    }
-
-    .dialog-avatar.av-b {
-      background: linear-gradient(135deg, var(--gold), #c08800);
-      color: var(--bg);
-    }
-
-    .dialog-bubble {
-      max-width: 78%;
-      background: rgba(0,0,0,0.04);
-      border-radius: var(--radius-md);
-      padding: 0.75rem 1rem;
-      font-size: 0.9rem;
-      line-height: 1.65;
-      color: var(--text);
-      border: 1px solid var(--divider);
-      word-break: break-word;
-      overflow-wrap: break-word;
-    }
-
-    @media (max-width: 640px) {
-      .dialog-bubble {
-        max-width: 85%;
-        font-size: 0.85rem;
-      }
-      .dialog-body {
-        padding: 1rem;
-      }
-    }
-
-    .dialog-line.right .dialog-bubble {
-      background: rgba(242, 169, 0, 0.08);
-      border-color: rgba(242, 169, 0, 0.15);
-    }
-
-    .dialog-speaker {
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      color: var(--text-dim);
-      margin-bottom: 0.3rem;
-      display: block;
-      letter-spacing: 0.05em;
-    }
-
-    .dialog-line.right .dialog-speaker {
-      text-align: right;
-      color: rgba(242, 169, 0, 0.6);
-    }
-
-    /* ============================================
-       VIDEO EMBED
-    ============================================ */
-    .video-wrap {
-      margin: 2.5rem 0;
-    }
-
-    .video-label {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .video-label::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--divider);
-    }
-
-    .video-iframe-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16/9;
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      border: 1px solid var(--divider);
-    }
-
-    .video-iframe-wrap iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    /* ============================================
-       KEY CONCEPT CARD
-    ============================================ */
-    .concept-card {
-      background: var(--bg-card);
-      border: 1px solid var(--divider);
-      border-radius: var(--radius-md);
-      padding: 1.5rem;
-      margin: 2rem 0;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .concept-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 3px;
-      background: linear-gradient(90deg, var(--gold), var(--blue));
-    }
-
-    .concept-label {
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.5rem;
-    }
-
-    .concept-term {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 0.6rem;
-    }
-
-    .concept-body {
-      font-size: 0.9rem;
+    .note-card p + p {
+      margin-top: 0.75rem;
+      font-size: 0.92rem;
+      line-height: 1.7;
       color: var(--text-muted);
-      line-height: 1.65;
     }
-
-    /* ============================================
-       REFERENCES
-    ============================================ */
-    .references-section {
-      max-width: var(--max-prose);
-      margin: 3rem 0 2rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--divider);
+    .note-card .concept-body {
+      font-size: 0.92rem;
+      line-height: 1.7;
     }
-
-    .references-title {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      margin-bottom: 1.25rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .references-title::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--divider);
-    }
-
-    .references-list {
-      list-style: none;
-      counter-reset: ref;
-    }
-
-    .references-list li {
-      counter-increment: ref;
-      display: flex;
-      gap: 1rem;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 0.875rem;
-      line-height: 1.55;
-    }
-
-    .references-list li::before {
-      content: counter(ref);
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--gold);
-      background: rgba(242, 169, 0, 0.1);
-      border-radius: 4px;
-      width: 1.4rem;
-      height: 1.4rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 0.05rem;
-    }
-
-    .references-list a {
-      color: var(--blue);
-    }
-
-    /* ============================================
-       REACTION + SHARE
-    ============================================ */
-    .article-feedback {
-      max-width: var(--max-prose);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin: 2rem 0;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .reaction-group {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .reaction-btn {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.85rem;
-      font-family: var(--font-body);
-      font-weight: 500;
-      color: var(--text-muted);
-      background: var(--bg-card);
-      border: 1px solid var(--divider);
-      border-radius: 99px;
-      padding: 0.45rem 1rem;
-      cursor: pointer;
-      transition: all var(--transition);
-    }
-
-    .reaction-btn:hover {
-      color: var(--text);
-      border-color: rgba(0,0,0,0.15);
-      background: var(--bg-hover);
-    }
-
-    .reaction-btn.active {
-      color: var(--gold);
-      border-color: rgba(242, 169, 0, 0.5);
-      background: rgba(242, 169, 0, 0.12);
-      transform: scale(1.05);
-      box-shadow: 0 0 0 3px rgba(242, 169, 0, 0.15);
-    }
-
-    .reaction-btn.active i {
-      animation: icon-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    @keyframes icon-pop {
-      0%   { transform: scale(1); }
-      50%  { transform: scale(1.5); }
-      100% { transform: scale(1); }
-    }
-
-    .reaction-btn.disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-      pointer-events: none;
-      transform: scale(1);
-    }
-
-    /* ── TOAST */
-    .feedback-toast {
-      position: fixed;
-      bottom: 2rem;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #1a1a1a;
-      color: #fff;
-      font-family: var(--font-body);
-      font-size: 0.875rem;
-      font-weight: 500;
-      padding: 0.7rem 1.4rem;
-      border-radius: 99px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
-      z-index: 9999;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease, transform 0.3s ease;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      white-space: nowrap;
-    }
-
-    .feedback-toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .feedback-toast i { color: var(--gold); }
-
-    .share-btn {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.85rem;
-      font-family: var(--font-body);
-      font-weight: 500;
-      color: var(--bg);
-      background: var(--gold);
-      border: none;
-      border-radius: 99px;
-      padding: 0.45rem 1.25rem;
-      cursor: pointer;
-      transition: background var(--transition), transform var(--transition);
-    }
-
-    .share-btn:hover {
-      background: var(--gold-light);
-      transform: translateY(-1px);
-    }
-
-    /* ============================================
-       RELATED ARTICLES
-    ============================================ */
-    .related-section {
-      max-width: var(--max-prose);
-      margin: 3rem 0;
-    }
-
-    .section-label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .section-label::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--divider);
-    }
-
-    .related-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
-    }
-
-    @media (max-width: 560px) {
-      .related-grid { grid-template-columns: 1fr; }
-    }
-
-    .related-card {
-      background: var(--bg-card);
-      border: 1px solid var(--divider);
-      border-radius: var(--radius-md);
-      padding: 1.25rem;
-      text-decoration: none;
-      display: block;
-      transition: border-color var(--transition), transform var(--transition);
-    }
-
-    .related-card:hover {
-      border-color: rgba(242, 169, 0, 0.25);
-      transform: translateY(-2px);
-      text-decoration: none;
-    }
-
-    .related-card-category {
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      color: var(--gold);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 0.5rem;
-      display: block;
-    }
-
-    .related-card-title {
-      font-family: var(--font-display);
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.35;
-    }
-
-    /* BACK LINK */
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      text-decoration: none;
-      padding: 0.5rem 0;
-      transition: color var(--transition);
-      margin-bottom: 1rem;
-    }
-
-    .back-link:hover {
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    /* ============================================
-       FOOTER
-    ============================================ */
-    footer {
-      background: var(--bg-card);
-      border-top: 1px solid var(--divider);
-      padding: 2.5rem 2rem;
-      text-align: center;
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      box-sizing: border-box;
-      transform: none !important;
-    }
-
-    .footer-inner {
-      max-width: 1140px;
-      margin: 0 auto;
-    }
-
-    .footer-logo {
-      font-family: var(--font-display);
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 0.4rem;
-    }
-
-    .footer-logo span { color: var(--gold); }
-
-    .footer-tagline {
-      font-size: 0.85rem;
-      color: var(--text-dim);
-      margin-bottom: 1.25rem;
-    }
-
-    .footer-social {
-      display: flex;
-      justify-content: center;
-      gap: 0.5rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .footer-social a {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: rgba(0,0,0,0.05);
-      border: 1px solid var(--divider);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      transition: all var(--transition);
-      text-decoration: none;
-    }
-
-    .footer-social a:hover {
-      color: var(--gold);
-      border-color: rgba(242, 169, 0, 0.3);
-      background: rgba(242, 169, 0, 0.08);
-    }
-
-    .footer-copy {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-dim);
-    }
-
-    /* ============================================
-       SCROLL REVEAL ANIMATION
-    ============================================ */
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; }
-    }
-
-    /* ============================================
-       MOBILE NAV
-    ============================================ */
-    @media (max-width: 640px) {
-      .hamburger { display: flex; }
-
-      header {
-        position: sticky;
-        top: 0;
-        overflow: visible;
-      }
-
-      nav {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0; right: 0;
-        background: #111111;
-        border-bottom: 1px solid rgba(242, 169, 0, 0.2);
-        flex-direction: column;
-        align-items: stretch;
-        padding: 0.5rem;
-        width: 100%;
-        box-sizing: border-box;
-      }
-
-      nav.open { display: flex; }
-
-      nav a {
-        padding: 0.65rem 1rem;
-        font-size: 0.9rem;
-      }
-
-      header {
-        padding: 1rem 1.25rem;
-      }
-
-      .logo-wrap img {
-        width: 28px;
-        height: 28px;
-      }
-
-      .logo-text {
-        font-size: 0.9rem;
-      }
-    }
-
-    /* ============================================
-       UTILITY
-    ============================================ */
-    hr.divider {
-      border: none;
-      border-top: 1px solid var(--divider);
-      margin: 2.5rem 0;
-    }
-    
-.visitor-counter {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  margin: 0.8rem 0;
-  font-size: 0.82rem;
-  color: #777;
-}
-.visitor-counter i {
-  color: #f2a900;
-}
-.counter-badge {
-  height: 20px;
-  border-radius: 4px;
-}
-    
   </style>
 </head>
 <body>
@@ -1333,6 +315,7 @@
       <nav id="main-nav">
         <a href="index.html">Home</a>
         <a href="artikel.html" class="active">Articles</a>
+        <a href="constellations.html">Constellations</a>
         <a href="about.html">About</a>
         <a href="kontak.html">Contact</a>
       </nav>
@@ -1342,7 +325,6 @@
   <!-- ========== HERO IMAGE ========== -->
   <div class="article-hero">
     <div class="hero-image-wrap">
-      <!-- GANTI: src dengan URL gambar cover artikel -->
       <img src="https://firesmartbc.ca/wp-content/uploads/2021/05/ember-banner.jpg" alt="Diskusi antara sang pemuda dan orang tua paruh baya" id="hero-img">
       <span class="hero-caption">Illustration by firesmartbc.ca</span>
     </div>
@@ -1350,29 +332,24 @@
 
   <!-- ========== ARTICLE META ========== -->
   <div class="article-meta-header">
-    <!-- GANTI: teks kategori -->
-<span class="article-category">
-  <i class="fas fa-brain"></i>
-  Filsafat &amp; Kontemporer
-</span>
+    <span class="article-category">
+      <i class="fas fa-brain"></i>
+      Filsafat Barat, Islam &amp; Nusantara
+    </span>
 
+    <h1 class="article-title">Keeping the Ember Alive</h1>
 
-    <!-- GANTI: judul artikel -->
-    <h1 class="article-title">Keeping The Ember Alive</h1>
-
-    <!-- GANTI: subjudul / deskripsi singkat -->
     <p class="article-subtitle">
-      Pemuda abad-21 yang menjadi penerus estafet peradaban dengan semangat keberanian  dan keyakinannya akan berfikir adalah hal yang mutlak dan tak terbatas, sehingga ia tidak pernah takut untuk terus berfikir dan bertanya untuk mendapatkan secerca cahaya.
+      Di sebuah beranda sunyi pinggir sawah, antara cahaya dingin layar ponsel dan bara kecil di tungku tanah liat, seorang pemuda abad ke-21 menggugat Tuhan, keadaan, dan dunia yang makin mati rasa&mdash;merajut nalar filsafat Barat, hikmah Islam, dan kearifan Nusantara untuk menemukan kembali keberanian tetap berpikir.
     </p>
 
     <div class="article-byline">
-      <div class="byline-avatar">B</div>
+      <div class="byline-avatar"><img src="profile.png" alt="Bima Saktiawan"></div>
       <div class="byline-info">
         <div class="byline-name">Bima Saktiawan</div>
         <div class="byline-meta">
-          <!-- GANTI: tanggal dan estimasi baca -->
           <span><i class="fas fa-calendar-alt"></i> 12 Juni 2026</span>
-          <span><i class="fas fa-stopwatch"></i> <span id="reading-time">—</span> menit membaca</span>
+          <span><i class="fas fa-stopwatch"></i> <span id="reading-time">-</span> menit membaca</span>
         </div>
       </div>
     </div>
@@ -1387,93 +364,813 @@
         <i class="fas fa-arrow-left"></i> Kembali ke artikel
       </a>
 
+      <details class="mobile-toc" id="mobile-toc">
+        <summary>
+          <span><i class="fas fa-list"></i> Daftar Isi</span>
+          <i class="fas fa-chevron-down toc-chevron"></i>
+        </summary>
+        <ul class="toc-list" id="mobile-toc-list"></ul>
+      </details>
+
+      <!-- ========== TANGGA PEMAHAMAN (1): SEBELUM MEMBACA + INTISARI ========== -->
+      <div class="learn-box prereq-box" id="prereq-box" hidden>
+        <div class="section-label"><i class="fas fa-compass"></i> Sebelum membaca</div>
+        <ul class="learn-list" id="prereq-list"></ul>
+      </div>
+
+      <div class="learn-box summary-box">
+        <div class="section-label"><i class="fas fa-bolt"></i> Intisari 1 menit</div>
+        <ul class="learn-list">
+          <li>Cerita fiksi filosofis ini mengikuti seorang pemuda yang menolak mati rasa di tengah krisis sosial dan banjir digital, berdialog dengan Khosim tentang <em>teodisi</em>, kebebasan kehendak, serta tanggung jawab berpikir lewat pertemuan tradisi <strong>Barat, Islam, dan Nusantara</strong>.</li>
+          <li>Sikap pasrah seperti &ldquo;memang begini dunianya&rdquo; tampak realistis, padahal berakar pada kelelahan kognitif (<em>psychic numbing</em>), akselerasi zaman, rapuhnya <em>&lsquo;ashabiyyah</em>, dan <em>bad faith</em>&mdash;lawan dari daya diri <em>khudi</em> serta sikap <em>eling lan waspada</em>.</li>
+          <li>Kita tidak diwajibkan menyelamatkan seluruh dunia seorang diri; tugas paling manusiawi tetaplah merawat pertanyaan (<em>Sapere aude</em>, keberanian nalar Ibnu Rusyd, dan pena Kartini) serta menjaga bara kemanusiaan di lingkaran terdekat lewat <em>silih asah, silih asih, silih asuh</em> dan semangat <em>memayu hayuning bawana</em>.</li>
+        </ul>
+      </div>
+
       <div class="prose" id="article-prose">
 
-        <!-- ✏️ PARAGRAF PERTAMA: kata pertama akan jadi drop cap otomatis -->
+        <!-- PROLOG (Paragraf pertama otomatis jadi drop cap) -->
         <p>
-          Generasi Stroberi, <em>Snowflake</em>, manja, pemalas, dan si paling <em>mental health</em>. Stigma-stigma itulah yang kerap disematkan kepada pemuda abad ke-21 ini. Namun baginya, semua label itu tidak lagi berarti apa-apa. Mungkin, pikirnya, semua itu memang ada benarnya. </p>
-          <p>Pemuda ini memiliki isi kepala yang dianggap terlalu "liar" oleh lingkungannya sendiri. Tapi baginya, kebebasan berpikir adalah hak mutlak tanpa batas. Itulah mengapa ia tidak pernah lari dari isi kepalanya sendiri. Namun sayang, keberanian untuk menjadi liar ini sering kali berbenturan dengan realitas. Setiap kali ia mencoba menuangkan pemikirannya ke orang-orang di sekitar, ia selalu ditentang secara mentah-mentah. Bahkan tidak jarang di sebut sebagai pembangkang.
+          Siang itu, di sebuah meja panjang tempat cangkir kopi berdesakan dengan layar ponsel yang terus berkedip, perdebatan berakhir hanya dalam satu tarikan napas. Ketika ia bertanya mengapa sebuah berita korupsi yang nilainya sanggup membiayai ribuan sekolah bisa lewat begitu saja seperti ramalan cuaca, seseorang di seberang meja tertawa kecil. &ldquo;Sudah, jangan banyak mikir. Generasi stroberi memang paling hobi mendramatisir keadaan. Memang dari dulu dunia begini,&rdquo; katanya, lalu kembali menggulir layar tanpa mengangkat kepala.
         </p>
-        <p>Karena itulah ia memilih jalan lain yaitu dengan <em>menulis</em>. Ia mengabadikan setiap jengkal pemikirannya di catatan fisik maupun digital. Ketika lembaran catatan itu mulai menumpuk dan mengkristal menjadi pertanyaan-pertanyaan besar yang butuh jawaban, ia tahu ke mana harus pergi. Beruntung nya ia memiliki seorang kerabat jauh. Seorang tua bangka, begitu ia kerap menyebutnya secara kelakar, namun ia adalah seorang intelektual sejati. Sifat intelektual itulah yang membuat si tua tampak berbeda dan jauh lebih keren baginya.</p>
-        <p>Sore itu, ketika sebuah pertanyaan besar kembali mengusik benaknya, secara spontan ia langsung bergegas mencatatnya di ponsel hingga langsung melangkah menemui si intelektual tua tersebut. Pemuda itu dapat tiba ketika langit mulai memerah. Ia langsung mengambil tempat di kursi kayu beranda rumah sederhana yang menghadap langsung ke hamparan sawah. Di hadapannya, duduk <strong>Hugo</strong>—lelaki paruh baya berambut memutih. Wajahnya tenang, dengan tatapan mata yang memancarkan berbagai misteri dunia di setiap kedipannya.</p>
-        <p>Si pemuda langsung membuka ponselnya, lalu membacakan renungan yang ditulisnya tadi sore dengan suara pelan.</p>
-        
-                <div class="concept-card reveal">
+
+        <p>
+          Label itu sudah terlalu akrab di telinganya: <em>generasi stroberi</em>, <em>snowflake</em>, manja, pemalas, si paling <em>mental health</em>. Kadang, saat lelah menyelinap, ia bahkan bertanya dalam hati apakah tuduhan itu benar sebagian. Isi kepalanya kerap dianggap terlalu &ldquo;liar&rdquo; oleh orang-orang terdekatnya. Setiap kali ia mencoba mengurai kegelisahannya dengan jujur, ia malah disambut cibiran sebagai pembangkang atau anak muda yang kurang bersyukur.
+        </p>
+
+        <p>
+          Maka ia memilih jalan yang lebih sunyi: <em>menulis</em>. Setiap jengkal pertanyaan yang ditolak meja makan dan ruang kelas ia titipkan ke buku catatan dan aplikasi notes di ponselnya. Dan setiap kali tumpukan tulisan itu terasa terlalu berat untuk dipikul seorang diri, ia selalu tahu satu tempat tujuan.
+        </p>
+
+        <p>
+          Sore itu, saat langit memerah di balik deretan pohon kelapa, langkah kakinya berhenti di beranda rumah kayu sederhana milik kerabat jauhnya: <strong>Khosim</strong>, lelaki paruh baya berambut memutih yang sering ia panggil &ldquo;Abah&rdquo; sebagai gurauan akrab. Khosim bukan guru bergelar panjang, melainkan seorang intelektual sunyi yang wajahnya selalu tenang seperti permukaan sumur tua. Di antara dua kursi kayu, sebuah tungku tanah liat kecil mengepulkan asap tipis dari sabut kering dan sebongkah bara merah pengusir nyamuk. Dua gelas teh tubruk panas menguarkan wangi melati di atas meja.
+        </p>
+
+        <p>
+          Si pemuda duduk, menyalakan layar ponselnya yang memancarkan cahaya biru pucat di tengah senja hangat. Ia hendak membawa satu pertanyaan yang mengganggu tidurnya sejak siang: <strong>di tengah dunia yang rusak oleh sistem dan kelelahan kolektif, masihkah masuk akal menuntut manusia untuk bertanggung jawab, tetap baik, dan tidak ikut mati rasa?</strong>
+        </p>
+
+        <!-- BABAK I -->
+        <h2 id="pengadilan-terhadap-langit">Babak I: Catatan 8 Juni dan Pengadilan terhadap Langit</h2>
+
+        <p>
+          &ldquo;Aku tidak sedang ingin berdebat soal politik lagi,&rdquo; kata si pemuda pelan. &ldquo;Aku cuma mau membacakan sesuatu yang kutulis tadi sore.&rdquo; Khosim mengangguk tanpa memotong, membiarkan suara jangkrik di tepi sawah mengisi jeda sebelum si pemuda mulai membaca.
+        </p>
+
+        <div class="concept-card reveal note-card">
           <div class="concept-label">Isi Catatan</div>
           <div class="concept-term">8 Juni 2026</div>
-          <p class="concept-body">Bagaimanapun juga, aku selalu percaya pada kebaikan Tuhan. Hanya saja, cara-Nya mewujudkan kebaikan tersebut kerap menjadi misteri. Alhasil, kita hanya bisa berasumsi tentang niat-Nya berdasarkan situasi yang sedang kita hadapi atau dari sudut pandang kita saat ini.</p>
-          <p>Padahal, sudut pandang itu sangat bias; sangat mudah dipengaruhi oleh suasana hati, emosi, ego, dan banyak hal tersembunyi yang belum bisa kita raba. Itulah kenapa hal terbaik yang bisa kita lakukan hanyalah menghadapinya. Kita semua punya peran masing-masing dalam lika-liku peradaban manusia.</p>
-          <p>Namun, di tengah keadaan yang terpuruk dan sistem yang hampir ambruk, bukankah masuk akal jika <em>manusia melakukan segala cara demi tetap waras? Bukankah itu naluri dasar untuk bertahan hidup di tengah gempuran badai? </em>Lalu,  <em>apakah pantas manusia yang sekadar menjalankan naluri bertahannya dihukum seolah-olah semua keadaan ini berada di bawah kendali mereka?</em></p>
-          <p>Aku yakin, ketika seseorang yang berpendidikan dan sadar akan dampak perbuatannya melakukan sesuatu yang dianggap 'buruk', di lubuk hati terdalamnya, mereka sebenarnya tidak ingin melakukan kebodohan itu. Ini tentu mengecualikan mereka yang memang pendek akal atau tidak teredukasi.</p>
+          <p class="concept-body">Bagaimanapun juga, aku selalu percaya pada kebaikan Tuhan. Hanya saja, cara-Nya mewujudkan kebaikan tersebut kerap menjadi misteri. Alhasil, kita hanya bisa menebak niat-Nya berdasarkan situasi yang sedang kita hadapi atau dari sudut pandang kita hari ini.</p>
+          <p>Padahal, sudut pandang manusia itu sangat bias: mudah ditekuk suasana hati, emosi, ego, dan terlalu banyak variabel tersembunyi yang tak sanggup kita raba. Itulah mengapa mungkin hal terbaik yang bisa kita lakukan hanyalah bertahan dan menjalaninya. Setiap kita punya peran dalam lika-liku peradaban manusia.</p>
+          <p>Namun, di tengah keadaan yang terpuruk dan sistem yang nyaris ambruk, bukankah masuk akal jika <em>manusia melakukan segala cara demi tetap waras? Bukankah itu sekadar naluri bertahan hidup di tengah badai?</em> Lalu, <em>apakah pantas manusia yang menjalankan naluri bertahannya dihukum seolah-olah seluruh keadaan ini berada dalam kendalinya?</em></p>
+          <p>Aku yakin, ketika seseorang yang berpendidikan dan sadar akan dampak perbuatannya melakukan sesuatu yang dicap &ldquo;buruk&rdquo;, di lubuk hati terdalamnya ia sebenarnya tidak sungguh-sungguh ingin melakukan kebodohan itu. Ini tentu mengecualikan mereka yang memang pendek akal atau tak pernah punya kesempatan belajar.</p>
         </div>
-        
-        <p>Setelah selesai, ia menatap Hugo dengan sepasang mata yang menyiratkan kelelahan batin.</p>
-        <p>"Itu yang aku tulis tadi sore," ucap pemuda itu memecah keheningan. "Aku pribadi tetap percaya pada kebaikan Tuhan, meski cara-Nya sering tidak kupahami. Tapi aku juga sadar, penilaian manusia itu sangat bias. Dan aku paham bahwa banyak orang yang kita labeli 'buruk' sebenarnya hanya sedang berjuang hanya untuk bertahan hidup. Dengan begitu muncul sebuah pertanyaan berat di kepalaku, <em>apakah Tuhan akan menghukum manusia atas perilaku yang sebenarnya dikondisikan oleh keadaan mereka?".</em></p>
-        <p>Hugo diam sejenak. Ia menyesap teh hangatnya pelan, lalu meletakkan gelas kaca itu kembali ke meja tanpa suara.</p>
-        <p>"Kamu sedang bergulat dengan pertanyaan yang dalam filsafat dan teologi disebut <strong>theodicy</strong>," ujar Hugo tenang. "Sebuah gugatan tentang bagaimana mungkin Tuhan yang Maha Baik membiarkan kejahatan dan penderitaan ada di dunia. Ribuan tahun manusia mengajukan pertanyaan yang sama. Lewat catatanmu, kamu tidak sedang menolak Tuhan. Kamu justru sedang mengetuk pintu-Nya dengan kejujuran. Itu bukan kelemahan iman, melainkan iman yang berani melihat kenyataan tanpa menutup mata."</p>
-        <p>Hugo menjeda kalimatnya, menatap pemuda itu dengan lebih dalam. "Tapi di balik pertanyaan teologis itu, ada lapisan psikologis yang tidak kalah penting, yaitu <em>mengapa manusia begitu mudah berkompromi dan menyesuaikan diri dengan keburukan-keburukan?</em>"</p>
-        <p>"Itu dia yang kurasakan sekarang, Hugo," sahut si pemuda cepat. "Semakin kupikirkan, semakin banyak pertanyaan baru yang bercabang. Contohnya, hidup di negara kita sekarang... rasanya seperti diuji tanpa henti. Ketidakadilan sistemik, birokrasi yang makin aneh, ketimpangan ekonomi, dan yang paling berat: keburukan yang lama-kelamaan dianggap maklum. Orang-orang sudah terlalu lelah untuk sekadar marah atau sedih."</p>
-        <p>Pemuda itu menghela napas panjang. "Lalu aku bertanya-tanya, <em>apa sebenarnya tujuan Tuhan menciptakan kondisi seperti ini? Di mana empati-Nya?</em> Dulu, ketika peradaban terpuruk, sejarah selalu mencatat hadirnya tokoh besar—entah itu nabi, revolusioner, atau pemikir—yang datang membawa lentera di tengah kegelapan. Sekarang? Di mana mereka? Aku hanya melihat kenaifan dan ego di mana-mana. <em>Apakah manusia memang seburuk itu, atau ada pengondisian massal yang sangat kuat?</em> Dan <em>kalau Tuhan benar-benar baik, mengapa Dia membiarkan manusia dihukum oleh lingkungan yang diciptakan-Nya sendiri?</em>"</p>
-        <p>Hugo mengalihkan pandangannya ke arah sawah yang mulai tenggelam dalam gelap. Angin malam berembus, membawa aroma tanah basah yang pekat.</p>
-        <p>"Kamu sedang menyaksikan sebuah fenomena yang dalam psikologi disebut <strong>moral numbing </strong>atau <strong>psychic numbing</strong>," kata Hugo. "Ketika penderitaan atau keburukan terjadi dalam skala yang masif dan terus-menerus, kapasitas moral manusia untuk merespons justru akan menurun. Ini bukan karena kita mendadak jadi jahat, melainkan karena mekanisme pertahanan psikologis kita sedang bekerja. Otak kita membatasi rasa marah dan sedih demi melindungi diri. Jika tidak, batin kita akan hancur dengan mudah, apalagi sebagai WNI"</p>
-        <p>Hugo memajukan badannya. "Ini bukan sekadar masalah moral personal, ini jauh lebih dalam. Dari sudut pandang evolusi, kita sedang mengalami <strong>evolutionary mismatch</strong>. Otak manusia berevolusi selama ratusan ribu tahun untuk hidup dalam kelompok-kelompok kecil. Kelompok di mana ancaman masih terlihat sangat jelas, konsekuensi suatu tindakan bisa dirasakan langsung, dan kita bisa mengenali semua orang. Namun, dalam dua abad terakhir (<em>terutama tiga dekade belakangan</em>) kita menciptakan sistem raksasa yang jauh lebih abstrak dan lambat dampaknya. Sistem ini bergerak jauh melampaui kapasitas adaptasi otak bilogis kita."</p>
-        <p>"Itulah sebabnya banyak keburukan terasa 'normal'. Bukan karena moralitas manusia menyusut, melainkan karena desain biologis dan psikologis kita tidak lagi cocok dengan lingkungan modern yang bahkan kita ciptakan sendiri."</p>
-        <p>Si pemuda mulai terpaku. "Jadi... apakah kita ini seperti ikan yang dipaksa hidup di darat?"</p>
-        <p>"Persis," Hugo mengangguk. "Dan yang lebih berat, generasimu akan mewarisi sistem yang jauh lebih kompleks dari ini. Di sisi lain, teknologi berkembang secara eksponensial. Fenomena ini sering disebut sebagai <strong>acceleration</strong>—percepatan perkembangan teknologi yang meninggalkan kecepatan adaptasi manusia jauh di belakang."</p>
-        <p>"Lalu di mana peran orang-orang baik itu?" tanya pemuda itu lagi, nadanya mendesak. "Dulu selalu ada tokoh besar yang muncul di tengah kegelapan. Kenapa sekarang seolah tidak ada? Apakah itu hanya sebuah pemanis cerita?"</p>
-        <p>"Mungkin ada namun bentuknya saja yang berubah," jawab Hugo bijak. "Dalam sejarah, setiap kali terjadi akselerasi besar (<em>seperti Revolusi Industri atau lahirnya negara modern</em>) selalu ada periode di mana tokoh-tokoh besar seolah 'menghilang' dari panggung sebelum akhirnya lahir kembali dalam wujud yang baru. Saat ini, perlawanan mungkin tidak lagi dipimpin oleh satu sosok karismatik seperti yang ada di benak kita. Perlawanan itu kini dilakukan secara kolektif oleh ribuan orang kecil yang memilih untuk <strong>tidak ikut mati rasa</strong>. Mereka bukan pemimpin revolusi di koran-koran, tetapi merekalah yang perlahan mengubah definisi 'normal' di lingkungan terkecil mereka."</p>
-        <p>"Tapi aku takut, Hugo," aku si pemuda jujur. "Aku takut masa depan akan semakin buruk. Manusia belajar terlalu lambat, sementara teknologi berlari sangat cepat. Apakah kita sedang menuju kehancuran total or <strong>chaos</strong> something like that? Atau... kita justru menuju sistem pengendalian yang super ketat oleh segelintir kelompok elite seperti apa yang di ceritakan oleh <em>Orwell</em> dalam buku <em>1984</em>?"</p>
-        
-                <div class="callout callout-info reveal">
-          <span class="callout-icon"><i class="fas fa-circle-info"></i></span>
+
+        <p>
+          Layar ponsel meredup dengan sendirinya. Si pemuda menatap bara merah di tungku tanah liat, lalu mengangkat wajahnya. &ldquo;Kalau semua orang cuma sedang berjuang bertahan hidup di tengah ruangan yang terbakar, Khosim... apakah Tuhan akan tetap menghukum orang yang panik dan mendorong pintu sampai melukai orang lain?&rdquo;
+        </p>
+
+        <p>
+          Khosim menyesap tehnya perlahan. Uap tipis menyapu kacamatanya sejenak sebelum ia meletakkan gelas itu di atas meja kayu.
+        </p>
+
+        <p>
+          &ldquo;Pertama-tama,&rdquo; ujar Khosim lembut, &ldquo;izinkan aku berkata bahwa label &lsquo;pembangkang&rsquo; yang dilemparkan orang-orang kepadamu bukanlah penemuan baru, dan bukan pula monopoli satu belahan dunia. Dua puluh empat abad lalu di Athena, <strong>Sokrates</strong> diadili karena dianggap merusak pikiran pemuda. Dalam <em>Apologia</em> yang ditulis muridnya, <strong>Plato</strong>, ia justru membandingkan dirinya dengan seekor <em>gadfly</em>, lalat pengganggu yang menggigit kuda besar yang mengantuk agar tidak tertidur selamanya. Dalam <em>Republik</em>, Plato menggambar <strong>Alegori Gua</strong>: siapa pun yang sempat keluar melihat matahari lalu pulang bercerita tentang cahaya, pasti akan dianggap gila oleh orang-orang yang sudah telanjur nyaman menonton bayangan di dinding.&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Di tradisi Islam,&rdquo; sambung Khosim sambil tersenyum tipis, &ldquo;sikap berani menggugat kenyamanan berpikir itu juga punya jejak panjang. Di ujung abad ke-11, <strong>Abu Hamid al-Ghazali</strong> dalam autobiografi intelektualnya, <em>Al-Munqidh min al-Dalal</em>, berkisah bagaimana ia menolak sekadar menerima keyakinan warisan secara buta (<em>taqlid</em>). Ia menempuh badai keraguan yang begitu dalam sampai mengguncang kepastian inderanya sendiri, semata-mata demi mencari kebenaran yang benar-benar jujur dan kokoh. Sementara di tanah kita sendiri, falsafah Minangkabau merangkum kerendahan hati untuk terus belajar lewat satu kalimat pendek yang teduh: <strong><em>alam takambang jadi guru</em></strong>. Seluruh semesta dan pengalaman hidup adalah buku terbuka bagi siapa saja yang sudi membaca, bukan ruang sempit yang takut pada pertanyaan.&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Jadi bertanya itu bukan dosa?&rdquo; gumam si pemuda, sedikit getir.
+        </p>
+
+        <p>
+          &ldquo;Bukan hanya bukan dosa, tetapi ia justru napas filsafat,&rdquo; jawab Khosim. &ldquo;Dan pertanyaanmu barusan menyentuh dua cabang tertua sekaligus. Pertama, <strong>epistemologi</strong>, saat kamu menyadari bahwa pandangan manusia terbatas dan sarat bias. Kelak <strong>Immanuel Kant</strong> di Eropa menunjukkan betapa akal budi kita hanya sanggup menangkap dunia sejauh kacamata indera dan kategori pikiran kita memungkinkan, bukan keseluruhan realitas sebagaimana adanya. Kedua, pertanyaanmu menyentuh wilayah metafisika dan teologi yang pada tahun 1710 diberi nama <strong><em>theodicy</em></strong> atau <strong>teodisi</strong> oleh filsuf Jerman <strong>Gottfried Wilhelm Leibniz</strong>: sebuah usaha membela kebaikan dan keadilan Tuhan di hadapan pengadilan akal budi manusia yang menyaksikan penderitaan.&rdquo;
+        </p>
+
+        <p>
+          Alis si pemuda berkerut. &ldquo;Jadi ini bukan soal aku mulai kehilangan iman?&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Sebaliknya. Iman yang tidak berani mengajukan pertanyaan keras sering kali hanya kebiasaan yang dirawat ketakutan,&rdquo; sahut Khosim. &ldquo;Jauh sebelum Leibniz, ada satu teka-teki logika terkenal yang dikaitkan oleh penulis Kristen abad keempat, Lactantius, kepada filsuf Yunani kuno <strong>Epikuros</strong>: jika Tuhan ingin mencegah kejahatan tetapi tidak mampu, maka Ia tidak mahakuasa. Jika Ia mampu tetapi tidak mau, maka Ia kejam. Jika Ia mampu sekaligus mau, dari mana datangnya kejahatan itu?&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Dan apa jawaban para filsuf?&rdquo; tanya si pemuda cepat.
+        </p>
+
+        <p>
+          &ldquo;Menariknya, jawaban yang hampir serupa pernah melintas di dua peradaban besar,&rdquo; kata Khosim sembari menunjuk bara kecil di hadapan mereka. &ldquo;Jauh sebelum Leibniz menyatakan dunia ini sebagai yang terbaik dari segala kemungkinan yang selaras secara logis, <strong>Al-Ghazali</strong> dalam <em>Ihya&rsquo; &lsquo;Ulum al-Din</em> bagian <em>Kitab al-Tawhid wa al-Tawakkul</em> sudah lebih dulu menulis ungkapan masyhur yang berabad-abad memicu perdebatan para sarjana Muslim: <strong><em>laysa fi al-imkan abda&rsquo; mimma kan</em></strong>&mdash;tidak ada dalam ranah kemungkinan yang lebih indah atau lebih sempurna daripada apa yang telah ada. Sementara lebih awal lagi, <strong>Ibnu Sina</strong> dalam <em>Al-Shifa&rsquo;: Al-Ilahiyat</em> (Buku IX, bab 6) melihat kejahatan bukan sebagai makhluk jahat yang diciptakan berdiri sendiri di samping kebaikan, melainkan <strong>ketiadaan kesempurnaan</strong> (<em>&lsquo;adam</em> atau <em>privation</em>) serta akibat sampingan dari tatanan kebaikan yang lebih besar. Lihat saja bara di tungku kita ini: hakikat api itu baik&mdash;ia menghangatkan beranda, mengusir nyamuk, mematangkan makanan&mdash;tetapi sifat alamiahnya yang sama tetap bisa membakar kulit saat bersentuhan di situasi tertentu.&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Di abad ke-20 di Barat,&rdquo; tambah Khosim, &ldquo;filsuf agama <strong>John Hick</strong> menghidupkan lagi tradisi teolog awal Irenaeus lewat <strong><em>soul-making theodicy</em></strong>: manusia tidak diciptakan langsung matang seperti patung selesai, melainkan ditempa di &lsquo;lembah pembentukan jiwa&rsquo; tempat keberanian, empati, dan cinta sejati hanya mungkin lahir karena ada kesulitan nyata dan kebebasan memilih.&rdquo;
+        </p>
+
+        <p>
+          Si pemuda tiba-tiba menegakkan punggungnya. Cahaya bara memantul tajam di matanya. &ldquo;Tunggu dulu, Khosim. Kedengarannya rapi di atas kertas, baik dari Athena, Baghdad, maupun Jerman. Tapi aku tidak bisa menelan itu bulat-bulat. Kalau dunia ini cuma ruang menempa jiwa atau akibat sampingan dari kebaikan yang lebih besar, bukankah biayanya terlalu brutal bagi anak-anak yang mati kelaparan atau orang kecil yang bahkan tak punya ruang untuk memilih?&rdquo;
+        </p>
+
+        <p>
+          Khosim tersenyum lebar untuk pertama kalinya malam itu. Senyum yang tampak bangga.
+        </p>
+
+        <p>
+          &ldquo;Bagus! Jangan pernah mengangguk cuma karena argumenku terdengar rapi,&rdquo; katanya. &ldquo;Bantahanmu barusan persis seperti teriakan tokoh <strong>Ivan Karamazov</strong> dalam novel <em>The Brothers Karamazov</em> karya <strong>Fyodor Dostoevsky</strong>. Ivan tidak menyangkal keberadaan Tuhan; ia hanya berkata bahwa jika harmoni akhir dunia harus dibayar dengan air mata anak yang tidak bersalah, maka dengan jujur ia memilih mengembalikan tiket masuknya ke harmoni itu. Bahkan di kalangan para pemikir Muslim sesudah Al-Ghazali pun, ungkapan &lsquo;tiada yang lebih sempurna dari yang ada&rsquo; itu terus digugat dan diperdebatkan dengan keras. Pertanyaan seberat itu memang tidak pernah selesai dengan satu slogan penghiburan. Dan justru karena kamu berani membantah, sekarang kita bisa turun ke lapisan yang lebih jujur.&rdquo;
+        </p>
+
+        <!-- BABAK II -->
+        <h2 id="terpaksa-atau-lemah">Babak II: Terpaksa oleh Badai atau Lemah oleh Pilihan?</h2>
+
+        <p>
+          Khosim menunjuk ponsel di pangkuan si pemuda. &ldquo;Boleh aku menantang dua kalimat di catatanmu sendiri?&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Silakan,&rdquo; jawab si pemuda, sedikit waspada.
+        </p>
+
+        <p>
+          &ldquo;Pertama, kamu menulis bahwa orang berpendidikan yang berbuat buruk sebenarnya <em>tidak ingin</em> melakukannya di lubuk hati terdalamnya. Menariknya, kamu baru saja menggemakan Sokrates lagi! Dalam dialog <em>Protagoras</em>, Sokrates berpendapat bahwa tak seorang pun melakukan keburukan dengan sengaja jika ia benar-benar tahu itu buruk; kejahatan hanyalah ketidaktahuan akan apa yang sungguh-sungguh baik.&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Kedengarannya masuk akal, kan?&rdquo; sahut si pemuda.
+        </p>
+
+        <p>
+          &ldquo;Sampai murid dari muridnya, <strong>Aristoteles</strong>, mengernyitkan dahi,&rdquo; balas Khosim sambil mengangkat satu jari. &ldquo;Dalam <em>Etika Nikomakea</em> Buku VII, Aristoteles berkata pandangan itu bertentangan dengan pengalaman hidup yang paling jelas. Manusia bisa mengalami <strong><em>akrasia</em></strong>, yaitu kelemahan kehendak. Kita tahu persis menyuap itu salah atau memfitnah itu keji, namun pada detik pilihan tiba, nalar kita terseret oleh ketakutan, nafsu jangka pendek, atau keinginan untuk nyaman. Dan lebih jauh lagi, di Buku III, Aristoteles membedakan antara tindakan yang sungguh <strong>tidak sukarela</strong> akibat paksaan fisik atau ketidaktahuan yang tak terhindarkan, dengan tindakan yang tetap <strong>sukarela</strong> meski berada di bawah tekanan berat.&rdquo;
+        </p>
+
+        <p>
+          Khosim mengetuk pelan permukaan meja kayu. &ldquo;Filsuf etika Islam abad ke-10 hingga awal ke-11, <strong>Ibnu Miskawayh</strong>, meneruskan percakapan itu dalam karyanya <em>Tahdzib al-Akhlaq</em>. Baginya, kebaikan tak pernah lahir hanya dari hafalan teori di kepala; ia menuntut pembinaan <strong>karakter (<em>khuluq</em>)</strong>&mdash;suatu keadaan jiwa yang terus dilatih hingga kearifan, keberanian, kesederhanaan, dan keadilan menyatu menjadi gerak batin yang spontan. Dan nenek moyang kita di Nusantara menulis pesan yang senada dengan bahasa yang amat jernih. Dalam <em>Serat Wedhatama</em> Pupuh Pucung, <strong>KGPAA Mangkunegara IV</strong> mengingatkan: <strong><em>&lsquo;Ngelmu iku kalakone kanthi laku, lekase lawan kas.&rsquo;</em></strong> Ilmu tidak selesai ketika kamu tahu; ia baru benar-benar hidup saat dijalani dengan laku nyata yang diawali kemauan teguh.&rdquo;
+        </p>
+
+        <p>
+          Si pemuda terdiam. Hening sebentar, hanya bunyi angin yang menyibak daun padi di sawah gelap.
+        </p>
+
+        <p>
+          &ldquo;Dan tantangan keduaku,&rdquo; lanjut Khosim dengan nada tetap hangat namun tajam, &ldquo;perhatikan kalimat terakhirmu: kamu mengecualikan mereka yang kamu sebut &lsquo;pendek akal atau tidak teredukasi&rsquo;. Hati-hati, kawan muda. Di sanalah bias yang tadi kamu kecam bisa menyelinap masuk. Bagaimana kalau sebagian besar kerusakan terbesar di dunia ini justru dirancang rapi oleh orang-orang yang sangat cerdas, bergelar tinggi, dan terdidik?&rdquo;
+        </p>
+
+        <p>
+          Pemuda itu menunduk, menelan ludah. &ldquo;Iya juga. Koruptor kelas kakap di berita itu bukan orang yang tidak bisa baca.&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Persis,&rdquo; kata Khosim. &ldquo;Di sini filsuf politik <strong>Hannah Arendt</strong> memberi peringatan yang mengerikan. Saat meliput pengadilan Adolf Eichmann, salah satu arsitek logistik Holocaust, Arendt kaget karena tidak menemukan monster haus darah. Yang duduk di kursi terdakwa hanyalah seorang birokrat biasa yang rapi, rajin, dan selalu membela diri bahwa ia cuma menjalankan tugas serta mematuhi hukum. Arendt menyebutnya <strong>banalitas kejahatan</strong> (<em>the banality of evil</em>): kejahatan raksasa tidak selalu lahir dari niat jahat yang heroik, melainkan dari ketidakmauan yang dangkal untuk berhenti dan <em>berpikir</em> tentang dampak perbuatan sendiri terhadap sesama. Dan peringatan itu pula yang sesungguhnya digemakan <strong>Ibnu Rusyd</strong> pada abad ke-12 dalam <em>Fashl al-Maqal</em>: menalar secara jernih dan kritis (<em>burhan</em>) bukanlah ancaman bagi iman, melainkan bagian dari kewajiban merenungi realitas. Saat seseorang membekukan akalnya demi kepatuhan buta, di situlah pintu kerusakan terbuka lebar.&rdquo;
+        </p>
+
+        <blockquote class="pull-quote reveal">
+          <p>Kalau keadaan bisa mendorong orang menjadi buruk, lalu apa yang tersisa dari diri kita? Apakah adil menyalahkan seseorang yang hanya berusaha tidak tenggelam?</p>
+          <cite>Gugatan si Pemuda di beranda sawah</cite>
+        </blockquote>
+
+        <p>
+          Khosim merunduk, mengambil ranting kecil di dekat kakinya, lalu menggambar dua kotak terpisah di tanah berdebu di samping beranda.
+        </p>
+
+        <p>
+          &ldquo;Filsuf Stoikisme <strong>Epictetus</strong>, yang dulu hidup sebagai budak di Roma sebelum menjadi guru besar, menawarkan satu pisau bedah paling jernih dalam <em>Enchiridion</em>,&rdquo; kata Khosim. &ldquo;Ia membagi segala sesuatu menjadi dua ranah: hal-hal yang <strong>berada dalam kuasa kita</strong>, dan hal-hal yang <strong>tidak berada dalam kuasa kita</strong>. Ekonomi negara, cuaca politik, dan badai kehidupan bukan sepenuhnya milik kita. Tetapi penilaian batin, niat, pilihan sikap, dan tindakan kita tetap berada di tangan kita.&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Tahukah kamu bahwa teologi Islam pernah bergulat mati-matian dengan dilema yang sama?&rdquo; Khosim menarik garis tipis di antara dua kotak tadi. &ldquo;Aliran <strong>Jabariyah</strong> pernah condong pada gagasan bahwa seluruh tindakan manusia mutlak digerakkan Tuhan tanpa ruang pilihan&mdash;seolah kita tak lebih dari daun kering yang diterbangkan angin. Di kutub seberangnya, kaum <strong>Mu&rsquo;tazilah</strong> menegaskan bahwa keadilan Tuhan (<em>al-&lsquo;adl</em>) hanya masuk akal jika manusia sungguh-sungguh bebas memilih dan memikul penuh tanggung jawab moralnya. Lalu <strong>Abu al-Hasan al-Asy&rsquo;ari</strong> (wafat 935 M) mencoba menengahi lewat konsep <strong><em>kasb</em></strong> atau perolehan: Tuhan yang menciptakan segala tindakan, tetapi manusia tetap &lsquo;memperoleh&rsquo; tindakan itu melalui kehendak dan pilihannya sendiri sehingga tanggung jawab tak pernah runtuh begitu saja.&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Jadi memaklumi keadaan tidak sama dengan menghapus tanggung jawab?&rdquo; tanya si pemuda lirih.
+        </p>
+
+        <p>
+          &ldquo;Tepat sekali,&rdquo; sahut Khosim. &ldquo;Keadaan bisa menjadi alasan untuk memperbesar <strong>belas kasih</strong> ketika kita menilai manusia yang terjepit. Tapi ia bukan cek kosong yang menghapus <strong>tanggung jawab moral</strong>. Di Nusantara, <strong>Buya Hamka</strong> dalam <em>Tasawuf Modern</em> (1939) dan <em>Falsafah Hidup</em> (1940) bahkan dengan lantang menolak fatalisme <em>jabariyah</em> yang pasif: tawakal dan ketenangan batin bukanlah cara lari dari kenyataan, melainkan jangkar moral agar kita tetap melangkah tegas dengan akal budi yang merdeka di tengah badai.&rdquo;
+        </p>
+
+        <!-- BABAK III -->
+        <h2 id="mati-rasa-di-tengah-badai">Babak III: Mati Rasa di Tengah Badai yang Terlalu Cepat</h2>
+
+        <p>
+          Si pemuda menarik napas panjang, dadanya terasa sesak lagi saat pikirannya melayang ke dunia luar beranda itu.
+        </p>
+
+        <p>
+          &ldquo;Aku paham logikanya secara pribadi, Khosim,&rdquo; katanya, nadanya kembali naik. &ldquo;Tapi lihat hidup di negeri kita sekarang! Rasanya seperti diuji tanpa henti. Ketidakadilan sistemik, birokrasi yang makin ganjil, harga hidup yang mencekik sementara panggung atas terus memamerkan kemewahan. Dan yang paling menyakitkan buatku bukanlah para penjahatnya... melainkan betapa <em>cepatnya semua orang menjadi biasa saja</em>. Dulu kalau ada kabar buruk, orang marah. Sekarang, mereka cuma menghela napas, lalu menjadikan tragedi itu bahan lelucon receh di grup chat. Mengapa kita bisa segampang itu menyerah?&rdquo;
+        </p>
+
+        <p>
+          Khosim mengarahkan pandangannya ke bentangan sawah yang kini gelap total. Seekor ngengat kecil menabrak cahaya bara di tungku, berputar limbung, lalu terbang menjauh.
+        </p>
+
+        <p>
+          &ldquo;Bukan semata karena moralitas generasi ini lenyap,&rdquo; jawab Khosim pelan. &ldquo;Ada tiga mesin besar yang sedang memeras empati manusia sekaligus&mdash;dan gejala serupa ternyata juga pernah dibaca dengan sangat tajam oleh para pemikir Islam maupun pujangga Nusantara jauh sebelum telepon genggam ditemukan.&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Mesin pertama bekerja di dalam kepala kita. Psikolog <strong>Paul Slovic</strong> menyebutnya <strong><em>psychic numbing</em></strong> atau mati rasa psikis. Otak manusia sanggup menangis untuk satu anak yang tersesat di depan mata, tetapi anehnya menjadi beku ketika layar menampilkan sepuluh ribu atau sejuta korban sekaligus. Saat skala keburukan membesar dan terjadi tanpa jeda, pikiran kita menurunkan sakelar empati sebagai mekanisme pertahanan diri agar batin tidak meledak. Ini diperparah oleh <strong><em>evolutionary mismatch</em></strong>: otak kita berevolusi ratusan ribu tahun untuk hidup di kelompok kecil yang konsekuensi tindakannya tampak langsung, sementara hari ini kita dipaksa menghuni sistem raksasa yang abstrak dan teramat lambat pertanggungjawabannya.&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Mesin kedua adalah kecepatan,&rdquo; sambung Khosim. &ldquo;Sosiolog dan filsuf kritis <strong>Hartmut Rosa</strong> menyebut penyakit zaman kita sebagai <strong>akselerasi sosial</strong>: kita harus berlari makin kencang setiap hari hanya untuk bertahan di tempat yang sama. Dan filsuf <strong>Byung-Chul Han</strong> dalam <em>The Burnout Society</em> menangkap sisi dalamnya: di zaman performa yang memuja produktivitas tanpa batas, kita tidak lagi hanya ditekan mandor dari luar, melainkan mengeksploitasi diri sendiri sampai habis napas. Orang yang kelelahan total hampir tidak pernah punya energi tersisa untuk duduk diam, merenung, atau marah secara bermakna.&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Dan mesin ketiga?&rdquo; tanya si pemuda.
+        </p>
+
+        <p>
+          &ldquo;Imajinasi yang disempitkan,&rdquo; kata Khosim lirih. &ldquo;Kritikus budaya <strong>Mark Fisher</strong> menggambarkan suasana batin itu sebagai <strong>realisme kapitalis</strong>: perasaan kolektif bahwa bukan cuma sistem yang ada sekarang ini satu-satunya yang berjalan, tetapi bahkan <em>mustahil membayangkan alternatif yang masuk akal</em>. Nah, coba lihat betapa jernihnya diagnosis yang jauh lebih tua: pada tahun 1377, sejarawan sekaligus pemikir sosial Muslim <strong>Ibnu Khaldun</strong> dalam <em>Muqaddimah</em> sudah melihat pola runtuhnya sebuah peradaban. Kunci kekuatan masyarakat, katanya, adalah <strong><em>&lsquo;ashabiyyah</em></strong>&mdash;solidaritas dan rasa senasib sepenanggungan. Ketika kemewahan elite, korupsi, serta ketidakadilan makin membesar, <em>&lsquo;ashabiyyah</em> mengikis dirinya sendiri perlahan, seperti ulat sutra yang memintal benang kepompongnya sendiri hingga akhirnya terperangkap di dalamnya. Orang tak lagi peduli pada keadilan bersama; masing-masing cuma berusaha selamat sendiri.&rdquo;
+        </p>
+
+        <p>
+          Khosim tersenyum lembut, menoleh lagi ke arah sawah gelap yang memeluk kampung itu. &ldquo;Rasanya seperti membaca berita pagi hari ini, bukan? Dan di tanah Jawa abad ke-19, <strong>Raden Ngabehi Ranggawarsita</strong> dalam <em>Serat Kalatidha</em> sudah melukiskan persis kebingungan batinmu sekarang: <em>&lsquo;Amenangi zaman edan, ewuhaya ing pambudi, melu edan nora tahan, yen tan milu anglakoni boya keduman melik, kaliren wekasanipun.&rsquo;</em> Hidup di zaman gila memang serba salah: ikut gila batin tak tahan, menolak ikut takut tak kebagian dan kelaparan. Namun Ranggawarsita tidak mengakhiri syairnya dengan cibiran sinis. Ia menyelipkan penawar yang dalam: <strong><em>&lsquo;Begja-begjane kang lali, luwih begja kang eling lawan waspada.&rsquo;</em></strong> Seberuntung-beruntungnya orang yang hanyut dan lupa diri, tetap lebih beruntung mereka yang <em>eling</em>&mdash;tetap sadar nurani&mdash;dan <em>waspada</em> terhadap arus yang merusak.&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Kalau dipadukan dengan kearifan Sulawesi Selatan,&rdquo; tambah Khosim, &ldquo;penawar paling langsung bagi <em>psychic numbing</em> itu adalah <strong><em>siri&rsquo; na pacce</em></strong> dari tradisi Bugis-Makassar. <strong><em>Siri&rsquo;</em></strong> menjaga rasa malu moral dan kehormatan diri agar kita tak mudah mengkhianati nurani demi kenyamanan sesaat; sedangkan <strong><em>pacce</em></strong> menghidupkan rasa pedih bersama saat melihat sesama terluka, sehingga penderitaan manusia di layar ponsel tidak lagi berhenti sebagai lelucon atau angka dingin.&rdquo;
+        </p>
+
+        <p>
+          Si pemuda menatap tangannya sendiri yang sedikit bergetar. &ldquo;Lalu di mana orang-orang besar itu, Khosim? Dulu setiap kali peradaban terpuruk, sejarah selalu melahirkan sosok pembawa lentera. Kenapa sekarang panggung terasa begitu kosong? Apa para pahlawan itu memang cuma bumbu cerita sejarah?&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Bisa jadi bentuknya yang berubah,&rdquo; jawab Khosim tenang. &ldquo;Kita sering menunggu satu tokoh besar berkuda putih di atas panggung. Padahal <strong>Ki Hadjar Dewantara</strong> mengingatkan bahwa kepemimpinan dan keteladanan punya tiga wajah sekaligus: di depan memberi contoh (<em>ing ngarsa sung tulada</em>), di tengah membangun semangat dan kemauan (<em>ing madya mangun karsa</em>), serta di belakang memberi dorongan (<em>tut wuri handayani</em>). Hari ini, perubahan yang lebih tahan lama mungkin sedang dirawat secara sunyi oleh ribuan orang biasa yang menolak ikut mati rasa di lingkaran kecilnya masing-masing.&rdquo;
+        </p>
+
+        <!-- BABAK IV -->
+        <h2 id="dua-sangkar-masa-depan">Babak IV: Dua Sangkar Masa Depan dan Cahaya di Saku</h2>
+
+        <p>
+          Angin malam berembus makin kencang, menggoyang ujung daun pisang di tepi halaman. Bara di tungku sempat meredup sejenak, membuat wajah Khosim separuh tenggelam dalam bayangan.
+        </p>
+
+        <p>
+          &ldquo;Tapi aku tetap takut, Khosim,&rdquo; aku si pemuda, suaranya nyaris pecah oleh kejujuran yang jarang ia keluarkan di depan siapa pun. &ldquo;Manusia belajar terlalu lambat, sementara teknologi berlari makin gila. Aku takut dua puluh tahun lagi kita jatuh ke dalam <em>chaos</em> total karena tak seorang pun lagi sanggup memahami sistem yang kita buat sendiri. Atau malah lebih buruk: kita masuk ke sangkar pengendalian ketat segelintir elite, seperti mimpi buruk <strong>George Orwell</strong> dalam <em>1984</em>.&rdquo;
+        </p>
+
+        <p>
+          Khosim menatap pemuda itu cukup lama, tidak mencoba mempermanis kenyataan.
+        </p>
+
+        <p>
+          &ldquo;Kedua ketakutan itu bukan khayalan,&rdquo; kata Khosim datar. &ldquo;Dan celakanya, keduanya sedang berjalan beriringan. Ketika sistem global menjadi terlalu rumit bagi akal mayoritas warganya, kepercayaan sosial retak, masyarakat mudah disetir emosi sesaat, dan kekacauan selalu mengintai di balik layar.&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Namun soal sangkar kedua,&rdquo; Khosim mengangkat dagu, menunjuk benda persegi yang kembali menyala dingin di pangkuan si pemuda, &ldquo;lihat apa yang sejak tadi ikut menemanimu. Di abad ke-21 ini, &lsquo;Big Brother&rsquo; tidak perlu memakai sepatu lars, kawat berduri, atau polisi rahasia yang merobek buku-buku di depan pintumu. Kita mengundangnya sendiri ke dalam saku celana.&rdquo;
+        </p>
+
+        <p>
+          Si pemuda refleks melihat layar ponselnya. Tiga notifikasi merah berkedip di sana, seperti mata kecil yang tak pernah tidur.
+        </p>
+
+        <p>
+          &ldquo;Pada tahun 1985,&rdquo; lanjut Khosim, &ldquo;pemikir media <strong>Neil Postman</strong> dalam <em>Amusing Ourselves to Death</em> membandingkan dua ramalan distopia besar: <strong><em>Nineteen Eighty-Four</em></strong> karya <strong>George Orwell</strong> dan <strong><em>Brave New World</em></strong> karya <strong>Aldous Huxley</strong>. Orwell mencemaskan mereka yang melarang buku dan merampas kebenaran dari tangan kita; Huxley mencemaskan dunia yang menenggelamkan kebenaran di dalam lautan hal remeh dan hiburan tanpa ujung sampai kita sendiri kehilangan selera untuk peduli. Ringkasnya, Orwell takut pada <em>apa yang kita benci</em> yang akan menghancurkan kita; Huxley takut pada <em>apa yang kita cintai</em> yang akan menghancurkan kita.&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Dan hari ini,&rdquo; tambah Khosim dengan suara yang mengendap tajam, &ldquo;ekonom dan pemikir sosial <strong>Shoshana Zuboff</strong> menamakan versi mutakhirnya <strong><em>surveillance capitalism</em></strong>. Saat segelintir raksasa teknologi memiliki data perilaku miliaran manusia sementara kita tidak tahu bagaimana algoritma mereka bekerja, tercipta <strong>asimetri pengetahuan dan kekuasaan</strong> yang luar biasa timpang. Mereka tak perlu memaksa dengan cambuk; cukup membentuk apa yang kamu lihat, apa yang membuatmu marah, dan apa yang kamu anggap normal.&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Lucunya,&rdquo; imbuh Khosim sambil melirik ponsel yang masih berpijar redup itu, &ldquo;sekitar delapan dekade lalu di Jakarta, ketika menulis <strong><em>Madilog</em></strong> dalam persembunyian pada tahun 1942&ndash;1943, <strong>Tan Malaka</strong> sudah memperingatkan bangsa kita tentang jerat yang ia sebut <strong><em>logika mistika</em></strong>&mdash;pola pikir yang mudah pasrah menyerahkan nasib kepada kegaiban atau otoritas mutlak tanpa menguji bukti, sebab-akibat, dan hukum kenyataan. Dulu orang terpaku pada keajaiban di langit; hari ini, jebakan serupa menjelma dalam wajah baru ketika kita menelan mentah-mentah narasi viral, ramalan algoritma, dan opini mayoritas tanpa sekali pun mengujinya dengan akal sehat.&rdquo;
+        </p>
+
+        <p>
+          Si pemuda memadamkan layar ponselnya dengan sekali tekan. Beranda kembali hangat oleh satu-satunya cahaya yang tersisa: merah tipis dari tungku tanah liat.
+        </p>
+
+        <p>
+          &ldquo;Kalau begitu... apa gunanya aku berpikir?&rdquo; bisiknya. &ldquo;Kalau mesinnya sebesar itu dan kepalaku sekecil ini, mungkin teman-temanku benar. Mungkin kalimat &lsquo;ya mau bagaimana lagi, memang begini dunianya&rsquo; adalah pilihan paling waras untuk menyelamatkan diri.&rdquo;
+        </p>
+
+        <p>
+          Untuk pertama kalinya malam itu, suara Khosim terdengar tegas.
+        </p>
+
+        <p>
+          &ldquo;Justru di situlah jebakan terdalamnya. Filsuf eksistensialisme Prancis <strong>Jean-Paul Sartre</strong> dalam <em>Being and Nothingness</em> memberi nama untuk pelarian itu: <strong><em>bad faith</em></strong> atau <em>mauvaise foi</em>. Manusia terdiri atas <em>faktisitas</em>&mdash;segala kenyataan yang tak bisa kita pilih seperti tahun kelahiran, sistem ekonomi yang kita warisi, atau keterbatasan tubuh&mdash;dan <em>transendensi</em>, yakni kebebasan kita untuk mengambil sikap serta melampaui kenyataan itu. Ketika seseorang berkata &lsquo;aku tidak punya pilihan lain selain ikut rusak&rsquo;, padahal di dalam hati ia tahu masih ada ruang kecil untuk menolak, ia sedang membohongi kebebasannya sendiri dan berpura-pura menjadi benda mati seperti meja kayu ini.&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Di dunia Islam abad ke-20,&rdquo; lanjut Khosim, nadanya kembali hangat dan menguatkan, &ldquo;penyair sekaligus filsuf <strong>Muhammad Iqbal</strong> (1873&ndash;1938) menyuarakan pemberontakan yang tak kalah membara lewat konsep <strong><em>khudi</em></strong>&mdash;kedirian yang aktif, sadar, dan kreatif&mdash;yang ia gaungkan dalam syair filosofis <em>Asrar-i Khudi</em> (1915) dan <em>The Reconstruction of Religious Thought in Islam</em>. Bagi Iqbal, kejumudan dan sikap pasrah kalah justru membekukan jiwa manusia sehingga martabatnya melorot menjadi benda tak berarti. Manusia dipanggil bukan untuk menjadi korban pasif sejarah, melainkan pribadi yang ikut menempa dan memperbarui dunianya.&rdquo;
+        </p>
+
+        <!-- BABAK V -->
+        <h2 id="menjaga-bara-tetap-menyala">Babak V: Menggulung Batu Sisyphus, Menjaga Bara Tetap Menyala</h2>
+
+        <p>
+          Si pemuda tersentak kecil. Bukan karena dimarahi, melainkan karena ia tahu persis perasaan di balik kalimat Sartre dan Iqbal itu: rasa nyaman yang aneh setiap kali kita berhasil menyalahkan sistem sepenuhnya atas kepasrahan kita sendiri.
+        </p>
+
+        <p>
+          &ldquo;Jadi kita memang ditakdirkan terus mendorong batu berat ke atas bukit, melihatnya jatuh lagi, lalu turun untuk mendorongnya kembali?&rdquo; tanyanya pelan, separuh tersenyum getir.
+        </p>
+
+        <p>
+          &ldquo;Kamu baru saja memanggil nama <strong>Albert Camus</strong>,&rdquo; balas Khosim lembut. &ldquo;Dalam esainya <em>The Myth of Sisyphus</em>, Camus membahas persis perasaan yang sedang menghimpitmu sekarang: <strong>absurditas</strong>. Absurd lahir dari tabrakan antara dahaga manusia akan makna dan kejelasan dengan dunia yang kerap bisu, acak, dan tak masuk akal. Menghadapi absurditas itu, Camus menolak menyerah pada kematian maupun &lsquo;bunuh diri filosofis&rsquo;&mdash;yakni berpura-pura dunia sudah baik-baik saja demi menenangkan kecemasan. Yang ia tawarkan adalah <strong>pemberontakan sadar</strong>: tetap membuka mata lebar-lebar, tetap jernih, dan tetap memilih kebaikan justru di dunia yang tak selalu menjanjikan hadiah. Itulah sebabnya ia menutup esainya dengan kalimat yang melegenda: <em>kita harus membayangkan Sisyphus bahagia</em>.&rdquo;
+        </p>
+
+        <p>
+          Tepat saat itu, asap putih dari tungku tanah liat mendadak menipis. Bara merah di dalamnya kini tertutup lapisan abu kelabu, tinggal setitik kecil yang berdenyut lemah seperti jantung yang kelelahan.
+        </p>
+
+        <p>
+          Khosim meraih sepotong bambu kecil di samping kursinya, lalu mengulurkannya ke arah si pemuda.
+        </p>
+
+        <p>
+          &ldquo;Jangan coba meniup seluruh malam ini sampai terang benderang,&rdquo; kata Khosim sambil tersenyum. &ldquo;Cukup tiup satu bara itu. Pelan-pelan. Kalau terlalu keras, abunya terbang dan apinya malah mati.&rdquo;
+        </p>
+
+        <p>
+          Si pemuda mengambil potongan bambu itu. Ia mencondongkan badan, mendekatkannya ke tungku, lalu mengembuskan napas panjang yang lembut. Abu kelabu tersingkap. Dalam hitungan detik, titik kecil itu berpijar oranye terang, memantulkan cahaya hangat ke wajah keduanya sekaligus menghalau dingin malam.
+        </p>
+
+        <p>
+          &ldquo;Kamu tidak memikul tugas menyelamatkan seluruh dunia malam ini,&rdquo; bisik Khosim. &ldquo;Sebagaimana seruan yang dikutip Kant sebagai semboyan pencerahan: <strong><em>Sapere aude!</em></strong> Beranilah menggunakan akal budimu sendiri. Dan kalau kamu butuh contoh paling dekat dari tanah kita sendiri, ingatlah <strong>R.A. Kartini</strong>. Dari balik keterbatasan ruang gerak dan tembok adat pada pergantian abad lalu, ia menolak berhenti bertanya. Ia merawat pena dan pikirannya lewat surat-surat yang kelak dihimpun dalam <em>Door Duisternis tot Licht</em> (1911)&mdash;<em>Habis Gelap Terbitlah Terang</em>. Sama persis seperti caramu malam ini: menulis ketika ruang bicara terasa sempit.&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Dan ingat satu hal lagi,&rdquo; sambung Khosim, suaranya sehalus asap kayu yang membumbung ke langit malam. &ldquo;Filsuf kita <strong>Nicolaus Driyarkara</strong> merumuskan hakikat kehidupan manusia sebagai <strong><em>memanusiakan manusia</em></strong>&mdash;mengangkat diri dan sesama dari kebisuan menuju pribadi yang sadar, berhati nurani, dan berbelarasa. Karena manusia tidak pernah hidup sendirian. Jika dalam tradisi Sunda kita diajarkan untuk <strong><em>silih asah, silih asih, silih asuh</em></strong>&mdash;saling mempertajam pikiran, saling mengasihi, dan saling menjaga&mdash;serta dalam ajaran Jawa kita diajak mengolah <em>cipta, rasa, dan karsa</em> demi <strong><em>memayu hayuning bawana</em></strong> (ikut menjaga keindahan dan keselamatan dunia), maka menjaga bara kecil itu bukan tindakan yang sunyi dan sia-sia. Selama masih ada orang yang jujur bertanya, menulis, dan saling menghangatkan di lingkarannya yang paling dekat, peradaban tidak akan benar-benar padam.&rdquo;
+        </p>
+
+        <p>
+          Si pemuda meletakkan bambu kecil itu kembali ke samping tungku. Rasa sesak di dadanya tidak lenyap seratus persen seperti sulap. Dunia di luar sana tetap sama rumitnya, berita pagi besok mungkin tetap sama memuakkannya, dan ia tahu perdebatan di meja makan belum tentu berubah. Namun anehnya, ada ketenangan baru yang terasa kokoh di dalam dadanya.
+        </p>
+
+        <p>
+          &ldquo;Terima kasih, Khosim,&rdquo; ucapnya sambil bangkit dan menjabat tangan lelaki tua itu erat. &ldquo;Aku datang tadi sore sebenarnya cuma ingin mengeluh dan mencari pembenaran untuk lelah. Pulangnya, aku malah dapat pekerjaan rumah.&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Rumah ini selalu terbuka kalau pekerjaan rumahmu terasa terlalu berat,&rdquo; sahut Khosim tulus. &ldquo;Jangan lupa terus menulis.&rdquo;
+        </p>
+
+        <p>
+          Pemuda itu melangkah turun dari beranda, menyusuri pematang kecil menuju jalan utama. Ponsel di tangannya sempat bergetar sekali, tetapi kali ini ia tidak menatapnya. Ia memasukkannya ke dalam saku celana, membiarkan matanya terbiasa dengan gelapnya malam dan kerlip kunang-kunang di atas padi.
+        </p>
+
+        <p>
+          Di belakangnya, Khosim tetap duduk sendirian di beranda kayu. Ia memandang nyala oranye tipis di dalam tungku tanah liat, lalu berbisik lirih pada angin yang melintas di antara sawah:
+        </p>
+
+        <p class="closing-whisper">&ldquo;Semoga api itu tidak pernah padam.&rdquo;</p>
+
+        <!-- PEMISAH ANTARA CERITA DAN BEDAH FILSAFAT -->
+        <div class="afterword-banner">
+          <i class="fas fa-compass"></i>
+          Bedah Filsafat di Balik Cerita: Barat, Islam &amp; Nusantara
+        </div>
+
+        <!-- PETA FILSAFAT DASAR -->
+        <h2 id="peta-filsafat">Peta Filsafat di Balik Percakapan Khosim</h2>
+
+        <p>
+          Filsafat sering terdengar seperti menara gading yang hanya lahir di satu benua. Padahal, pertanyaan mendasar tentang penderitaan, kehendak bebas, mati rasa, dan keberanian berpikir telah dijawab secara bersahutan oleh banyak tradisi. Di beranda Khosim, tiga tradisi utama duduk bersama di satu meja:
+        </p>
+
+        <div class="tradition-grid reveal">
+          <div class="branch-card accent-blue">
+            <span class="branch-label">Tradisi Barat</span>
+            <div class="branch-title">Nalar Kritis &amp; Eksistensi</div>
+            <p class="branch-desc">Dari Sokrates, Plato, Aristoteles, Epikuros, dan Epictetus; melompat ke Leibniz, Kant, dan Dostoevsky; hingga Arendt, Sartre, Camus, Hick, Orwell, Huxley, Postman, serta pemikir kontemporer (Rosa, Han, Fisher, Zuboff).</p>
+          </div>
+          <div class="branch-card accent-green">
+            <span class="branch-label">Tradisi Islam</span>
+            <div class="branch-title">Akal, Hikmah &amp; Tanggung Jawab</div>
+            <p class="branch-desc">Keraguan metodis &amp; teodisi Al-Ghazali, kejahatan aksidental Ibnu Sina, etika <em>khuluq</em> Ibnu Miskawayh, nalar <em>burhan</em> Ibnu Rusyd, polemik Kalam (<em>kasb</em> Al-Asy&rsquo;ari), siklus <em>&lsquo;ashabiyyah</em> Ibnu Khaldun, dan daya diri <em>khudi</em> Muhammad Iqbal.</p>
+          </div>
+          <div class="branch-card">
+            <span class="branch-label">Tradisi Nusantara</span>
+            <div class="branch-title">Laku, Kesadaran &amp; Kebersamaan</div>
+            <p class="branch-desc">Kebijaksanaan <em>alam takambang jadi guru</em>, <em>siri&rsquo; na pacce</em>, <em>silih asah-asih-asuh</em>, dan <em>memayu hayuning bawana</em>; ditambah Ranggawarsita, Mangkunegara IV, R.A. Kartini, Hamka, Tan Malaka, Ki Hadjar Dewantara, dan Driyarkara.</p>
+          </div>
+        </div>
+
+        <p>
+          Secara tematis, seluruh gagasan dari ketiga tradisi tersebut bertemu di atas empat cabang paling dasar dalam ilmu filsafat:
+        </p>
+
+        <div class="branch-grid reveal">
+          <div class="branch-card">
+            <span class="branch-label">Cabang 01</span>
+            <div class="branch-title">Epistemologi (Ilmu Pengetahuan)</div>
+            <p class="branch-desc">Menanyakan <em>bagaimana kita tahu sesuatu</em> dan apa batas keyakinan kita. Muncul lewat Alegori Gua Plato, batas akal Kant, penolakan <em>taqlid</em> Al-Ghazali, kritik <em>logika mistika</em> Tan Malaka, serta prinsip belajar Minangkabau <em>alam takambang jadi guru</em>.</p>
+          </div>
+          <div class="branch-card accent-blue">
+            <span class="branch-label">Cabang 02</span>
+            <div class="branch-title">Metafisika &amp; Teodisi</div>
+            <p class="branch-desc">Menanyakan hakikat realitas, keadilan Tuhan, dan makna penderitaan. Hadir lewat Trilemma Epikuros, <em>theodicy</em> Leibniz, <em>laysa fi al-imkan</em> Al-Ghazali, konsep <em>&lsquo;adam</em> (ketiadaan kesempurnaan) Ibnu Sina, <em>soul-making</em> John Hick, dan gugatan Ivan Karamazov.</p>
+          </div>
+          <div class="branch-card accent-blue">
+            <span class="branch-label">Cabang 03</span>
+            <div class="branch-title">Etika (Filsafat Moral &amp; Akhlak)</div>
+            <p class="branch-desc">Menanyakan apa yang baik, adil, dan sejauh mana manusia bertanggung jawab. Hadir lewat <em>akrasia</em> Aristoteles, <em>khuluq</em> Ibnu Miskawayh, <em>ngelmu kanthi laku</em> Mangkunegara IV, dikotomi kendali Epictetus, <em>kasb</em> Al-Asy&rsquo;ari, banalitas kejahatan Arendt, dan nalar Ibnu Rusyd.</p>
+          </div>
+          <div class="branch-card">
+            <span class="branch-label">Cabang 04</span>
+            <div class="branch-title">Filsafat Sosial &amp; Eksistensial</div>
+            <p class="branch-desc">Menanyakan kebebasan individu di tengah sistem dan zaman yang melelahkan. Hadir lewat <em>&lsquo;ashabiyyah</em> Ibnu Khaldun, <em>eling lan waspada</em> Ranggawarsita, <em>bad faith</em> Sartre, <em>khudi</em> Iqbal, absurdisme Camus, <em>humanisasi</em> Driyarkara, serta Rosa, Han, Fisher, dan Zuboff.</p>
+          </div>
+        </div>
+
+        <p>
+          Untuk memudahkan kamu melacak kembali jejak para pemikir dan kearifan yang menyapa di dalam cerita, berikut ringkasan tokoh, tradisi, era/karya utama, serta gagasan kuncinya:
+        </p>
+
+        <div class="table-wrap reveal">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Tokoh / Kearifan</th>
+                <th>Tradisi</th>
+                <th>Periode / Karya Utama</th>
+                <th>Gagasan Kunci dalam Cerita</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Sokrates &amp; Plato</td>
+                <td><span class="tradition-pill pill-barat">Barat</span></td>
+                <td>Yunani Kuno; <em>Apologia</em>, <em>Protagoras</em>, <em>Republik</em></td>
+                <td><em>Gadfly</em>, Alegori Gua, dan apakah perbuatan buruk lahir dari ketidaktahuan semata.</td>
+              </tr>
+              <tr>
+                <td>Aristoteles</td>
+                <td><span class="tradition-pill pill-barat">Barat</span></td>
+                <td>Yunani Kuno; <em>Etika Nikomakea</em></td>
+                <td>Tindakan sukarela vs. terpaksa serta <em>akrasia</em> (kelemahan kehendak).</td>
+              </tr>
+              <tr>
+                <td>Epikuros</td>
+                <td><span class="tradition-pill pill-barat">Barat</span></td>
+                <td>Yunani Kuno; via Lactantius (<em>De Ira Dei</em>)</td>
+                <td>Trilemma problem kejahatan: kemahakuasaan Tuhan, kebaikan Tuhan, dan realitas penderitaan.</td>
+              </tr>
+              <tr>
+                <td>Epictetus</td>
+                <td><span class="tradition-pill pill-barat">Barat</span></td>
+                <td>Stoikisme Romawi; <em>Enchiridion</em></td>
+                <td>Dikotomi kendali: memilah hal dalam kuasa sikap kita dan di luar kuasa kita.</td>
+              </tr>
+              <tr>
+                <td>Al-Asy&rsquo;ari &amp; Kalam</td>
+                <td><span class="tradition-pill pill-islam">Islam</span></td>
+                <td>Abad ke-9&ndash;10 (Al-Asy&rsquo;ari w. 935 M)</td>
+                <td>Polemik Jabariyah vs. Mu&rsquo;tazilah serta konsep <em>kasb</em> (perolehan) sebagai penopang tanggung jawab moral.</td>
+              </tr>
+              <tr>
+                <td>Ibnu Miskawayh</td>
+                <td><span class="tradition-pill pill-islam">Islam</span></td>
+                <td>932&ndash;1030 M; <em>Tahdzib al-Akhlaq</em></td>
+                <td>Pembinaan karakter (<em>khuluq</em>) dan empat keutamaan agar kebaikan tak berhenti sebagai teori.</td>
+              </tr>
+              <tr>
+                <td>Ibnu Sina</td>
+                <td><span class="tradition-pill pill-islam">Islam</span></td>
+                <td>Abad ke-11; <em>Al-Shifa&rsquo;: Al-Ilahiyat</em> (IX.6)</td>
+                <td>Kejahatan sebagai ketiadaan kesempurnaan (<em>&lsquo;adam</em>) dan efek samping kebaikan (analog api).</td>
+              </tr>
+              <tr>
+                <td>Al-Ghazali</td>
+                <td><span class="tradition-pill pill-islam">Islam</span></td>
+                <td>1058&ndash;1111 M; <em>Al-Munqidh</em>, <em>Ihya&rsquo;</em></td>
+                <td>Menolak <em>taqlid</em> buta lewat keraguan jujur; teodisi <em>laysa fi al-imkan abda&rsquo; mimma kan</em>.</td>
+              </tr>
+              <tr>
+                <td>Ibnu Rusyd</td>
+                <td><span class="tradition-pill pill-islam">Islam</span></td>
+                <td>1126&ndash;1198 M; <em>Fashl al-Maqal</em></td>
+                <td>Harmoni wahyu dan nalar kritis (<em>burhan</em>); membekukan akal membuka pintu kerusakan.</td>
+              </tr>
+              <tr>
+                <td>Ibnu Khaldun</td>
+                <td><span class="tradition-pill pill-islam">Islam</span></td>
+                <td>1377 M; <em>Muqaddimah</em></td>
+                <td>Siklus peradaban dan terkikisnya <em>&lsquo;ashabiyyah</em> akibat kemewahan elite serta ketidakadilan.</td>
+              </tr>
+              <tr>
+                <td>G. W. Leibniz</td>
+                <td><span class="tradition-pill pill-barat">Barat</span></td>
+                <td>1710; <em>Essais de Th&eacute;odic&eacute;e</em></td>
+                <td>Pencetus istilah <em>teodisi</em> dan gagasan dunia terbaik dari segala kemungkinan logis.</td>
+              </tr>
+              <tr>
+                <td>Immanuel Kant</td>
+                <td><span class="tradition-pill pill-barat">Barat</span></td>
+                <td>1784; <em>What Is Enlightenment?</em></td>
+                <td>Batas akal manusia dan semboyan pencerahan <em>Sapere aude!</em></td>
+              </tr>
+              <tr>
+                <td>KGPAA Mangkunegara IV</td>
+                <td><span class="tradition-pill pill-nusantara">Nusantara</span></td>
+                <td>Abad ke-19; <em>Serat Wedhatama</em></td>
+                <td><em>Ngelmu iku kalakone kanthi laku, lekase lawan kas</em>&mdash;ilmu terwujud lewat laku dan kemauan.</td>
+              </tr>
+              <tr>
+                <td>R. Ng. Ranggawarsita</td>
+                <td><span class="tradition-pill pill-nusantara">Nusantara</span></td>
+                <td>Abad ke-19; <em>Serat Kalatidha</em></td>
+                <td>Potret <em>zaman edan</em> dan penawarnya: tetap <em>eling lan waspada</em>.</td>
+              </tr>
+              <tr>
+                <td>Fyodor Dostoevsky</td>
+                <td><span class="tradition-pill pill-barat">Barat</span></td>
+                <td>1879&ndash;1880; <em>The Brothers Karamazov</em></td>
+                <td>Pemberontakan moral Ivan yang menolak harmoni jika dibayar penderitaan anak tak bersalah.</td>
+              </tr>
+              <tr>
+                <td>R.A. Kartini</td>
+                <td><span class="tradition-pill pill-nusantara">Nusantara</span></td>
+                <td>1911; <em>Door Duisternis tot Licht</em></td>
+                <td>Keberanian merawat pena dan bertanya dari balik tembok tradisi serta kolonialisme.</td>
+              </tr>
+              <tr>
+                <td>Muhammad Iqbal</td>
+                <td><span class="tradition-pill pill-islam">Islam</span></td>
+                <td>1873&ndash;1938; <em>Asrar-i Khudi</em> (1915)</td>
+                <td><em>Khudi</em> (kedirian kreatif yang aktif) sebagai perlawanan terhadap fatalisme.</td>
+              </tr>
+              <tr>
+                <td>Hamka</td>
+                <td><span class="tradition-pill pill-nusantara">Nusantara</span></td>
+                <td>1939&ndash;1940; <em>Tasawuf Modern</em>, <em>Falsafah Hidup</em></td>
+                <td>Menolak fatalisme pasif; ketenangan batin justru menguatkan kiprah moral di masyarakat.</td>
+              </tr>
+              <tr>
+                <td>Tan Malaka</td>
+                <td><span class="tradition-pill pill-nusantara">Nusantara</span></td>
+                <td>1942&ndash;1943 (terbit 1951); <em>Madilog</em></td>
+                <td>Kritik terhadap <em>logika mistika</em>; mendorong uji bukti, sebab-akibat, dan nalar merdeka.</td>
+              </tr>
+              <tr>
+                <td>Ki Hadjar Dewantara</td>
+                <td><span class="tradition-pill pill-nusantara">Nusantara</span></td>
+                <td>Abad ke-20; Taman Siswa</td>
+                <td>Olah <em>cipta, rasa, karsa</em>, trilogi keteladanan kepemimpinan, serta pilar <em>trihayu</em>.</td>
+              </tr>
+              <tr>
+                <td>Nicolaus Driyarkara</td>
+                <td><span class="tradition-pill pill-nusantara">Nusantara</span></td>
+                <td>1913&ndash;1967; Filsafat Manusia</td>
+                <td><em>Hominisasi</em> &amp; <em>humanisasi</em>: tugas mengangkat diri dan sesama agar tetap berhati nurani.</td>
+              </tr>
+              <tr>
+                <td>Sartre, Camus &amp; Arendt</td>
+                <td><span class="tradition-pill pill-barat">Barat</span></td>
+                <td>1942, 1943, 1963</td>
+                <td><em>Bad faith</em>, absurditas Sisyphus, serta banalitas kejahatan akibat berhenti berpikir.</td>
+              </tr>
+              <tr>
+                <td>John Hick</td>
+                <td><span class="tradition-pill pill-barat">Barat</span></td>
+                <td>1966; <em>Evil and the God of Love</em></td>
+                <td><em>Soul-making theodicy</em>: penderitaan sebagai ruang pembentukan kematangan moral.</td>
+              </tr>
+              <tr>
+                <td>Orwell, Huxley &amp; Postman</td>
+                <td><span class="tradition-pill pill-barat">Barat</span></td>
+                <td>1932, 1949, 1985</td>
+                <td>Kendali lewat sensor dan ketakutan vs. kendali lewat hiburan dan kepasifan.</td>
+              </tr>
+              <tr>
+                <td>Rosa, Han, Fisher &amp; Zuboff*</td>
+                <td><span class="tradition-pill pill-barat">Barat</span></td>
+                <td>2009&ndash;2019 (Kontemporer)</td>
+                <td>Akselerasi sosial, kelelahan performa, krisis imajinasi alternatif, dan asimetri data digital.</td>
+              </tr>
+              <tr>
+                <td>Kearifan Kolektif Nusantara</td>
+                <td><span class="tradition-pill pill-nusantara">Nusantara</span></td>
+                <td>Minangkabau, Bugis-Makassar, Sunda, Jawa</td>
+                <td><em>Alam takambang jadi guru</em>; <em>siri&rsquo; na pacce</em>; <em>silih asah, asih, asuh</em>; <em>memayu hayuning bawana</em>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-footnote">
+          *Catatan kecil: Byung-Chul Han lahir di Korea Selatan, namun karya dan kerangka berpikirnya berkembang di Jerman dalam tradisi filsafat kritis Eropa/Barat kontemporer bersama Hartmut Rosa, Mark Fisher, dan Shoshana Zuboff.
+        </p>
+
+        <!-- SALAH KAPRAH -->
+        <h2 id="salah-kaprah">Salah Kaprah yang Sering Terjadi</h2>
+
+        <div class="callout callout-warning reveal">
+          <span class="callout-icon"><i class="fas fa-triangle-exclamation"></i></span>
           <div class="callout-body">
-            <p><strong>Konteks:</strong> 1984 adalah novel fiksi distopia klasik karya George Orwell yang diterbitkan pada tahun 1949. Buku ini menggambarkan masyarakat masa depan yang dikuasai oleh rezim totaliter ekstrem di bawah kendali diktator Big Brother (Kakak Besar), di mana kebebasan individu ditekan, privasi tidak ada, dan sejarah dimanipulasi.</p>
+            <p><strong>Banyak orang mengira:</strong> &ldquo;Mempertanyakan keadilan Tuhan atau menggugat ajaran yang diwariskan berarti tidak beriman atau melawan tradisi.&rdquo; <strong>Padahal:</strong> Baik di tradisi Barat (Leibniz, Dostoevsky) maupun Islam (Al-Ghazali yang menyingkirkan <em>taqlid</em> buta dan Ibnu Rusyd yang membela nalar <em>burhan</em>), kegelisahan intelektual justru menjadi tanda kejujuran batin dalam memahami keyakinan secara dewasa.</p>
           </div>
         </div>
-        
-        <p>Hugo menatap pemuda itu cukup lama, menakar kecemasan yang menggelayuti wajah muda di depannya. Malam makin larut, dan bayang-bayang di beranda terasa makin pekat, seolah ikut menegaskan distopia yang baru saja diucapkan.</p>
-        <p>"Kedua kemungkinan itu nyata, dan sialnya, keduanya sedang berjalan beriringan," kata Hugo datar.</p>
-        <p>"Kemungkinan pertama adalah <em>chaos</em>—kondisi di mana manusia secara kolektif kewalahan menghadapi kompleksitas global. Dalam teori kompleksitas, ketika sebuah sistem menjadi terlalu rumit hingga tidak bisa lagi dipahami oleh mayoritas penghuninya, sistem itu akan menjadi tidak stabil. Kepercayaan runtuh, masyarakat bereaksi murni dengan emosi, dan keteraturan sosial menjadi sebuah barang mewah. Dan tidak menutup kemungkinan akan terjadinya kerusuhan dan demo besar-besaran di setiap penjuru dunia."</p>
-        <p>Hugo menjeda kalimatnya, lalu tersenyum getir. "Sementara kemungkinan kedua yang kamu sebutkan tadi... dunia ala Orwell dalam <em>1984</em>. Bedanya, di abad ke-21 ini, kemunculan 'Big Brother' tidak lagi berwujud fasisme militer yang kasar dengan sepatu laras dan layar pengintai di sudut ruang tamu. Bentuk pengendalian baru ini jauh lebih halus, lebih intim, dan justru kita undang sendiri ke dalam saku celana kita."</p>
-        <p>"Ketika terjadi <em>information asymmetry</em>—kesenjangan informasi yang masif antara kelompok kecil penguasa data dan algoritma dengan mayoritas massa yang bingung—kekuasaan tidak lagi butuh kawat berduri atau Kementerian Kebenaran. Mereka cukup mengatur apa yang kamu lihat di lini masa, apa yang kamu inginkan lewat iklan yang dipersonalisasi, dan apa yang kamu anggap wajar melalui tren yang dimanipulasi. Kamu akan merasa sangat bebas, padahal seluruh pilihan hidup dan isi kepalamu sudah diarahkan."</p>
-        <p>Hugo menghela napas. "Jika Orwell mencemaskan dunia di mana buku-buku dilarang dan informasi disensor, apa yang kita hadapi sekarang justru lebih dekat pada kecemasan Aldous Huxley dalam <em>Brave New World</em> dimana kita dibanjiri oleh terlalu banyak informasi hingga kita menjadi pasif, egois, dan kehilangan kemampuan untuk peduli. Ini bukan teori konspirasi. Ini adalah konsekuensi logis dari jurang teknologi di era digital."</p>
-        
-      <div class="callout callout-info reveal">
-    <span class="callout-icon"><i class="fas fa-circle-info"></i></span>
-     <div class="callout-body">
-      <p><strong>Konteks:</strong> Kecemasan Aldous Huxley dalam Brave New World berpusat pada ketakutan bahwa manusia tidak akan dihancurkan oleh hal-hal yang mereka benci (seperti sensor atau tirani), melainkan oleh hal-hal yang mereka cintai. Dia meramalkan banjir informasi, hiburan tiada henti, dan kesenangan superfisial yang akan mematikan nalar kritis dan empati kita.</p>
+
+        <div class="callout callout-warning reveal">
+          <span class="callout-icon"><i class="fas fa-triangle-exclamation"></i></span>
+          <div class="callout-body">
+            <p><strong>Banyak orang mengira:</strong> &ldquo;Menjelaskan faktor psikologis atau sistemik di balik keburukan berarti memaafkan atau membenarkan pelakunya.&rdquo; <strong>Padahal:</strong> Penjelasan (<em>explanation</em>) berbeda dengan pembenaran (<em>justification</em>). Mengerti adanya <em>psychic numbing</em> atau rapuhnya <em>&lsquo;ashabiyyah</em> membantu kita merancang solusi realistis tanpa menghapus tanggung jawab moral individu, sebagaimana ditekankan Aristoteles, Epictetus, maupun doktrin <em>kasb</em> Al-Asy&rsquo;ari.</p>
           </div>
         </div>
-        
-        <p>"Lalu... apakah kita sama sekali tidak punya harapan?" tanya si pemuda, nyaris berbisik.</p>
-        <p>Hugo tersenyum kecil. Sebuah senyuman yang menyiratkan kedewasaan sekaligus kesedihan yang tenang.</p>
-        <p>"Harapan itu tidak akan pernah mati selama masih ada manusia yang bisa bertanya dengan gelisah seperti yang kamu lakukan sore ini. Selama masih ada orang yang menolak tunduk pada kalimat pasrah seperti <em>'ya mau bagaimana lagi, memang begini dunianya.'</em>"</p>
-        <p>"Sepanjang sejarah, manusia terbukti berulang kali mampu menciptakan instrumen baru untuk melampaui keterbatasannya sendiri—kita menciptakan hukum, sains, institusi pendidikan, hingga bentuk spiritualitas yang lebih matang. Hari ini, kita kembali berada di titik krusial di mana kita harus merumuskan struktur baru untuk bertahan."</p>
-        <p>Hugo menepuk bahu pemuda itu. "Yang perlu kamu ingat adalah bahwa kamu tidak mengemban tugas untuk menyelamatkan seluruh dunia. Cukup jadilah manusia yang menolak untuk ikut mati rasa. Cukup menjadi orang yang terus merawat pertanyaan, terus menulis, dan terus memilih untuk menyebarkan kebaikan di lingkaran terdekatmu—meskipun itu tampak kecil dan tidak terlihat oleh dunia."</p>
-        <p>"Sebab sering kali, di tengah kegelapan yang teramat pekat, justru jentik-jentik cahaya kecil itulah yang menjaga peradaban agar tidak sepenuhnya padam."</p>
-        <p>Pemuda itu menunduk. Rasa sesak di dadanya perlahan mencair, digantikan oleh sebentuk ketenangan yang baru. "Terima kasih, Hugo. Aku datang ke sini sebenarnya hanya ingin mengeluh. Tapi aku pulang membawa sesuatu yang jauh lebih berharga."</p>
-        <p>Pemuda itu berdiri dari kursinya, lalu menjabat tangan Hugo dengan erat. "Mungkin aku akan sering datang ke sini lagi. Masih banyak isi kepala yang ingin kubedah."</p>
-        <p>"Rumah ini selalu terbuka untukmu. Datanglah kapan saja," jawab Hugo tulus. "Dan ingat, teruslah menulis. Menjaga api pertanyaan agar tetap menyala adalah tugas terpenting yang bisa dilakukan manusia di zaman seperti ini."</p>
-        <p>Pemuda itu melangkah pergi menembus kegelapan malam. Di genggamannya, layar ponselnya masih menyala, menampilkan bait-bait renungan yang ditulisnya tadi sore. Langkah kakinya terasa jauh lebih ringan. Bukan karena kerumitan dunia di sekitarnya mendadak selesai, melainkan karena ia tahu, di sebuah beranda sunyi pinggir sawah, ada seseorang yang selalu siap menemaninya memandang dunia dengan lebih dalam, jujur, dan berani.</p>
-        <p>Sementara itu di beranda, Hugo masih duduk sendirian. Menatap langit malam yang kelam tanpa bintang, ia berbisik lirih pada angin:</p>
-        <p><center>"Semoga api itu tidak pernah padam."</center></p>
 
+        <div class="callout callout-warning reveal">
+          <span class="callout-icon"><i class="fas fa-triangle-exclamation"></i></span>
+          <div class="callout-body">
+            <p><strong>Banyak orang mengira:</strong> &ldquo;Sikap pasrah &lsquo;ya mau bagaimana lagi&rsquo; adalah puncak realisme dan kedewasaan spiritual.&rdquo; <strong>Padahal:</strong> Di mata Sartre itu sering berupa <em>bad faith</em>, di mata Muhammad Iqbal dan Buya Hamka itu mencerminkan fatalisme pasif, dan bagi Ranggawarsita sikap hanyut pada <em>zaman edan</em> justru berlawanan dengan laku <em>eling lan waspada</em>. Realistis berarti mengenali batas kekuatan kita dengan jujur, lalu tetap merawat ruang pilihan terkecil yang masih ada.</p>
+          </div>
+        </div>
 
+        <!-- MENYAMBUNG KE PENGETAHUAN LAIN -->
+        <h2 id="menyambung">Menyambung ke Pengetahuan Lain</h2>
+
+        <p>
+          Tema kegelisahan si pemuda di beranda tadi tidak berdiri sendirian. Jika kamu tertarik melihat sisi ilmiahnya, obrolan tentang bias sudut pandang dan kewaspadaan terhadap klaim yang &ldquo;terasa benar&rdquo; terhubung erat dengan tulisan tentang hakikat sains dan cara berpikir ilmiah. Saat bicara soal mengapa dunia terasa hitam putih di tengah banjir informasi dan konflik sosial-politik, kamu bisa melanjutkan ke ulasan tentang cara menghindari polarisasi dangkal. Sementara itu, ketika kecemasan menghadapi terlalu banyak pilihan membuat pikiran buntu, refleksi psikologis tentang pengambilan keputusan dan beban ekspektasi modern akan melengkapi gambaran ini.
+        </p>
+        <ul class="learn-list connect-list" id="connect-list"></ul>
+
+        <!-- UNTUK YANG INGIN LEBIH DALAM -->
+        <h2 id="lebih-dalam">Untuk yang Ingin Lebih Dalam</h2>
+
+        <details class="deep-dive">
+          <summary>Catatan Teknis: Apakah Benar Trilemma Problem Kejahatan Berasal dari Epikuros?</summary>
+          <p>
+            Dalam diskusi populer, teka-teki logis <em>&ldquo;jika Tuhan mampu dan mau mencegah kejahatan, dari mana datangnya kejahatan?&rdquo;</em> hampir selalu disebut sebagai <em>Paradoks Epikuros</em>. Namun kajian sejarah filsafat modern mencatat nuansa penting: rumusan trilemma yang kita kenal luas hari ini diwariskan lewat tulisan penulis Kristen abad ke-4, Lactantius, dalam <em>De Ira Dei</em> (bab 13), tanpa menyertakan naskah sumber asli milik Epikuros. Meski asal-usul penulisannya diperdebatkan, kekuatan logis pertanyaannya tetap hidup dan terus mengilhami diskusi filsafat agama hingga kini.
+          </p>
+        </details>
+
+        <details class="deep-dive">
+          <summary>Lintas Tradisi: &ldquo;Dunia Terbaik&rdquo; ala Al-Ghazali vs. Leibniz &amp; Kejahatan Aksidental Ibnu Sina</summary>
+          <p>
+            Enam abad sebelum G. W. Leibniz menerbitkan <em>Essais de Th&eacute;odic&eacute;e</em> (1710) dan mencetuskan gagasan &ldquo;dunia terbaik dari segala kemungkinan dunia&rdquo;, Al-Ghazali telah menulis dalam <em>Ihya&rsquo; &lsquo;Ulum al-Din</em> (bagian <em>Kitab al-Tawhid wa al-Tawakkul</em>) bahwa <em>laysa fi al-imkan abda&rsquo; mimma kan</em>&mdash;&ldquo;tidak ada dalam ranah kemungkinan yang lebih sempurna daripada yang ada&rdquo; (sejarah panjang perdebatannya dirangkum Eric L. Ormsby dalam <em>Theodicy in Islamic Thought</em>, 1984). Keduanya tidak sedang menyangkal adanya rasa sakit di dunia, melainkan berupaya mempertahankan kebijaksanaan Tuhan di balik keseluruhan tatanan semesta. Ibnu Sina menambahkan dimensi ontologis yang jernih dalam <em>Al-Shifa&rsquo;: Al-Ilahiyat</em> (Buku IX, bab 6): kejahatan pada dasarnya bukan entitas yang berdiri sendiri, melainkan kekurangan (<em>&lsquo;adam</em>) atau efek samping dari kebaikan alamiah (seperti api yang menghangatkan namun bisa membakar). Seberapa besar kemiripan antara tradisi Islam klasik dan Leibniz bersifat pengaruh langsung atau paralelisme gagasan tetap menjadi topik diskusi sejarawan filsafat&mdash;yang pasti, keduanya membuktikan pertanyaan teodisi adalah warisan bersama umat manusia.
+          </p>
+        </details>
+
+        <details class="deep-dive">
+          <summary>Bedah Konsep: Tahu tetapi Tetap Melanggar (Sokrates, Aristoteles, Ibnu Miskawayh &amp; Serat Wedhatama)</summary>
+          <p>
+            Mengapa orang yang tahu mana yang benar tetap bisa melakukan hal yang salah? Dalam <em>Protagoras</em> (358d), Sokrates mengambil posisi ekstrem: menurutnya tidak ada manusia yang secara sukarela memilih keburukan jika benar-benar tahu itu buruk; kesalahan moral berpangkal pada salah hitung atau ketidaktahuan. Aristoteles dalam <em>Etika Nikomakea</em> Buku VII mengoreksinya lewat konsep <em>akrasia</em>: penilaian benar di kepala dapat &ldquo;dilumpuhkan sementara&rdquo; oleh dorongan nafsu, rasa takut, atau emosi mendesak. Ibnu Miskawayh dalam <em>Tahdzib al-Akhlaq</em> memperluas gagasan ini ke dalam tradisi etika Islam: tahu saja tidak cukup, melainkan jiwa wajib dilatih lewat pembiasaan karakter (<em>khuluq</em>) hingga empat keutamaan pokok&mdash;kearifan, keberanian, kesederhanaan, dan keadilan&mdash;menjadi sikap alami. Di Nusantara, <em>Serat Wedhatama</em> (Pupuh Pucung, bait 33) karya KGPAA Mangkunegara IV mengkristalkan kebijaksanaan yang serupa dalam kalimat puitis: <em>ngelmu iku kalakone kanthi laku, lekase lawan kas</em>&mdash;ilmu hanya menjadi nyata ketika dihidupi melalui tindakan dan kemauan yang teguh.
+          </p>
+        </details>
+
+        <details class="deep-dive">
+          <summary>Bedah Konsep: Peta Kebebasan Manusia (Kalam Islam, Epictetus, Sartre, Iqbal &amp; Hamka)</summary>
+          <p>
+            Jika sistem sosial menekan begitu keras, seberapa bebas manusia sebenarnya? Di ranah teologi Kalam Islam klasik, posisi ekstrem <strong>Jabariyah</strong> menganggap manusia terpaksa mutlak tanpa daya cipta atas perbuatannya, sedangkan <strong>Mu&rsquo;tazilah</strong> mempertahankan kebebasan penuh demi menegakkan keadilan Tuhan (<em>al-&lsquo;adl</em>). Abu al-Hasan al-Asy&rsquo;ari (wafat 935 M) menawarkan jalan tengah lewat <strong><em>kasb</em></strong> (perolehan): Tuhan menciptakan tindakan, namun manusia &ldquo;memperolehnya&rdquo; melalui kehendaknya sendiri sehingga tetap memikul tanggung jawab. Pertanyaan tentang ruang gerak batin itu bergema dalam dikotomi kendali Epictetus (memilah yang dalam kuasa sikap kita dan yang tidak), berlanjut ke kritik Sartre atas <em>bad faith</em>, dan di abad ke-20 dinyalakan kembali oleh Muhammad Iqbal (<em>khudi</em> yang kreatif dan anti-fatalis) serta Buya Hamka (<em>Tasawuf Modern</em>) yang menolak kepasrahan pasif sebagai bentuk kesalehan.
+          </p>
+        </details>
+
+        <!-- PENUTUP -->
+        <h2 id="penutup">Penutup: Satu Pertanyaan Berikutnya</h2>
+
+        <p>
+          Kembali ke pertanyaan penuntun yang dibawa si pemuda dari meja kopi siang itu: masihkah masuk akal menuntut manusia untuk tetap bertanggung jawab, baik, dan sadar di tengah dunia yang timpang serta melelahkan? Jawaban yang lahir dari pertemuan tiga tradisi di atas bara beranda Khosim tidak manis, tetapi jujur: kita tidak selalu bisa memilih badai mana yang menghantam zaman kita, namun kita juga tidak boleh berpura-pura tak punya ruang pilihan sama sekali. Menolak mati rasa, berdialog secara kritis dengan keyakinan dan tradisi sendiri, serta menjaga laku kebaikan adalah bentuk keberanian yang paling manusiawi.
+        </p>
+
+        <p>
+          Dan dari sana muncul satu pertanyaan berikutnya yang layak kita bawa pulang: <strong>jika setiap individu merawat bara kecilnya masing-masing&mdash;lewat <em>Sapere aude</em>, daya <em>khudi</em>, dan laku <em>eling lan waspada</em>&mdash;pada titik mana keberanian pribadi harus bertemu dengan solidaritas kolektif (<em>&lsquo;ashabiyyah</em>, <em>siri&rsquo; na pacce</em>, dan <em>silih asah, silih asih, silih asuh</em>) agar bara-bara kecil itu tidak sekadar menghangatkan satu beranda, tetapi mampu ikut <em>memayu hayuning bawana</em> dan mengubah struktur yang membuat begitu banyak orang kehilangan harapan?</strong>
+        </p>
 
       </div><!-- /prose -->
 
-<div class="references-section reveal">
-  <div class="references-title"><i class="fas fa-info-circle"></i> Catatan Penulis</div>
-  <div class="disclaimer-text" style="font-size: 0.95rem; line-height: 1.6; color: #555; text-align: justify; margin-top: 10px;">
-    <p>
-      Artikel atau cerita di atas lahir dari sebuah ruang diskusi alternatif. Narasi ini dibentuk berdasarkan hasil obrolan mendalam antara penulis dengan sebuah kecerdasan buatan (Chat AI). Dalam cerita ini, karakter <strong>"Si Pemuda"</strong> merupakan representasi langsung dari pemikiran, kegelisahan, dan argumen asli milik penulis, sementara tokoh <strong>"Hugo"</strong> adalah perwujudan dari Chat AI tersebut.
-    </p>
-    <p style="margin-top: 8px;">
-      Seluruh hasil percakapan dan dialektika tersebut kemudian dirajut, dikurasi, dan dikembangkan kembali secara mandiri oleh penulis menjadi sebuah fiksi filosofis yang lebih terstruktur, organik, dan nyaman untuk dinikmati oleh para pembaca.
-    </p>
-  </div>
-</div>
+      <!-- ──────────────────────────────────────
+           CATATAN PENULIS
+      ────────────────────────────────────── -->
+      <div class="references-section reveal">
+        <div class="references-title"><i class="fas fa-feather-pointed"></i> Catatan Penulis</div>
+        <div class="author-note-box">
+          <p>
+            Cerita di atas lahir dari sebuah ruang diskusi alternatif. Narasi ini dibentuk berdasarkan hasil obrolan mendalam antara penulis dengan sebuah kecerdasan buatan (Chat AI). Dalam cerita ini, karakter <strong>&ldquo;Si Pemuda&rdquo;</strong> merupakan representasi langsung dari pemikiran, kegelisahan, dan argumen asli milik penulis, sementara tokoh <strong>&ldquo;Khosim&rdquo;</strong> adalah perwujudan dari Chat AI tersebut.
+          </p>
+          <p>
+            Seluruh dialektika tersebut kemudian dirajut, dikurasi, dan dikembangkan kembali menjadi sebuah fiksi filosofis yang mempertemukan tiga tradisi besar sekaligus&mdash;<strong>filsafat Barat, Islam, dan Nusantara</strong>&mdash;agar obrolan di beranda terasa lebih inklusif, membumi, jernih secara konseptual, dan nyaman dinikmati oleh pembaca.
+          </p>
+        </div>
+      </div>
 
+      <!-- ──────────────────────────────────────
+           REFERENCES
+      ────────────────────────────────────── -->
+      <div class="references-section reveal">
+        <div class="references-title"><i class="fas fa-book-open"></i> Referensi Filsafat &amp; Bacaan Lanjutan</div>
+        <p class="references-intro">
+          Daftar berikut menghimpun karya-karya utama dari tradisi filsafat Barat, Islam, dan Nusantara, serta kajian sastra, psikologi, dan media yang dirujuk di dalam cerita maupun bagian bedah konsepnya.
+        </p>
+
+        <span class="references-group-label">Tradisi Barat &amp; Kontemporer</span>
+        <ol class="references-list">
+          <li>
+            <div><strong>Plato.</strong> <em>Apology</em> (30e, metafora <em>gadfly</em>) &amp; <em>Protagoras</em> (345d&ndash;e, 358d). Kajian metafora dibahas dalam Laura A. Marshall, &ldquo;Gadfly or Spur? The Meaning of &Mu;&Upsilon;&Omega;&Psi; in Plato&rsquo;s <em>Apology of Socrates</em>,&rdquo; <em>The Journal of Hellenic Studies</em>, 137, 163&ndash;174 (2017). <a class="ref-link" href="https://doi.org/10.1017/S007542691700012X" target="_blank" rel="noopener">doi:10.1017/S007542691700012X</a></div>
+          </li>
+          <li>
+            <div><strong>Aristotle.</strong> <em>Nicomachean Ethics</em>, Buku III (tindakan sukarela &amp; tanggung jawab moral) dan Buku VII (<em>akrasia</em>). Edisi Loeb Classical Library, 1926. <a class="ref-link" href="https://www.loebclassics.com/view/aristotle-nicomachean_ethics/1926/pb_LCL073.117.xml" target="_blank" rel="noopener">loebclassics.com</a></div>
+          </li>
+          <li>
+            <div><strong>Lactantius.</strong> <em>De Ira Dei</em> (bab 13, atribusi trilemma problem kejahatan kepada Epikuros). Dibahas dalam &ldquo;Theodicy and Modernity,&rdquo; Brill. <a class="ref-link" href="https://brill.com/display/book/edcoll/9789047402626/B9789047402626_s003.pdf" target="_blank" rel="noopener">brill.com</a></div>
+          </li>
+          <li>
+            <div><strong>Epictetus.</strong> <em>Enchiridion</em> (bagian 1, tentang hal-hal dalam kuasa kita dan di luar kuasa kita; dihimpun oleh Arrian).</div>
+          </li>
+          <li>
+            <div><strong>Leibniz, Gottfried Wilhelm.</strong> <em>Essais de Th&eacute;odic&eacute;e sur la bont&eacute; de Dieu, la libert&eacute; de l&rsquo;homme et l&rsquo;origine du mal.</em> Amsterdam, 1710.</div>
+          </li>
+          <li>
+            <div><strong>Kant, Immanuel.</strong> &ldquo;An Answer to the Question: What Is Enlightenment?&rdquo; (<em>Berlinische Monatsschrift</em>, Desember 1784). Terjemahan Inggris oleh Ted Humphrey (Hackett, 1992). <a class="ref-link" href="https://www.nypl.org/sites/default/files/kant_whatisenlightenment.pdf" target="_blank" rel="noopener">nypl.org</a></div>
+          </li>
+          <li>
+            <div><strong>Dostoevsky, Fyodor.</strong> <em>The Brothers Karamazov</em> (terbit berseri 1879&ndash;1880). Bagian pemberontakan Ivan Karamazov mengenai harga harmoni dunia.</div>
+          </li>
+          <li>
+            <div><strong>Huxley, Aldous.</strong> <em>Brave New World.</em> 1932.</div>
+          </li>
+          <li>
+            <div><strong>Camus, Albert.</strong> <em>Le Mythe de Sisyphe</em> (<em>The Myth of Sisyphus</em>). Gallimard, 1942 (terjemahan Inggris pertama 1955). <a class="ref-link" href="https://www.stephenhicks.org/wp-content/uploads/2013/03/CamusA-Myth-of-Sisyphus-1942.pdf" target="_blank" rel="noopener">stephenhicks.org</a></div>
+          </li>
+          <li>
+            <div><strong>Sartre, Jean-Paul.</strong> <em>L&rsquo;&Ecirc;tre et le N&eacute;ant</em> (<em>Being and Nothingness</em>). 1943. Konsep <em>bad faith</em> (<em>mauvaise foi</em>), faktisitas, dan transendensi.</div>
+          </li>
+          <li>
+            <div><strong>Orwell, George.</strong> <em>Nineteen Eighty-Four.</em> 1949.</div>
+          </li>
+          <li>
+            <div><strong>Arendt, Hannah.</strong> <em>Eichmann in Jerusalem: A Report on the Banality of Evil.</em> Viking Press, 1963.</div>
+          </li>
+          <li>
+            <div><strong>Hick, John.</strong> <em>Evil and the God of Love.</em> 1966 (edisi revisi 1977, 1985, 2007, 2010). Landasan <em>soul-making theodicy</em> yang merujuk tradisi Irenaeus.</div>
+          </li>
+          <li>
+            <div><strong>Postman, Neil.</strong> <em>Amusing Ourselves to Death: Public Discourse in the Age of Show Business.</em> 1985 (perbandingan Orwell vs. Huxley dalam kata pengantar). <a class="ref-link" href="https://www.tau.ac.il/education/muse/maslool/boidem/170foreword.html" target="_blank" rel="noopener">tau.ac.il</a></div>
+          </li>
+          <li>
+            <div><strong>Slovic, Paul.</strong> &ldquo;&lsquo;If I look at the mass I will never act&rsquo;: Psychic numbing and genocide,&rdquo; <em>Judgment and Decision Making</em>, 2(2), 79&ndash;95 (2007). <a class="ref-link" href="https://www.cambridge.org/core/journals/judgment-and-decision-making/article/if-i-look-at-the-mass-i-will-never-act-psychic-numbing-and-genocide/0E55D099E133068F9ACD5A0DBBE1E4E2" target="_blank" rel="noopener">cambridge.org</a></div>
+          </li>
+          <li>
+            <div><strong>Fisher, Mark.</strong> <em>Capitalist Realism: Is There No Alternative?</em> Zer0 Books, 2009.</div>
+          </li>
+          <li>
+            <div><strong>Rosa, Hartmut.</strong> <em>Social Acceleration: A New Theory of Modernity.</em> Columbia University Press, 2013 (ISBN 978-0-231-14834-4).</div>
+          </li>
+          <li>
+            <div><strong>Han, Byung-Chul.</strong> <em>The Burnout Society.</em> Stanford University Press, 2015; dan <em>Psychopolitics: Neoliberalism and New Technologies of Power.</em> Verso, 2017.</div>
+          </li>
+          <li>
+            <div><strong>Zuboff, Shoshana.</strong> <em>The Age of Surveillance Capitalism: The Fight for a Human Future at the New Frontier of Power.</em> PublicAffairs, 2019. <a class="ref-link" href="https://www.hbs.edu/faculty/Pages/item.aspx?num=56791" target="_blank" rel="noopener">hbs.edu</a></div>
+          </li>
+        </ol>
+
+        <span class="references-group-label">Tradisi Filsafat &amp; Teologi Islam</span>
+        <ol class="references-list">
+          <li>
+            <div><strong>Al-Asy&rsquo;ari, Abu al-Hasan</strong> (w. 935 M). Doktrin <em>kasb</em> dalam perdebatan teologi Kalam (Jabariyah, Mu&rsquo;tazilah, dan Asy&rsquo;ariyah). Ringkasan di <em>Encyclopaedia Britannica</em>. <a class="ref-link" href="https://www.britannica.com/topic/kasb" target="_blank" rel="noopener">britannica.com</a></div>
+          </li>
+          <li>
+            <div><strong>Ibnu Miskawayh</strong> (932&ndash;1030 M). <em>Tahdzib al-Akhlaq wa Tathhir al-A&rsquo;raq</em> (pembinaan karakter/<em>khuluq</em> dan empat keutamaan pokok).</div>
+          </li>
+          <li>
+            <div><strong>Ibnu Sina (Avicenna).</strong> <em>Al-Shifa&rsquo;: Al-Ilahiyat</em> (<em>The Metaphysics of the Healing</em>), Buku IX, bab 6 (pembahasan kejahatan sebagai privasi/<em>&lsquo;adam</em> dan efek samping tatanan kebaikan). Terjemahan Inggris oleh Michael E. Marmura, Brigham Young University Press, 2005.</div>
+          </li>
+          <li>
+            <div><strong>Al-Ghazali, Abu Hamid</strong> (1058&ndash;1111 M). <em>Al-Munqidh min al-Dalal</em> (<em>Deliverance from Error</em>, sekitar 1100 M) mengenai pelepasan diri dari <em>taqlid</em>; serta <em>Ihya&rsquo; &lsquo;Ulum al-Din</em> (<em>Kitab al-Tawhid wa al-Tawakkul</em>) mengenai ungkapan <em>laysa fi al-imkan abda&rsquo; mimma kan</em>. Kajian historis: Eric L. Ormsby, <em>Theodicy in Islamic Thought: The Dispute over Al-Ghazali&rsquo;s &ldquo;Best of all Possible Worlds&rdquo;</em> (Princeton University Press, 1984).</div>
+          </li>
+          <li>
+            <div><strong>Ibnu Rusyd (Averroes)</strong> (1126&ndash;1198 M). <em>Kitab Fashl al-Maqal</em> (<em>On the Harmony of Religions and Philosophy</em> / <em>The Decisive Treatise</em>). Pembahasan harmoni wahyu dan penalaran demonstratif (<em>burhan</em>).</div>
+          </li>
+          <li>
+            <div><strong>Ibnu Khaldun.</strong> <em>Muqaddimah</em> (1377 M). Konsep solidaritas sosial (<em>&lsquo;ashabiyyah</em>) serta siklus naik-turunnya peradaban.</div>
+          </li>
+          <li>
+            <div><strong>Iqbal, Muhammad</strong> (1873&ndash;1938 M). <em>Asrar-i Khudi</em> (1915) dan <em>The Reconstruction of Religious Thought in Islam</em> (dekade 1930-an). Konsep <em>khudi</em> sebagai kedirian kreatif yang menolak fatalisme.</div>
+          </li>
+        </ol>
+
+        <span class="references-group-label">Tradisi Filsafat &amp; Kearifan Nusantara</span>
+        <ol class="references-list">
+          <li>
+            <div><strong>Ranggawarsita, Raden Ngabehi.</strong> <em>Serat Kalatidha</em> (abad ke-19). Bait <em>zaman edan</em> dan ajaran <em>eling lan waspada</em>.</div>
+          </li>
+          <li>
+            <div><strong>KGPAA Mangkunegara IV.</strong> <em>Serat Wedhatama</em>, Pupuh Pucung bait ke-33 (<em>ngelmu iku kalakone kanthi laku, lekase lawan kas</em>).</div>
+          </li>
+          <li>
+            <div><strong>Kartini, Raden Ajeng.</strong> <em>Door Duisternis tot Licht: Gedachten over en voor het Javaansche volk</em> (dihimpun J.H. Abendanon, 1911). Terjemahan Indonesia: <em>Habis Gelap Terbitlah Terang</em> (Balai Pustaka, 1922; terjemahan Armijn Pane, 1938).</div>
+          </li>
+          <li>
+            <div><strong>Hamka (Haji Abdul Malik Karim Amrullah).</strong> <em>Tasawuf Modern</em> (1939) dan <em>Falsafah Hidup</em> (1940). Kritik atas fatalisme pasif dan etika ketenangan batin di ruang sosial.</div>
+          </li>
+          <li>
+            <div><strong>Tan Malaka.</strong> <em>Madilog</em> (Materialisme, Dialektika, Logika; ditulis Juli 1942&ndash;Maret 1943, diterbitkan pertama kali oleh Penerbit Widjaya, Jakarta, 1951). Bab I mengenai kritik terhadap <em>logika mistika</em>.</div>
+          </li>
+          <li>
+            <div><strong>Ki Hadjar Dewantara.</strong> Ajaran pendidikan budi pekerti (pengolahan <em>cipta, rasa, dan karsa</em>), trilogi kepemimpinan (<em>ing ngarsa sung tulada, ing madya mangun karsa, tut wuri handayani</em>), serta pilar <em>trihayu</em> (<em>memayu hayuning sarira, bangsa, bawana</em>).</div>
+          </li>
+          <li>
+            <div><strong>Driyarkara, Nicolaus</strong> (1913&ndash;1967). Pemikiran filsafat manusia dan pendidikan mengenai <em>hominisasi</em> dan <em>humanisasi</em> (<em>memanusiakan manusia</em>).</div>
+          </li>
+          <li>
+            <div><strong>Kearifan Kolektif Nusantara:</strong> Falsafah Minangkabau (<em>alam takambang jadi guru</em>), falsafah Bugis-Makassar (<em>siri&rsquo; na pacce</em>), falsafah Sunda (<em>silih asah, silih asih, silih asuh</em>), dan falsafah Jawa (<em>memayu hayuning bawana</em>).</div>
+          </li>
+        </ol>
+      </div>
 
       <!-- ──────────────────────────────────────
            FEEDBACK & SHARE
@@ -1495,27 +1192,19 @@
         </button>
       </div>
 
+      <!-- ========== TANGGA PEMAHAMAN (2): SELANJUTNYA (otomatis) ========== -->
+      <div class="learn-box next-box" id="next-box" hidden>
+        <div class="section-label"><i class="fas fa-route"></i> Selanjutnya</div>
+        <ul class="learn-list" id="next-list"></ul>
+        <a class="next-map" href="constellations.html"><i class="fas fa-star"></i> Lihat posisi tulisan ini di Constellations</a>
+      </div>
+
       <!-- ──────────────────────────────────────
-           RELATED ARTICLES
+           RELATED ARTICLES (Otomatis dari database.js)
       ────────────────────────────────────── -->
       <div class="related-section reveal">
         <div class="section-label"><i class="fas fa-layer-group"></i> Artikel Terkait</div>
-        <div class="related-grid">
-          <!-- GANTI: href, kategori, dan judul -->
-          <a href="duniahitamputih.html" class="related-card">
-            <span class="related-card-category">Sosial-Politik</span>
-            <div class="related-card-title">Dunia Hitam Putih</div>
-          </a>
-          <a href="spacerace.html" class="related-card">
-            <span class="related-card-category">Sejarah & Teknologi</span>
-            <div class="related-card-title">Space Race</div>
-          </a>
-          </a>
-          <a href="senimengumpat.html" class="related-card">
-            <span class="related-card-category">Sosial & Budaya</span>
-            <div class="related-card-title">Seni Mengumpat: Mengapa Kita Memaki? Mengapa Makian Justru Menjadi Perekat Persahabatan?</div>
-          </a>
-        </div>
+        <div class="related-grid" id="related-grid"></div>
       </div>
 
     </article><!-- /article-content -->
@@ -1543,163 +1232,28 @@
         <a href="https://www.tiktok.com/@bvandia.science" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
         <a href="https://www.linkedin.com/in/bima-saktiawan-502875352" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
       </div>
-      
-<!-- Visitor Counter -->
-<div class="visitor-counter">
-  <span class="counter-label">
-    <i class="fas fa-eye"></i> Total Kunjungan
-  </span>
-  <img 
-    src="https://hits.sh/bvandia-science-journey.netlify.app.svg?style=flat-square&color=f2a900&labelColor=0a0a0a&label=%20" 
-    alt="visitor counter"
-    class="counter-badge"
-  />
-</div>
-      
+
+      <!-- Visitor Counter -->
+      <div class="visitor-counter">
+        <span class="counter-label">
+          <i class="fas fa-eye"></i> Total Kunjungan
+        </span>
+        <img
+          src="https://hits.sh/bvandia-science-journey.netlify.app.svg?style=flat-square&color=f2a900&labelColor=0a0a0a&label=%20"
+          alt="visitor counter"
+          class="counter-badge"
+        />
+      </div>
+
       <p class="footer-copy">© 2026 Bvandia Science Journey · Built with curiosity</p>
     </div>
   </footer>
 
   <!-- ========== SCRIPTS ========== -->
-  <!-- EmailJS SDK -->
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="database.js"></script>
+  <script src="article.js"></script>
+  <script src="transition.js"></script>
 
-  <script>
-    // ── READING PROGRESS BAR
-    window.addEventListener('scroll', () => {
-      const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
-      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      document.getElementById('reading-progress').style.width = ((scrollTop / scrollHeight) * 100) + '%';
-    });
-
-    // ── READING TIME
-    document.addEventListener('DOMContentLoaded', () => {
-      const prose = document.getElementById('article-prose');
-      if (prose) {
-        const words = prose.innerText.trim().split(/\s+/).length;
-        document.getElementById('reading-time').textContent = Math.ceil(words / 200);
-      }
-    });
-
-    // ── AUTO GENERATE TOC
-    document.addEventListener('DOMContentLoaded', () => {
-      const headings = document.querySelectorAll('.prose h2');
-      const tocList = document.getElementById('toc-list');
-      if (!tocList) return;
-
-      headings.forEach(h => {
-        if (!h.id) {
-          h.id = h.textContent.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
-        }
-        const li = document.createElement('li');
-        li.innerHTML = `<a href="#${h.id}">${h.textContent}</a>`;
-        tocList.appendChild(li);
-      });
-
-      // TOC active highlight on scroll
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          const id = entry.target.getAttribute('id');
-          const link = tocList.querySelector(`a[href="#${id}"]`);
-          if (link) link.classList.toggle('active', entry.isIntersecting);
-        });
-      }, { rootMargin: '-20% 0% -70% 0%' });
-
-      headings.forEach(h => observer.observe(h));
-    });
-
-    // ── SCROLL REVEAL
-    document.addEventListener('DOMContentLoaded', () => {
-      const reveals = document.querySelectorAll('.reveal');
-      const revealObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.1 });
-      reveals.forEach(el => revealObserver.observe(el));
-    });
-
-    // ── HAMBURGER MENU
-    document.getElementById('hamburger')?.addEventListener('click', () => {
-      document.getElementById('main-nav').classList.toggle('open');
-    });
-
-    // ── EMAILJS INIT
-    emailjs.init('iBzBlCz0Yz5iIT_gW');
-
-    // ── TOAST HELPER
-    function showToast(icon, message) {
-      let toast = document.getElementById('feedback-toast');
-      if (!toast) {
-        toast = document.createElement('div');
-        toast.id = 'feedback-toast';
-        toast.className = 'feedback-toast';
-        document.body.appendChild(toast);
-      }
-      toast.innerHTML = `<i class="${icon}"></i> ${message}`;
-      toast.classList.add('show');
-      clearTimeout(toast._timer);
-      toast._timer = setTimeout(() => toast.classList.remove('show'), 3000);
-    }
-
-    // ── REACTION BUTTONS
-    let reactionSent = false;
-    document.querySelectorAll('.reaction-btn').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        if (reactionSent) return;
-        reactionSent = true;
-
-        const response = btn.dataset.response;
-        const labels = { menyala: '🔥 Menyala', informatif: '🧠 Informatif', kurang: '😑 Kurang' };
-
-        document.querySelectorAll('.reaction-btn').forEach(b => {
-          b.classList.toggle('active', b === btn);
-          b.classList.toggle('disabled', b !== btn);
-        });
-
-        showToast('fas fa-paper-plane', 'Mengirim feedback...');
-
-        try {
-          await emailjs.send('service_26uhlsy', 'template_dowhmdr', {
-            article_title: document.title,
-            reader_response: labels[response] || response,
-            page_url: window.location.href,
-            time: new Date().toLocaleString('id-ID', { dateStyle: 'full', timeStyle: 'short' })
-          });
-          showToast('fas fa-check-circle', `Terima kasih! Kamu memilih "${labels[response] || response}"`);
-        } catch (err) {
-          showToast('fas fa-heart', `Feedback "${labels[response] || response}" tercatat!`);
-          console.warn('EmailJS error:', err);
-        }
-      });
-    });
-
-    // ── SHARE BUTTON
-    document.getElementById('share-btn')?.addEventListener('click', () => {
-      if (navigator.share) {
-        navigator.share({
-          title: document.title,
-          text: 'Aku baru membaca tulisan ini, mungkin kamu juga tertarik.',
-          url: window.location.href
-        });
-      } else {
-        const url = encodeURIComponent(window.location.href);
-        const text = encodeURIComponent('Aku baru membaca tulisan ini:');
-        window.open(`https://wa.me/?text=${text}%20${url}`, '_blank');
-      }
-    });
-
-    // ── AUTO ACTIVE NAV
-    document.addEventListener('DOMContentLoaded', () => {
-      const currentPage = location.pathname.split('/').pop() || 'index.html';
-      document.querySelectorAll('nav a').forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === currentPage);
-      });
-    });
-  </script>
-<script src="transition.js"></script>
 </body>
 </html>

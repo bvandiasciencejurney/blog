@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Paradoks Cancel Culture di Indonesia: Dibenci tapi Dibayar, Dihujat tapi Diundang | Bvandia Science Journey</title>
 
   <!-- SEO & Open Graph -->
-  <meta name="description" content="Semakin dihujat, semakin menguntungkan. Bagaimana attention economy dan algoritma media sosial mengubah amarah massa menjadi komoditas di Indonesia?">
+  <meta name="description" content="Semakin dihujat, semakin menguntungkan. Bedah ilmiah tentang attention economy, rage bait, algoritma media sosial, dan 4 studi kasus cancel culture di Indonesia (2021–2026).">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bvandia Science Journey">
   <meta property="og:title" content="Paradoks Cancel Culture di Indonesia: Dibenci tapi Dibayar, Dihujat tapi Diundang">
   <meta property="og:description" content="Semakin dihujat, semakin menguntungkan. Bagaimana attention economy dan algoritma media sosial mengubah amarah massa menjadi komoditas di Indonesia?">
-  <meta property="og:url" content="https://bvandiasciencejurney.github.io/paradoks-cancel-culture-indonesia">
+  <meta property="og:url" content="https://bvandiasciencejourney.github.io/cancelculture.html">
   <meta property="og:image" content="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=1200&q=80">
 
   <!-- Fonts -->
@@ -20,2089 +21,291 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <!-- Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="article.css">
 
+  <!-- Penyesuaian CSS adaptif light/dark mode khusus visual SVG & kartu studi kasus -->
   <style>
-    /* ============================================
-       DESIGN TOKENS — synced with index.html palette
-    ============================================ */
     :root {
-      --bg:          #fafafa;
-      --bg-card:     #ffffff;
-      --bg-hover:    #f0f0f0;
-      --text:        #222222;
-      --text-muted:  #555555;
-      --text-dim:    #888888;
-      --gold:        #f2a900;
-      --gold-light:  #f5bc33;
-      --blue:        #2e7aad;
-      --blue-light:  #4a9ed4;
-      --mark-bg:     rgba(242, 169, 0, 0.15);
-      --mark-border: rgba(242, 169, 0, 0.4);
-      --divider:     rgba(10, 10, 10, 0.10);
-      --radius-sm:   6px;
-      --radius-md:   12px;
-      --radius-lg:   20px;
-      --font-display: 'Playfair Display', Georgia, serif;
-      --font-body:    'Inter', system-ui, sans-serif;
-      --font-mono:    'JetBrains Mono', 'Courier New', monospace;
-      --max-prose:    680px;
-      --transition:   0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      --cc-danger: #c84b36;
+      --cc-danger-bg: rgba(200, 75, 54, 0.10);
+      --cc-danger-border: rgba(200, 75, 54, 0.32);
+      --cc-gold-tint: rgba(242, 169, 0, 0.11);
+      --cc-gold-border: rgba(242, 169, 0, 0.38);
+      --cc-blue-tint: rgba(74, 144, 217, 0.11);
+      --cc-blue-border: rgba(74, 144, 217, 0.36);
+      --cc-slate: #5c7d99;
+      --cc-slate-tint: rgba(92, 125, 153, 0.12);
+      --cc-slate-border: rgba(92, 125, 153, 0.35);
+      --cc-arrow: #c98a00;
     }
 
-    /* ============================================
-       RESET & BASE
-    ============================================ */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; font-size: 16px; }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: var(--font-body);
-      font-weight: 400;
-      line-height: 1.75;
-      -webkit-font-smoothing: antialiased;
-      background-image: radial-gradient(#e5e5e5 1px, transparent 1px);
-      background-size: 30px 30px;
-      overflow-x: clip;
-    }
-
-    ::selection {
-      background: rgba(242, 169, 0, 0.3);
-      color: var(--text);
-    }
-
-    img { max-width: 100%; display: block; }
-    a { color: var(--blue); text-decoration: none; }
-    a:hover { color: var(--blue-light); text-decoration: underline; }
-
-    /* ============================================
-       READING PROGRESS BAR
-    ============================================ */
-    #reading-progress {
-      position: fixed;
-      top: 0; left: 0;
-      height: 3px;
-      width: 0%;
-      background: linear-gradient(90deg, var(--gold), var(--blue));
-      z-index: 9999;
-      transition: width 0.1s linear;
-    }
-
-    /* ============================================
-       HEADER
-    ============================================ */
-    header {
-      background: linear-gradient(180deg, #0a0a0a 0%, #111111 100%);
-      border-bottom: 1px solid rgba(242, 169, 0, 0.2);
-      padding: 1.25rem 2rem;
-      position: sticky;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-    }
-
-    .header-inner {
-      max-width: 1140px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      min-width: 0;
-    }
-
-    .logo-wrap {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      text-decoration: none;
-    }
-
-    .logo-wrap img {
-      width: 32px;
-      height: 32px;
-    }
-
-    .logo-text {
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #ffffff;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      min-width: 0;
-    }
-
-    .logo-text span { color: var(--gold); }
-
-    /* NAV */
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
-    }
-
-    nav a {
-      font-family: var(--font-body);
-      font-size: 0.825rem;
-      font-weight: 500;
-      color: #aaaaaa;
-      text-decoration: none;
-      padding: 0.4rem 0.85rem;
-      border-radius: var(--radius-sm);
-      transition: color var(--transition), background var(--transition);
-      letter-spacing: 0.03em;
-    }
-
-    nav a:hover {
-      color: #ffffff;
-      background: rgba(255,255,255,0.08);
-      text-decoration: none;
-    }
-
-    nav a.active {
-      color: var(--gold);
-      background: rgba(242, 169, 0, 0.1);
-    }
-
-    /* Hamburger */
-    .hamburger {
-      display: none;
-      background: none;
-      border: none;
-      cursor: pointer;
-      color: #ffffff;
-      font-size: 1.2rem;
-      padding: 0.25rem;
-    }
-
-    /* ============================================
-       HERO / ARTICLE HEADER
-    ============================================ */
-    .article-hero {
-      position: relative;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .hero-image-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 21/9;
-      overflow: hidden;
-    }
-
-    @media (max-width: 768px) {
-      .hero-image-wrap { aspect-ratio: 16/9; }
-    }
-
-    .hero-image-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.6s ease;
-    }
-
-    .hero-image-wrap::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to bottom,
-        transparent 40%,
-        rgba(250,250,250,0.6) 70%,
-        var(--bg) 100%
-      );
-    }
-
-    .hero-caption {
-      position: absolute;
-      bottom: 1rem;
-      right: 1.25rem;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: rgba(34,34,34,0.5);
-      z-index: 1;
-    }
-
-    /* ARTICLE META HEADER */
-    .article-meta-header {
-      max-width: var(--max-prose);
-      margin: 0 auto;
-      padding: 2.5rem 1.5rem 0;
-    }
-
-    @media (max-width: 640px) {
-      .article-meta-header {
-        padding: 1.75rem 1rem 0;
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --cc-danger: #e5735c;
+        --cc-danger-bg: rgba(229, 115, 92, 0.12);
+        --cc-danger-border: rgba(229, 115, 92, 0.36);
+        --cc-slate: #7ea3bf;
+        --cc-arrow: #f2a900;
       }
     }
 
-    .article-category {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--gold);
-      background: rgba(242, 169, 0, 0.1);
-      border: 1px solid rgba(242, 169, 0, 0.2);
-      padding: 0.3rem 0.75rem;
-      border-radius: 99px;
-      margin-bottom: 1.25rem;
+    [data-theme="dark"],
+    body.dark-mode,
+    .dark-mode {
+      --cc-danger: #e5735c;
+      --cc-danger-bg: rgba(229, 115, 92, 0.12);
+      --cc-danger-border: rgba(229, 115, 92, 0.36);
+      --cc-slate: #7ea3bf;
+      --cc-arrow: #f2a900;
     }
 
-    .article-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.9rem, 5vw, 3rem);
-      font-weight: 900;
-      line-height: 1.2;
-      color: var(--text);
-      margin-bottom: 1rem;
-      letter-spacing: -0.02em;
+    [data-theme="light"],
+    body.light-mode,
+    .light-mode {
+      --cc-danger: #b83f2b;
+      --cc-danger-bg: rgba(184, 63, 43, 0.08);
+      --cc-danger-border: rgba(184, 63, 43, 0.28);
+      --cc-gold-tint: rgba(210, 140, 0, 0.09);
+      --cc-gold-border: rgba(186, 122, 0, 0.34);
+      --cc-blue-tint: rgba(45, 110, 178, 0.08);
+      --cc-blue-border: rgba(45, 110, 178, 0.30);
+      --cc-slate: #4f6f89;
+      --cc-arrow: #b87a00;
     }
 
-    .article-subtitle {
-      font-size: 1.1rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-      margin-bottom: 1.75rem;
-      font-weight: 300;
+    /* Pastikan elemen bertanda hidden selalu tersembunyi */
+    [hidden] {
+      display: none !important;
     }
 
-    .article-byline {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: 1rem 0;
-      border-top: 1px solid var(--divider);
-      border-bottom: 1px solid var(--divider);
-      margin-bottom: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .byline-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--gold), var(--blue));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--bg);
-      flex-shrink: 0;
-    }
-
-    .byline-info {
-      flex: 1;
-    }
-
-    .byline-name {
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--text);
-    }
-
-    .byline-meta {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      margin-top: 0.15rem;
-    }
-
-    .byline-meta span {
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
-    }
-
-    .byline-meta i { font-size: 0.7rem; color: var(--gold); }
-
-    /* ============================================
-       LAYOUT: PROSE + STICKY TOC
-    ============================================ */
-    .article-layout {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 1.5rem 4rem;
-      display: grid;
-      grid-template-columns: 1fr 220px;
-      gap: 3rem;
-      align-items: start;
-      box-sizing: border-box;
-    }
-
-    @media (max-width: 960px) {
-      .article-layout {
-        grid-template-columns: 1fr;
-      }
-      .toc-sidebar { display: none; }
-    }
-
-    @media (max-width: 640px) {
-      .article-layout {
-        padding: 0 1rem 3rem;
-      }
-    }
-
-    /* ============================================
-       TABLE OF CONTENTS (Sidebar)
-    ============================================ */
-    .toc-sidebar {
-      position: sticky;
-      top: 80px;
-    }
-
-    .toc-box {
+    .svg-figure-card {
       background: var(--bg-card);
       border: 1px solid var(--divider);
       border-radius: var(--radius-md);
       padding: 1.25rem;
+      overflow: hidden;
     }
 
-    .toc-title {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.875rem;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .toc-list {
-      list-style: none;
-    }
-
-    .toc-list li + li { margin-top: 0.1rem; }
-
-    .toc-list a {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      text-decoration: none;
-      display: block;
-      padding: 0.3rem 0.5rem;
-      border-radius: var(--radius-sm);
-      border-left: 2px solid transparent;
-      transition: all var(--transition);
-      line-height: 1.4;
-    }
-
-    .toc-list a:hover,
-    .toc-list a.active {
-      color: var(--gold);
-      background: rgba(242, 169, 0, 0.08);
-      border-left-color: var(--gold);
-      text-decoration: none;
-    }
-
-    /* ============================================
-       ARTICLE CONTENT — PROSE
-    ============================================ */
-    .article-content {
-      min-width: 0;
-    }
-
-    .prose {
-      max-width: var(--max-prose);
-    }
-
-    .prose p {
-      font-size: 1.0625rem;
-      line-height: 1.85;
-      color: var(--text);
-      margin-bottom: 1.5rem;
-    }
-
-    /* Drop cap for first paragraph */
-    .prose > p:first-of-type::first-letter {
-      font-family: var(--font-display);
-      font-size: 4rem;
-      font-weight: 900;
-      float: left;
-      line-height: 0.85;
-      margin-right: 0.1em;
-      margin-top: 0.08em;
-      color: var(--gold);
-    }
-
-    .prose h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.4rem, 3vw, 1.75rem);
-      font-weight: 700;
-      color: var(--text);
-      margin-top: 3rem;
-      margin-bottom: 1rem;
-      letter-spacing: -0.02em;
-      padding-top: 1rem;
-      border-top: 1px solid var(--divider);
-    }
-
-    .prose h3 {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-top: 2rem;
-      margin-bottom: 0.75rem;
-      font-style: italic;
-    }
-
-    .prose strong { color: var(--text); font-weight: 600; }
-
-    .prose em { color: var(--text-muted); }
-
-    .prose mark {
-      background: var(--mark-bg);
-      color: var(--gold-light);
-      padding: 0.1em 0.3em;
-      border-radius: 3px;
-      border-bottom: 1px solid var(--mark-border);
-    }
-
-    .prose a {
-      color: var(--blue);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      text-decoration-color: rgba(74,158,191,0.4);
-    }
-
-    .prose a:hover {
-      color: var(--blue-light);
-      text-decoration-color: var(--blue-light);
-    }
-
-    /* ============================================
-       ARTICLE ILLUSTRATION & CAPTION
-    ============================================ */
-    .article-figure {
-      margin: 2.5rem 0;
-    }
-
-    .article-figure img {
+    .svg-figure-card svg {
       width: 100%;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--divider);
-    }
-
-    .article-caption {
-      margin-top: 0.6rem;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-dim);
-      text-align: center;
-    }
-
-    /* ============================================
-       PULL QUOTE (Blockquote)
-    ============================================ */
-    .pull-quote {
-      position: relative;
-      margin: 2.5rem 0;
-      padding: 1.75rem 2rem 1.75rem 2.5rem;
-      background: var(--bg-card);
-      border-left: 3px solid var(--gold);
-      border-radius: 0 var(--radius-md) var(--radius-md) 0;
-      overflow: hidden;
-      word-break: break-word;
-    }
-
-    @media (max-width: 640px) {
-      .pull-quote {
-        padding: 1.25rem 1.25rem 1.25rem 1.75rem;
-        margin: 1.75rem 0;
-      }
-    }
-
-    .pull-quote::before {
-      content: '\201C';
-      font-family: var(--font-display);
-      font-size: 6rem;
-      color: rgba(242, 169, 0, 0.12);
-      position: absolute;
-      top: -0.5rem;
-      left: 0.75rem;
-      line-height: 1;
-      pointer-events: none;
-    }
-
-    .pull-quote p {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      font-style: italic;
-      line-height: 1.65;
-      color: var(--text);
-      margin: 0 0 0.5rem;
-    }
-
-    .pull-quote cite {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--gold);
-      font-style: normal;
-      letter-spacing: 0.05em;
-    }
-
-    /* ============================================
-       HIGHLIGHT BOX / CALLOUT
-    ============================================ */
-    .callout {
-      display: flex;
-      gap: 1rem;
-      padding: 1.25rem 1.5rem;
-      border-radius: var(--radius-md);
-      margin: 2rem 0;
-      align-items: flex-start;
-    }
-
-    .callout-info {
-      background: rgba(74, 158, 191, 0.08);
-      border: 1px solid rgba(74, 158, 191, 0.2);
-    }
-
-    .callout-insight {
-      background: rgba(242, 169, 0, 0.08);
-      border: 1px solid rgba(242, 169, 0, 0.2);
-    }
-
-    .callout-warning {
-      background: rgba(220, 100, 80, 0.08);
-      border: 1px solid rgba(220, 100, 80, 0.2);
-    }
-
-    .callout-icon {
-      font-size: 1.1rem;
-      flex-shrink: 0;
-      margin-top: 0.1rem;
-    }
-
-    .callout-info .callout-icon { color: var(--blue); }
-    .callout-insight .callout-icon { color: var(--gold); }
-    .callout-warning .callout-icon { color: #DC6450; }
-
-    .callout-body p {
-      font-size: 0.925rem;
-      margin: 0;
-      line-height: 1.65;
-      color: var(--text);
-    }
-
-    .callout-body strong { font-weight: 600; }
-
-    /* ============================================
-       TIMELINE COMPONENT
-    ============================================ */
-    .timeline {
-      position: relative;
-      margin: 2.5rem 0;
-      padding-left: 0;
-      list-style: none;
-    }
-
-    .timeline::before {
-      content: '';
-      position: absolute;
-      left: 1.4rem;
-      top: 0.5rem;
-      bottom: 0.5rem;
-      width: 1px;
-      background: linear-gradient(to bottom, var(--gold), transparent);
-    }
-
-    .timeline-item {
-      position: relative;
-      padding-left: 3.75rem;
-      margin-bottom: 2rem;
-    }
-
-    .timeline-item:last-child { margin-bottom: 0; }
-
-    .timeline-dot {
-      position: absolute;
-      left: 0.95rem;
-      top: 0.4rem;
-      width: 0.9rem;
-      height: 0.9rem;
-      background: var(--bg);
-      border: 2px solid var(--gold);
-      border-radius: 50%;
-      transition: background var(--transition);
-    }
-
-    .timeline-item:hover .timeline-dot {
-      background: var(--gold);
-    }
-
-    .timeline-year {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--gold);
-      letter-spacing: 0.08em;
-      margin-bottom: 0.3rem;
+      height: auto;
       display: block;
     }
 
-    .timeline-heading {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--text);
-      margin-bottom: 0.4rem;
+    .svg-scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
-    .timeline-body {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      line-height: 1.65;
-    }
-
-    /* ============================================
-       DIALOG / CONVERSATION COMPONENT
-    ============================================ */
-    .dialog-box {
-      margin: 2.5rem 0;
-      background: var(--bg-card);
-      border: 1px solid var(--divider);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-    }
-
-    .dialog-header {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.75rem 1.25rem;
-      background: rgba(0,0,0,0.03);
-      border-bottom: 1px solid var(--divider);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-dim);
-      letter-spacing: 0.06em;
-    }
-
-    .dialog-header i { color: var(--gold); }
-
-    .dialog-body {
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-
-    .dialog-line {
-      display: flex;
-      gap: 0.875rem;
-      align-items: flex-start;
-    }
-
-    .dialog-line.right {
-      flex-direction: row-reverse;
-    }
-
-    .dialog-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.8rem;
-      flex-shrink: 0;
-      font-family: var(--font-display);
-      font-weight: 700;
-    }
-
-    .dialog-avatar.av-a {
-      background: linear-gradient(135deg, #2e7aad, #1a5a8a);
-      color: white;
-    }
-
-    .dialog-avatar.av-b {
-      background: linear-gradient(135deg, var(--gold), #c08800);
-      color: var(--bg);
-    }
-
-    .dialog-bubble {
-      max-width: 78%;
-      background: rgba(0,0,0,0.04);
-      border-radius: var(--radius-md);
-      padding: 0.75rem 1rem;
-      font-size: 0.9rem;
-      line-height: 1.65;
-      color: var(--text);
-      border: 1px solid var(--divider);
-      word-break: break-word;
-      overflow-wrap: break-word;
-    }
-
-    @media (max-width: 640px) {
-      .dialog-bubble {
-        max-width: 85%;
-        font-size: 0.85rem;
-      }
-      .dialog-body {
-        padding: 1rem;
-      }
-    }
-
-    .dialog-line.right .dialog-bubble {
-      background: rgba(242, 169, 0, 0.08);
-      border-color: rgba(242, 169, 0, 0.15);
-    }
-
-    .dialog-speaker {
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      color: var(--text-dim);
-      margin-bottom: 0.3rem;
+    .svg-scroll-wrap svg {
+      width: 100%;
+      height: auto;
       display: block;
-      letter-spacing: 0.05em;
     }
 
-    .dialog-line.right .dialog-speaker {
-      text-align: right;
-      color: rgba(242, 169, 0, 0.6);
-    }
-
-    /* ============================================
-       VIDEO EMBED
-    ============================================ */
-    .video-wrap {
-      margin: 2.5rem 0;
-    }
-
-    .video-label {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Paradoks Cancel Culture di Indonesia: Dibenci tapi Dibayar, Dihujat tapi Diundang | Bvandia Science Journey</title>
-
-  <!-- SEO & Open Graph -->
-  <meta name="description" content="Semakin dihujat, semakin menguntungkan. Bagaimana attention economy dan algoritma media sosial mengubah amarah massa menjadi komoditas di Indonesia?">
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Bvandia Science Journey">
-  <meta property="og:title" content="Paradoks Cancel Culture di Indonesia: Dibenci tapi Dibayar, Dihujat tapi Diundang">
-  <meta property="og:description" content="Semakin dihujat, semakin menguntungkan. Bagaimana attention economy dan algoritma media sosial mengubah amarah massa menjadi komoditas di Indonesia?">
-  <meta property="og:url" content="https://bvandiasciencejurney.github.io/paradoks-cancel-culture-indonesia">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=1200&q=80">
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-  <!-- Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-  <style>
-    /* ============================================
-       DESIGN TOKENS — synced with index.html palette
-    ============================================ */
-    :root {
-      --bg:          #fafafa;
-      --bg-card:     #ffffff;
-      --bg-hover:    #f0f0f0;
-      --text:        #222222;
-      --text-muted:  #555555;
-      --text-dim:    #888888;
-      --gold:        #f2a900;
-      --gold-light:  #f5bc33;
-      --blue:        #2e7aad;
-      --blue-light:  #4a9ed4;
-      --mark-bg:     rgba(242, 169, 0, 0.15);
-      --mark-border: rgba(242, 169, 0, 0.4);
-      --divider:     rgba(10, 10, 10, 0.10);
-      --radius-sm:   6px;
-      --radius-md:   12px;
-      --radius-lg:   20px;
-      --font-display: 'Playfair Display', Georgia, serif;
-      --font-body:    'Inter', system-ui, sans-serif;
-      --font-mono:    'JetBrains Mono', 'Courier New', monospace;
-      --max-prose:    680px;
-      --transition:   0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    /* ============================================
-       RESET & BASE
-    ============================================ */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; font-size: 16px; }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: var(--font-body);
-      font-weight: 400;
-      line-height: 1.75;
-      -webkit-font-smoothing: antialiased;
-      background-image: radial-gradient(#e5e5e5 1px, transparent 1px);
-      background-size: 30px 30px;
-      overflow-x: clip;
-    }
-
-    ::selection {
-      background: rgba(242, 169, 0, 0.3);
-      color: var(--text);
-    }
-
-    img { max-width: 100%; display: block; }
-    a { color: var(--blue); text-decoration: none; }
-    a:hover { color: var(--blue-light); text-decoration: underline; }
-
-    /* ============================================
-       READING PROGRESS BAR
-    ============================================ */
-    #reading-progress {
-      position: fixed;
-      top: 0; left: 0;
-      height: 3px;
-      width: 0%;
-      background: linear-gradient(90deg, var(--gold), var(--blue));
-      z-index: 9999;
-      transition: width 0.1s linear;
-    }
-
-    /* ============================================
-       HEADER
-    ============================================ */
-    header {
-      background: linear-gradient(180deg, #0a0a0a 0%, #111111 100%);
-      border-bottom: 1px solid rgba(242, 169, 0, 0.2);
-      padding: 1.25rem 2rem;
-      position: sticky;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-    }
-
-    .header-inner {
-      max-width: 1140px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      min-width: 0;
-    }
-
-    .logo-wrap {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      text-decoration: none;
-    }
-
-    .logo-wrap img {
-      width: 32px;
-      height: 32px;
-    }
-
-    .logo-text {
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #ffffff;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      min-width: 0;
-    }
-
-    .logo-text span { color: var(--gold); }
-
-    /* NAV */
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
-    }
-
-    nav a {
-      font-family: var(--font-body);
-      font-size: 0.825rem;
-      font-weight: 500;
-      color: #aaaaaa;
-      text-decoration: none;
-      padding: 0.4rem 0.85rem;
-      border-radius: var(--radius-sm);
-      transition: color var(--transition), background var(--transition);
-      letter-spacing: 0.03em;
-    }
-
-    nav a:hover {
-      color: #ffffff;
-      background: rgba(255,255,255,0.08);
-      text-decoration: none;
-    }
-
-    nav a.active {
-      color: var(--gold);
-      background: rgba(242, 169, 0, 0.1);
-    }
-
-    /* Hamburger */
-    .hamburger {
+    .svg-scroll-hint {
       display: none;
-      background: none;
-      border: none;
-      cursor: pointer;
-      color: #ffffff;
-      font-size: 1.2rem;
-      padding: 0.25rem;
-    }
-
-    /* ============================================
-       HERO / ARTICLE HEADER
-    ============================================ */
-    .article-hero {
-      position: relative;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .hero-image-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 21/9;
-      overflow: hidden;
-    }
-
-    @media (max-width: 768px) {
-      .hero-image-wrap { aspect-ratio: 16/9; }
-    }
-
-    .hero-image-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.6s ease;
-    }
-
-    .hero-image-wrap::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to bottom,
-        transparent 40%,
-        rgba(250,250,250,0.6) 70%,
-        var(--bg) 100%
-      );
-    }
-
-    .hero-caption {
-      position: absolute;
-      bottom: 1rem;
-      right: 1.25rem;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: rgba(34,34,34,0.5);
-      z-index: 1;
-    }
-
-    /* ARTICLE META HEADER */
-    .article-meta-header {
-      max-width: var(--max-prose);
-      margin: 0 auto;
-      padding: 2.5rem 1.5rem 0;
-    }
-
-    @media (max-width: 640px) {
-      .article-meta-header {
-        padding: 1.75rem 1rem 0;
-      }
-    }
-
-    .article-category {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
       font-family: var(--font-mono);
       font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--gold);
-      background: rgba(242, 169, 0, 0.1);
-      border: 1px solid rgba(242, 169, 0, 0.2);
-      padding: 0.3rem 0.75rem;
-      border-radius: 99px;
-      margin-bottom: 1.25rem;
-    }
-
-    .article-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.9rem, 5vw, 3rem);
-      font-weight: 900;
-      line-height: 1.2;
-      color: var(--text);
-      margin-bottom: 1rem;
-      letter-spacing: -0.02em;
-    }
-
-    .article-subtitle {
-      font-size: 1.1rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-      margin-bottom: 1.75rem;
-      font-weight: 300;
-    }
-
-    .article-byline {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: 1rem 0;
-      border-top: 1px solid var(--divider);
-      border-bottom: 1px solid var(--divider);
-      margin-bottom: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .byline-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--gold), var(--blue));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--bg);
-      flex-shrink: 0;
-    }
-
-    .byline-info {
-      flex: 1;
-    }
-
-    .byline-name {
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--text);
-    }
-
-    .byline-meta {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      margin-top: 0.15rem;
-    }
-
-    .byline-meta span {
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
-    }
-
-    .byline-meta i { font-size: 0.7rem; color: var(--gold); }
-
-    /* ============================================
-       LAYOUT: PROSE + STICKY TOC
-    ============================================ */
-    .article-layout {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 1.5rem 4rem;
-      display: grid;
-      grid-template-columns: 1fr 220px;
-      gap: 3rem;
-      align-items: start;
-      box-sizing: border-box;
-    }
-
-    @media (max-width: 960px) {
-      .article-layout {
-        grid-template-columns: 1fr;
-      }
-      .toc-sidebar { display: none; }
-    }
-
-    @media (max-width: 640px) {
-      .article-layout {
-        padding: 0 1rem 3rem;
-      }
-    }
-
-    /* ============================================
-       TABLE OF CONTENTS (Sidebar)
-    ============================================ */
-    .toc-sidebar {
-      position: sticky;
-      top: 80px;
-    }
-
-    .toc-box {
-      background: var(--bg-card);
-      border: 1px solid var(--divider);
-      border-radius: var(--radius-md);
-      padding: 1.25rem;
-    }
-
-    .toc-title {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.875rem;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .toc-list {
-      list-style: none;
-    }
-
-    .toc-list li + li { margin-top: 0.1rem; }
-
-    .toc-list a {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      text-decoration: none;
-      display: block;
-      padding: 0.3rem 0.5rem;
-      border-radius: var(--radius-sm);
-      border-left: 2px solid transparent;
-      transition: all var(--transition);
-      line-height: 1.4;
-    }
-
-    .toc-list a:hover,
-    .toc-list a.active {
-      color: var(--gold);
-      background: rgba(242, 169, 0, 0.08);
-      border-left-color: var(--gold);
-      text-decoration: none;
-    }
-
-    /* ============================================
-       ARTICLE CONTENT — PROSE
-    ============================================ */
-    .article-content {
-      min-width: 0;
-    }
-
-    .prose {
-      max-width: var(--max-prose);
-    }
-
-    .prose p {
-      font-size: 1.0625rem;
-      line-height: 1.85;
-      color: var(--text);
-      margin-bottom: 1.5rem;
-    }
-
-    /* Drop cap for first paragraph */
-    .prose > p:first-of-type::first-letter {
-      font-family: var(--font-display);
-      font-size: 4rem;
-      font-weight: 900;
-      float: left;
-      line-height: 0.85;
-      margin-right: 0.1em;
-      margin-top: 0.08em;
-      color: var(--gold);
-    }
-
-    .prose h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.4rem, 3vw, 1.75rem);
-      font-weight: 700;
-      color: var(--text);
-      margin-top: 3rem;
-      margin-bottom: 1rem;
-      letter-spacing: -0.02em;
-      padding-top: 1rem;
-      border-top: 1px solid var(--divider);
-    }
-
-    .prose h3 {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-top: 2rem;
-      margin-bottom: 0.75rem;
-      font-style: italic;
-    }
-
-    .prose strong { color: var(--text); font-weight: 600; }
-
-    .prose em { color: var(--text-muted); }
-
-    .prose mark {
-      background: var(--mark-bg);
-      color: var(--gold-light);
-      padding: 0.1em 0.3em;
-      border-radius: 3px;
-      border-bottom: 1px solid var(--mark-border);
-    }
-
-    .prose a {
-      color: var(--blue);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      text-decoration-color: rgba(74,158,191,0.4);
-    }
-
-    .prose a:hover {
-      color: var(--blue-light);
-      text-decoration-color: var(--blue-light);
-    }
-
-    /* ============================================
-       ARTICLE ILLUSTRATION & CAPTION
-    ============================================ */
-    .article-figure {
-      margin: 2.5rem 0;
-    }
-
-    .article-figure img {
-      width: 100%;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--divider);
-    }
-
-    .article-caption {
-      margin-top: 0.6rem;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
       color: var(--text-dim);
-      text-align: center;
-    }
-
-    /* ============================================
-       PULL QUOTE (Blockquote)
-    ============================================ */
-    .pull-quote {
-      position: relative;
-      margin: 2.5rem 0;
-      padding: 1.75rem 2rem 1.75rem 2.5rem;
-      background: var(--bg-card);
-      border-left: 3px solid var(--gold);
-      border-radius: 0 var(--radius-md) var(--radius-md) 0;
-      overflow: hidden;
-      word-break: break-word;
-    }
-
-    @media (max-width: 640px) {
-      .pull-quote {
-        padding: 1.25rem 1.25rem 1.25rem 1.75rem;
-        margin: 1.75rem 0;
-      }
-    }
-
-    .pull-quote::before {
-      content: '\201C';
-      font-family: var(--font-display);
-      font-size: 6rem;
-      color: rgba(242, 169, 0, 0.12);
-      position: absolute;
-      top: -0.5rem;
-      left: 0.75rem;
-      line-height: 1;
-      pointer-events: none;
-    }
-
-    .pull-quote p {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      font-style: italic;
-      line-height: 1.65;
-      color: var(--text);
-      margin: 0 0 0.5rem;
-    }
-
-    .pull-quote cite {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--gold);
-      font-style: normal;
-      letter-spacing: 0.05em;
-    }
-
-    /* ============================================
-       HIGHLIGHT BOX / CALLOUT
-    ============================================ */
-    .callout {
-      display: flex;
-      gap: 1rem;
-      padding: 1.25rem 1.5rem;
-      border-radius: var(--radius-md);
-      margin: 2rem 0;
-      align-items: flex-start;
-    }
-
-    .callout-info {
-      background: rgba(74, 158, 191, 0.08);
-      border: 1px solid rgba(74, 158, 191, 0.2);
-    }
-
-    .callout-insight {
-      background: rgba(242, 169, 0, 0.08);
-      border: 1px solid rgba(242, 169, 0, 0.2);
-    }
-
-    .callout-warning {
-      background: rgba(220, 100, 80, 0.08);
-      border: 1px solid rgba(220, 100, 80, 0.2);
-    }
-
-    .callout-icon {
-      font-size: 1.1rem;
-      flex-shrink: 0;
-      margin-top: 0.1rem;
-    }
-
-    .callout-info .callout-icon { color: var(--blue); }
-    .callout-insight .callout-icon { color: var(--gold); }
-    .callout-warning .callout-icon { color: #DC6450; }
-
-    .callout-body p {
-      font-size: 0.925rem;
-      margin: 0;
-      line-height: 1.65;
-      color: var(--text);
-    }
-
-    .callout-body strong { font-weight: 600; }
-
-    /* ============================================
-       TIMELINE COMPONENT
-    ============================================ */
-    .timeline {
-      position: relative;
-      margin: 2.5rem 0;
-      padding-left: 0;
-      list-style: none;
-    }
-
-    .timeline::before {
-      content: '';
-      position: absolute;
-      left: 1.4rem;
-      top: 0.5rem;
-      bottom: 0.5rem;
-      width: 1px;
-      background: linear-gradient(to bottom, var(--gold), transparent);
-    }
-
-    .timeline-item {
-      position: relative;
-      padding-left: 3.75rem;
-      margin-bottom: 2rem;
-    }
-
-    .timeline-item:last-child { margin-bottom: 0; }
-
-    .timeline-dot {
-      position: absolute;
-      left: 0.95rem;
-      top: 0.4rem;
-      width: 0.9rem;
-      height: 0.9rem;
-      background: var(--bg);
-      border: 2px solid var(--gold);
-      border-radius: 50%;
-      transition: background var(--transition);
-    }
-
-    .timeline-item:hover .timeline-dot {
-      background: var(--gold);
-    }
-
-    .timeline-year {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--gold);
-      letter-spacing: 0.08em;
-      margin-bottom: 0.3rem;
-      display: block;
-    }
-
-    .timeline-heading {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--text);
-      margin-bottom: 0.4rem;
-    }
-
-    .timeline-body {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      line-height: 1.65;
-    }
-
-    /* ============================================
-       DIALOG / CONVERSATION COMPONENT
-    ============================================ */
-    .dialog-box {
-      margin: 2.5rem 0;
-      background: var(--bg-card);
-      border: 1px solid var(--divider);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-    }
-
-    .dialog-header {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.75rem 1.25rem;
-      background: rgba(0,0,0,0.03);
-      border-bottom: 1px solid var(--divider);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-dim);
-      letter-spacing: 0.06em;
-    }
-
-    .dialog-header i { color: var(--gold); }
-
-    .dialog-body {
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-
-    .dialog-line {
-      display: flex;
-      gap: 0.875rem;
-      align-items: flex-start;
-    }
-
-    .dialog-line.right {
-      flex-direction: row-reverse;
-    }
-
-    .dialog-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.8rem;
-      flex-shrink: 0;
-      font-family: var(--font-display);
-      font-weight: 700;
-    }
-
-    .dialog-avatar.av-a {
-      background: linear-gradient(135deg, #2e7aad, #1a5a8a);
-      color: white;
-    }
-
-    .dialog-avatar.av-b {
-      background: linear-gradient(135deg, var(--gold), #c08800);
-      color: var(--bg);
-    }
-
-    .dialog-bubble {
-      max-width: 78%;
-      background: rgba(0,0,0,0.04);
-      border-radius: var(--radius-md);
-      padding: 0.75rem 1rem;
-      font-size: 0.9rem;
-      line-height: 1.65;
-      color: var(--text);
-      border: 1px solid var(--divider);
-      word-break: break-word;
-      overflow-wrap: break-word;
-    }
-
-    @media (max-width: 640px) {
-      .dialog-bubble {
-        max-width: 85%;
-        font-size: 0.85rem;
-      }
-      .dialog-body {
-        padding: 1rem;
-      }
-    }
-
-    .dialog-line.right .dialog-bubble {
-      background: rgba(242, 169, 0, 0.08);
-      border-color: rgba(242, 169, 0, 0.15);
-    }
-
-    .dialog-speaker {
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      color: var(--text-dim);
-      margin-bottom: 0.3rem;
-      display: block;
-      letter-spacing: 0.05em;
-    }
-
-    .dialog-line.right .dialog-speaker {
+      margin-top: 0.5rem;
       text-align: right;
-      color: rgba(242, 169, 0, 0.6);
     }
 
-    /* ============================================
-       VIDEO EMBED
-    ============================================ */
-    .video-wrap {
-      margin: 2.5rem 0;
-    }
-
-    .video-label {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .video-label::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--divider);
-    }
-
-    .video-iframe-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16/9;
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      border: 1px solid var(--divider);
-    }
-
-    .video-iframe-wrap iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    /* ============================================
-       KEY CONCEPT CARD
-    ============================================ */
-    .concept-card {
+    .case-card {
       background: var(--bg-card);
       border: 1px solid var(--divider);
+      border-left: 4px solid var(--gold);
       border-radius: var(--radius-md);
-      padding: 1.5rem;
-      margin: 2rem 0;
-      position: relative;
-      overflow: hidden;
+      padding: 1.25rem 1.35rem;
+      margin: 1.5rem 0;
     }
 
-    .concept-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 3px;
-      background: linear-gradient(90deg, var(--gold), var(--blue));
+    .case-card.case-b {
+      border-left-color: var(--cc-danger);
     }
 
-    .concept-label {
+    .case-card.case-c {
+      border-left-color: var(--blue);
+    }
+
+    .case-card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .case-badge {
       font-family: var(--font-mono);
-      font-size: 0.65rem;
-      letter-spacing: 0.12em;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 0.5rem;
+      background: var(--cc-gold-tint);
+      border: 1px solid var(--cc-gold-border);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
     }
 
-    .concept-term {
+    .case-card.case-b .case-badge {
+      color: var(--cc-danger);
+      background: var(--cc-danger-bg);
+      border-color: var(--cc-danger-border);
+    }
+
+    .case-card.case-c .case-badge {
+      color: var(--blue);
+      background: var(--cc-blue-tint);
+      border-color: var(--cc-blue-border);
+    }
+
+    .case-period {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+
+    .case-card h4 {
       font-family: var(--font-display);
-      font-size: 1.2rem;
-      font-weight: 700;
+      font-size: 1.18rem;
+      line-height: 1.3;
       color: var(--text);
+      margin: 0 0 0.65rem;
+    }
+
+    .case-card p {
+      margin: 0 0 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.72;
+    }
+
+    .case-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .case-card strong {
+      color: var(--text);
+    }
+
+    .institutional-box {
+      background: var(--cc-slate-tint);
+      border: 1px solid var(--cc-slate-border);
+      border-top: 3px solid var(--cc-slate);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.35rem;
+      margin: 1.75rem 0;
+    }
+
+    .institutional-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
       margin-bottom: 0.6rem;
     }
 
-    .concept-body {
+    .institutional-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--cc-slate);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .institutional-box h4 {
+      font-family: var(--font-display);
+      font-size: 1.14rem;
+      color: var(--text);
+      margin: 0 0 0.55rem;
+    }
+
+    .institutional-box p {
+      margin: 0 0 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .institutional-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin: 1.75rem 0;
+    }
+
+    .compare-card {
+      background: var(--bg-card);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-md);
+      padding: 1.2rem 1.25rem;
+    }
+
+    .compare-card.bad {
+      border-top: 3px solid var(--cc-danger);
+    }
+
+    .compare-card.good {
+      border-top: 3px solid var(--blue);
+    }
+
+    .compare-card h4 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      margin: 0 0 0.6rem;
+      color: var(--text);
+    }
+
+    .compare-card ul {
+      padding-left: 1.15rem;
+      margin: 0;
       font-size: 0.9rem;
       color: var(--text-muted);
       line-height: 1.65;
     }
 
-    /* ============================================
-       REFERENCES
-    ============================================ */
-    .references-section {
-      max-width: var(--max-prose);
-      margin: 3rem 0 2rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--divider);
+    .compare-card li + li {
+      margin-top: 0.35rem;
     }
 
-    .references-title {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      margin-bottom: 1.25rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .references-title::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--divider);
-    }
-
-    .references-list {
-      list-style: none;
-      counter-reset: ref;
-    }
-
-    .references-list li {
-      counter-increment: ref;
-      display: flex;
-      gap: 1rem;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 0.875rem;
-      line-height: 1.55;
-    }
-
-    .references-list li::before {
-      content: counter(ref);
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--gold);
-      background: rgba(242, 169, 0, 0.1);
-      border-radius: 4px;
-      width: 1.4rem;
-      height: 1.4rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 0.05rem;
-    }
-
-    .references-list a {
-      color: var(--blue);
-    }
-
-    /* ============================================
-       REACTION + SHARE
-    ============================================ */
-    .article-feedback {
-      max-width: var(--max-prose);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin: 2rem 0;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .reaction-group {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .reaction-btn {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.85rem;
-      font-family: var(--font-body);
-      font-weight: 500;
-      color: var(--text-muted);
-      background: var(--bg-card);
-      border: 1px solid var(--divider);
-      border-radius: 99px;
-      padding: 0.45rem 1rem;
-      cursor: pointer;
-      transition: all var(--transition);
-    }
-
-    .reaction-btn:hover {
-      color: var(--text);
-      border-color: rgba(0,0,0,0.15);
-      background: var(--bg-hover);
-    }
-
-    .reaction-btn.active {
-      color: var(--gold);
-      border-color: rgba(242, 169, 0, 0.5);
-      background: rgba(242, 169, 0, 0.12);
-      transform: scale(1.05);
-      box-shadow: 0 0 0 3px rgba(242, 169, 0, 0.15);
-    }
-
-    .reaction-btn.active i {
-      animation: icon-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    @keyframes icon-pop {
-      0%   { transform: scale(1); }
-      50%  { transform: scale(1.5); }
-      100% { transform: scale(1); }
-    }
-
-    .reaction-btn.disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-      pointer-events: none;
-      transform: scale(1);
-    }
-
-    /* Toast notification */
-    .feedback-toast {
-      position: fixed;
-      bottom: 2rem;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #1a1a1a;
-      color: #fff;
-      font-family: var(--font-body);
-      font-size: 0.875rem;
-      font-weight: 500;
-      padding: 0.7rem 1.4rem;
-      border-radius: 99px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
-      z-index: 9999;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease, transform 0.3s ease;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      white-space: nowrap;
-    }
-
-    .feedback-toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .feedback-toast i { color: var(--gold); }
-
-    .share-btn {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.85rem;
-      font-family: var(--font-body);
-      font-weight: 500;
-      color: var(--bg);
-      background: var(--gold);
-      border: none;
-      border-radius: 99px;
-      padding: 0.45rem 1.25rem;
-      cursor: pointer;
-      transition: background var(--transition), transform var(--transition);
-    }
-
-    .share-btn:hover {
-      background: var(--gold-light);
-      transform: translateY(-1px);
-    }
-
-    /* ============================================
-       RELATED ARTICLES
-    ============================================ */
-    .related-section {
-      max-width: var(--max-prose);
-      margin: 3rem 0;
-    }
-
-    .section-label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .section-label::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--divider);
-    }
-
-    .related-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
-    }
-
-    @media (max-width: 560px) {
-      .related-grid { grid-template-columns: 1fr; }
-    }
-
-    .related-card {
-      background: var(--bg-card);
-      border: 1px solid var(--divider);
-      border-radius: var(--radius-md);
-      padding: 1.25rem;
-      text-decoration: none;
-      display: block;
-      transition: border-color var(--transition), transform var(--transition);
-    }
-
-    .related-card:hover {
-      border-color: rgba(242, 169, 0, 0.25);
-      transform: translateY(-2px);
-      text-decoration: none;
-    }
-
-    .related-card-category {
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      color: var(--gold);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 0.5rem;
-      display: block;
-    }
-
-    .related-card-title {
-      font-family: var(--font-display);
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.35;
-    }
-
-    /* BACK LINK */
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      text-decoration: none;
-      padding: 0.5rem 0;
-      transition: color var(--transition);
-      margin-bottom: 1rem;
-    }
-
-    .back-link:hover {
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    /* ============================================
-       FOOTER
-    ============================================ */
-    footer {
-      background: var(--bg-card);
-      border-top: 1px solid var(--divider);
-      padding: 2.5rem 2rem;
-      text-align: center;
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      box-sizing: border-box;
-      transform: none !important;
-    }
-
-    .footer-inner {
-      max-width: 1140px;
-      margin: 0 auto;
-    }
-
-    .footer-logo {
-      font-family: var(--font-display);
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 0.4rem;
-    }
-
-    .footer-logo span { color: var(--gold); }
-
-    .footer-tagline {
-      font-size: 0.85rem;
-      color: var(--text-dim);
-      margin-bottom: 1.25rem;
-    }
-
-    .footer-social {
-      display: flex;
-      justify-content: center;
-      gap: 0.5rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .footer-social a {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: rgba(0,0,0,0.05);
-      border: 1px solid var(--divider);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      transition: all var(--transition);
-      text-decoration: none;
-    }
-
-    .footer-social a:hover {
-      color: var(--gold);
-      border-color: rgba(242, 169, 0, 0.3);
-      background: rgba(242, 169, 0, 0.08);
-    }
-
-    .footer-copy {
+    .case-note {
       font-family: var(--font-mono);
       font-size: 0.72rem;
       color: var(--text-dim);
+      margin-top: -0.5rem;
+      margin-bottom: 1.35rem;
     }
 
-    /* ============================================
-       SCROLL REVEAL ANIMATION
-    ============================================ */
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; }
-    }
-
-    /* ============================================
-       MOBILE NAV
-    ============================================ */
     @media (max-width: 640px) {
-      .hamburger { display: flex; }
-
-      header {
-        position: sticky;
-        top: 0;
-        overflow: visible;
-        padding: 1rem 1.25rem;
+      .comparison-grid {
+        grid-template-columns: 1fr;
       }
-
-      nav {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0; right: 0;
-        background: #111111;
-        border-bottom: 1px solid rgba(242, 169, 0, 0.2);
-        flex-direction: column;
-        align-items: stretch;
-        padding: 0.5rem;
-        width: 100%;
-        box-sizing: border-box;
+      .svg-figure-card {
+        padding: 0.9rem;
       }
-
-      nav.open { display: flex; }
-
-      nav a {
-        padding: 0.65rem 1rem;
-        font-size: 0.9rem;
+      .svg-scroll-wrap svg {
+        min-width: 650px;
       }
-
-      .logo-wrap img {
-        width: 28px;
-        height: 28px;
+      .svg-scroll-hint {
+        display: block;
       }
-
-      .logo-text {
-        font-size: 0.9rem;
+      .case-card,
+      .institutional-box {
+        padding: 1.05rem 1.1rem;
       }
-    }
-
-    /* ============================================
-       UTILITY
-    ============================================ */
-    hr.divider {
-      border: none;
-      border-top: 1px solid var(--divider);
-      margin: 2.5rem 0;
-    }
-
-    /* ============================================
-       VISITOR COUNTER
-    ============================================ */
-    .visitor-counter {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.6rem;
-      margin: 0.8rem 0;
-      font-size: 0.82rem;
-      color: #777;
-    }
-
-    .visitor-counter i {
-      color: #f2a900;
-    }
-
-    .counter-badge {
-      height: 20px;
-      border-radius: 4px;
     }
   </style>
 </head>
@@ -2124,6 +327,7 @@
       <nav id="main-nav">
         <a href="index.html">Home</a>
         <a href="artikel.html" class="active">Articles</a>
+        <a href="constellations.html">Constellations</a>
         <a href="about.html">About</a>
         <a href="kontak.html">Contact</a>
       </nav>
@@ -2133,7 +337,7 @@
   <!-- ========== HERO IMAGE ========== -->
   <div class="article-hero">
     <div class="hero-image-wrap">
-      <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=1400&q=80" alt="Layar smartphone menampilkan kolom komentar media sosial yang penuh amarah" id="hero-img">
+      <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=1400&q=80" alt="Layar gawai menampilkan aplikasi media sosial sebagai panggung ekonomi perhatian" id="hero-img">
       <span class="hero-caption">Photo: Unsplash / Timothy Hales Bennett</span>
     </div>
   </div>
@@ -2148,13 +352,13 @@
     <h1 class="article-title">Paradoks Cancel Culture di Indonesia: Dibenci tapi Dibayar, Dihujat tapi Diundang</h1>
 
     <p class="article-subtitle">
-      Ketika amarah massa justru menjadi bahan bakar popularitas — bagaimana attention economy mengubah hujatan menjadi keuntungan di era media sosial Indonesia.
+      Ketika amarah massa justru menjadi bahan bakar popularitas: bagaimana ekonomi perhatian, psikologi kelompok, dan algoritma platform mengubah hujatan menjadi komoditas di ruang digital Indonesia.
     </p>
 
     <div class="article-byline">
-      <div class="byline-avatar">B</div>
+      <div class="byline-avatar"><img src="profile.png" alt="Bima Saktiawan"></div>
       <div class="byline-info">
-        <div class="byline-name">Bvandia</div>
+        <div class="byline-name">Bima Saktiawan</div>
         <div class="byline-meta">
           <span><i class="fas fa-calendar-alt"></i> 27 Juni 2026</span>
           <span><i class="fas fa-stopwatch"></i> <span id="reading-time">—</span> menit membaca</span>
@@ -2172,267 +376,618 @@
         <i class="fas fa-arrow-left"></i> Kembali ke artikel
       </a>
 
+      <details class="mobile-toc" id="mobile-toc">
+        <summary>
+          <span><i class="fas fa-list"></i> Daftar Isi</span>
+          <i class="fas fa-chevron-down toc-chevron"></i>
+        </summary>
+        <ul class="toc-list" id="mobile-toc-list"></ul>
+      </details>
+
+      <!-- ========== TANGGA PEMAHAMAN (1): SEBELUM MEMBACA + INTISARI ========== -->
+      <!-- "Sebelum membaca" terisi otomatis dari requires di database.js (atau tetap tersembunyi bila kosong). -->
+      <div class="learn-box prereq-box" id="prereq-box" hidden>
+        <div class="section-label"><i class="fas fa-compass"></i> Sebelum membaca</div>
+        <ul class="learn-list" id="prereq-list"></ul>
+      </div>
+
+      <div class="learn-box summary-box">
+        <div class="section-label"><i class="fas fa-bolt"></i> Intisari 1 menit</div>
+        <ul class="learn-list">
+          <li>Cancel culture sering gagal memberi sanksi yang adil di Indonesia karena ekonomi perhatian mengubah setiap hujatan, komentar, dan kutipan ulang menjadi trafik yang menguntungkan platform sekaligus membuka panggung baru bagi kontroversi.</li>
+          <li>Riset empiris menunjukkan kata bermuatan moral-emosional (+17%) dan bahasa permusuhan terhadap kelompok lawan (+67% peluang berbagi) memicu viralitas jauh melampaui pesan netral, diperkuat bias negatif otak manusia dan <em>spiral of silence</em>.</li>
+          <li>Dampak pembatalan juga tidak hitam-putih: ia bergantung pada biaya aksi publik, posisi kelembagaan, dan peralihan medium — sehingga keluar dari jebakan ini menuntut jeda emosional individu, keadilan restoratif, dan transparansi algoritma.</li>
+        </ul>
+      </div>
+
       <div class="prose" id="article-prose">
 
-        <!-- PARAGRAF PEMBUKA — drop cap otomatis pada huruf pertama -->
+        <!-- 1. PINTU MASUK -->
         <p>
-          Skenario ini sudah sangat familier di layar gawai kita khususnya di media sosial, dimana ada seorang figur publik yang melakukan sebuah blunder, kolom komentar meledak oleh amarah netizen, dan dalam hitungan jam, tagar boikot memuncaki tren. Secara teori, inilah <em>cancel culture</em> — sebuah mekanisme kontrol sosial di era digital yang bertujuan menuntut akuntabilitas. Menurut Oxford Reference, fenomena ini adalah praktik menarik dukungan publik dari figur atau lembaga setelah mereka melakukan tindakan yang dianggap menyinggung atau tidak dapat diterima.
+          Skenario ini terasa sangat akrab di layar gawai kita: seorang figur publik melakukan kesalahan atau melontarkan kalimat yang memicu kontroversi, kolom komentar langsung mendidih dalam hitungan menit, lalu tagar boikot memuncaki daftar tren. Secara teori, mekanisme semacam ini diharapkan menjadi alat kontrol sosial agar pihak yang keliru mau bertanggung jawab. Namun, di jagat maya Indonesia, hasil akhirnya kerap berbalik arah. Alih-alih tenggelam untuk berefleksi, sosok yang "dibatalkan" justru sering kebanjiran penonton baru, wawancara klarifikasi, undangan podcast, hingga monetisasi dari drama yang terus digoreng. Mengapa kemarahan yang diniatkan sebagai sanksi sosial justru berulang kali berubah menjadi mesin uang?
         </p>
 
-        <p>
-          Namun, ketika gelombang digital ini menghantam realitas media sosial di Indonesia, sebuah anomali aneh terjadi. Bukannya tenggelam dan merenungi kesalahan, pihak yang "di-cancel" justru sering kali mendapati diri mereka berenang di atas popularitas baru. Muncul sebuah <mark>paradoks modern: semakin dibenci, semakin menguntungkan secara ekonomi; semakin dihujat, semakin sering diundang.</mark> Bagaimana hal ini bisa terjadi?
-        </p>
-
-        <!-- ── PULL QUOTE: paradoks utama -->
         <blockquote class="pull-quote reveal">
           <p>Semakin dibenci, semakin menguntungkan secara ekonomi. Semakin dihujat, semakin sering diundang.</p>
-          <cite>— Paradoks Cancel Culture di Era Attention Economy</cite>
+          <cite>Paradoks Cancel Culture di Era Ekonomi Perhatian</cite>
         </blockquote>
 
-        <!-- ── H2: Attention Economy -->
-        <h2 id="amarah-komoditas">Ketika Amarah Menjadi Komoditas</h2>
+        <!-- 2. DEFINISI SEDERHANA -->
+        <h2 id="apa-itu">Apa Itu Cancel Culture dan Rage Bait?</h2>
 
         <p>
-          Untuk memahami mengapa paradoks ini bisa langgeng, kita harus membedah bahan bakar utama media sosial hari ini, yaitu <strong>attention economy</strong> (ekonomi perhatian). Konsep yang digagas oleh ekonom Herbert Simon sejak 1971 ini menyatakan bahwa di dunia yang dibanjiri informasi, perhatian manusialah yang menjadi sumber daya paling langka dan berharga.
+          Bayangkan sebuah pasar tradisional yang tiba-tiba tidak punya aturan resmi, lalu satu pedagang dituduh curang. Karena warga merasa tidak ada petugas yang cepat bertindak, mereka berteriak ramai-ramai agar semua orang berhenti membeli di kios itu. Di dunia digital, logika "mengajak banyak orang menarik dukungan" inilah yang melahirkan istilah <strong>cancel culture</strong>.
         </p>
 
         <p>
-          Di ruang digital, algoritma platform tidak dirancang untuk menjadi hakim moral. Algoritma tidak peduli apakah sebuah interaksi lahir dari rasa kagum atau rasa benci. Yang mereka hitung adalah angka: berapa banyak komentar, berapa kali dibagikan, dan berapa lama seseorang terpaku pada layar.
+          Sejarawan media Meredith Clark (2020) menelusuri bahwa akar istilah "canceling" berasal dari kritik budaya populer dan komunitas akar rumput di media sosial (termasuk Black Twitter) sebagai seruan keadilan terakhir (<em>a last-ditch appeal for justice</em>) bagi kelompok yang suaranya sulit menembus jalur hukum atau institusi mapan. Artinya, pada mulanya praktik ini bukan diciptakan untuk sekadar membungkam orang secara sewenang-wenang, melainkan untuk menuntut pertanggungjawaban pihak yang memiliki kuasa, status, atau pengaruh besar.
         </p>
 
-        <!-- ── CONCEPT CARD: Ragebait -->
+        <div class="concept-card reveal">
+          <div class="concept-label">Definisi Singkat</div>
+          <div class="concept-term">Cancel Culture</div>
+          <p class="concept-body">Praktik kolektif menarik dukungan publik, reputasi, atau kerja sama ekonomi terhadap seorang figur, merek, atau lembaga akibat tindakan maupun ucapan yang dinilai melanggar norma. Istilah ini <strong>bukan</strong> sinonim dari setiap kritik berbasis fakta, koreksi akademik, atau sanksi hukum resmi; garis pemisahnya terletak pada apakah kritik itu bertujuan mengoreksi perilaku atau berubah menjadi perundungan massal yang menghancurkan martabat seseorang tanpa ruang pemulihan.</p>
+        </div>
+
+        <p>
+          Masalahnya, ketika praktik ini masuk ke ekosistem media sosial modern, ia bertemu dengan teknik manipulasi trafik yang kini begitu lazim hingga mendapat pengakuan leksikografis resmi. Pada 1 Desember 2025, Oxford University Press menetapkan <strong>rage bait</strong> sebagai <em>Oxford Word of the Year 2025</em>, mengalahkan kandidat lain seperti <em>aura farming</em> dan <em>biohack</em>. Menurut Oxford, frekuensi penggunaan frasa ini melonjak tajam seiring makin agresifnya kompetisi merebut perhatian daring.
+        </p>
+
         <div class="concept-card reveal">
           <div class="concept-label">Konsep Kunci · Oxford Word of the Year 2025</div>
-          <div class="concept-term">Ragebait</div>
-          <p class="concept-body">Konten yang sengaja dirancang untuk memicu kemarahan publik demi mendongkrak trafik dan engagement. Ketika netizen menumpahkan amarahnya di kolom komentar, mereka tanpa sadar sedang menaikkan nilai keterlibatan konten tersebut — dan secara ironis, mengkonversi amarah mereka langsung menjadi keuntungan finansial bagi pembuatnya.</p>
+          <div class="concept-term">Rage Bait</div>
+          <p class="concept-body">Konten daring yang sengaja dirancang untuk memancing frustrasi, provokasi, atau amarah publik demi mendongkrak kunjungan dan interaksi. Berbeda dari <em>clickbait</em> yang memancing rasa penasaran, <em>rage bait</em> secara spesifik menargetkan emosi marah pembaca sehingga memicu keterlibatan yang kemudian diperluas oleh algoritma.</p>
         </div>
 
-        <!-- ── CALLOUT INFO: mekanisme algoritma -->
-        <div class="callout callout-info reveal">
-          <span class="callout-icon"><i class="fas fa-circle-info"></i></span>
-          <div class="callout-body">
-            <p><strong>Bagaimana algoritma bekerja:</strong> Platform seperti TikTok, Instagram, dan X (Twitter) mengoptimalkan konten berdasarkan <em>watch time</em>, komentar, dan shares — bukan berdasarkan nilai moral kontennya. Amarah memicu semua tiga metrik sekaligus, menjadikannya "konten premium" di mata algoritma.</p>
+        <!-- 3. MENGAPA PENTING -->
+        <h2 id="mengapa-penting">Mengapa Ini Penting di Indonesia?</h2>
+
+        <p>
+          Paradoks antara hukuman sosial dan keuntungan finansial terasa sangat tajam di Indonesia karena skala populasi digital kita luar biasa besar. Laporan <em>Digital 2026: Indonesia</em> dari DataReportal (dirilis 5 November 2025) mencatat ada <strong>230 juta pengguna internet</strong> di akhir 2025 (penetrasi 80,5 persen populasi) dan <strong>180 juta identitas pengguna media sosial</strong> pada Oktober 2025 (setara 62,9 persen total populasi atau 78,2 persen pengguna internet). Angka ini meningkat pesat dibanding laporan <em>Digital 2025: Indonesia</em> (awal 2025) yang mencatat 212 juta pengguna internet dan 143 juta identitas media sosial.
+        </p>
+
+        <p>
+          Di sisi lain, besarnya kerumunan digital tersebut sejak lama menyimpan kerapuhan norma interaksi. Survei <em>Digital Civility Index</em> (DCI) 2020 milik Microsoft (dirilis Februari 2021, edisi terakhir survei DCI yang dipublikasikan secara global) menempatkan Indonesia di peringkat ke-29 dari 32 negara dan paling rendah di Asia Tenggara dengan skor 76 (naik delapan poin dari 67 pada 2019; semakin tinggi skor berarti semakin rendah tingkat keberadaban). Dalam survei tersebut, 47 persen responden Indonesia mengaku pernah terlibat perundungan siber, 19 persen pernah menjadi sasarannya, dan kelompok dewasa di atas 18 tahun menyumbang lonjakan ketidaksopanan sebesar +16.
+        </p>
+
+        <!-- VISUAL 1: SVG Lanskap Digital Indonesia -->
+        <figure class="article-figure reveal">
+          <div class="svg-figure-card">
+            <svg viewBox="0 0 760 300" role="img" aria-labelledby="fig1-title fig1-desc">
+              <title id="fig1-title">Skala Kerumunan Digital Indonesia menurut DataReportal 2025 dan 2026</title>
+              <desc id="fig1-desc">Perbandingan pengguna internet 212 juta menjadi 230 juta, identitas media sosial 143 juta menjadi 180 juta, jangkauan iklan TikTok 78,2 persen, YouTube 65,5 persen, Instagram 46,7 persen, dan catatan Microsoft DCI 2020 skor 76.</desc>
+              <text x="20" y="28" fill="var(--text)" font-family="Playfair Display, Georgia, serif" font-size="18" font-weight="700">Skala Kerumunan Digital Indonesia (DataReportal 2025 vs 2026)</text>
+              <text x="20" y="48" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="11.5">Basis massa digital yang masif memperbesar efek bola salju setiap kontroversi yang viral</text>
+
+              <!-- Panel Kiri: Pertumbuhan Pengguna -->
+              <rect x="20" y="68" width="340" height="200" rx="10" fill="var(--bg)" stroke="var(--divider)" />
+              <text x="38" y="92" fill="var(--gold)" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="500" letter-spacing="0.6">PERTUMBUHAN (JUTA)</text>
+
+              <!-- Internet Users (max 230 = 200px) -->
+              <text x="38" y="122" fill="var(--text)" font-family="Inter, sans-serif" font-size="12" font-weight="600">Pengguna Internet</text>
+              <text x="38" y="141" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="10">Awal 2025</text>
+              <rect x="115" y="130" width="184" height="14" rx="4" fill="var(--blue)" opacity="0.45" />
+              <text x="306" y="141" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="10">212 jt</text>
+
+              <text x="38" y="162" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="10">Akhir 2025</text>
+              <rect x="115" y="151" width="200" height="14" rx="4" fill="var(--blue)" />
+              <text x="321" y="162" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">230 jt</text>
+
+              <!-- Social Media Identities -->
+              <text x="38" y="198" fill="var(--text)" font-family="Inter, sans-serif" font-size="12" font-weight="600">Identitas Media Sosial</text>
+              <text x="38" y="217" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="10">Jan 2025</text>
+              <rect x="115" y="206" width="124" height="14" rx="4" fill="var(--gold)" opacity="0.45" />
+              <text x="246" y="217" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="10">143 jt</text>
+
+              <text x="38" y="238" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="10">Okt 2025</text>
+              <rect x="115" y="227" width="157" height="14" rx="4" fill="var(--gold)" />
+              <text x="279" y="238" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">180 jt</text>
+
+              <!-- Panel Kanan: Jangkauan Iklan Platform -->
+              <rect x="382" y="68" width="358" height="200" rx="10" fill="var(--bg)" stroke="var(--divider)" />
+              <text x="400" y="92" fill="var(--blue)" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="500" letter-spacing="0.4">JANGKAUAN IKLAN (% PENGGUNA INTERNET, AKHIR 2025)</text>
+
+              <!-- Max 78.2% = 190px -->
+              <text x="400" y="128" fill="var(--text)" font-family="Inter, sans-serif" font-size="12" font-weight="600">TikTok</text>
+              <rect x="490" y="116" width="190" height="16" rx="4" fill="var(--gold)" />
+              <text x="687" y="129" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">78,2%</text>
+
+              <text x="400" y="162" fill="var(--text)" font-family="Inter, sans-serif" font-size="12" font-weight="600">YouTube</text>
+              <rect x="490" y="150" width="159" height="16" rx="4" fill="var(--blue)" />
+              <text x="656" y="163" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">65,5%</text>
+
+              <text x="400" y="196" fill="var(--text)" font-family="Inter, sans-serif" font-size="12" font-weight="600">Instagram</text>
+              <rect x="490" y="184" width="113" height="16" rx="4" fill="var(--cc-slate)" />
+              <text x="610" y="197" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">46,7%</text>
+
+              <rect x="400" y="218" width="322" height="36" rx="6" fill="var(--cc-danger-bg)" stroke="var(--cc-danger-border)" />
+              <text x="412" y="233" fill="var(--cc-danger)" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">CATATAN HISTORIS KEBERADABAN (MICROSOFT DCI 2020)</text>
+              <text x="412" y="247" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="10">Skor Indonesia: 76 (peringkat 29/32; terendah Asia Tenggara)</text>
+
+              <text x="20" y="288" fill="var(--text-dim)" font-family="JetBrains Mono, monospace" font-size="9.5">Sumber: DataReportal Digital 2025 &amp; Digital 2026: Indonesia; Microsoft DCI 2020 (dirilis Feb 2021).</text>
+            </svg>
           </div>
+          <figcaption class="article-caption">Gambar 1: Skala pengguna digital Indonesia memperlihatkan mengapa satu isu moral dapat langsung menjangkau puluhan juta orang dalam hitungan jam.</figcaption>
+        </figure>
+
+        <!-- 4. KOMPONEN INTI -->
+        <h2 id="komponen-inti">Anatomi Mesin Ekonomi Amarah</h2>
+
+        <p>
+          Agar jelas mengapa amarah massa justru memberi makan kontroversi, kita perlu membedah mesin ini secara bertahap: dari fondasi ekonomi, mekanisme otak, bukti algoritmik, psikologi kelompok, sampai empat studi kasus nyata di Indonesia.
+        </p>
+
+        <h3>1. Fondasi Ekonomi: Ketika Perhatian Menjadi Mata Uang</h3>
+
+        <p>
+          Jauh sebelum algoritma TikTok atau Instagram lahir, peraih Nobel Ekonomi Herbert A. Simon (1971) sudah merumuskan masalah mendasar zaman modern: kelimpahan informasi menciptakan kemiskinan perhatian (<em>a wealth of information creates a poverty of attention</em>). Ketika semua pihak berlomba memperebutkan waktu luang manusia yang terbatas, perhatianlah yang menjadi komoditas paling langka.
+        </p>
+
+        <p>
+          Model bisnis platform media sosial bertumpu pada periklanan berbasis durasi tayang (<em>watch time</em>) dan interaksi. Di mata sistem ini, tidak ada kolom penilai moral. Sebuah kolom komentar yang penuh makian, perdebatan panas, dan ratusan kutipan ulang tetap dibaca sebagai sinyal keberhasilan karena membuat pengguna bertahan lebih lama di layar. Dalam kalimat Molly J. Crockett (2017) di <em>Nature Human Behaviour</em>, desain platform digital menekan biaya sosial untuk meluapkan kemarahan moral sekaligus memonetisasi luapan tersebut.
+        </p>
+
+        <h3>2. Bahan Bakar Psikologis: Negativity Bias dan Efek Kontaminasi</h3>
+
+        <p>
+          Setelah memahami bahwa platform berburu perhatian, kita bisa melihat mengapa amarah hampir selalu menang melawan konten yang tenang atau edukatif. Jawabannya ada di kepala kita sendiri. Psikolog Paul Rozin dan Edward B. Royzman (2001) memetakan fenomena <strong>negativity bias</strong> ke dalam empat wujud utama, dua di antaranya sangat menentukan dalam dinamika cancel culture:
+        </p>
+
+        <p>
+          Pertama, <em>negative potency</em> dan <em>negativity dominance</em>: rangsangan negatif berbobot lebih berat daripada rangsangan positif yang setara, bahkan ketika digabungkan, nuansa negatif sering menenggelamkan yang positif. Kedua, <em>negative contagion</em> (efek kontaminasi negatif): satu peristiwa buruk jauh lebih "menular" dan mengotori citra keseluruhan dibanding banyak prestasi baik yang pernah dikumpulkan. Inilah sebabnya satu potongan video salah ucap selama beberapa detik sanggup menodai bertahun-tahun reputasi seseorang dalam sekejap.
+        </p>
+
+        <h3>3. Penguat Algoritmik: Apa Kata Data Ilmiah?</h3>
+
+        <p>
+          Apakah klaim bahwa "amarah lebih cepat viral" hanya asumsi pengamat media? Tiga riset empiris besar dalam satu dekade terakhir menunjukkan pola yang konsisten dan cukup mencolok:
+        </p>
+
+        <p>
+          Pada 2017, William J. Brady bersama rekan-rekannya di jurnal <em>PNAS</em> meneliti difusi pesan politik di Twitter (termasuk 413.611 twit seputar perubahan iklim). Mereka menemukan bahwa menambahkan <strong>satu kata bermuatan moral-emosional</strong> meningkatkan ekspektasi tingkat <em>retweet</em> sebesar <strong>17 persen</strong>, terutama di dalam kelompok ideologis yang sama (<em>in-group</em>).
+        </p>
+
+        <p>
+          Empat tahun berselang, Steve Rathje, Jay J. Van Bavel, dan Sander van der Linden (2021) di <em>PNAS</em> menemukan pemicu yang bahkan lebih kuat: <strong>permusuhan terhadap kelompok lawan</strong> (<em>out-group animosity</em>). Unggahan yang menyerang pihak luar dibagikan sekitar dua kali lebih sering dibanding unggahan tentang kelompok sendiri. Setiap satu kata yang merujuk pada <em>out-group</em> politik meningkatkan peluang (<em>odds</em>) sebuah unggahan dibagikan sebesar <strong>67 persen</strong>. Rata-rata kekuatan prediksi bahasa <em>out-group</em> itu mencapai <strong>4,8 kali</strong> lebih kuat dibanding bahasa afek negatif biasa dan <strong>6,7 kali</strong> lebih kuat dibanding bahasa moral-emosional, serta menjadi pemicu terkuat reaksi "Angry" di Facebook.
+        </p>
+
+        <p>
+          Lebih jauh lagi, Brady dkk. (2021) di <em>Science Advances</em> menganalisis <strong>12,7 juta twit</strong> dari lebih dari 7.300 pengguna ditambah eksperimen perilaku (N = 240). Hasilnya mengungkap dua lingkaran belajar: <em>reinforcement learning</em> (ketika ekspresi marah mendapat banyak <em>like</em> dan <em>retweet</em>, pengguna belajar untuk lebih sering marah di kemudian hari) dan <em>norm learning</em> (pengguna menyesuaikan kadar amarahnya dengan norma lingkungannya). Puncaknya, studi Brady dkk. (2023) di <em>Nature Human Behaviour</em> menunjukkan adanya <em>overperception</em>: pengguna media sosial cenderung melebih-lebihkan tingkat kebencian lawan, sehingga rasa terancam dan polarisasi semakin membengkak dibanding kenyataan di dunia nyata.
+        </p>
+
+        <!-- VISUAL 2: SVG Grafik Riset Empiris -->
+        <figure class="article-figure reveal">
+          <div class="svg-figure-card">
+            <svg viewBox="0 0 760 285" role="img" aria-labelledby="fig2-title fig2-desc">
+              <title id="fig2-title">Bukti Empiris Viralitas Bahasa Moral-Emosional dan Out-Group</title>
+              <desc id="fig2-desc">Panel A menunjukkan +17 persen dari satu kata moral-emosional (Brady dkk. 2017) dan +67 persen peluang berbagi dari satu kata out-group (Rathje dkk. 2021). Panel B menunjukkan kekuatan prediksi relatif: 1,0x moral-emosional, sekitar 1,4x afek negatif, dan 6,7x out-group.</desc>
+              <text x="20" y="28" fill="var(--text)" font-family="Playfair Display, Georgia, serif" font-size="18" font-weight="700">Bukti Empiris: Bahasa Apa yang Paling Cepat Memicu Viralitas?</text>
+              <text x="20" y="48" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="11.5">Dua panel terpisah agar satuan dan konteks dataset dari masing-masing studi tetap akurat</text>
+
+              <!-- Panel A (17% = 66px, 67% = 260px) -->
+              <rect x="20" y="66" width="350" height="186" rx="10" fill="var(--bg)" stroke="var(--divider)" />
+              <text x="38" y="90" fill="var(--gold)" font-family="JetBrains Mono, monospace" font-size="9.6" font-weight="600">PANEL A: TAMBAHAN PELUANG SHARE PER +1 KATA</text>
+
+              <text x="38" y="128" fill="var(--text)" font-family="Inter, sans-serif" font-size="12" font-weight="600">Kata Moral-Emosional</text>
+              <text x="38" y="143" fill="var(--text-dim)" font-family="JetBrains Mono, monospace" font-size="9.4">Brady dkk. (2017), analisis perubahan iklim</text>
+              <rect x="38" y="152" width="66" height="20" rx="4" fill="var(--blue)" />
+              <text x="112" y="167" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">+17%</text>
+
+              <text x="38" y="198" fill="var(--text)" font-family="Inter, sans-serif" font-size="12" font-weight="600">Kata Kelompok Lawan (Out-Group)</text>
+              <text x="38" y="213" fill="var(--text-dim)" font-family="JetBrains Mono, monospace" font-size="9.4">Rathje dkk. (2021), peluang berbagi (odds)</text>
+              <rect x="38" y="222" width="260" height="20" rx="4" fill="var(--gold)" />
+              <text x="306" y="237" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">+67%</text>
+
+              <!-- Panel B (scale: 19px per 1.0x -> 1.0x=19, 1.4x=27, 6.7x=127) -->
+              <rect x="390" y="66" width="350" height="186" rx="10" fill="var(--bg)" stroke="var(--divider)" />
+              <text x="408" y="90" fill="var(--blue)" font-family="JetBrains Mono, monospace" font-size="9.6" font-weight="600">PANEL B: KEKUATAN RELATIF (RATHJE DKK., 2021)</text>
+              <text x="408" y="106" fill="var(--text-dim)" font-family="Inter, sans-serif" font-size="10.2">Kekuatan prediksi share/retweet (baseline moral-emosional = 1,0x)</text>
+
+              <text x="408" y="138" fill="var(--text)" font-family="Inter, sans-serif" font-size="11.5">Bahasa Moral-Emosional</text>
+              <rect x="560" y="126" width="19" height="16" rx="3" fill="var(--blue)" opacity="0.58" />
+              <text x="587" y="139" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="11">1,0x</text>
+
+              <text x="408" y="176" fill="var(--text)" font-family="Inter, sans-serif" font-size="11.5">Bahasa Afek Negatif</text>
+              <rect x="560" y="164" width="27" height="16" rx="3" fill="var(--cc-slate)" />
+              <text x="595" y="177" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="11">~1,4x</text>
+
+              <text x="408" y="214" fill="var(--text)" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Bahasa Out-Group</text>
+              <rect x="560" y="202" width="127" height="16" rx="3" fill="var(--gold)" />
+              <text x="695" y="215" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">6,7x</text>
+
+              <text x="408" y="238" fill="var(--text-dim)" font-family="Inter, sans-serif" font-size="9.5">Bahasa out-group sekitar 4,8x lebih kuat dari afek negatif biasa.</text>
+
+              <text x="20" y="274" fill="var(--text-dim)" font-family="JetBrains Mono, monospace" font-size="9.5">Sumber: Brady dkk. (2017), PNAS 114(28):7313-7318; Rathje, Van Bavel &amp; van der Linden (2021), PNAS 118(26):e2024292118.</text>
+            </svg>
+          </div>
+          <figcaption class="article-caption">Gambar 2: Konten yang membelah publik menjadi "kita versus mereka" secara terukur melampaui jenis bahasa emosional lainnya dalam mendorong penyebaran.</figcaption>
+        </figure>
+
+        <!-- VISUAL 3: SVG Flywheel Siklus Ekonomi Amarah -->
+        <figure class="article-figure reveal">
+          <div class="svg-figure-card">
+            <svg viewBox="0 0 760 255" role="img" aria-labelledby="fig3-title fig3-desc">
+              <title id="fig3-title">Siklus Umpan Balik Dibenci tapi Dibayar</title>
+              <desc id="fig3-desc">Diagram lima tahap berputar: Pemicu, Emosi, Interaksi, Amplifikasi algoritma, dan Insentif monetisasi yang kembali memproduksi kontroversi baru.</desc>
+              <defs>
+                <marker id="fig3-arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--cc-arrow)" />
+                </marker>
+              </defs>
+              <text x="20" y="28" fill="var(--text)" font-family="Playfair Display, Georgia, serif" font-size="18" font-weight="700">Siklus Umpan Balik "Dibenci tapi Dibayar"</text>
+              <text x="20" y="47" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="11.5">Setiap hujatan publik tanpa sengaja menyuntikkan bahan bakar baru ke dalam mesin popularitas</text>
+
+              <!-- Step 1 -->
+              <rect x="20" y="76" width="128" height="92" rx="10" fill="var(--bg)" stroke="var(--cc-arrow)" stroke-width="1.5" />
+              <text x="33" y="98" fill="var(--gold)" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="600">01 PEMICU</text>
+              <text x="33" y="118" fill="var(--text)" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Blunder atau</text>
+              <text x="33" y="134" fill="var(--text)" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Rage Bait</text>
+              <text x="33" y="154" fill="var(--text-dim)" font-family="Inter, sans-serif" font-size="9.5">Skandal moral / isu panas</text>
+
+              <line x1="148" y1="122" x2="168" y2="122" stroke="var(--cc-arrow)" stroke-width="2" marker-end="url(#fig3-arrow-gold)" />
+
+              <!-- Step 2 -->
+              <rect x="172" y="76" width="128" height="92" rx="10" fill="var(--bg)" stroke="var(--divider)" stroke-width="1.5" />
+              <text x="185" y="98" fill="var(--blue)" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="600">02 EMOSI</text>
+              <text x="185" y="118" fill="var(--text)" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Amarah &amp;</text>
+              <text x="185" y="134" fill="var(--text)" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Framing Lawan</text>
+              <text x="185" y="154" fill="var(--text-dim)" font-family="Inter, sans-serif" font-size="9.5">Negativity bias aktif</text>
+
+              <line x1="300" y1="122" x2="320" y2="122" stroke="var(--cc-arrow)" stroke-width="2" marker-end="url(#fig3-arrow-gold)" />
+
+              <!-- Step 3 -->
+              <rect x="324" y="76" width="128" height="92" rx="10" fill="var(--bg)" stroke="var(--divider)" stroke-width="1.5" />
+              <text x="337" y="98" fill="var(--blue)" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="600">03 INTERAKSI</text>
+              <text x="337" y="118" fill="var(--text)" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Hujatan &amp;</text>
+              <text x="337" y="134" fill="var(--text)" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Komentar Massal</text>
+              <text x="337" y="154" fill="var(--text-dim)" font-family="Inter, sans-serif" font-size="9.5">Watch time melonjak</text>
+
+              <line x1="452" y1="122" x2="472" y2="122" stroke="var(--cc-arrow)" stroke-width="2" marker-end="url(#fig3-arrow-gold)" />
+
+              <!-- Step 4 -->
+              <rect x="476" y="76" width="124" height="92" rx="10" fill="var(--bg)" stroke="var(--divider)" stroke-width="1.5" />
+              <text x="489" y="98" fill="var(--gold)" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">04 AMPLIFIKASI</text>
+              <text x="489" y="118" fill="var(--text)" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Dorongan</text>
+              <text x="489" y="134" fill="var(--text)" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Algoritma</text>
+              <text x="489" y="154" fill="var(--text-dim)" font-family="Inter, sans-serif" font-size="9.5">Masuk FYP &amp; trending</text>
+
+              <line x1="600" y1="122" x2="620" y2="122" stroke="var(--cc-arrow)" stroke-width="2" marker-end="url(#fig3-arrow-gold)" />
+
+              <!-- Step 5 -->
+              <rect x="624" y="76" width="116" height="92" rx="10" fill="var(--cc-gold-tint)" stroke="var(--cc-arrow)" stroke-width="1.5" />
+              <text x="636" y="98" fill="var(--gold)" font-family="JetBrains Mono, monospace" font-size="9.6" font-weight="600">05 INSENTIF</text>
+              <text x="636" y="118" fill="var(--text)" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Panggung &amp;</text>
+              <text x="636" y="134" fill="var(--text)" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Monetisasi</text>
+              <text x="636" y="154" fill="var(--text-dim)" font-family="Inter, sans-serif" font-size="9.3">Podcast &amp; ads</text>
+
+              <!-- Feedback loop line -->
+              <path d="M 682 168 L 682 208 Q 682 220 670 220 L 96 220 Q 84 220 84 208 L 84 174" fill="none" stroke="var(--cc-arrow)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#fig3-arrow-gold)" />
+              <rect x="228" y="206" width="310" height="24" rx="12" fill="var(--bg-card)" stroke="var(--cc-arrow)" stroke-width="1" />
+              <text x="383" y="222" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="9.4" font-weight="600">INSENTIF EKONOMI MEMPRODUKSI KONTROVERSI BARU</text>
+            </svg>
+          </div>
+          <figcaption class="article-caption">Gambar 3: Bagaimana mekanisme komentar marah dan algoritma rekomendasi menciptakan lingkaran tertutup yang menguntungkan drama.</figcaption>
+        </figure>
+
+        <h3>4. Mengapa Suara Moderat Menghilang: Spiral of Silence</h3>
+
+        <p>
+          Di tengah bisingnya komentar ekstrem, ke mana perginya orang-orang yang ingin membaca konteks dengan kepala dingin? Ilmuwan politik Elisabeth Noelle-Neumann (1974) menjelaskannya lewat teori <strong>spiral of silence</strong> (spiral keheningan). Karena manusia memiliki rasa takut mendasar terhadap isolasi sosial, orang terus-menerus memindai "iklim opini" di sekitarnya. Ketika melihat arus amarah tampak dominan di kolom komentar, kelompok moderat yang ragu atau ingin melihat nuansa memilih diam.
+        </p>
+
+        <p>
+          Masalahnya, setiap kali suara moderat memilih diam, kolom komentar terlihat makin seragam dan ekstrem. Pada akhirnya, pendapat yang paling keras terdengar tampak seolah menjadi suara mayoritas, padahal sebagian besar orang hanya sedang menggulir layar tanpa berkomentar. Di sinilah <em>mob mentality</em> (psikologi massa) bekerja mulus: banyak pengguna ikut menyalahkan sekadar supaya tidak dicap "tidak peka" atau ketinggalan arus.
+        </p>
+
+        <h3>5. Empat Studi Kasus Indonesia Terverifikasi (2021 – Januari 2026)</h3>
+
+        <p>
+          Jika seluruh teori di atas dibawa ke panggung publik Indonesia dalam rentang 2021 hingga 27 Januari 2026, kita akan melihat bahwa <em>cancel culture</em> tidak pernah bekerja secara seragam. Ia menciptakan hasil yang berbeda tergantung jenis medium, biaya aksi penonton, dan posisi kelembagaan figur yang disorot.
+        </p>
+
+        <!-- KASUS A: Saipul Jamil -->
+        <div class="case-card reveal">
+          <div class="case-card-meta">
+            <span class="case-badge">Kasus A · Siklus Klasik TV &amp; Podcast</span>
+            <span class="case-period">Sep 2021 – Jan 2024</span>
+          </div>
+          <h4>Saipul Jamil: Pagar Ketat Televisi vs. Pintu Terbuka Podcast</h4>
+          <p>
+            Ketika penyanyi dangdut Saipul Jamil bebas dari masa pidana pada <strong>2 September 2021</strong> terkait kasus hukum masa lalu yang sensitif, penyambutan meriah di layar kaca langsung memicu kemarahan publik. Sehari kemudian (3 September 2021), muncul petisi daring di Change.org yang menuntut pemboikotannya dari televisi nasional dan menembus lebih dari <strong>500.000 tanda tangan</strong>. Merespons derasnya desakan tersebut, Komisi Penyiaran Indonesia (KPI) Pusat menerbitkan surat bernomor <strong>602/K/KPI/31.2/09/2021</strong> pada <strong>6 September 2021</strong> kepada 18 stasiun televisi untuk mengingatkan sensitivitas serta etika penyiaran.
+          </p>
+          <p>
+            Studi analisis sentimen oleh peneliti Ilmu Komunikasi Universitas Telkom (Dwilestari, Fadli K, &amp; Alwaton, <em>e-Proceeding of Management</em>, Vol. 11 No. 6, Desember 2024) menangkap skala reaksi ini lewat <strong>22.814 percakapan Twitter</strong> pada periode Juli–Desember 2021 (memuncak tepat pada 6 September 2021). Dari sampel 500 cuitan, <strong>75 persen</strong> (378 cuitan) bersentimen negatif, 17 persen (83 cuitan) positif, dan 8 persen (39 cuitan) netral. Namun, siklus media klasik dan digital memperlihatkan celah yang mencolok: pada <strong>Januari 2024</strong>, setelah namanya kembali disorot akibat peristiwa penangkapan publik (hasil pemeriksaan tes urine kemudian dinyatakan negatif), ia kembali wara-wiri di berbagai podcast selebriti sembari menegaskan bahwa KPI maupun televisi tidak pernah menjatuhkan boikot permanen resmi terhadap dirinya.
+          </p>
         </div>
 
-        <!-- ── H2: Spektrum Pembatalan -->
-        <h2 id="spektrum-pembatalan">Spektrum Pembatalan: Dari Skandal Moral hingga Blunder Intelektual</h2>
+        <!-- KASUS B: Julia Prastini / Jule -->
+        <div class="case-card case-b reveal">
+          <div class="case-card-meta">
+            <span class="case-badge">Kasus B · Normalisasi Kontroversi Digital</span>
+            <span class="case-period">Okt 2025 – Jan 2026</span>
+          </div>
+          <h4>Julia Prastini (Jule): Pemutusan Kontrak Cepat, Efek Salah Sasaran, dan Kembalinya Sorotan</h4>
+          <p>
+            Saat selebgram Julia Prastini atau Jule diterpa dugaan isu rumah tangga pada <strong>Oktober 2025</strong>, sanksi sosial berubah menjadi sanksi ekonomi dalam hitungan hari. Pemberitaan media nasional (22 Oktober 2025) dan dokumentasi riset <em>Jurnal Intervensi Sosial</em> (JINS) Universitas Sumatera Utara (Syahiban dkk., Vol. 4 No. 2, Desember 2025, hlm. 41–47) mencatat empat merek fesyen dan kosmetik yang memutus atau mengklarifikasi status kerja sama secara terbuka: <strong>Jumuna Official</strong>, <strong>Beauty Charm</strong>, <strong>ITSMOSTLY</strong>, dan <strong>Yeppushop</strong> (riset JINS USU juga mencatat klarifikasi serupa dari <em>Lozyhijab</em> bahwa kontraknya sudah berakhir sebelumnya pada April 2025). Kajian USU membaca fenomena ini sebagai bentuk kontrol sosial informal di ruang publik virtual yang menggeser fungsi diskusi rasional menjadi penghakiman komunal emosional.
+          </p>
+          <p>
+            Kasus ini turut menelanjangi cacat klasik kerumunan digital tanpa verifikasi: <strong>efek salah sasaran (<em>collateral damage</em>)</strong>. Pada <strong>28–29 Oktober 2025</strong>, komedian Sule ikut menerima komentar keliru warganet yang menuduhnya dalam polemik tersebut semata-mata karena kemiripan panggilan nama. Lebih menarik lagi, siklus perhatian berputar sangat cepat: hanya berselang sekitar tiga bulan, Jule tampil kembali di hadapan publik lewat siaran <em>live streaming</em> bersama kreator Bigmo di kanal YouTube <strong>Niceguymo</strong> yang tayang <strong>Selasa, 27 Januari 2026</strong>, dan ramai diberitakan hingga <strong>28 Januari 2026</strong>. Sorotan besar itu menegaskan betapa mudahnya kontroversi kembali dinormalisasi menjadi tontonan berdaya tarik tinggi di ekosistem digital.
+          </p>
+        </div>
 
-        <p>
-          Mekanisme ekonomi perhatian ini bekerja lewat berbagai wajah, seperti yang terlihat dalam dinamika panggung digital Indonesia belakangan ini. Fenomena tersebut menciptakan ketidakadilan struktural yang nyata melalui tiga pola utama.
-        </p>
-
-        <!-- ── H3: Kasus 1 - Julia -->
-        <h3>1. Kapitalisasi Skandal Moral</h3>
-
-        <p>
-          Ketika influencer Julia Prastini (Jule) tersandung skandal ruang privat pada akhir 2025, cancel culture langsung bekerja dengan dahsyat — hujatan massal, tudingan penghancur rumah tangga, boikot brand, dan cyberbullying yang merusak reputasi. Namun, bukan kehancuran total yang terjadi.
-        </p>
-
-        <p>
-          Kontroversi ini justru membuka sebuah panggung baru bagi pelaku dan memberikan insentif yang menguntungkan: wawancara klarifikasi, undangan podcast, dan sorotan media yang berkepanjangan. <strong>Pelaku kesalahan moral tersebut justru mendapatkan eksposur luar biasa, sementara korban yang seharusnya mendapat perhatian lebih justru sering terlupakan</strong> di tengah hiruk-pikuk amarah masyarakat.
-        </p>
-
-        <!-- ── CALLOUT WARNING: ketimpangan korban-pelaku -->
         <div class="callout callout-warning reveal">
           <span class="callout-icon"><i class="fas fa-triangle-exclamation"></i></span>
           <div class="callout-body">
-            <p><strong>Paradoks Korban:</strong> Dalam skandal moral, cancel culture sering membalikkan sorotan dari korban ke pelaku. Amarah massa yang mestinya menjadi bentuk solidaritas justru memberi pelaku panggung ekstra, sementara narasi korban tenggelam dalam kebisingan drama.</p>
+            <p><strong>Efek Salah Sasaran dan Normalisasi Cepat:</strong> Dalam gelombang amarah tanpa saring, pihak yang sama sekali tidak terlibat (seperti kasus Sule pada Oktober 2025) bisa langsung terseret arus hujatan. Pada saat yang sama, panggung digital sering memberi ruang tayang baru bagi figur kontroversial jauh sebelum perdebatan publik mereda secara sehat.</p>
           </div>
         </div>
 
-        <!-- ── H3: Kasus 2 - Ferry Irwandi -->
-        <h3>2. Kerapuhan Ruang Diskusi Intelektual</h3>
+        <!-- KASUS C: Abidzar Al-Ghifari -->
+        <div class="case-card case-c reveal">
+          <div class="case-card-meta">
+            <span class="case-badge">Kasus C · Pembanding Anti Hitam-Putih</span>
+            <span class="case-period">Feb &amp; Jun 2025</span>
+          </div>
+          <h4>Abidzar Al-Ghifari &amp; <em>A Business Proposal</em>: Mengapa Boikot Gagal Menang Saat Biaya Aksi Turun?</h4>
+          <p>
+            Tidak semua seruan boikot berujung sama di setiap medium. Film adaptasi <em>A Business Proposal</em> yang dibintangi Abidzar Al-Ghifari menjadi uji lapangan yang jernih tentang peran <strong>biaya aksi (<em>friction</em>)</strong>. Menyusul pernyataan promosinya yang menuai kritik penggemar versi drama Korea aslinya, film ini mengalami pembukaan sangat lesu di bioskop pada awal <strong>Februari 2025</strong>: tercatat meraih <strong>kurang dari 7.000 tiket</strong> pada hari pertama (sekitar 6.900 penonton menurut laporan <em>Kapanlagi.com</em>, 8 Februari 2025), hanya menghimpun sekitar <strong>16.035 penonton</strong> dalam sepekan pertama menurut data Cinepoint Indonesia, dan tersisa di <strong>52 bioskop</strong> seluruh Indonesia pada hari keenam penayangan (11 Februari 2025).
+          </p>
+          <p>
+            Tentu saja kita tidak boleh membaca angka itu secara hitam-putih: selain seruan boikot, ulasan negatif terhadap kualitas adaptasi dan akting (yang sempat mencatat rating 2/10 di IMDb pada pekan awal) turut menggerus minat pergi ke bioskop. Namun kontras terbesarnya justru muncul empat bulan kemudian. Ketika film yang sama hadir di platform <strong>Netflix</strong> pada pertengahan <strong>Juni 2025</strong>—di mana penonton tidak perlu mengeluarkan biaya tiket baru maupun berpindah tempat—film tersebut justru melesat ke <strong>peringkat 1 Top 10 Movies Netflix Indonesia</strong>. Saat biaya aksi menjadi sangat rendah, rasa penasaran mudah mengalahkan kemarahan moral.
+          </p>
+        </div>
 
-        <p>
-          Polanya berubah ketika cancel culture menyasar ranah gagasan, seperti yang dialami oleh kreator konten Ferry Irwandi. Saat ia melakukan simplifikasi data sejarah mengenai Tan Malaka, koreksi publik yang awalnya berbasis fakta dengan cepat bergeser menjadi serangan personal. Ia diberi label "egois" dan "merasa paling pintar".
-        </p>
+        <!-- KOTAK PEMBANDING KELEMBAGAAN: Gus Miftah & Sunhaji -->
+        <div class="institutional-box reveal">
+          <div class="institutional-header">
+            <span class="institutional-label"><i class="fas fa-landmark"></i> Kotak Pembanding Kelembagaan</span>
+            <span class="case-period">Des 2024 – Jan 2025</span>
+          </div>
+          <h4>Gus Miftah &amp; Sunhaji: Cepat di Kursi Jabatan, Lentur di Panggung Kultural</h4>
+          <p>
+            Berbeda dari figur hiburan biasa, kasus Miftah Maulana Habiburrahman (Gus Miftah) memperlihatkan bagaimana <em>cancel culture</em> bekerja saat bersentuhan langsung dengan akuntabilitas jabatan negara. Setelah video candaan yang dinilai merendahkan seorang penjual es teh bernama Sunhaji viral pada awal Desember 2024, sebuah petisi daring Change.org (dimulai Rabu, 4 Desember 2024) segera mengumpulkan <strong>217.584 tanda tangan</strong> pada Jumat, <strong>6 Desember 2024</strong>. Pada hari yang sama, Gus Miftah resmi mengumumkan pengunduran dirinya dari jabatan <strong>Utusan Khusus Presiden</strong>.
+          </p>
+          <p>
+            Akan tetapi, sanksi kelembagaan tidak otomatis menutup panggung sosial-kulturalnya. Pada awal <strong>Januari 2025</strong>, rekaman kembalinya ia mengisi pengajian beredar luas—lengkap dengan kelakar bahwa ia merasa <strong>"trauma disuguhi es teh"</strong> saat menerima suguhan kopi. Pembanding ini memperlihatkan dua kecepatan berbeda: ketika ada posisi formal negara yang mengikat citra pemerintahan, tekanan publik bekerja sangat efektif dan cepat; namun di ruang komunitas kultural non-formal, modal sosial dan rasa humor tetap sanggup memulihkan akses panggung dalam hitungan pekan.
+          </p>
+        </div>
 
-        <p>
-          Meskipun ada upaya klarifikasi dan permintaan maaf secara terbuka, narasi negatif tersebut terlanjur melekat kuat. Kasus ini memperlihatkan sisi gelap cancel culture: <mark>satu blunder intelektual bisa dengan mudah menghapus rekam jejak kontribusi seseorang dalam mengedukasi publik</mark> dan memopulerkan pemikiran kritis.
-        </p>
-
-        <!-- ── ILUSTRASI: Diagram spiral amarah vs dialog -->
+        <!-- VISUAL 4 (BARU): Matriks Perbandingan 4 Kasus Indonesia -->
         <figure class="article-figure reveal">
-          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&q=80" alt="Seseorang melihat layar ponsel dengan ekspresi emosional — representasi spiral kemarahan digital">
-          <figcaption class="article-caption">Spiral amarah digital: satu komentar emosional memicu ribuan reaksi serupa. Photo: Unsplash / Keira Burton</figcaption>
+          <div class="svg-figure-card">
+            <div class="svg-scroll-wrap">
+              <svg viewBox="0 0 820 440" role="img" aria-labelledby="fig4-title fig4-desc">
+                <title id="fig4-title">Matriks Perbandingan Empat Kasus Cancel Culture Indonesia 2021 hingga 2026</title>
+                <desc id="fig4-desc">Tabel visual membandingkan pukulan awal, babak lanjutan, dan mekanisme kunci pada kasus Saipul Jamil, Julia Prastini atau Jule, Abidzar Al-Ghifari dalam A Business Proposal, dan Gus Miftah bersama Sunhaji.</desc>
+
+                <text x="22" y="30" fill="var(--text)" font-family="Playfair Display, Georgia, serif" font-size="18" font-weight="700">Matriks Perbandingan 4 Kasus Indonesia (2021–2026)</text>
+                <text x="22" y="50" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="11.2">Ringkasan pukulan awal, babak lanjutan, dan mekanisme kunci dari empat spektrum kontroversi</text>
+
+                <!-- Header Row -->
+                <rect x="22" y="68" width="776" height="36" rx="8" fill="var(--bg)" stroke="var(--divider)" />
+                <text x="36" y="90" fill="var(--gold)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">KASUS &amp; PERIODE</text>
+                <text x="192" y="90" fill="var(--gold)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">PUKULAN AWAL / SANKSI</text>
+                <text x="402" y="90" fill="var(--gold)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">BABAK LANJUTAN</text>
+                <text x="612" y="90" fill="var(--gold)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">MEKANISME KUNCI</text>
+
+                <!-- Row 1: Saipul Jamil -->
+                <rect x="22" y="108" width="776" height="72" rx="8" fill="var(--bg)" stroke="var(--divider)" />
+                <rect x="22" y="108" width="5" height="72" rx="2" fill="var(--gold)" />
+                <text x="36" y="131" fill="var(--text)" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Saipul Jamil</text>
+                <text x="36" y="148" fill="var(--text-dim)" font-family="JetBrains Mono, monospace" font-size="9.2">Sep 2021 – Jan 2024</text>
+                <text x="36" y="164" fill="var(--gold)" font-family="Inter, sans-serif" font-size="9.8">TV &amp; Podcast</text>
+
+                <text x="192" y="130" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="10.2">Petisi &gt;500 rb tanda tangan;</text>
+                <text x="192" y="146" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="10.2">surat KPI ke 18 TV (6 Sep 2021);</text>
+                <text x="192" y="162" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="10.2">75% sampel cuitan negatif.</text>
+
+                <text x="402" y="130" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="10.2">Tampil di berbagai podcast</text>
+                <text x="402" y="146" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="10.2">(Jan 2024); membantah isu</text>
+                <text x="402" y="162" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="10.2">boikot resmi TV maupun KPI.</text>
+
+                <rect x="612" y="121" width="168" height="20" rx="5" fill="var(--cc-gold-tint)" stroke="var(--cc-gold-border)" />
+                <text x="696" y="135" text-anchor="middle" fill="var(--gold)" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="600">GATEKEEPER BERGESER</text>
+                <text x="612" y="156" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="9.8">Sanksi TV tidak memblokir</text>
+                <text x="612" y="169" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="9.8">ekosistem podcast digital.</text>
+
+                <!-- Row 2: Jule -->
+                <rect x="22" y="185" width="776" height="72" rx="8" fill="var(--bg)" stroke="var(--divider)" />
+                <rect x="22" y="185" width="5" height="72" rx="2" fill="var(--cc-danger)" />
+                <text x="36" y="208" fill="var(--text)" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Julia Prastini (Jule)</text>
+                <text x="36" y="225" fill="var(--text-dim)" font-family="JetBrains Mono, monospace" font-size="9.2">Okt 2025 – Jan 2026</text>
+                <text x="36" y="241" fill="var(--cc-danger)" font-family="Inter, sans-serif" font-size="9.8">Normalisasi Digital</text>
+
+                <text x="192" y="207" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="10.2">4 merek putus/klarifikasi kontrak</text>
+                <text x="192" y="223" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="10.2">(Okt 2025); Sule kena salah</text>
+                <text x="192" y="239" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="10.2">sasaran (28–29 Okt 2025).</text>
+
+                <text x="402" y="207" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="10.2">Live bareng Bigmo di YouTube</text>
+                <text x="402" y="223" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="10.2">Niceguymo (27 Jan 2026); ramai</text>
+                <text x="402" y="239" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="10.2">diberitakan hingga 28 Jan 2026.</text>
+
+                <rect x="612" y="198" width="168" height="20" rx="5" fill="var(--cc-danger-bg)" stroke="var(--cc-danger-border)" />
+                <text x="696" y="212" text-anchor="middle" fill="var(--cc-danger)" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="600">SALAH SASARAN &amp; DRAMA</text>
+                <text x="612" y="233" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="9.8">Sanksi informal cepat, lalu</text>
+                <text x="612" y="246" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="9.8">perhatian cepat jadi panggung.</text>
+
+                <!-- Row 3: Abidzar -->
+                <rect x="22" y="262" width="776" height="72" rx="8" fill="var(--bg)" stroke="var(--divider)" />
+                <rect x="22" y="262" width="5" height="72" rx="2" fill="var(--blue)" />
+                <text x="36" y="285" fill="var(--text)" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Abidzar Al-Ghifari</text>
+                <text x="36" y="302" fill="var(--text-dim)" font-family="JetBrains Mono, monospace" font-size="9.2">Feb &amp; Jun 2025</text>
+                <text x="36" y="318" fill="var(--blue)" font-family="Inter, sans-serif" font-size="9.8">A Business Proposal</text>
+
+                <text x="192" y="284" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="10.2">&lt;7.000 tiket hari-1; ~16.035</text>
+                <text x="192" y="300" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="10.2">penonton sepekan; tersisa 52</text>
+                <text x="192" y="316" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="10.2">bioskop hari ke-6 (Feb 2025).</text>
+
+                <text x="402" y="284" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="10.2">Memuncaki peringkat 1 Top 10</text>
+                <text x="402" y="300" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="10.2">Movies Netflix Indonesia pada</text>
+                <text x="402" y="316" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="10.2">pertengahan Juni 2025.</text>
+
+                <rect x="612" y="275" width="168" height="20" rx="5" fill="var(--cc-blue-tint)" stroke="var(--cc-blue-border)" />
+                <text x="696" y="289" text-anchor="middle" fill="var(--blue)" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="600">FRIKSI BIAYA AKSI</text>
+                <text x="612" y="310" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="9.8">Tiket bioskop sensitif boikot;</text>
+                <text x="612" y="323" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="9.8">streaming murah mudah ditonton.</text>
+
+                <!-- Row 4: Gus Miftah -->
+                <rect x="22" y="339" width="776" height="72" rx="8" fill="var(--bg)" stroke="var(--divider)" />
+                <rect x="22" y="339" width="5" height="72" rx="2" fill="var(--cc-slate)" />
+                <text x="36" y="362" fill="var(--text)" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Gus Miftah &amp; Sunhaji</text>
+                <text x="36" y="379" fill="var(--text-dim)" font-family="JetBrains Mono, monospace" font-size="9.2">Des 2024 – Jan 2025</text>
+                <text x="36" y="395" fill="var(--cc-slate)" font-family="Inter, sans-serif" font-size="9.8">Kelembagaan</text>
+
+                <text x="192" y="361" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="10.2">Petisi 217.584 tanda tangan;</text>
+                <text x="192" y="377" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="10.2">mundur dari Utusan Khusus</text>
+                <text x="192" y="393" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="10.2">Presiden (6 Des 2024).</text>
+
+                <text x="402" y="361" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="10.2">Kembali mengisi pengajian &amp;</text>
+                <text x="402" y="377" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="10.2">kelakar "trauma disuguhi es teh"</text>
+                <text x="402" y="393" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="10.2">pada awal Januari 2025.</text>
+
+                <rect x="612" y="352" width="168" height="20" rx="5" fill="var(--cc-slate-tint)" stroke="var(--cc-slate-border)" />
+                <text x="696" y="366" text-anchor="middle" fill="var(--cc-slate)" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="600">FORMAL VS. KULTURAL</text>
+                <text x="612" y="387" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="9.8">Status negara cepat tertekan;</text>
+                <text x="612" y="400" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="9.8">modal sosial kultural bertahan.</text>
+
+                <text x="22" y="429" fill="var(--text-dim)" font-family="JetBrains Mono, monospace" font-size="9.3">Sumber: Kompas.com, CNN Indonesia, Detik.com, Liputan6.com, Telkom Univ. (Des 2024), JINS USU (Des 2025). Batas data: 27–28 Jan 2026.</text>
+              </svg>
+            </div>
+            <div class="svg-scroll-hint"><i class="fas fa-arrows-left-right"></i> Geser tabel untuk melihat semua kolom</div>
+          </div>
+          <figcaption class="article-caption">Gambar 4: Perbandingan lintas medium membuktikan bahwa hasil cancel culture ditentukan oleh biaya aksi publik, kekuatan lembaga, dan ketersediaan panggung alternatif.</figcaption>
         </figure>
 
-        <!-- ── H3: Kasus 3 - Hindia -->
-        <h3>3. Polarisasi dan Salah Paham Konteks</h3>
+        <h3>6. Tiga Pilar Struktural yang Mengunci Paradoks</h3>
 
         <p>
-          Kasus yang menimpa musisi Baskara Putra (Hindia) pada Juni 2026 menawarkan potret ironi yang bahkan lebih tajam. Lewat karyanya yang berjudul <em>Nabi Palsu</em>, Baskara sebenarnya menyampaikan kritik sosial yang lugas: jangan pernah "menabikan" siapa pun, jangan menelan mentah-mentah perkataan idola, dan sadarilah bahwa pada dasarnya semua manusia — termasuk dirinya sendiri — memiliki sisi hipokrit.
+          Jika seluruh temuan dari empat studi kasus tersebut dirangkum, siklus "dibenci tapi dibayar" ini bertahan lama di Indonesia karena tiga pilar yang saling mengunci:
         </p>
 
-        <p>
-          Namun, ketika Baskara mengkritik kru kamera konsernya yang sengaja menyorot tulisan bernada homofobik ("Jadi apa pun asal jangan jadi boti") ke layar besar, respons spontannya langsung dipelintir oleh amarah massa. Tanpa melihat konteks mendalam, ia langsung diberi cap sebagai figur yang "pro-LGBT" atau "lembek terhadap isu moral".
-        </p>
-
-        <p>
-          Padahal, dalam klarifikasinya, fokus Baskara adalah melawan diskriminasi dan menjaga profesionalisme panggungnya. Ia menegaskan bahwa candaan bernada kebencian sudah usang, tidak pantas ditampilkan di layar konsernya, dan ia menolak keras karyanya digunakan untuk menyudutkan kelompok minoritas. Baskara hanya ingin menciptakan <strong>ruang konser yang aman dan inklusif</strong> bagi semua penikmat musiknya.
-        </p>
-
-        <!-- ── DIALOG: dua perspektif netizen vs musisi -->
-        <div class="dialog-box reveal">
-          <div class="dialog-header">
-            <i class="fas fa-comments"></i>
-            Dua Perspektif: Kasus Baskara Putra (Hindia)
-          </div>
-          <div class="dialog-body">
-            <div class="dialog-line">
-              <div class="dialog-avatar av-a">N</div>
-              <div>
-                <span class="dialog-speaker">Netizen — Reaktif</span>
-                <div class="dialog-bubble">Dia berani protes tulisan itu berarti dia pro-LGBT. Sebagai artis publik, harusnya netral dan tidak bawa agenda politik ke panggung!</div>
-              </div>
-            </div>
-            <div class="dialog-line right">
-              <div class="dialog-avatar av-b">B</div>
-              <div>
-                <span class="dialog-speaker">Baskara — Konteks Sebenarnya</span>
-                <div class="dialog-bubble">Bukan soal agenda. Saya menolak kebencian ditampilkan di panggung saya. Konser saya adalah ruang bersama — semua orang yang membeli tiket berhak merasa aman di sana.</div>
-              </div>
-            </div>
-            <div class="dialog-line">
-              <div class="dialog-avatar av-a">N</div>
-              <div>
-                <span class="dialog-speaker">Netizen — Reaktif</span>
-                <div class="dialog-bubble">Tapi itu bukan tulisanmu, itu tulisan penonton. Kamu tidak berhak sensor ekspresi orang lain!</div>
-              </div>
-            </div>
-            <div class="dialog-line right">
-              <div class="dialog-avatar av-b">B</div>
-              <div>
-                <span class="dialog-speaker">Baskara — Konteks Sebenarnya</span>
-                <div class="dialog-bubble">Panggung saya, layar saya. Saya tidak akan membiarkan karya saya menjadi kendaraan untuk merendahkan siapa pun. Lagu "Nabi Palsu" pun sudah bilang: jangan dewakan siapapun termasuk saya.</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <p>
-          Di sinilah letak kegagalan cancel culture versi netizen: alih-alih membuka ruang dialog atau memahami batasan etika panggung, yang muncul justru polarisasi buta yang sengaja digoreng demi trafik. <mark>Amarah massa lagi-lagi memberi Baskara panggung sorotan ekstra</mark>, membenarkan lingkaran setan di mana esensi edukasi tenggelam oleh bisingnya drama.
-        </p>
-
-        <!-- ── H2: Ketidakadilan Struktural -->
-        <h2 id="ketidakadilan-struktural">Ketidakadilan Struktural Cancel Culture</h2>
-
-        <p>
-          Ketiga kasus di atas bukan sekadar kebetulan, melainkan mencerminkan ketidakadilan struktural yang melekat pada cancel culture di Indonesia.
-        </p>
-
-        <!-- ── CALLOUT INSIGHT: ketimpangan modal sosial -->
-        <div class="callout callout-insight reveal">
-          <span class="callout-icon"><i class="fas fa-lightbulb"></i></span>
-          <div class="callout-body">
-            <p><strong>Ketimpangan Modal Sosial:</strong> Public figure yang sudah memiliki legacy positif — seperti Ferry Irwandi dengan kontribusinya di pendidikan — sekali blunder, langsung di-framing buruk. Satu kesalahan seolah menguak "kepribadian asli" yang selama ini tersembunyi. Sebaliknya, figur baru yang kebetulan mendapat panggung saat kontroversi meledak justru tidak terlalu peduli citranya: bagi mereka, semakin banyak yang membenci = semakin tinggi views dan peluang monetisasi.</p>
-          </div>
-        </div>
-
-        <p>
-          <strong>Komodifikasi isu emosional</strong> juga menjadi pilar ketidakadilan ini. Isu moral (seperti perselingkuhan) dan SARA selalu menjadi target utama karena paling mudah menyulut emosi kolektif. Emosi ini menjadi bahan bakar terbaik bagi algoritma — konten yang memanfaatkan amarah atau rasa "keadilan" massa akan didorong lebih kuat oleh sistem. Akibatnya, cancel culture bukan lagi alat koreksi, melainkan <strong>komoditas yang menguntungkan platform, media gosip, dan figur yang pandai memanfaatkan kontroversi.</strong>
-        </p>
-
-        <p>
-          Ketidakadilan ini semakin parah karena cancel culture di Indonesia masih bersifat performatif — marah sebentar, lalu <em>move on</em> — tanpa proses akuntabilitas yang mendalam atau restoratif.
-        </p>
-
-        <!-- ── ILUSTRASI: ekosistem attention economy -->
-        <figure class="article-figure reveal">
-          <img src="https://images.unsplash.com/photo-1432821596592-e2c18b78144f?w=800&q=80" alt="Visualisasi jaringan koneksi digital — representasi ekosistem attention economy dan algoritma">
-          <figcaption class="article-caption">Ekosistem attention economy: setiap klik amarah memperkuat jaringan yang menguntungkan platform. Photo: Unsplash / Alina Grubnyak</figcaption>
-        </figure>
-
-        <!-- ── H2: Mengapa Paradoks Ini Bertahan -->
-        <h2 id="tiga-pilar">Mengapa Paradoks Ini Bertahan di Indonesia?</h2>
-
-        <p>
-          Siklus "dihujat tapi diundang" ini bukan kebetulan, melainkan hasil dari tiga pilar struktural yang saling menguat di Indonesia.
-        </p>
-
-        <!-- ── TIMELINE: tiga pilar -->
         <ul class="timeline reveal">
           <li class="timeline-item">
             <div class="timeline-dot"></div>
             <span class="timeline-year">Pilar 01</span>
-            <div class="timeline-heading">Model Bisnis Berbasis Iklan</div>
-            <p class="timeline-body">Platform digital tidak dirancang untuk keadilan sosial, melainkan untuk memaksimalkan durasi tayang. Semakin lama netizen berdebat sengit di kolom komentar, semakin banyak iklan yang bisa ditayangkan. Amarah adalah "konten premium" bagi algoritma — ia menyebar lebih cepat, lebih luas, dan lebih lama daripada konten netral atau positif.</p>
+            <div class="timeline-heading">Arsitektur Platform Berbasis Iklan</div>
+            <p class="timeline-body">Pendapatan platform naik ketika durasi interaksi naik. Karena bahasa moral-emosional dan permusuhan <em>out-group</em> terbukti secara empiris mendorong penyebaran lebih jauh daripada informasi netral, algoritma secara struktural lebih sering mempromosikan gesekan daripada rekonsiliasi.</p>
           </li>
           <li class="timeline-item">
             <div class="timeline-dot"></div>
             <span class="timeline-year">Pilar 02</span>
-            <div class="timeline-heading">Budaya Gosip + Literasi Digital Rendah</div>
-            <p class="timeline-body">Masyarakat Indonesia memiliki ketertarikan tinggi terhadap urusan pribadi figur publik. Ketika hal ini tidak diimbangi kemampuan memverifikasi fakta atau memahami konteks, reaksi emosional sesaat pun mudah mendominasi. Hasilnya, cancel culture lebih sering menjadi hiburan kolektif daripada alat koreksi yang matang.</p>
+            <div class="timeline-heading">Asimetri Biaya Aksi dan Panggung Alternatif</div>
+            <p class="timeline-body">Saat boikot menuntut biaya nyata (seperti membeli tiket bioskop) atau mengikat jabatan resmi, tekanan publik efektif terasa. Namun begitu akses berpindah ke kanal murah atau panggung digital seperti podcast, <em>live streaming</em>, dan <em>streaming</em> langganan, rasa penasaran dan sensasi mudah menang.</p>
           </li>
           <li class="timeline-item">
             <div class="timeline-dot"></div>
             <span class="timeline-year">Pilar 03</span>
-            <div class="timeline-heading">Mob Mentality / Psikologi Massa</div>
-            <p class="timeline-body">Di ruang digital, tekanan kelompok bekerja sangat kuat. Banyak orang ikut menghujat bukan karena keyakinan mendalam, melainkan karena takut ketinggalan tren atau dicap "tidak peka". Fenomena ini menciptakan spiral of silence: suara moderat yang ingin melihat nuansa memilih diam, dan narasi ekstrem paling lantang pun yang paling terdengar.</p>
+            <div class="timeline-heading">Tekanan Kelompok dan Polarisasi Virtual</div>
+            <p class="timeline-body"><em>Spiral of silence</em> membungkam pandangan moderat, sementara penguatan umpan balik sosial (<em>reinforcement learning</em>) melatih warganet untuk terus memproduksi ungkapan marah yang lebih tajam demi mendapat penerimaan di lingkungannya sendiri—bahkan saat rawan salah sasaran.</p>
           </li>
         </ul>
 
-        <p>
-          Ketiga pilar ini saling mengunci, membuat paradoks cancel culture sulit dipatahkan dalam waktu dekat. Selama perhatian tetap menjadi mata uang utama, <strong>amarah akan terus dimonetisasi.</strong>
-        </p>
+        <!-- 5. SALAH KAPRAH UMUM -->
+        <h2 id="salah-kaprah">Salah Kaprah yang Sering Terjadi</h2>
 
-        <!-- ── H2: Solusi -->
-        <h2 id="solusi">Solusi Memutus Cancel Culture yang Salah Sasaran</h2>
-
-        <p>
-          Solusi untuk mematahkan paradoks cancel culture tidak bisa tunggal. Kita membutuhkan pendekatan berlapis yang menyentuh ranah personal, komunal, hingga struktural.
-        </p>
-
-        <!-- ── CONCEPT CARD: Metode RAIN -->
-        <div class="concept-card reveal">
-          <div class="concept-label">Tingkat Individu · Digital Mindfulness</div>
-          <div class="concept-term">Metode RAIN</div>
-          <p class="concept-body"><strong>Recognize</strong> — Sadari emosi atau rasa marah yang mendadak muncul saat melihat konten provokatif. <strong>Allow</strong> — Izinkan rasa kesal itu ada tanpa harus langsung meluapkannya di kolom komentar. <strong>Investigate</strong> — Cari tahu akarnya: apakah ini informasi valid, atau sekadar ragebait demi trafik? <strong>Nurture</strong> — Alihkan energi ke hal yang lebih positif. Sebelum menekan tombol <em>share</em>, tanyakan: "Apakah ini bermanfaat, atau saya hanya sedang membantu memperluas kebencian?"</p>
+        <div class="callout callout-warning reveal">
+          <span class="callout-icon"><i class="fas fa-triangle-exclamation"></i></span>
+          <div class="callout-body">
+            <p><strong>Banyak orang mengira:</strong> Cancel culture selalu efektif menghancurkan karier atau mengoreksi kesalahan moral. <strong>Padahal:</strong> Dampaknya sangat bergantung pada medium dan biaya aksi. Dalam praktik digital yang cepat lupa, kontroversi justru kerap memberi panggung ekonomi baru sekaligus memicu korban salah sasaran.</p>
+          </div>
         </div>
 
-        <p>
-          Pada tingkat komunitas, <strong>literasi digital bukan sekadar perkara mahir mengoperasikan gawai</strong>, melainkan kemampuan memahami bagaimana teknologi membentuk pola pikir manusia. Merujuk pada pemikiran Marshall McLuhan — <em>the medium is the message</em> — setiap platform memiliki karakteristik dan efek psikologis yang berbeda. Judul berita klikbait dan algoritma yang mendorong konten emosional dirancang untuk memanfaatkan <em>negativity bias</em> pada otak manusia: kecenderungan evolusioner di mana kita lebih cepat merespons hal-hal negatif demi bertahan hidup.
-        </p>
-
-        <p>
-          Sebuah riset dari Universitas Airlangga menekankan bahwa <em>mindset</em> pengguna adalah penentu utama sebelum teknologi mengambil peran. Teknologi pada dasarnya hanyalah instrumen; yang perlu dibenahi terlebih dahulu adalah proses logika berpikir kita dalam menerima informasi.
-        </p>
-
-        <!-- ── CALLOUT INFO: desakan transparansi platform -->
         <div class="callout callout-info reveal">
           <span class="callout-icon"><i class="fas fa-circle-info"></i></span>
           <div class="callout-body">
-            <p><strong>Tingkat Sistemik:</strong> Komunitas digital harus mendesak regulasi yang mewajibkan platform melakukan transparansi algoritma dan mengurangi amplifikasi otomatis terhadap konten ekstrem. Sembari menunggu regulasi, kita bisa <em>vote with our attention</em> — jangan beri klik pada ragebait, alihkan dukungan untuk mengapresiasi kreator yang menghasilkan karya bermutu.</p>
+            <p><strong>Banyak orang mengira:</strong> Semua kritik keras atau boikot adalah bagian dari cancel culture yang buruk. <strong>Padahal:</strong> Mengkritik kebijakan publik, memboikot praktik usaha tidak etis, dan meminta pertanggungjawaban atas bukti nyata adalah hak warga yang sehat. Yang merusak adalah penghakiman tanpa verifikasi, serangan personal, dan penghukuman karakter permanen.</p>
           </div>
         </div>
 
-        <!-- ── CALLOUT INSIGHT: keadilan restoratif -->
         <div class="callout callout-insight reveal">
           <span class="callout-icon"><i class="fas fa-lightbulb"></i></span>
           <div class="callout-body">
-            <p><strong>Keadilan Restoratif, Bukan Punitive:</strong> Sudah saatnya kita menggeser budaya menghukum mati karakter seseorang secara permanen (<em>punitive justice</em>) menjadi proses pertanggungjawaban yang memulihkan (<em>restorative justice</em>). Ketika seorang figur publik melakukan kesalahan, dorong mereka untuk memberikan klarifikasi jujur, permintaan maaf tulus, dan komitmen nyata untuk memperbaiki diri — bukan dikucilkan selamanya.</p>
+            <p><strong>Banyak orang mengira:</strong> Masalah ini selesai jika netizen disuruh lebih sabar. <strong>Padahal:</strong> Menyalahkan individu semata mengabaikan desain sistem yang sengaja mengeksploitasi <em>negativity bias</em> manusia. Solusinya wajib menyentuh tiga lapis sekaligus: kebiasaan personal, etika komunitas, dan tata kelola platform.</p>
           </div>
         </div>
 
-        <!-- ── H2: Kesimpulan -->
-        <h2 id="kesimpulan">Kesimpulan: Perhatian Kita Adalah Kekuasaan</h2>
+        <!-- SOLUSI BERLAPIS -->
+        <h2 id="jalan-keluar">Memutus Rantai: Dari Penghakiman ke Keadilan Restoratif</h2>
 
         <p>
-          Paradoks cancel culture di Indonesia — di mana amarah massa justri memberi panggung dan keuntungan bagi yang "dibatalkan" — adalah cerminan dari era di mana perhatian telah menjadi komoditas paling berharga. Kasus Ferry Irwandi, Baskara Putra, dan Julia Prastini hanyalah puncak gunung es dari sebuah sistem yang lebih suka drama daripada dialog, lebih suka emosi daripada nuansa.
+          Untuk menghentikan suplai bahan bakar ke industri amarah, pendekatan paling realistis adalah menggeser orientasi kita dari menghukum mati karakter seseorang secara permanen menuju akuntabilitas yang memulihkan. Kriminolog John Braithwaite dalam buku klasiknya <em>Crime, Shame and Reintegration</em> (1989) membedakan dua cara masyarakat memberi rasa malu ketika norma dilanggar:
+        </p>
+
+        <div class="comparison-grid reveal">
+          <div class="compare-card bad">
+            <h4>Disintegrative Shaming (Punitif)</h4>
+            <ul>
+              <li>Menyerang <strong>pribadinya</strong> ("dia orang jahat selamanya").</li>
+              <li>Mengucilkan permanen tanpa pintu kembali ke masyarakat.</li>
+              <li>Mendorong sikap defensif, sinisme, atau perlawanan balik mencari validasi di kelompok ekstrem.</li>
+              <li>Di media sosial: membakar reputasi dan memperpanjang drama demi trafik.</li>
+            </ul>
+          </div>
+          <div class="compare-card good">
+            <h4>Reintegrative Shaming (Restoratif)</h4>
+            <ul>
+              <li>Mengecam <strong>tindakannya</strong> secara tegas sambil menjaga martabat dasar pelakunya.</li>
+              <li>Membuka jalur klarifikasi jujur, permintaan maaf tulus, dan perbaikan nyata.</li>
+              <li>Mendorong rasa tanggung jawab batin dan memulihkan kepercayaan komunitas.</li>
+              <li>Di media sosial: berfokus pada pemulihan korban dan pembelajaran publik.</li>
+            </ul>
+          </div>
+        </div>
+
+        <p>
+          Di tingkat individu, rem darurat paling praktis sebelum jari mengetik komentar pedas adalah praktik <em>mindfulness</em> bernama <strong>RAIN</strong>, yang awalnya dirumuskan guru meditasi Michele McDonald dan dipopulerkan psikolog Tara Brach:
+        </p>
+
+        <div class="concept-card reveal">
+          <div class="concept-label">Tingkat Individu · Jeda Emosional</div>
+          <div class="concept-term">Metode RAIN</div>
+          <p class="concept-body"><strong>Recognize</strong> (kenali): sadari seketika rasa panas atau kesal yang muncul saat membaca judul provokatif. <strong>Allow</strong> (izinkan): biarkan emosi itu lewat tanpa langsung melampiaskannya ke kolom komentar. <strong>Investigate</strong> (selidiki): periksa dengan rasa ingin tahu, apakah fakta ini utuh atau potongan <em>rage bait</em> pemancing trafik? <strong>Nurture</strong> (rawat): pilih tindakan yang lebih sehat, misalnya menutup layar atau membagikan perspektif jernih daripada memperpanjang kebencian.</p>
+        </div>
+
+        <p>
+          Di tingkat komunitas, literasi digital harus melampaui kecakapan teknis memakai aplikasi. Mengingat gagasan terkenal Marshall McLuhan (1964), <em>the medium is the message</em>, struktur sebuah medium ikut membentuk cara kita berpikir dan merasakan. Media yang menaruh jumlah komentar, metrik emosi, dan putar otomatis (<em>autoplay</em>) di depan mata tidak pernah netral. Karena itu, komunitas dapat mempraktikkan <em>vote with our attention</em>: berhenti memberi klik pada konten sampah yang sengaja memancing amarah, dan sengaja meluangkan waktu untuk mengapresiasi karya yang jernih serta bernuansa.
         </p>
 
         <p>
-          Selama kita terus memberi bahan bakar berupa klik, komentar, dan share tanpa berpikir, siklus "dibenci tapi dibayar" ini akan terus berputar. Namun, <strong>kekuasaan sebenarnya ada di tangan kita sebagai pengguna</strong>. Dengan literasi digital yang lebih baik, kesadaran emosional yang matang, dan pilihan untuk tidak ikut serta dalam ragebait, kita bisa mulai mengubah cancel culture dari senjata penghancur menjadi alat akuntabilitas yang manusiawi.
+          Terakhir, di tingkat sistemik dan kebijakan publik, tekanan warga perlu diarahkan ke transparansi algoritma. Di Uni Eropa, misalnya, regulasi <strong>Digital Services Act (DSA)</strong> mewajibkan platform besar membuka parameter utama sistem rekomendasi (Pasal 27) dan menyediakan opsi linimasa non-personalisasi (Pasal 38), dengan pengawasan ilmiah dari <em>European Centre for Algorithmic Transparency</em> (ECAT). Penegakan aturan ini semakin tegas: pada <strong>6 Februari 2026</strong>, Komisi Eropa menerbitkan temuan awal (siaran pers resmi <strong>IP/26/312</strong>) yang menilai desain adiktif TikTok—mulai dari <em>infinite scroll</em>, <em>autoplay</em>, notifikasi dorong (<em>push notifications</em>), hingga sistem rekomendasi yang sangat terpersonalisasi—berpotensi melanggar DSA karena dinilai kurang memadai dalam menilai serta memitigasi risiko bagi kesejahteraan fisik dan mental pengguna, termasuk anak di bawah umur. Di Indonesia, revisi kedua UU ITE melalui <strong>UU Nomor 1 Tahun 2024</strong> (yang merekonstruksi pencemaran nama baik ke Pasal 27A jo. Pasal 45 ayat 4–5 sebagai delik aduan) membuka ruang penegakan hukum yang lebih proporsional agar kritik sah untuk kepentingan umum tidak disamakan dengan fitnah atau penghinaan.
         </p>
+
+        <!-- 6. MENYAMBUNG -->
+        <h2 id="menyambung">Menyambung ke Pengetahuan Lain</h2>
 
         <p>
-          Paradoks "dibenci tapi dibayar" hanya akan tetap hidup selama kita terus menyuplai bahan bakar berupa perhatian dan amarah. Ketika kita memilih untuk diam dan mengabaikan drama yang tidak bermutu, mesin industri amarah tersebut akan mati dengan sendirinya.
+          Anatomi cancel culture ini terhubung langsung dengan gagasan lain di Bvandia Science Journey. Kebiasaan memeriksa fakta utuh dan memisahkan kesalahan argumen dari serangan personal beririsan erat dengan kerangka berpikir ilmiah di tulisan <em>Apa Itu "Sains"?</em> serta panduan evaluasi berbasis bukti di <em>Cara Saintifik Memilih Pemimpin Politik</em>. Sementara itu, jebakan melihat dunia secara hitam-putih sejalan dengan refleksi polarisasi pada <em>Dunia Yang Tidak Lagi Hitam dan Putih</em>, beban psikologis derasnya arus informasi modern nyambung ke <em>Analysis Paralysis di Zaman Digital</em>, sedangkan dinamika tekanan sosial serta fungsi emosi bahasa di ruang publik diperdalam lewat <em>It's Okay to be "Alay"</em> dan <em>Seni Mengumpat</em>.
+        </p>
+        <ul class="learn-list connect-list" id="connect-list"></ul>
+
+        <!-- 7. UNTUK YANG INGIN LEBIH DALAM -->
+        <h2 id="lebih-dalam">Untuk yang Ingin Lebih Dalam</h2>
+
+        <details class="deep-dive">
+          <summary>Nuansa, perdebatan akademik, dan batas penjelasan riset saat ini</summary>
+          <p>
+            <strong>Perdebatan antara "cancel culture" dan "culture of accountability":</strong> Sebagian sosiolog dan peneliti studi media menilai narasi moral panik soal cancel culture kerap dilebih-lebihkan oleh tokoh berkuasa yang tidak nyaman dikritik secara terbuka. Merujuk pada riset Meredith Clark (2020), kritik kolektif dari publik yang kurang berdaya memiliki fungsi demokratis yang penting selama tidak tergelincir menjadi pelecehan atau ancaman fisik. Artinya, kita tidak boleh menutup ruang kritik hanya karena takut disamakan dengan perundungan.
+          </p>
+          <p>
+            <strong>Batas generalisasi data:</strong> Studi empiris besar seperti Brady dkk. (2017, 2021) dan Rathje dkk. (2021) banyak bertumpu pada data Twitter dan Facebook berbahasa Inggris serta topik politik Amerika Serikat. Meski mekanisme psikologi dasarnya (bias negatif, pembelajaran penguatan, dan rasa identitas kelompok) bersifat lintas budaya, riset kuantitatif jangka panjang pada bahasa Indonesia dan platform video pendek sangat dibutuhkan untuk memetakan faktor lokal secara presisi.
+          </p>
+          <p>
+            <strong>Tantangan implementasi regulasi algoritma:</strong> Sebagaimana diulas analis dari DSA Observatory (2024), banyak platform cenderung menjalankan Pasal 27 DSA secara minimalis tanpa benar-benar menyerahkan kendali personalisasi ke tangan pengguna, karena pembatasan data perilaku berbenturan langsung dengan insentif ekonomi iklan mereka. Temuan awal Komisi Eropa terhadap TikTok (IP/26/312, 6 Februari 2026) juga masih berupa pandangan awal yang tidak mendahului putusan akhir investigasi.
+          </p>
+        </details>
+
+        <!-- 8. PENUTUP -->
+        <h2 id="penutup">Penutup: Satu Pertanyaan Berikutnya</h2>
+
+        <p>
+          Paradoks "dibenci tapi dibayar, dihujat tapi diundang" pada akhirnya bukan misteri gaib, melainkan hasil perkawinan yang sangat rasional antara otak manusia yang peka terhadap ancaman, tekanan kelompok yang membungkam suara moderat, dan mesin bisnis yang memanen emosi sebagai komoditas. Selama kita terus menyiram api drama dengan klik, komentar penuh sumpah serapah, dan tangkapan layar yang dibagikan ulang, siklus industri amarah itu akan terus hidup dengan tenaga kita sendiri. Namun justru di situlah titik baliknya: perhatian kita adalah kekuasaan. Ketika kita memilih diam pada provokasi kosong, mengoreksi gagasan tanpa membunuh martabat manusia, dan mendesak ekosistem digital yang lebih transparan, kita sedang mencabut bahan bakar terbesar dari mesin tersebut. Jika rasa keadilan dan akuntabilitas memang ingin kita rawat di ruang digital tanpa memberi makan ekonomi amarah, bentuk sanksi sosial dan arsitektur platform seperti apa yang paling masuk akal untuk kita rancang bersama?
         </p>
 
-        <!-- ── PULL QUOTE PENUTUP -->
         <blockquote class="pull-quote reveal">
-          <p>Pada akhirnya, bukan tentang siapa yang pantas dibatalkan — melainkan bagaimana kita membangun ruang publik digital yang lebih adil, bijak, dan beradab. Perhatian kita adalah kekuasaan. Gunakanlah dengan bijak.</p>
+          <p>Pada akhirnya, bukan tentang siapa yang paling pantas dibatalkan, melainkan bagaimana kita membangun ruang publik digital yang lebih adil, jernih, dan beradab.</p>
         </blockquote>
 
       </div><!-- /prose -->
@@ -2444,19 +999,67 @@
         <div class="references-title"><i class="fas fa-book-open"></i> Referensi</div>
         <ol class="references-list">
           <li>
-            <div><strong>Oxford University Press.</strong> <a href="https://www.oed.com/dictionary/ragebait_n" target="_blank" rel="noopener"><em>"Ragebait — Oxford Word of the Year 2025."</em></a> Oxford Languages, 2025.</div>
+            <div><strong>Oxford University Press.</strong> <a href="https://corp.oup.com/news/the-oxford-word-of-the-year-2025-is-rage-bait/" target="_blank" rel="noopener noreferrer"><em>"The Oxford Word of the Year 2025 is rage bait."</em></a> 1 Desember 2025.</div>
           </li>
           <li>
-            <div><strong>Oxford Reference.</strong> <em>"Cancel Culture."</em> Oxford University Press. Diakses 2026.</div>
+            <div><strong>Clark, Meredith D.</strong> <a href="https://www.criticalracedigitalstudies.com/library/peer-reviewed-h3bba" target="_blank" rel="noopener noreferrer"><em>"DRAG THEM: A Brief Etymology of So-called 'Cancel Culture'."</em></a> <em>Communication and the Public</em>, 5, 88–92, 2020.</div>
           </li>
           <li>
-            <div><strong>Simon, H. A.</strong> <em>"Designing Organizations for an Information-Rich World."</em> Dalam Greenberger, M. (ed.), Computers, Communication, and the Public Interest. Johns Hopkins Press, 1971.</div>
+            <div><strong>Simon, Herbert A.</strong> <em>"Designing Organizations for an Information-Rich World."</em> Dalam M. Greenberger (ed.), <em>Computers, Communication, and the Public Interest</em>. Johns Hopkins Press, 1971.</div>
           </li>
           <li>
-            <div><strong>McLuhan, Marshall.</strong> <em>Understanding Media: The Extensions of Man.</em> McGraw-Hill, 1964.</div>
+            <div><strong>DataReportal.</strong> <a href="https://datareportal.com/reports/digital-2026-indonesia" target="_blank" rel="noopener noreferrer"><em>"Digital 2026: Indonesia"</em></a> (5 November 2025) dan <a href="https://datareportal.com/reports/digital-2025-indonesia" target="_blank" rel="noopener noreferrer"><em>"Digital 2025: Indonesia"</em></a> (25 Februari 2025).</div>
           </li>
           <li>
-            <div><strong>Universitas Airlangga.</strong> <em>Riset Literasi Digital dan Mindset Pengguna Media Sosial di Indonesia.</em> UNAIR Press, 2024.</div>
+            <div><strong>Microsoft Digital Civility Index 2020 (dikutip VOA Indonesia).</strong> <a href="https://www.voaindonesia.com/a/indeks-keberadaban-digital-indonesia-terburuk-se-asia-tenggara/5794123.html" target="_blank" rel="noopener noreferrer"><em>"Indeks Keberadaban Digital: Indonesia Terburuk se-Asia Tenggara."</em></a> 26 Februari 2021.</div>
+          </li>
+          <li>
+            <div><strong>Rozin, Paul &amp; Royzman, Edward B.</strong> <em>"Negativity Bias, Negativity Dominance, and Contagion."</em> <em>Personality and Social Psychology Review</em>, 5(4), 296–320, 2001.</div>
+          </li>
+          <li>
+            <div><strong>Brady, William J., Wills, Julian A., Jost, John T., Tucker, Joshua A., &amp; Van Bavel, Jay J.</strong> <a href="https://www.pnas.org/doi/10.1073/pnas.1618923114" target="_blank" rel="noopener noreferrer"><em>"Emotion shapes the diffusion of moralized content in social networks."</em></a> <em>PNAS</em>, 114(28), 7313–7318, 2017.</div>
+          </li>
+          <li>
+            <div><strong>Rathje, Steve, Van Bavel, Jay J., &amp; van der Linden, Sander.</strong> <a href="https://www.pnas.org/doi/10.1073/pnas.2024292118" target="_blank" rel="noopener noreferrer"><em>"Out-group animosity drives engagement on social media."</em></a> <em>PNAS</em>, 118(26), e2024292118, 2021.</div>
+          </li>
+          <li>
+            <div><strong>Brady, William J., McLoughlin, Killian L., Doan, Tuan Nguyen, &amp; Crockett, Molly J.</strong> <a href="https://doi.org/10.1126/sciadv.abe5641" target="_blank" rel="noopener noreferrer"><em>"How social learning amplifies moral outrage expression in online social networks."</em></a> <em>Science Advances</em>, 7(33), eabe5641, 2021.</div>
+          </li>
+          <li>
+            <div><strong>Brady, William J., McLoughlin, K., Torres, M., Luo, K., Gendron, M., &amp; Crockett, M. J.</strong> <em>"Overperception of moral outrage in online social networks inflates beliefs about intergroup hostility."</em> <em>Nature Human Behaviour</em>, 7(6), 917–927, 2023.</div>
+          </li>
+          <li>
+            <div><strong>Crockett, Molly J.</strong> <em>"Moral outrage in the digital age."</em> <em>Nature Human Behaviour</em>, 1(11), 769–771, 2017.</div>
+          </li>
+          <li>
+            <div><strong>Noelle-Neumann, Elisabeth.</strong> <em>"The Spiral of Silence: A Theory of Public Opinion."</em> <em>Journal of Communication</em>, 24(2), 43–51, 1974.</div>
+          </li>
+          <li>
+            <div><strong>McLuhan, Marshall.</strong> <em>Understanding Media: The Extensions of Man</em>. McGraw-Hill, 1964.</div>
+          </li>
+          <li>
+            <div><strong>Braithwaite, John.</strong> <a href="https://johnbraithwaite.com/wp-content/uploads/2016/05/2000_Reintegrative-Shaming.pdf" target="_blank" rel="noopener noreferrer"><em>Crime, Shame and Reintegration</em></a>. Cambridge University Press, 1989.</div>
+          </li>
+          <li>
+            <div><strong>Brach, Tara (berdasarkan konsep Michele McDonald).</strong> <a href="https://www.tarabrach.com/rain/" target="_blank" rel="noopener noreferrer"><em>"RAIN: Recognize, Allow, Investigate, Nurture."</em></a> Diakses 2026.</div>
+          </li>
+          <li>
+            <div><strong>Kasus A (Saipul Jamil):</strong> <strong>Kompas.com</strong>, <a href="https://nasional.kompas.com/read/2021/09/06/12020331/soal-saipul-jamil-kpi-kirim-surat-ke-18-stasiun-tv-ingatkan-sensitivitas-dan" target="_blank" rel="noopener noreferrer"><em>"Soal Saipul Jamil, KPI Kirim Surat ke 18 Stasiun TV"</em></a> (6 September 2021); <strong>Dwilestari, A., Fadli K, A., &amp; Alwaton, Y.</strong>, <a href="https://openlibrarypublications.telkomuniversity.ac.id/index.php/management/article/download/25002/23950" target="_blank" rel="noopener noreferrer"><em>"Analisis Sentimen Terhadap Gerakan Cancel Culture pada Saipul Jamil di Twitter"</em></a>, <em>e-Proceeding of Management</em> Universitas Telkom, Vol. 11 No. 6, Desember 2024; <strong>Liputan6.com</strong> (11 Januari 2024) dan <strong>Okezone Celebrity</strong>, <a href="https://celebrity.okezone.com/read/2024/01/12/33/2953479/saipul-jamil-bantah-diboikot-televisi" target="_blank" rel="noopener noreferrer"><em>"Saipul Jamil Bantah Diboikot Televisi"</em></a> (12 Januari 2024).</div>
+          </li>
+          <li>
+            <div><strong>Kasus B (Julia Prastini / Jule):</strong> <strong>Syahiban, F., dkk.</strong>, <a href="https://talenta.usu.ac.id/is/article/view/23868" target="_blank" rel="noopener noreferrer"><em>"Refeodalisasi Ruang Publik Virtual: Sentimen Netizen sebagai Instrumen Kontrol Sosial Informal"</em></a>, <em>Jurnal Intervensi Sosial (JINS)</em> USU, Vol. 4 No. 2, hlm. 41–47, Desember 2025 (DOI: 10.32734/intervensisosial.v4i2.23868); <strong>Kompas.com</strong> (22 Oktober 2025); <strong>Kompas.com</strong>, <a href="https://www.kompas.com/hype/read/2025/10/28/210108966/bingung-kena-salah-sasaran-kisruh-rumah-tangga-jule-dan-daehoon-sule-itu" target="_blank" rel="noopener noreferrer"><em>"Bingung Kena Salah Sasaran, Sule: Itu Bukan Tipe Saya"</em></a> (28 Oktober 2025) &amp; <strong>Brilio.net</strong> (29 Oktober 2025); <strong>Kompas.com</strong>, <a href="https://www.kompas.com/hype/read/2026/01/27/154343166/akhirnya-muncul-lewat-podcast-bigmo-jule-maafin-mama" target="_blank" rel="noopener noreferrer"><em>"Akhirnya Muncul lewat Podcast Bigmo"</em></a> (27 Januari 2026) &amp; <strong>MPN Indonesia</strong> (28 Januari 2026).</div>
+          </li>
+          <li>
+            <div><strong>Kasus C (Abidzar Al-Ghifari &amp; <em>A Business Proposal</em>):</strong> <strong>Kapanlagi.com</strong>, <a href="https://www.kapanlagi.com/showbiz/film/indonesia/film-a-business-proposal-indonesia-hanya-raih-6900-penonton-di-hari-pertama-tayang-dan-rating-210-imdb-b7b642.html" target="_blank" rel="noopener noreferrer"><em>"Raih 6.900 Penonton di Hari Pertama"</em></a> (8 Februari 2025); <strong>FIN.co.id</strong> (9 Februari 2025, data Cinepoint Indonesia); <strong>CNN Indonesia</strong>, <a href="https://www.cnnindonesia.com/hiburan/20250211135401-220-1196977/layar-a-business-proposal-makin-rontok-sisa-di-52-bioskop-seluruh-ri" target="_blank" rel="noopener noreferrer"><em>"Sisa di 52 Bioskop Seluruh RI"</em></a> (11 Februari 2025); <strong>Kompas.com</strong>, <a href="https://www.kompas.com/hype/read/2025/06/14/183146666/sempat-diboikot-di-bioskop-film-a-business-proposal-puncaki-top-10-netflix" target="_blank" rel="noopener noreferrer"><em>"Puncaki Top 10 Netflix"</em></a> (14 Juni 2025) &amp; <strong>Grid.id</strong> (16 Juni 2025).</div>
+          </li>
+          <li>
+            <div><strong>Pembanding Kelembagaan (Gus Miftah &amp; Sunhaji):</strong> <strong>Detik.com</strong>, <a href="https://news.detik.com/berita/d-7674803/jabatan-singkat-gus-miftah-usai-viral-hina-penjual-es-teh" target="_blank" rel="noopener noreferrer"><em>"Jabatan Singkat Gus Miftah Usai Viral"</em></a> &amp; <a href="https://news.detik.com/berita/d-7673658/anggota-dpr-ungkit-besarnya-desakan-agar-gus-miftah-mundur" target="_blank" rel="noopener noreferrer">petisi 217.584 tanda tangan</a> (6 Desember 2024); <strong>Liputan6.com</strong>, <a href="https://www.liputan6.com/lifestyle/read/5874308/miftah-maulana-kembali-isi-pengajian-mengaku-trauma-dengan-es-teh" target="_blank" rel="noopener noreferrer"><em>"Miftah Maulana Kembali Isi Pengajian"</em></a> (10 Januari 2025).</div>
+          </li>
+          <li>
+            <div><strong>European Commission (IP/26/312) &amp; DSA Observatory.</strong> <a href="https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-tiktoks-addictive-design-breach-digital-services-act" target="_blank" rel="noopener noreferrer"><em>"Commission preliminarily finds TikTok's addictive design in breach of the Digital Services Act"</em></a> (<a href="https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_312/IP_26_312_EN.pdf" target="_blank" rel="noopener noreferrer">PDF Resmi IP/26/312</a>), 6 Februari 2026; serta analisis Reviglio &amp; Fabbri di <a href="https://dsa-observatory.eu/2024/11/22/the-regulation-of-recommender-systems-under-the-dsa-a-transition-from-default-to-multiple-and-dynamic-controls/" target="_blank" rel="noopener noreferrer">DSA Observatory</a> (22 November 2024).</div>
+          </li>
+          <li>
+            <div><strong>Pemerintah Republik Indonesia.</strong> <em>Undang-Undang Nomor 1 Tahun 2024 tentang Perubahan Kedua atas Undang-Undang Nomor 11 Tahun 2008 tentang Informasi dan Transaksi Elektronik</em> (khususnya Pasal 27A jo. Pasal 45 ayat 4–5); diringkas pula oleh <a href="https://www.hukumonline.com/klinik/a/pencemaran-nama-baik-di-media-sosial-lt520aa5d4cedab/" target="_blank" rel="noopener noreferrer">Klinik Hukumonline</a> (27 Mei 2024).</div>
           </li>
         </ol>
       </div>
@@ -2481,21 +1084,19 @@
         </button>
       </div>
 
+      <!-- ========== TANGGA PEMAHAMAN (2): SELANJUTNYA (otomatis) ========== -->
+      <div class="learn-box next-box" id="next-box" hidden>
+        <div class="section-label"><i class="fas fa-route"></i> Selanjutnya</div>
+        <ul class="learn-list" id="next-list"></ul>
+        <a class="next-map" href="constellations.html"><i class="fas fa-star"></i> Lihat posisi tulisan ini di Constellations</a>
+      </div>
+
       <!-- ──────────────────────────────────────
-           RELATED ARTICLES
+           RELATED ARTICLES (Otomatis dari database.js)
       ────────────────────────────────────── -->
       <div class="related-section reveal">
         <div class="section-label"><i class="fas fa-layer-group"></i> Artikel Terkait</div>
-        <div class="related-grid">
-          <a href="artikel.html" class="related-card">
-            <span class="related-card-category">Psikologi</span>
-            <div class="related-card-title">Jelajahi semua artikel di Bvandia Science Journey</div>
-          </a>
-          <a href="artikel.html" class="related-card">
-            <span class="related-card-category">Media Digital</span>
-            <div class="related-card-title">Lebih banyak analisis tentang fenomena sosial digital</div>
-          </a>
-        </div>
+        <div class="related-grid" id="related-grid"></div>
       </div>
 
     </article><!-- /article-content -->
@@ -2519,9 +1120,9 @@
       <p class="footer-tagline">Exploring science, ideas, and reflections about the world.</p>
       <div class="footer-social">
         <a href="mailto:bimasaktiawannn@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-        <a href="https://www.instagram.com/bvandia" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="https://www.tiktok.com/@bvandia.science" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
-        <a href="https://www.linkedin.com/in/bima-saktiawan-502875352" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        <a href="https://www.instagram.com/bvandia" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@bvandia.science" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="https://www.linkedin.com/in/bima-saktiawan-502875352" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
       </div>
 
       <!-- Visitor Counter -->
@@ -2529,160 +1130,23 @@
         <span class="counter-label">
           <i class="fas fa-eye"></i> Total Kunjungan
         </span>
-        <img 
-          src="https://hits.sh/bvandia-science-journeyrangkuman.netlify.app.svg?style=flat-square&color=f2a900&labelColor=0a0a0a&label=%20" 
+        <img
+          src="https://hits.sh/bvandia-science-journeycancelculture.netlify.app.svg?style=flat-square&amp;color=f2a900&amp;labelColor=0a0a0a&amp;label=%20"
           alt="visitor counter"
           class="counter-badge"
+          referrerpolicy="no-referrer"
         />
       </div>
 
-      <p class="footer-copy">© 2026 Bvandia Science Journey · Built with curiosity</p>
+      <p class="footer-copy">&copy; 2026 Bvandia Science Journey &middot; Built with curiosity</p>
     </div>
   </footer>
 
-  <!-- ========== EmailJS SDK ========== -->
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-
   <!-- ========== SCRIPTS ========== -->
-  <script>
-    // ── READING PROGRESS BAR
-    window.addEventListener('scroll', () => {
-      const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
-      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      document.getElementById('reading-progress').style.width = ((scrollTop / scrollHeight) * 100) + '%';
-    });
-
-    // ── READING TIME
-    document.addEventListener('DOMContentLoaded', () => {
-      const prose = document.getElementById('article-prose');
-      if (prose) {
-        const words = prose.innerText.trim().split(/\s+/).length;
-        document.getElementById('reading-time').textContent = Math.ceil(words / 200);
-      }
-    });
-
-    // ── AUTO GENERATE TOC
-    document.addEventListener('DOMContentLoaded', () => {
-      const headings = document.querySelectorAll('.prose h2');
-      const tocList = document.getElementById('toc-list');
-      if (!tocList) return;
-
-      headings.forEach(h => {
-        if (!h.id) {
-          h.id = h.textContent.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
-        }
-        const li = document.createElement('li');
-        li.innerHTML = `<a href="#${h.id}">${h.textContent}</a>`;
-        tocList.appendChild(li);
-      });
-
-      // TOC active highlight on scroll
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          const id = entry.target.getAttribute('id');
-          const link = tocList.querySelector(`a[href="#${id}"]`);
-          if (link) link.classList.toggle('active', entry.isIntersecting);
-        });
-      }, { rootMargin: '-20% 0% -70% 0%' });
-
-      headings.forEach(h => observer.observe(h));
-    });
-
-    // ── SCROLL REVEAL
-    document.addEventListener('DOMContentLoaded', () => {
-      const reveals = document.querySelectorAll('.reveal');
-      const revealObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.1 });
-      reveals.forEach(el => revealObserver.observe(el));
-    });
-
-    // ── HAMBURGER MENU
-    document.getElementById('hamburger')?.addEventListener('click', () => {
-      document.getElementById('main-nav').classList.toggle('open');
-    });
-
-    // ── EMAILJS INIT
-    emailjs.init('iBzBlCz0Yz5iIT_gW');
-
-    // ── TOAST HELPER
-    function showToast(icon, message) {
-      let toast = document.getElementById('feedback-toast');
-      if (!toast) {
-        toast = document.createElement('div');
-        toast.id = 'feedback-toast';
-        toast.className = 'feedback-toast';
-        document.body.appendChild(toast);
-      }
-      toast.innerHTML = `<i class="${icon}"></i> ${message}`;
-      toast.classList.add('show');
-      clearTimeout(toast._timer);
-      toast._timer = setTimeout(() => toast.classList.remove('show'), 3000);
-    }
-
-    // ── REACTION BUTTONS
-    let reactionSent = false;
-    document.querySelectorAll('.reaction-btn').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        if (reactionSent) return;
-        reactionSent = true;
-
-        const response = btn.dataset.response;
-        const labels = { menyala: '🔥 Menyala', informatif: '🧠 Informatif', kurang: '😑 Kurang' };
-
-        // Visual feedback langsung
-        document.querySelectorAll('.reaction-btn').forEach(b => {
-          b.classList.toggle('active', b === btn);
-          b.classList.toggle('disabled', b !== btn);
-        });
-
-        showToast('fas fa-paper-plane', 'Mengirim feedback...');
-
-        try {
-          await emailjs.send('service_26uhlsy', 'template_dowhmdr', {
-            article_title: document.title,
-            reader_response: labels[response] || response,
-            page_url: window.location.href,
-            time: new Date().toLocaleString('id-ID', { dateStyle: 'full', timeStyle: 'short' })
-          });
-
-          showToast('fas fa-check-circle', `Terima kasih! Kamu memilih "${labels[response] || response}"`);
-        } catch (err) {
-          showToast('fas fa-heart', `Feedback "${labels[response] || response}" tercatat!`);
-          console.warn('EmailJS error:', err);
-        }
-      });
-    });
-
-    // ── SHARE BUTTON
-    document.getElementById('share-btn')?.addEventListener('click', () => {
-      if (navigator.share) {
-        navigator.share({
-          title: document.title,
-          text: 'Aku baru membaca tulisan ini, mungkin kamu juga tertarik.',
-          url: window.location.href
-        });
-      } else {
-        const url = encodeURIComponent(window.location.href);
-        const text = encodeURIComponent('Aku baru membaca tulisan ini:');
-        window.open(`https://wa.me/?text=${text}%20${url}`, '_blank');
-      }
-    });
-
-    // ── AUTO ACTIVE NAV
-    document.addEventListener('DOMContentLoaded', () => {
-      const currentPage = location.pathname.split('/').pop() || 'index.html';
-      document.querySelectorAll('nav a').forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === currentPage);
-      });
-    });
-  </script>
-<script src="transition.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="database.js"></script>
+  <script src="article.js"></script>
+  <script src="transition.js"></script>
 
 </body>
 </html>

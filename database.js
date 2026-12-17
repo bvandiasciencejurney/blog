@@ -14,8 +14,24 @@ const CATEGORY_LABELS = {
 
 // relations = hubungan berarah ke artikel lain. type: "applies" (menerapkan), "builds" (melanjutkan),
 //   "contrasts" (berseberangan), "example" (contoh dari). Tanpa relations, hubungan tetap muncul dari konsep yang sama.
+// requires (opsional) = daftar slug artikel prasyarat; tampil di kotak "Sebelum membaca". Jika kosong dan artikel memakai fulfills, diambil dari checkpoint-nya.
 // concepts = konsep yang dibahas tiap artikel. Artikel yang berbagi konsep akan tersambung di Galaksi.
 const daftarArtikel = [
+  {
+    slug: "antropologi-dasar.html",
+    concepts: ["antropologi", "masyarakat", "budaya"],
+    relations: [
+      { to: "itsokeytobealay.html", type: "builds" },
+      { to: "apaitusains.html", type: "applies" }
+    ],
+    fulfills: "antropologi-dasar",
+    title: "Apa Itu Antropologi? Memahami Manusia dari Budayanya",
+    date: "17 Desember 2026",
+    categories: ["sosbud"],
+    image: "antropologi.png", // ganti dengan nama file gambar header milikmu
+    alt: "Ilustrasi antropologi dan keberagaman budaya manusia",
+    excerpt: "Dari suku misterius Nacirema hingga sabung ayam di Bali: bagaimana antropolog mempelajari manusia secara mendalam tanpa terjebak menghakimi budayanya?"
+  },
   {
     slug: "cara-saintifik-memilih-pemimpin-politik.html",
     concepts: ["berpikir ilmiah", "bias", "kepemimpinan"],
@@ -26,6 +42,22 @@ const daftarArtikel = [
     image: "headline.png",
     alt: "Cara Saintifik Memilih Pemimpin Politik",
     excerpt: "Menggunakan kerangka berpikir ilmiah dan bukti empiris untuk menilai kapasitas, rekam jejak, serta integritas calon pemimpin agar tidak terjebak bias politik."
+  },
+  {
+    slug: "cancelculture.html",
+    concepts: ["era digital", "bias", "masyarakat", "berpikir kritis"],
+    relations: [
+      { to: "artikelanalisisparalisis.html", type: "builds" },
+      { to: "apaitusains.html", type: "applies" },
+      { to: "duniahitamputih.html", type: "applies" }
+    ],
+    requires: ["artikelanalisisparalisis.html"],
+    title: "Paradoks Cancel Culture di Indonesia: Dibenci tapi Dibayar, Dihujat tapi Diundang",
+    date: "27 Juni 2026",
+    categories: ["psikologi", "sosbud", "teknologi"],
+    image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=1200&q=80",
+    alt: "Paradoks Cancel Culture di Indonesia",
+    excerpt: "Bagaimana attention economy, rage bait, dan algoritma media sosial mengubah amarah massa menjadi komoditas yang justru menguntungkan kontroversi di Indonesia."
   },
   {
     slug: "apaitusains.html",
@@ -39,17 +71,22 @@ const daftarArtikel = [
   },
   {
     slug: "keepingtheemberalive.html",
-    concepts: ["berpikir kritis", "peradaban", "keberanian"],
-    relations: [{ to: "apaitusains.html", type: "builds" }],
-    title: "Keeping The Ember Alive",
+    concepts: ["berpikir kritis", "peradaban", "keberanian", "bias", "era digital", "makna hidup"],
+    relations: [
+      { to: "apaitusains.html", type: "builds" },
+      { to: "duniahitamputih.html", type: "builds" },
+      { to: "artikelanalisisparalisis.html", type: "applies" },
+      { to: "seninkesekian.html", type: "builds" }
+    ],
+    title: "Keeping the Ember Alive",
     date: "12 Juni 2026",
     categories: ["filsafat"],
     extraBadges: [
       { label: "Kontemporer", filter: "filsafat", style: "background:rgba(45,106,79,0.08);color:#2d6a4f;" }
     ],
     image: "https://firesmartbc.ca/wp-content/uploads/2021/05/ember-banner.jpg",
-    alt: "Keeping the Ember Alive",
-    excerpt: "Pemuda abad-21 yang menjadi penerus estafet peradaban dengan semangat keberanian dan keyakinannya akan berfikir adalah hal yang mutlak dan tak terbatas, sehingga ia tidak pernah takut untuk terus berfikir dan bertanya untuk mendapatkan secerca cahaya."
+    alt: "Diskusi antara sang pemuda dan orang tua paruh baya",
+    excerpt: "Di sebuah beranda sunyi pinggir sawah, antara cahaya dingin layar ponsel dan bara kecil di tungku tanah liat, seorang pemuda abad ke-21 menggugat Tuhan, keadaan, dan dunia yang makin mati rasa, sembari menemukan kembali makna keberanian untuk tetap berpikir."
   },
   {
     slug: "spacerace.html",

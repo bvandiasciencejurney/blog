@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keeping the Ember Alive | Bvandia Science Journey</title>
+
+  <!-- SEO & Open Graph -->
+  <meta name="description" content="Fiksi filosofis tentang seorang pemuda abad ke-21 dan lelaki tua di beranda sawah yang membedah teodisi, etika, mati rasa moral, akselerasi modern, serta keberanian untuk tetap berpikir lewat gagasan Sokrates, Plato, Aristoteles, Epictetus, Leibniz, Kant, Sartre, Camus, Arendt, hingga para pemikir kontemporer.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bvandia Science Journey">
+  <meta property="og:title" content="Keeping the Ember Alive">
+  <meta property="og:description" content="Di antara cahaya dingin layar ponsel dan bara hangat di beranda sawah, seorang pemuda belajar mengapa menjaga api pertanyaan tetap menyala adalah bentuk perlawanan paling manusiawi di abad ke-21.">
+  <meta property="og:url" content="https://bvandiasciencejourney.github.io/keepingtheemberalive.html">
+  <meta property="og:image" content="https://bvandiasciencejourney.github.io/blog/keepingtheemberalive.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bvandiasciencejourney.github.io/keepingtheemberalive.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="article.css">
+
+  <!-- Tambahan komponen lokal yang selaras dengan mode terang & gelap article.css -->
+  <style>
+    .prose mark {
+      color: #8a5f00;
+    }
+    body.dark-mode .prose mark {
+      color: var(--gold-light);
+    }
+
+    .scene-break {
+      text-align: center;
+      margin: 2.25rem 0;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.55em;
+      color: var(--gold);
+      opacity: 0.75;
+    }
+
+    .closing-whisper {
+      text-align: center !important;
+      font-family: var(--font-display) !important;
+      font-size: 1.25rem !important;
+      font-style: italic;
+      color: var(--gold) !important;
+      margin: 2rem auto 2.5rem !important;
+      letter-spacing: 0.01em;
+    }
+    body.dark-mode .closing-whisper {
+      color: var(--gold-light) !important;
+    }
+
+    .branch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin: 1.75rem 0 2.25rem;
+    }
+    .branch-card {
+      background: var(--bg-card);
+      border: 1px solid var(--divider);
+      border-top: 3px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+    }
+    .branch-card.accent-blue {
+      border-top-color: var(--blue);
+    }
+    .branch-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+    .branch-card.accent-blue .branch-label {
+      color: var(--blue);
+    }
+    .branch-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.45rem;
+    }
+    .branch-desc {
+      font-size: 0.88rem !important;
+      line-height: 1.6 !important;
+      color: var(--text-muted) !important;
+      margin: 0 !important;
+    }
+
+    .table-wrap {
+      margin: 2rem 0 2.25rem;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--divider);
+      background: var(--bg-card);
+    }
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+      font-size: 0.86rem;
+      line-height: 1.55;
+    }
+    .comparison-table thead th {
+      background: rgba(242, 169, 0, 0.12);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: 0.85rem 0.95rem;
+      border-bottom: 1px solid var(--divider);
+    }
+    .comparison-table tbody td {
+      padding: 0.8rem 0.95rem;
+      border-bottom: 1px solid var(--divider);
+      color: var(--text-muted);
+      vertical-align: top;
+    }
+    .comparison-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .comparison-table tbody td:first-child {
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .comparison-table tbody tr:hover td {
+      background: rgba(242, 169, 0, 0.04);
+    }
+
+    .deep-dive {
+      padding: 0.95rem 1.25rem;
+      background: var(--bg-card);
+      border: 1px dashed var(--divider);
+      border-left: 3px solid var(--gold);
+    }
+    .deep-dive summary {
+      color: var(--text);
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      padding: 0.15rem 0;
+    }
+    .deep-dive[open] summary {
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--divider);
+    }
+    .deep-dive p:last-child {
+      margin-bottom: 0.25rem;
+    }
+
+    .author-note-box {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--divider);
+      border-left: 3px solid var(--blue);
+      border-radius: var(--radius-md);
+      padding: 1.2rem 1.4rem;
+    }
+    .author-note-box p + p {
+      margin-top: 0.65rem;
+    }
+
+    .references-intro {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 1.15rem;
+    }
+    .references-list li > div {
+      flex: 1;
+      min-width: 0;
+    }
+    .ref-link {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      word-break: break-all;
+      margin-left: 0.2rem;
+    }
+    .ref-note {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      margin-top: 0.15rem;
+    }
+    .afterword-banner {
+      margin: 3rem 0 1.25rem;
+      padding: 0.85rem 1.15rem;
+      background: rgba(46, 122, 173, 0.08);
+      border: 1px solid rgba(46, 122, 173, 0.22);
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    body.dark-mode .afterword-banner {
+      color: var(--blue-light);
+    }
+    .note-card p + p {
+      margin-top: 0.75rem;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+    }
+    .note-card .concept-body {
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== READING PROGRESS ========== -->
+  <div id="reading-progress"></div>
+
+  <!-- ========== HEADER ========== -->
+  <header>
+    <div class="header-inner">
+      <a class="logo-wrap" href="index.html">
+        <img src="logo.svg" alt="Logo Bvandia">
+        <span class="logo-text">Bvandia <span>Science</span> Journey</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <nav id="main-nav">
+        <a href="index.html">Home</a>
+        <a href="artikel.html" class="active">Articles</a>
+        <a href="constellations.html">Constellations</a>
+        <a href="about.html">About</a>
+        <a href="kontak.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== HERO IMAGE ========== -->
+  <div class="article-hero">
+    <div class="hero-image-wrap">
+      <img src="https://firesmartbc.ca/wp-content/uploads/2021/05/ember-banner.jpg" alt="Diskusi antara sang pemuda dan orang tua paruh baya" id="hero-img">
+      <span class="hero-caption">Illustration by firesmartbc.ca</span>
+    </div>
+  </div>
+
+  <!-- ========== ARTICLE META ========== -->
+  <div class="article-meta-header">
+    <span class="article-category">
+      <i class="fas fa-brain"></i>
+      Filsafat &amp; Kontemporer
+    </span>
+
+    <h1 class="article-title">Keeping the Ember Alive</h1>
+
+    <p class="article-subtitle">
+      Di sebuah beranda sunyi pinggir sawah, antara cahaya dingin layar ponsel dan bara kecil di tungku tanah liat, seorang pemuda abad ke-21 menggugat Tuhan, keadaan, dan dunia yang makin mati rasa, sembari menemukan kembali makna keberanian untuk tetap berpikir.
+    </p>
+
+    <div class="article-byline">
+      <div class="byline-avatar">B</div>
+      <div class="byline-info">
+        <div class="byline-name">Bima Saktiawan</div>
+        <div class="byline-meta">
+          <span><i class="fas fa-calendar-alt"></i> 12 Juni 2026</span>
+          <span><i class="fas fa-stopwatch"></i> <span id="reading-time">-</span> menit membaca</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== ARTICLE LAYOUT ========== -->
+  <div class="article-layout">
+
+    <!-- MAIN CONTENT -->
+    <article class="article-content">
+      <a href="artikel.html" class="back-link">
+        <i class="fas fa-arrow-left"></i> Kembali ke artikel
+      </a>
+
+      <details class="mobile-toc" id="mobile-toc">
+        <summary>
+          <span><i class="fas fa-list"></i> Daftar Isi</span>
+          <i class="fas fa-chevron-down toc-chevron"></i>
+        </summary>
+        <ul class="toc-list" id="mobile-toc-list"></ul>
+      </details>
+
+      <!-- ========== TANGGA PEMAHAMAN (1): SEBELUM MEMBACA + INTISARI ========== -->
+      <div class="learn-box prereq-box" id="prereq-box" hidden>
+        <div class="section-label"><i class="fas fa-compass"></i> Sebelum membaca</div>
+        <ul class="learn-list" id="prereq-list"></ul>
+      </div>
+
+      <div class="learn-box summary-box">
+        <div class="section-label"><i class="fas fa-bolt"></i> Intisari 1 menit</div>
+        <ul class="learn-list">
+          <li>Cerita fiksi filosofis ini mengikuti seorang pemuda yang menolak mati rasa di tengah krisis sosial dan banjir digital, berdialog dengan Hugo tentang <em>teodisi</em>, kebebasan kehendak, serta tanggung jawab berpikir.</li>
+          <li>Lelucon pasrah seperti &ldquo;memang begini dunianya&rdquo; tampak realistis, padahal berakar pada kelelahan kognitif (<em>psychic numbing</em>), akselerasi zaman, dan apa yang Jean-Paul Sartre sebut <em>bad faith</em>.</li>
+          <li>Kita tidak diwajibkan menyelamatkan seluruh dunia seorang diri; tugas paling mendasar manusia tetaplah menolak berhenti berpikir (<em>Sapere aude</em>) dan menjaga api kecil pertanyaan tetap menyala di lingkungan terdekat.</li>
+        </ul>
+      </div>
+
+      <div class="prose" id="article-prose">
+
+        <!-- PROLOG (Paragraf pertama otomatis jadi drop cap) -->
+        <p>
+          Siang itu, di sebuah meja panjang tempat cangkir kopi berdesakan dengan layar ponsel yang terus berkedip, perdebatan berakhir hanya dalam satu tarikan napas. Ketika ia bertanya mengapa sebuah berita korupsi yang nilainya sanggup membiayai ribuan sekolah bisa lewat begitu saja seperti ramalan cuaca, seseorang di seberang meja tertawa kecil. &ldquo;Sudah, jangan banyak mikir. Generasi stroberi memang paling hobi mendramatisir keadaan. Memang dari dulu dunia begini,&rdquo; katanya, lalu kembali menggulir layar tanpa mengangkat kepala.
+        </p>
+
+        <p>
+          Label itu sudah terlalu akrab di telinganya: <em>generasi stroberi</em>, <em>snowflake</em>, manja, pemalas, si paling <em>mental health</em>. Kadang, saat lelah menyelinap, ia bahkan bertanya dalam hati apakah tuduhan itu benar sebagian. Isi kepalanya kerap dianggap terlalu &ldquo;liar&rdquo; oleh orang-orang terdekatnya. Setiap kali ia mencoba mengurai kegelisahannya dengan jujur, ia malah disambut cibiran sebagai pembangkang atau anak muda yang kurang bersyukur.
+        </p>
+
+        <p>
+          Maka ia memilih jalan yang lebih sunyi: <em>menulis</em>. Setiap jengkal pertanyaan yang ditolak meja makan dan ruang kelas ia titipkan ke buku catatan dan aplikasi notes di ponselnya. Dan setiap kali tumpukan tulisan itu terasa terlalu berat untuk dipikul seorang diri, ia selalu tahu satu tempat tujuan.
+        </p>
+
+        <p>
+          Sore itu, saat langit memerah di balik deretan pohon kelapa, langkah kakinya berhenti di beranda rumah kayu sederhana milik kerabat jauhnya: <strong>Hugo</strong>, lelaki paruh baya berambut memutih yang sering ia panggil &ldquo;orang tua bangka&rdquo; sebagai gurauan akrab. Hugo bukan guru bergelar panjang, melainkan seorang intelektual sunyi yang wajahnya selalu tenang seperti permukaan sumur tua. Di antara dua kursi kayu, sebuah tungku tanah liat kecil mengepulkan asap tipis dari sabut kering dan sebongkah bara merah pengusir nyamuk. Dua gelas teh tubruk panas menguarkan wangi melati di atas meja.
+        </p>
+
+        <p>
+          Si pemuda duduk, menyalakan layar ponselnya yang memancarkan cahaya biru pucat di tengah senja hangat. Ia hendak membawa satu pertanyaan yang mengganggu tidurnya sejak siang: <strong>di tengah dunia yang rusak oleh sistem dan kelelahan kolektif, masihkah masuk akal menuntut manusia untuk bertanggung jawab, tetap baik, dan tidak ikut mati rasa?</strong>
+        </p>
+
+        <!-- BABAK I -->
+        <h2 id="pengadilan-terhadap-langit">Babak I: Catatan 8 Juni dan Pengadilan terhadap Langit</h2>
+
+        <p>
+          &ldquo;Aku tidak sedang ingin berdebat soal politik lagi,&rdquo; kata si pemuda pelan. &ldquo;Aku cuma mau membacakan sesuatu yang kutulis tadi sore.&rdquo; Hugo mengangguk tanpa memotong, membiarkan suara jangkrik di tepi sawah mengisi jeda sebelum si pemuda mulai membaca.
+        </p>
+
+        <div class="concept-card reveal note-card">
+          <div class="concept-label">Isi Catatan</div>
+          <div class="concept-term">8 Juni 2026</div>
+          <p class="concept-body">Bagaimanapun juga, aku selalu percaya pada kebaikan Tuhan. Hanya saja, cara-Nya mewujudkan kebaikan tersebut kerap menjadi misteri. Alhasil, kita hanya bisa menebak niat-Nya berdasarkan situasi yang sedang kita hadapi atau dari sudut pandang kita hari ini.</p>
+          <p>Padahal, sudut pandang manusia itu sangat bias: mudah ditekuk suasana hati, emosi, ego, dan terlalu banyak variabel tersembunyi yang tak sanggup kita raba. Itulah mengapa mungkin hal terbaik yang bisa kita lakukan hanyalah bertahan dan menjalaninya. Setiap kita punya peran dalam lika-liku peradaban manusia.</p>
+          <p>Namun, di tengah keadaan yang terpuruk dan sistem yang nyaris ambruk, bukankah masuk akal jika <em>manusia melakukan segala cara demi tetap waras? Bukankah itu sekadar naluri bertahan hidup di tengah badai?</em> Lalu, <em>apakah pantas manusia yang menjalankan naluri bertahannya dihukum seolah-olah seluruh keadaan ini berada dalam kendalinya?</em></p>
+          <p>Aku yakin, ketika seseorang yang berpendidikan dan sadar akan dampak perbuatannya melakukan sesuatu yang dicap &ldquo;buruk&rdquo;, di lubuk hati terdalamnya ia sebenarnya tidak sungguh-sungguh ingin melakukan kebodohan itu. Ini tentu mengecualikan mereka yang memang pendek akal atau tak pernah punya kesempatan belajar.</p>
+        </div>
+
+        <p>
+          Layar ponsel meredup dengan sendirinya. Si pemuda menatap bara merah di tungku tanah liat, lalu mengangkat wajahnya. &ldquo;Kalau semua orang cuma sedang berjuang bertahan hidup di tengah ruangan yang terbakar, Hugo... apakah Tuhan akan tetap menghukum orang yang panik dan mendorong pintu sampai melukai orang lain?&rdquo;
+        </p>
+
+        <p>
+          Hugo menyesap tehnya perlahan. Uap tipis menyapu kacamatanya sejenak sebelum ia meletakkan gelas itu di atas meja kayu.
+        </p>
+
+        <p>
+          &ldquo;Pertama-tama,&rdquo; ujar Hugo lembut, &ldquo;izinkan aku berkata bahwa label &lsquo;pembangkang&rsquo; yang dilemparkan orang-orang kepadamu bukanlah penemuan baru. Dua puluh empat abad lalu di Athena, seorang lelaki tua bernama <strong>Sokrates</strong> diadili karena dianggap merusak pikiran pemuda. Dalam <em>Apologia</em> yang ditulis muridnya, <strong>Plato</strong>, Sokrates justru membandingkan dirinya dengan seekor <em>gadfly</em>, lalat pengganggu yang terus menggigit seekor kuda besar yang jinak dan mengantuk agar tidak tertidur selamanya. Dan di dalam <em>Republik</em>, Plato menggambar <strong>Alegori Gua</strong>: siapa pun yang sempat keluar melihat matahari lalu kembali bercerita tentang cahaya, pasti akan dianggap gila atau mengancam oleh orang-orang yang sudah telanjur nyaman menonton bayangan di dinding.&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Jadi bertanya itu bukan dosa?&rdquo; gumam si pemuda, sedikit getir.
+        </p>
+
+        <p>
+          &ldquo;Bukan hanya bukan dosa, tetapi ia justru inti dari filsafat,&rdquo; jawab Hugo. &ldquo;Dan pertanyaanmu barusan menyentuh dua cabang tertua dalam filsafat sekaligus. Pertama, <strong>epistemologi</strong>, ketika kamu menyadari bahwa pandangan manusia terbatas dan penuh bias. Kelak <strong>Immanuel Kant</strong> bahkan menunjukkan betapa akal budi kita hanya sanggup menangkap dunia sejauh kacamata indera dan kategori pikiran kita memungkinkan, bukan keseluruhan realitas sebagaimana adanya. Kedua, pertanyaanmu menyentuh wilayah teologi dan metafisika yang pada tahun 1710 diberi nama <strong><em>theodicy</em></strong> atau <strong>teodisi</strong> oleh filsuf Jerman <strong>Gottfried Wilhelm Leibniz</strong>: sebuah usaha membela kebaikan dan keadilan Tuhan di hadapan pengadilan akal budi manusia yang melihat penderitaan.&rdquo;
+        </p>
+
+        <p>
+          Alis si pemuda berkerut. &ldquo;Jadi ini bukan soal aku mulai kehilangan iman?&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Sebaliknya. Iman yang tidak berani mengajukan pertanyaan keras sering kali hanya kebiasaan yang dirawat ketakutan,&rdquo; sahut Hugo. &ldquo;Jauh sebelum Leibniz, ada satu teka-teki logika terkenal yang dikaitkan oleh penulis Kristen abad keempat, Lactantius, kepada filsuf Yunani kuno <strong>Epikuros</strong>: jika Tuhan ingin mencegah kejahatan tetapi tidak mampu, maka Ia tidak mahakuasa. Jika Ia mampu tetapi tidak mau, maka Ia kejam. Jika Ia mampu sekaligus mau, dari mana datangnya kejahatan itu?&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Dan apa jawaban para filsuf?&rdquo; tanya si pemuda cepat.
+        </p>
+
+        <p>
+          &ldquo;Macam-macam,&rdquo; kata Hugo. &ldquo;Leibniz mencoba menjawab bahwa dunia ini adalah yang terbaik dari segala kemungkinan dunia yang selaras secara logis. Di abad ke-20, filsuf agama <strong>John Hick</strong> menghidupkan kembali tradisi teolog awal Irenaeus lewat konsep <strong><em>soul-making theodicy</em></strong>: manusia tidak diciptakan langsung matang seperti patung selesai, melainkan ditempa di &lsquo;lembah pembentukan jiwa&rsquo; tempat keberanian, empati, dan cinta sejati hanya mungkin lahir karena ada kesulitan nyata dan kebebasan memilih.&rdquo;
+        </p>
+
+        <p>
+          Si pemuda tiba-tiba menegakkan punggungnya. Cahaya bara memantul tajam di matanya. &ldquo;Tunggu dulu, Hugo. Kedengarannya rapi di atas kertas, tapi aku tidak bisa menelan itu bulat-bulat. Kalau dunia ini cuma ruang menempa jiwa, bukankah biayanya terlalu brutal bagi anak-anak yang mati kelaparan atau orang kecil yang bahkan tak punya ruang untuk memilih?&rdquo;
+        </p>
+
+        <p>
+          Hugo tersenyum lebar untuk pertama kalinya malam itu. Senyum yang tampak bangga.
+        </p>
+
+        <p>
+          &ldquo;Bagus! Jangan pernah mengangguk cuma karena argumenku terdengar rapi,&rdquo; katanya. &ldquo;Bantahanmu barusan persis seperti teriakan tokoh <strong>Ivan Karamazov</strong> dalam novel <em>The Brothers Karamazov</em> karya <strong>Fyodor Dostoevsky</strong>. Ivan tidak menyangkal keberadaan Tuhan; ia hanya berkata bahwa jika harmoni akhir dunia harus dibayar dengan air mata anak yang tidak bersalah, maka dengan jujur ia memilih mengembalikan tiket masuknya ke harmoni itu. Pertanyaan seberat itu tidak pernah selesai dengan satu slogan penghiburan. Dan justru karena kamu berani membantah, sekarang kita bisa turun ke lapisan yang lebih jujur.&rdquo;
+        </p>
+
+        <!-- BABAK II -->
+        <h2 id="terpaksa-atau-lemah">Babak II: Terpaksa oleh Badai atau Lemah oleh Pilihan?</h2>
+
+        <p>
+          Hugo menunjuk ponsel di pangkuan si pemuda. &ldquo;Boleh aku menantang dua kalimat di catatanmu sendiri?&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Silakan,&rdquo; jawab si pemuda, sedikit waspada.
+        </p>
+
+        <p>
+          &ldquo;Pertama, kamu menulis bahwa orang berpendidikan yang berbuat buruk sebenarnya <em>tidak ingin</em> melakukannya di lubuk hati terdalamnya. Menariknya, kamu baru saja menggemakan Sokrates lagi! Dalam dialog <em>Protagoras</em>, Sokrates berpendapat bahwa tak seorang pun melakukan keburukan dengan sengaja jika ia benar-benar tahu itu buruk; kejahatan hanyalah ketidaktahuan akan apa yang sungguh-sungguh baik.&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Kedengarannya masuk akal, kan?&rdquo; sahut si pemuda.
+        </p>
+
+        <p>
+          &ldquo;Sampai murid dari muridnya, <strong>Aristoteles</strong>, mengernyitkan dahi,&rdquo; balas Hugo sambil mengangkat satu jari. &ldquo;Dalam <em>Etika Nikomakea</em> Buku VII, Aristoteles berkata pandangan itu bertentangan dengan pengalaman hidup yang paling jelas. Manusia bisa mengalami <strong><em>akrasia</em></strong>, yaitu kelemahan kehendak. Kita tahu persis tidur terlalu larut itu merusak, kita tahu menyuap itu salah, kita tahu memfitnah itu keji, namun pada detik pilihan tiba, nalar kita terseret oleh ketakutan, nafsu jangka pendek, atau keinginan untuk nyaman. Dan lebih jauh lagi, di Buku III, Aristoteles membedakan antara tindakan yang sungguh <strong>tidak sukarela</strong> akibat paksaan fisik atau ketidaktahuan yang tak terhindarkan, dengan tindakan yang tetap <strong>sukarela</strong> meski berada di bawah tekanan berat.&rdquo;
+        </p>
+
+        <p>
+          Si pemuda terdiam. Hening sebentar, hanya bunyi angin yang menyibak daun padi di sawah gelap.
+        </p>
+
+        <p>
+          &ldquo;Dan tantangan keduaku,&rdquo; lanjut Hugo dengan nada tetap hangat namun tajam, &ldquo;perhatikan kalimat terakhirmu: kamu mengecualikan mereka yang kamu sebut &lsquo;pendek akal atau tidak teredukasi&rsquo;. Hati-hati, kawan muda. Di sanalah bias yang tadi kamu kecam bisa menyelinap masuk. Bagaimana kalau sebagian besar kerusakan terbesar di dunia ini justru dirancang rapi oleh orang-orang yang sangat cerdas, bergelar tinggi, dan terdidik?&rdquo;
+        </p>
+
+        <p>
+          Pemuda itu menunduk, menelan ludah. &ldquo;Iya juga. Koruptor kelas kakap di berita itu bukan orang yang tidak bisa baca.&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Persis,&rdquo; kata Hugo. &ldquo;Di sini filsuf politik <strong>Hannah Arendt</strong> memberi peringatan yang mengerikan. Saat meliput pengadilan Adolf Eichmann, salah satu arsitek logistik Holocaust, Arendt kaget karena tidak menemukan monster haus darah. Yang duduk di kursi terdakwa hanyalah seorang birokrat biasa yang rapi, rajin, dan selalu membela diri dengan kalimat bahwa ia cuma menjalankan tugas serta mematuhi hukum. Arendt menyebutnya <strong>banalitas kejahatan</strong> (<em>the banality of evil</em>): kejahatan raksasa tidak selalu lahir dari niat jahat yang heroik, melainkan dari ketidakmauan yang dangkal untuk berhenti dan <em>berpikir</em> tentang dampak perbuatan sendiri terhadap sesama manusia.&rdquo;
+        </p>
+
+        <blockquote class="pull-quote reveal">
+          <p>Kalau keadaan bisa mendorong orang menjadi buruk, lalu apa yang tersisa dari diri kita? Apakah adil menyalahkan seseorang yang hanya berusaha tidak tenggelam?</p>
+          <cite>Gugatan si Pemuda di beranda sawah</cite>
+        </blockquote>
+
+        <p>
+          Hugo merunduk, mengambil ranting kecil di dekat kakinya, lalu menggambar dua kotak terpisah di tanah berdebu di samping beranda.
+        </p>
+
+        <p>
+          &ldquo;Filsuf Stoikisme <strong>Epictetus</strong>, yang dulu hidup sebagai budak di Roma sebelum menjadi guru besar, menawarkan satu pisau bedah paling jernih dalam buku pegangannya, <em>Enchiridion</em>,&rdquo; kata Hugo. &ldquo;Di halaman pertama, ia membagi segala sesuatu menjadi dua ranah: hal-hal yang <strong>berada dalam kuasa kita</strong>, dan hal-hal yang <strong>tidak berada dalam kuasa kita</strong>. Tubuh kita, keluarga tempat kita lahir, ekonomi negara, cuaca politik, dan bencana alam tidak berada di dalam kuasa penuh kita. Tapi penilaian batin, niat, pilihan sikap, dan tindakan kita sendiri adalah wilayah milik kita.&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Jadi memaklumi keadaan tidak sama dengan menghapus tanggung jawab?&rdquo; tanya si pemuda lirih.
+        </p>
+
+        <p>
+          &ldquo;Tepat sekali,&rdquo; sahut Hugo. &ldquo;Keadaan bisa menjadi alasan untuk memperbesar <strong>belas kasih</strong> ketika kita menilai manusia yang terjepit. Tapi ia bukan cek kosong yang menghapus <strong>tanggung jawab moral</strong>. Sebab pada titik kita percaya manusia seratus persen ditentukan lingkungannya tanpa sisa ruang pilihan, kita sedang mencabut martabat manusia itu sendiri dan menurunkannya menjadi sekadar batu yang hanya bergerak jika dilempar.&rdquo;
+        </p>
+
+        <!-- BABAK III -->
+        <h2 id="mati-rasa-di-tengah-badai">Babak III: Mati Rasa di Tengah Badai yang Terlalu Cepat</h2>
+
+        <p>
+          Si pemuda menarik napas panjang, dadanya terasa sesak lagi saat pikirannya melayang ke dunia luar beranda itu.
+        </p>
+
+        <p>
+          &ldquo;Aku paham logikanya secara pribadi, Hugo,&rdquo; katanya, nadanya kembali naik. &ldquo;Tapi lihat hidup di negeri kita sekarang! Rasanya seperti diuji tanpa henti. Ketidakadilan sistemik, birokrasi yang makin ganjil, harga hidup yang mencekik sementara panggung atas terus memamerkan kemewahan. Dan yang paling menyakitkan buatku bukanlah para penjahatnya... melainkan betapa <em>cepatnya semua orang menjadi biasa saja</em>. Dulu kalau ada kabar buruk, orang marah. Sekarang, mereka cuma menghela napas, lalu menjadikan tragedi itu bahan lelucon receh di grup chat. Mengapa kita bisa segampang itu menyerah?&rdquo;
+        </p>
+
+        <p>
+          Hugo mengarahkan pandangannya ke bentangan sawah yang kini gelap total. Seekor ngengat kecil menabrak cahaya bara di tungku, berputar limbung, lalu terbang menjauh.
+        </p>
+
+        <p>
+          &ldquo;Bukan semata karena moralitas generasi ini lenyap,&rdquo; jawab Hugo pelan. &ldquo;Ada tiga mesin besar yang sedang memeras empati manusia sekaligus.&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Mesin pertama bekerja di dalam kepala kita. Psikolog <strong>Paul Slovic</strong> menyebutnya <strong><em>psychic numbing</em></strong> atau mati rasa psikis. Otak manusia sanggup menangis untuk satu anak yang tersesat di depan mata, tetapi anehnya menjadi beku ketika layar menampilkan sepuluh ribu atau sejuta korban sekaligus. Saat skala keburukan membesar dan terjadi tanpa jeda, pikiran kita menurunkan sakelar empati sebagai mekanisme pertahanan diri agar batin tidak meledak. Ini diperparah oleh <strong><em>evolutionary mismatch</em></strong>: otak kita berevolusi ratusan ribu tahun untuk hidup di kelompok kecil yang konsekuensi tindakannya tampak langsung. Kini, dalam dua abad terakhir, terutama tiga dekade belakangan, kita dipaksa menghuni sistem raksasa yang abstrak dan teramat lambat pertanggungjawabannya. Otak purba kita kewalahan.&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Mesin kedua adalah kecepatan,&rdquo; sambung Hugo. &ldquo;Sosiolog dan filsuf kritis <strong>Hartmut Rosa</strong> menyebut penyakit zaman kita sebagai <strong>akselerasi sosial</strong>. Rasanya seperti berdiri di atas lereng tanah yang ikut meluncur ke bawah: kita harus berlari makin kencang setiap hari hanya untuk bertahan di tempat yang sama. Dan filsuf <strong>Byung-Chul Han</strong> dalam <em>The Burnout Society</em> menangkap sisi dalamnya: di zaman performa yang memuja produktivitas tanpa batas, kita tidak lagi hanya ditekan mandor dari luar. Kita mengeksploitasi diri sendiri sampai habis napas. Orang yang kelelahan total hampir tidak pernah punya energi tersisa untuk duduk diam, merenung, atau marah secara bermakna.&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Dan mesin ketiga?&rdquo; tanya si pemuda.
+        </p>
+
+        <p>
+          &ldquo;Imajinasi yang disempitkan,&rdquo; kata Hugo lirih. &ldquo;Kritikus budaya <strong>Mark Fisher</strong> menggambarkan suasana batin itu lewat apa yang ia sebut <strong>realisme kapitalis</strong>: perasaan kolektif bahwa bukan cuma sistem yang ada sekarang ini satu-satunya yang berjalan, tetapi bahkan <em>mustahil membayangkan alternatif yang masuk akal</em>. Ketika orang menganggap keburukan sebagai hukum alam seperti gravitasi, maka sinisme terasa seperti sikap yang paling dewasa.&rdquo;
+        </p>
+
+        <p>
+          Si pemuda menatap tangannya sendiri yang sedikit bergetar. &ldquo;Lalu di mana orang-orang besar itu, Hugo? Dulu setiap kali peradaban terpuruk, sejarah selalu melahirkan sosok pembawa lentera: nabi, pemikir, revolusioner. Kenapa sekarang panggung terasa begitu kosong? Apa para pahlawan itu memang cuma bumbu cerita sejarah?&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Bisa jadi bentuknya yang berubah,&rdquo; jawab Hugo tenang. &ldquo;Dalam masa transisi yang cepat, perhatian kita masih mencari satu sosok karismatik berkuda putih yang sanggup menyelesaikan segalanya. Padahal hari ini, perubahan yang lebih tahan lama mungkin sedang dirawat secara sunyi oleh ribuan orang biasa yang menolak ikut mati rasa. Mereka bukan tokoh utama di koran atau layar tren, tetapi merekalah yang menjaga agar standar kewarasan tidak tenggelam di lingkaran kecilnya masing-masing.&rdquo;
+        </p>
+
+        <!-- BABAK IV -->
+        <h2 id="dua-sangkar-masa-depan">Babak IV: Dua Sangkar Masa Depan dan Cahaya di Saku</h2>
+
+        <p>
+          Angin malam berembus makin kencang, menggoyang ujung daun pisang di tepi halaman. Bara di tungku sempat meredup sejenak, membuat wajah Hugo separuh tenggelam dalam bayangan.
+        </p>
+
+        <p>
+          &ldquo;Tapi aku tetap takut, Hugo,&rdquo; aku si pemuda, suaranya nyaris pecah oleh kejujuran yang jarang ia keluarkan di depan siapa pun. &ldquo;Manusia belajar terlalu lambat, sementara teknologi berlari makin gila. Aku takut dua puluh tahun lagi kita jatuh ke dalam <em>chaos</em> total karena tak seorang pun lagi sanggup memahami sistem yang kita buat sendiri. Atau malah lebih buruk: kita masuk ke sangkar pengendalian ketat segelintir elite, seperti mimpi buruk <strong>George Orwell</strong> dalam <em>1984</em>.&rdquo;
+        </p>
+
+        <p>
+          Hugo menatap pemuda itu cukup lama, tidak mencoba mempermanis kenyataan.
+        </p>
+
+        <p>
+          &ldquo;Kedua ketakutan itu bukan khayalan,&rdquo; kata Hugo datar. &ldquo;Dan celakanya, keduanya sedang berjalan beriringan. Ketika sistem global menjadi terlalu rumit bagi akal mayoritas warganya, kepercayaan sosial retak, masyarakat mudah disetir emosi sesaat, dan kekacauan selalu mengintai di balik layar.&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Namun soal sangkar kedua,&rdquo; Hugo mengangkat dagu, menunjuk benda persegi yang kembali menyala dingin di pangkuan si pemuda, &ldquo;lihat apa yang sejak tadi ikut menemanimu. Di abad ke-21 ini, &lsquo;Big Brother&rsquo; tidak perlu memakai sepatu lars, kawat berduri, atau polisi rahasia yang merobek buku-buku di depan pintumu. Kita mengundangnya sendiri ke dalam saku celana.&rdquo;
+        </p>
+
+        <p>
+          Si pemuda refleks melihat layar ponselnya. Tiga notifikasi merah berkedip di sana, seperti mata kecil yang tak pernah tidur.
+        </p>
+
+        <p>
+          &ldquo;Pada tahun 1985,&rdquo; lanjut Hugo, &ldquo;pemikir media <strong>Neil Postman</strong> dalam <em>Amusing Ourselves to Death</em> membandingkan dua ramalan distopia besar: <strong><em>Nineteen Eighty-Four</em></strong> karya <strong>George Orwell</strong> dan <strong><em>Brave New World</em></strong> karya <strong>Aldous Huxley</strong>. Orwell mencemaskan mereka yang melarang buku dan merampas kebenaran dari tangan kita; Huxley mencemaskan dunia yang menenggelamkan kebenaran di dalam lautan hal remeh dan hiburan tanpa ujung sampai kita sendiri kehilangan selera untuk peduli. Ringkasnya, Orwell takut pada <em>apa yang kita benci</em> yang akan menghancurkan kita; Huxley takut pada <em>apa yang kita cintai</em> yang akan menghancurkan kita.&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Dan hari ini,&rdquo; tambah Hugo dengan suara yang mengendap tajam, &ldquo;kita menemukan versi mutakhirnya. Ekonom dan pemikir sosial <strong>Shoshana Zuboff</strong> menamakannya <strong><em>surveillance capitalism</em></strong>. Saat segelintir raksasa teknologi memiliki data perilaku miliaran manusia sementara kita tidak tahu bagaimana algoritma mereka bekerja, tercipta <strong>asimetri pengetahuan dan kekuasaan</strong> yang tak pernah ada presedennya. Mereka tak perlu memaksa dengan cambuk; cukup membentuk apa yang kamu lihat, apa yang membuatmu marah, apa yang kamu inginkan, dan apa yang kamu anggap normal. Kamu akan merasa sepenuhnya bebas, bahkan saat seluruh arah perhatianmu sudah digiring.&rdquo;
+        </p>
+
+        <p>
+          Si pemuda memadamkan layar ponselnya dengan sekali tekan. Beranda kembali hangat oleh satu-satunya cahaya yang tersisa: merah tipis dari tungku tanah liat.
+        </p>
+
+        <p>
+          &ldquo;Kalau begitu... apa gunanya aku berpikir?&rdquo; bisiknya. &ldquo;Kalau mesinnya sebesar itu dan kepalaku sekecil ini, mungkin teman-temanku benar. Mungkin kalimat &lsquo;ya mau bagaimana lagi, memang begini dunianya&rsquo; adalah pilihan paling waras untuk menyelamatkan diri.&rdquo;
+        </p>
+
+        <p>
+          Untuk pertama kalinya malam itu, suara Hugo terdengar tegas.
+        </p>
+
+        <p>
+          &ldquo;Justru di situlah jebakan terdalamnya. Filsuf eksistensialisme Prancis <strong>Jean-Paul Sartre</strong> dalam <em>Being and Nothingness</em> memberi nama untuk pelarian itu: <strong><em>bad faith</em></strong> atau <em>mauvaise foi</em>. Manusia terdiri atas dua hal sekaligus: <em>faktisitas</em>, yakni segala kenyataan yang tak bisa kita pilih seperti tahun kelahiran, sistem ekonomi yang kita warisi, atau keterbatasan tubuh kita; dan <em>transendensi</em>, yakni kebebasan kita untuk mengambil sikap dan melampaui kenyataan itu. Ketika seseorang berkata &lsquo;aku tidak punya pilihan lain selain ikut rusak&rsquo;, padahal di dalam hati ia tahu masih ada ruang kecil untuk menolak, ia sedang membohongi kebebasannya sendiri dan berpura-pura menjadi benda mati seperti meja kayu ini.&rdquo;
+        </p>
+
+        <!-- BABAK V -->
+        <h2 id="menjaga-bara-tetap-menyala">Babak V: Menggulung Batu Sisyphus, Menjaga Bara Tetap Menyala</h2>
+
+        <p>
+          Si pemuda tersentak kecil. Bukan karena dimarahi, melainkan karena ia tahu persis perasaan di balik kalimat Sartre itu: rasa nyaman yang aneh setiap kali kita berhasil menyalahkan sistem sepenuhnya atas kepasrahan kita sendiri.
+        </p>
+
+        <p>
+          &ldquo;Jadi kita memang ditakdirkan terus mendorong batu berat ke atas bukit, melihatnya jatuh lagi, lalu turun untuk mendorongnya kembali?&rdquo; tanyanya pelan, separuh tersenyum getir.
+        </p>
+
+        <p>
+          &ldquo;Kamu baru saja memanggil nama <strong>Albert Camus</strong>,&rdquo; balas Hugo lembut. &ldquo;Dalam esainya <em>The Myth of Sisyphus</em>, Camus membahas persis perasaan yang sedang menghimpitmu sekarang: <strong>absurditas</strong>. Absurd lahir dari tabrakan antara dahaga manusia akan makna dan kejelasan dengan dunia yang kerap bisu, acak, dan tak masuk akal. Menghadapi absurditas itu, Camus menolak dua jalan pintas: ia menolak menyerah pada kematian, dan ia juga menolak &lsquo;bunuh diri filosofis&rsquo;, yakni berpura-pura dunia ini sudah baik-baik saja demi menenangkan kecemasan.&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Lalu apa yang tersisa?&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Pemberontakan sadar,&rdquo; kata Hugo. &ldquo;Tetap membuka mata lebar-lebar, tetap memelihara kejernihan, dan tetap memilih kebaikan justru di dunia yang tak selalu menjanjikan hadiah. Itulah sebabnya Camus menutup esainya dengan kalimat yang melegenda: <em>kita harus membayangkan Sisyphus bahagia</em>. Bukan karena batunya ringan, bukan pula karena bukitnya menghilang, melainkan karena pada detik ia sadar atas langkahnya sendiri, takdir itu berhenti menjadi miliknya para dewa dan menjadi urusan manusia.&rdquo;
+        </p>
+
+        <p>
+          Tepat saat itu, asap putih dari tungku tanah liat mendadak menipis. Bara merah di dalamnya kini tertutup lapisan abu kelabu, tinggal setitik kecil yang berdenyut lemah seperti jantung yang kelelahan.
+        </p>
+
+        <p>
+          Hugo meraih sepotong bambu kecil di samping kursinya, lalu mengulurkannya ke arah si pemuda.
+        </p>
+
+        <p>
+          &ldquo;Jangan coba meniup seluruh malam ini sampai terang benderang,&rdquo; kata Hugo sambil tersenyum. &ldquo;Cukup tiup satu bara itu. Pelan-pelan. Kalau terlalu keras, abunya terbang dan apinya malah mati.&rdquo;
+        </p>
+
+        <p>
+          Si pemuda mengambil potongan bambu itu. Ia mencondongkan badan, mendekatkannya ke tungku, lalu mengembuskan napas panjang yang lembut. Abu kelabu tersingkap. Dalam hitungan detik, titik kecil itu berpijar oranye terang, memantulkan cahaya hangat ke wajah keduanya sekaligus menghalau dingin malam.
+        </p>
+
+        <p>
+          &ldquo;Kamu tidak memikul tugas menyelamatkan seluruh dunia malam ini,&rdquo; bisik Hugo. &ldquo;Sebagaimana seruan singkat yang pernah dikutip Kant sebagai semboyan pencerahan: <strong><em>Sapere aude!</em></strong> Beranilah menggunakan akal budimu sendiri. Keluar dari ketidakdewasaan yang sebenarnya kita pelihara sendiri karena malas dan takut. Selama masih ada orang yang terus merawat pertanyaan jujur, terus menulis, dan menolak menyetujui keburukan sebagai hal yang normal di lingkarannya yang paling kecil, peradaban tidak akan benar-benar padam.&rdquo;
+        </p>
+
+        <p>
+          Si pemuda meletakkan bambu kecil itu kembali ke samping tungku. Rasa sesak di dadanya tidak lenyap seratus persen seperti sulap. Dunia di luar sana tetap sama rumitnya, berita pagi besok mungkin tetap sama memuakkannya, dan ia tahu perdebatan di meja makan belum tentu berubah. Namun anehnya, ada ketenangan baru yang terasa kokoh di dalam dadanya.
+        </p>
+
+        <p>
+          &ldquo;Terima kasih, Hugo,&rdquo; ucapnya sambil bangkit dan menjabat tangan lelaki tua itu erat. &ldquo;Aku datang tadi sore sebenarnya cuma ingin mengeluh dan mencari pembenaran untuk lelah. Pulangnya, aku malah dapat pekerjaan rumah.&rdquo;
+        </p>
+
+        <p>
+          &ldquo;Rumah ini selalu terbuka kalau pekerjaan rumahmu terasa terlalu berat,&rdquo; sahut Hugo tulus. &ldquo;Jangan lupa terus menulis.&rdquo;
+        </p>
+
+        <p>
+          Pemuda itu melangkah turun dari beranda, menyusuri pematang kecil menuju jalan utama. Ponsel di tangannya sempat bergetar sekali, tetapi kali ini ia tidak menatapnya. Ia memasukkannya ke dalam saku celana, membiarkan matanya terbiasa dengan gelapnya malam dan kerlip kunang-kunang di atas padi.
+        </p>
+
+        <p>
+          Di belakangnya, Hugo tetap duduk sendirian di beranda kayu. Ia memandang nyala oranye tipis di dalam tungku tanah liat, lalu berbisik lirih pada angin yang melintas di antara sawah:
+        </p>
+
+        <p class="closing-whisper">&ldquo;Semoga api itu tidak pernah padam.&rdquo;</p>
+
+        <!-- PEMISAH ANTARA CERITA DAN BEDAH FILSAFAT -->
+        <div class="afterword-banner">
+          <i class="fas fa-compass"></i>
+          Bedah Filsafat di Balik Cerita: Peta Konsep &amp; Tangga Pemahaman
+        </div>
+
+        <!-- PETA FILSAFAT DASAR -->
+        <h2 id="peta-filsafat">Peta Filsafat Dasar di Balik Percakapan Hugo</h2>
+
+        <p>
+          Filsafat sering terdengar seperti menara gading yang jauh dari hidup harian, padahal seluruh obrolan di beranda tadi sesungguhnya berdiri tepat di atas empat cabang paling dasar dari ilmu filsafat. Memahami keempat cabang ini membantu kita melihat mengapa satu pertanyaan sederhana tentang &ldquo;dunia yang rusak&rdquo; bisa bercabang ke mana-mana.
+        </p>
+
+        <div class="branch-grid reveal">
+          <div class="branch-card">
+            <span class="branch-label">Cabang 01</span>
+            <div class="branch-title">Epistemologi (Ilmu Pengetahuan)</div>
+            <p class="branch-desc">Menanyakan <em>bagaimana kita tahu sesuatu</em> dan apa batas keyakinan kita. Dalam cerita, muncul lewat kesadaran si pemuda atas bias sudut pandang, Alegori Gua Plato, dan pembedaan batas akal budi ala Kant.</p>
+          </div>
+          <div class="branch-card accent-blue">
+            <span class="branch-label">Cabang 02</span>
+            <div class="branch-title">Metafisika &amp; Teodisi</div>
+            <p class="branch-desc">Menanyakan hakikat realitas, keberadaan Tuhan, dan makna penderitaan. Dalam cerita, hadir lewat Trilemma Epikuros, istilah <em>theodicy</em> Leibniz, <em>soul-making</em> John Hick, hingga gugatan Ivan Karamazov.</p>
+          </div>
+          <div class="branch-card accent-blue">
+            <span class="branch-label">Cabang 03</span>
+            <div class="branch-title">Etika (Filsafat Moral)</div>
+            <p class="branch-desc">Menanyakan apa yang baik, buruk, adil, dan sejauh mana manusia bertanggung jawab. Hadir lewat debat Sokrates vs. Aristoteles tentang <em>akrasia</em>, dikotomi kendali Epictetus, serta banalitas kejahatan Hannah Arendt.</p>
+          </div>
+          <div class="branch-card">
+            <span class="branch-label">Cabang 04</span>
+            <div class="branch-title">Filsafat Sosial &amp; Eksistensial</div>
+            <p class="branch-desc">Menanyakan kebebasan individu di tengah sistem, kekuasaan, dan zaman yang absurd. Hadir lewat <em>bad faith</em> Sartre, absurdisme Camus, akselerasi Hartmut Rosa, Byung-Chul Han, Mark Fisher, dan Shoshana Zuboff.</p>
+          </div>
+        </div>
+
+        <p>
+          Untuk memudahkan kamu melacak kembali jejak para pemikir yang menyapa di dalam cerita, berikut ringkasan singkat tokoh, era, dan gagasan utamanya:
+        </p>
+
+        <div class="table-wrap reveal">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Tokoh</th>
+                <th>Periode / Karya Utama</th>
+                <th>Gagasan Kunci dalam Cerita</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Sokrates &amp; Plato</td>
+                <td>Yunani Kuno; <em>Apologia</em>, <em>Protagoras</em>, <em>Republik</em></td>
+                <td><em>Gadfly</em> (penjaga kewarasan kota), Alegori Gua, dan pertanyaan apakah orang berbuat buruk murni karena ketidaktahuan.</td>
+              </tr>
+              <tr>
+                <td>Aristoteles</td>
+                <td>Yunani Kuno; <em>Etika Nikomakea</em></td>
+                <td>Tindakan sukarela vs. terpaksa, serta <em>akrasia</em> (tahu mana yang benar tetapi kalah oleh kelemahan kehendak).</td>
+              </tr>
+              <tr>
+                <td>Epikuros</td>
+                <td>Yunani Kuno; dikutip Lactantius (<em>De Ira Dei</em>)</td>
+                <td>Trilemma problem kejahatan: menyandingkan kemahakuasaan Tuhan, kebaikan Tuhan, dan kenyataan penderitaan.</td>
+              </tr>
+              <tr>
+                <td>Epictetus</td>
+                <td>Stoikisme Romawi; <em>Enchiridion</em></td>
+                <td>Dikotomi kendali (<em>prohairesis</em>): memilah apa yang sepenuhnya dalam kuasa sikap kita dan apa yang di luar kendali kita.</td>
+              </tr>
+              <tr>
+                <td>G. W. Leibniz</td>
+                <td>1710; <em>Essais de Th&eacute;odic&eacute;e</em></td>
+                <td>Pencetus istilah <em>teodisi</em>, yakni usaha menjelaskan keadilan dan kebaikan Tuhan di tengah adanya kejahatan.</td>
+              </tr>
+              <tr>
+                <td>Immanuel Kant</td>
+                <td>1784; <em>What Is Enlightenment?</em></td>
+                <td>Batas akal manusia dan semboyan pencerahan <em>Sapere aude!</em> (beranilah memakai akal budimu sendiri).</td>
+              </tr>
+              <tr>
+                <td>Fyodor Dostoevsky</td>
+                <td>1879&ndash;1880; <em>The Brothers Karamazov</em></td>
+                <td>Pemberontakan moral Ivan Karamazov yang menolak harmoni jika harus dibayar dengan penderitaan anak tak bersalah.</td>
+              </tr>
+              <tr>
+                <td>Jean-Paul Sartre</td>
+                <td>1943; <em>Being and Nothingness</em></td>
+                <td><em>Bad faith</em> (<em>mauvaise foi</em>): bersembunyi di balik keadaan untuk menyangkal kebebasan dan tanggung jawab memilih.</td>
+              </tr>
+              <tr>
+                <td>Albert Camus</td>
+                <td>1942; <em>The Myth of Sisyphus</em></td>
+                <td>Absurditas hidup dan sikap pemberontakan sadar: tidak bunuh diri secara fisik maupun intelektual.</td>
+              </tr>
+              <tr>
+                <td>Hannah Arendt</td>
+                <td>1963; <em>Eichmann in Jerusalem</em></td>
+                <td><em>Banality of evil</em>: kejahatan besar bisa dijalankan orang biasa yang sekadar patuh dan berhenti berpikir.</td>
+              </tr>
+              <tr>
+                <td>John Hick</td>
+                <td>1966; <em>Evil and the God of Love</em></td>
+                <td><em>Soul-making theodicy</em>: penderitaan dan tantangan dilihat sebagai arena kematangan moral serta empati.</td>
+              </tr>
+              <tr>
+                <td>Orwell, Huxley &amp; Postman</td>
+                <td>1949, 1932, 1985</td>
+                <td>Kontras kendali lewat ketakutan dan sensor (Orwell) vs. kendali lewat kelimpahan hiburan dan kepasifan (Huxley/Postman).</td>
+              </tr>
+              <tr>
+                <td>Rosa, Han, Fisher &amp; Zuboff</td>
+                <td>2009&ndash;2019 (Kontemporer)</td>
+                <td>Akselerasi sosial, kelelahan performa, krisis imajinasi alternatif, dan asimetri kekuasaan data digital.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- SALAH KAPRAH -->
+        <h2 id="salah-kaprah">Salah Kaprah yang Sering Terjadi</h2>
+
+        <div class="callout callout-warning reveal">
+          <span class="callout-icon"><i class="fas fa-triangle-exclamation"></i></span>
+          <div class="callout-body">
+            <p><strong>Banyak orang mengira:</strong> &ldquo;Mempertanyakan keadilan Tuhan atau makna penderitaan berarti tidak beriman atau melawan agama.&rdquo; <strong>Padahal:</strong> Dalam tradisi filsafat dan teologi panjang (mulai dari para pemikir klasik hingga Leibniz dan Dostoevsky), kegelisahan intelektual justru menjadi tanda kejujuran batin. Pertanyaan yang keras bukan otomatis penolakan, melainkan usaha memahami keyakinan secara dewasa tanpa menutup mata terhadap luka nyata di sekitar kita.</p>
+          </div>
+        </div>
+
+        <div class="callout callout-warning reveal">
+          <span class="callout-icon"><i class="fas fa-triangle-exclamation"></i></span>
+          <div class="callout-body">
+            <p><strong>Banyak orang mengira:</strong> &ldquo;Menjelaskan faktor psikologis atau sistemik di balik keburukan berarti memaafkan atau membenarkan pelakunya.&rdquo; <strong>Padahal:</strong> Penjelasan (<em>explanation</em>) berbeda dengan pembenaran (<em>justification</em>). Mengerti bahwa ada <em>psychic numbing</em> atau tekanan struktural membantu kita merancang solusi yang realistis tanpa menghapus tanggung jawab moral individu, persis seperti yang ditekankan Aristoteles dan Epictetus.</p>
+          </div>
+        </div>
+
+        <div class="callout callout-warning reveal">
+          <span class="callout-icon"><i class="fas fa-triangle-exclamation"></i></span>
+          <div class="callout-body">
+            <p><strong>Banyak orang mengira:</strong> &ldquo;Sikap pasrah &lsquo;ya mau bagaimana lagi&rsquo; adalah puncak realisme yang dewasa.&rdquo; <strong>Padahal:</strong> Dalam kacamata Sartre dan Mark Fisher, sikap menyerah semacam itu sering kali merupakan bentuk <em>bad faith</em> yang menyamarkan kelelahan sebagai kebijaksanaan. Realistis berarti melihat batas kekuatan kita dengan jujur, tetapi tetap menggunakan ruang pilihan terkecil yang masih berada dalam genggaman kita.</p>
+          </div>
+        </div>
+
+        <!-- MENYAMBUNG KE PENGETAHUAN LAIN -->
+        <h2 id="menyambung">Menyambung ke Pengetahuan Lain</h2>
+
+        <p>
+          Tema kegelisahan si pemuda di beranda tadi tidak berdiri sendirian. Jika kamu tertarik melihat sisi ilmiahnya, obrolan tentang bias sudut pandang dan kewaspadaan terhadap klaim yang &ldquo;terasa benar&rdquo; terhubung erat dengan tulisan tentang hakikat sains dan cara berpikir ilmiah. Saat bicara soal mengapa dunia terasa hitam putih di tengah banjir informasi dan konflik sosial-politik, kamu bisa melanjutkan ke ulasan tentang cara menghindari polarisasi dangkal. Sementara itu, ketika kecemasan menghadapi terlalu banyak pilihan membuat pikiran buntu, refleksi psikologis tentang pengambilan keputusan dan beban ekspektasi modern akan melengkapi gambaran ini.
+        </p>
+        <ul class="learn-list connect-list" id="connect-list"></ul>
+
+        <!-- UNTUK YANG INGIN LEBIH DALAM -->
+        <h2 id="lebih-dalam">Untuk yang Ingin Lebih Dalam</h2>
+
+        <details class="deep-dive">
+          <summary>Catatan Teknis: Apakah Benar Trilemma Problem Kejahatan Berasal dari Epikuros?</summary>
+          <p>
+            Dalam diskusi populer, teka-teki logis <em>&ldquo;jika Tuhan mampu dan mau mencegah kejahatan, dari mana datangnya kejahatan?&rdquo;</em> hampir selalu disebut sebagai <em>Paradoks Epikuros</em>. Namun kajian sejarah filsafat modern mencatat nuansa penting: rumusan trilemma yang kita kenal luas hari ini diwariskan lewat tulisan penulis Kristen abad ke-4, Lactantius, dalam <em>De Ira Dei</em> (bab 13), tanpa menyertakan naskah sumber asli milik Epikuros. Sejumlah peneliti seperti Reinhold F. Glei bahkan berpendapat bahwa pola argumen skeptis itu lebih dekat dengan tradisi skeptik Yunani (versi tertua yang bertahan muncul pada Sextus Empiricus). Meski asal-usul penulisannya diperdebatkan, kekuatan logis pertanyaannya tetap hidup dan terus mengilhami diskusi filsafat agama hingga kini, termasuk melalui penuturan ulang David Hume dan Pierre Bayle.
+          </p>
+        </details>
+
+        <details class="deep-dive">
+          <summary>Bedah Konsep: Sokrates vs. Aristoteles Soal &ldquo;Tahu tapi Tetap Melanggar&rdquo;</summary>
+          <p>
+            Mengapa orang yang mengerti mana yang benar tetap bisa melakukan hal yang salah? Dalam <em>Protagoras</em> (358d), Sokrates mengambil posisi ekstrem yang sering disebut <em>intelektualisme moral</em>: menurutnya tidak ada manusia yang secara sukarela menuju apa yang sungguh-sungguh ia yakini buruk; setiap kesalahan moral pada akhirnya adalah kesalahan hitung atau ketidaktahuan akan kebaikan jangka panjang. Aristoteles dalam <em>Etika Nikomakea</em> Buku VII mengoreksi posisi ini lewat gagasan <em>akrasia</em>. Ia melihat bahwa seseorang dapat mempertahankan penilaian benar di kepalanya, tetapi pada saat kritis penilaian itu &ldquo;dilumpuhkan sementara&rdquo; oleh dorongan nafsu, rasa takut, atau emosi mendesak. Itu sebabnya bagi Aristoteles, tahu saja tidak cukup: kita memerlukan latihan kebiasaan (<em>habituation</em>) dan kebijaksanaan praktis (<em>phronesis</em>) agar nilai baik benar-benar menyatu menjadi tindakan nyata.
+          </p>
+        </details>
+
+        <!-- PENUTUP -->
+        <h2 id="penutup">Penutup: Satu Pertanyaan Berikutnya</h2>
+
+        <p>
+          Kembali ke pertanyaan penuntun yang dibawa si pemuda dari meja kopi siang itu: masihkah masuk akal menuntut manusia untuk tetap bertanggung jawab, baik, dan sadar di tengah dunia yang timpang serta melelahkan? Jawaban yang lahir dari bara di beranda Hugo tidak manis, tetapi jujur: kita tidak selalu bisa memilih badai mana yang menghantam zaman kita, namun kita juga tidak boleh berpura-pura tidak punya pilihan sama sekali. Menolak mati rasa, berdialog secara kritis dengan keyakinan sendiri, dan merawat kebiasaan berpikir jernih adalah bentuk kecil tetapi nyata dari keberanian untuk tetap menjadi manusia seutuhnya.
+        </p>
+
+        <p>
+          Dan dari sana muncul satu pertanyaan berikutnya yang layak kita bawa pulang: <strong>jika setiap individu cukup menjaga bara kecilnya masing-masing, pada titik mana keberanian pribadi harus bertemu dengan keberanian kolektif agar bara-bara kecil itu tidak sekadar menghangatkan satu beranda, tetapi mampu mengubah struktur yang membuat begitu banyak orang kehilangan harapan?</strong>
+        </p>
+
+      </div><!-- /prose -->
+
+      <!-- ──────────────────────────────────────
+           CATATAN PENULIS (Dipertahankan & Diperhalus dari Versi Asli)
+      ────────────────────────────────────── -->
+      <div class="references-section reveal">
+        <div class="references-title"><i class="fas fa-feather-pointed"></i> Catatan Penulis</div>
+        <div class="author-note-box">
+          <p>
+            Cerita di atas lahir dari sebuah ruang diskusi alternatif. Narasi ini dibentuk berdasarkan hasil obrolan mendalam antara penulis dengan sebuah kecerdasan buatan (Chat AI). Dalam cerita ini, karakter <strong>&ldquo;Si Pemuda&rdquo;</strong> merupakan representasi langsung dari pemikiran, kegelisahan, dan argumen asli milik penulis, sementara tokoh <strong>&ldquo;Hugo&rdquo;</strong> adalah perwujudan dari Chat AI tersebut.
+          </p>
+          <p>
+            Seluruh dialektika tersebut kemudian dirajut, dikurasi, dan dikembangkan kembali menjadi sebuah fiksi filosofis yang diperkaya dengan tradisi filsafat dasar maupun kontemporer agar lebih hidup, jernih secara konseptual, dan nyaman dinikmati oleh pembaca.
+          </p>
+        </div>
+      </div>
+
+      <!-- ──────────────────────────────────────
+           REFERENCES
+      ────────────────────────────────────── -->
+      <div class="references-section reveal">
+        <div class="references-title"><i class="fas fa-book-open"></i> Referensi Filsafat &amp; Bacaan Lanjutan</div>
+        <p class="references-intro">
+          Daftar berikut menghimpun karya-karya utama dari para tokoh filsafat, sastra, psikologi, dan kajian media yang dirujuk di dalam cerita maupun bagian bedah konsepnya.
+        </p>
+        <ol class="references-list">
+          <li>
+            <div><strong>Plato.</strong> <em>Apology</em> (30e, metafora <em>gadfly</em>) &amp; <em>Protagoras</em> (345d&ndash;e, 358d). Kajian metafora dibahas dalam Laura A. Marshall, &ldquo;Gadfly or Spur? The Meaning of &Mu;&Upsilon;&Omega;&Psi; in Plato&rsquo;s <em>Apology of Socrates</em>,&rdquo; <em>The Journal of Hellenic Studies</em>, 137, 163&ndash;174 (2017). <a class="ref-link" href="https://doi.org/10.1017/S007542691700012X" target="_blank" rel="noopener">doi:10.1017/S007542691700012X</a></div>
+          </li>
+          <li>
+            <div><strong>Aristotle.</strong> <em>Nicomachean Ethics</em>, Buku III (tindakan sukarela &amp; tanggung jawab moral) dan Buku VII (<em>akrasia</em>). Edisi Loeb Classical Library, 1926. <a class="ref-link" href="https://www.loebclassics.com/view/aristotle-nicomachean_ethics/1926/pb_LCL073.117.xml" target="_blank" rel="noopener">loebclassics.com</a></div>
+          </li>
+          <li>
+            <div><strong>Lactantius.</strong> <em>De Ira Dei</em> (bab 13, atribusi trilemma problem kejahatan kepada Epikuros). Dibahas dalam &ldquo;Theodicy and Modernity,&rdquo; Brill. <a class="ref-link" href="https://brill.com/display/book/edcoll/9789047402626/B9789047402626_s003.pdf" target="_blank" rel="noopener">brill.com</a></div>
+          </li>
+          <li>
+            <div><strong>Epictetus.</strong> <em>Enchiridion</em> (bagian 1, tentang hal-hal dalam kuasa kita dan di luar kuasa kita; dihimpun oleh Arrian).</div>
+          </li>
+          <li>
+            <div><strong>Leibniz, Gottfried Wilhelm.</strong> <em>Essais de Th&eacute;odic&eacute;e sur la bont&eacute; de Dieu, la libert&eacute; de l&rsquo;homme et l&rsquo;origine du mal.</em> Amsterdam, 1710.</div>
+          </li>
+          <li>
+            <div><strong>Kant, Immanuel.</strong> &ldquo;An Answer to the Question: What Is Enlightenment?&rdquo; (<em>Berlinische Monatsschrift</em>, Desember 1784). Terjemahan Inggris oleh Ted Humphrey (Hackett, 1992). <a class="ref-link" href="https://www.nypl.org/sites/default/files/kant_whatisenlightenment.pdf" target="_blank" rel="noopener">nypl.org</a></div>
+          </li>
+          <li>
+            <div><strong>Dostoevsky, Fyodor.</strong> <em>The Brothers Karamazov</em> (terbit berseri 1879&ndash;1880). Bagian pemberontakan Ivan Karamazov mengenai harga harmoni dunia.</div>
+          </li>
+          <li>
+            <div><strong>Huxley, Aldous.</strong> <em>Brave New World.</em> 1932.</div>
+          </li>
+          <li>
+            <div><strong>Camus, Albert.</strong> <em>Le Mythe de Sisyphe</em> (<em>The Myth of Sisyphus</em>). Gallimard, 1942 (terjemahan Inggris pertama 1955). <a class="ref-link" href="https://www.stephenhicks.org/wp-content/uploads/2013/03/CamusA-Myth-of-Sisyphus-1942.pdf" target="_blank" rel="noopener">stephenhicks.org</a></div>
+          </li>
+          <li>
+            <div><strong>Sartre, Jean-Paul.</strong> <em>L&rsquo;&Ecirc;tre et le N&eacute;ant</em> (<em>Being and Nothingness</em>). 1943. Konsep <em>bad faith</em> (<em>mauvaise foi</em>), faktisitas, dan transendensi.</div>
+          </li>
+          <li>
+            <div><strong>Orwell, George.</strong> <em>Nineteen Eighty-Four.</em> 1949.</div>
+          </li>
+          <li>
+            <div><strong>Arendt, Hannah.</strong> <em>Eichmann in Jerusalem: A Report on the Banality of Evil.</em> Viking Press, 1963.</div>
+          </li>
+          <li>
+            <div><strong>Hick, John.</strong> <em>Evil and the God of Love.</em> 1966 (edisi revisi 1977, 1985, 2007, 2010). Landasan <em>soul-making theodicy</em> yang merujuk tradisi Irenaeus.</div>
+          </li>
+          <li>
+            <div><strong>Postman, Neil.</strong> <em>Amusing Ourselves to Death: Public Discourse in the Age of Show Business.</em> 1985 (perbandingan Orwell vs. Huxley dalam kata pengantar). <a class="ref-link" href="https://www.tau.ac.il/education/muse/maslool/boidem/170foreword.html" target="_blank" rel="noopener">tau.ac.il</a></div>
+          </li>
+          <li>
+            <div><strong>Slovic, Paul.</strong> &ldquo;&lsquo;If I look at the mass I will never act&rsquo;: Psychic numbing and genocide,&rdquo; <em>Judgment and Decision Making</em>, 2(2), 79&ndash;95 (2007). <a class="ref-link" href="https://www.cambridge.org/core/journals/judgment-and-decision-making/article/if-i-look-at-the-mass-i-will-never-act-psychic-numbing-and-genocide/0E55D099E133068F9ACD5A0DBBE1E4E2" target="_blank" rel="noopener">cambridge.org</a></div>
+          </li>
+          <li>
+            <div><strong>Fisher, Mark.</strong> <em>Capitalist Realism: Is There No Alternative?</em> Zer0 Books, 2009.</div>
+          </li>
+          <li>
+            <div><strong>Rosa, Hartmut.</strong> <em>Social Acceleration: A New Theory of Modernity.</em> Columbia University Press, 2013 (ISBN 978-0-231-14834-4).</div>
+          </li>
+          <li>
+            <div><strong>Han, Byung-Chul.</strong> <em>The Burnout Society.</em> Stanford University Press, 2015; dan <em>Psychopolitics: Neoliberalism and New Technologies of Power.</em> Verso, 2017.</div>
+          </li>
+          <li>
+            <div><strong>Zuboff, Shoshana.</strong> <em>The Age of Surveillance Capitalism: The Fight for a Human Future at the New Frontier of Power.</em> PublicAffairs, 2019. <a class="ref-link" href="https://www.hbs.edu/faculty/Pages/item.aspx?num=56791" target="_blank" rel="noopener">hbs.edu</a></div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- ──────────────────────────────────────
+           FEEDBACK & SHARE
+      ────────────────────────────────────── -->
+      <div class="article-feedback reveal">
+        <div class="reaction-group">
+          <button class="reaction-btn" data-response="menyala">
+            <i class="fas fa-fire"></i> Menyala
+          </button>
+          <button class="reaction-btn" data-response="informatif">
+            <i class="fas fa-brain"></i> Informatif
+          </button>
+          <button class="reaction-btn" data-response="kurang">
+            <i class="far fa-face-meh"></i> Kurang
+          </button>
+        </div>
+        <button class="share-btn" id="share-btn">
+          <i class="fas fa-share-nodes"></i> Bagikan
+        </button>
+      </div>
+
+      <!-- ========== TANGGA PEMAHAMAN (2): SELANJUTNYA (otomatis) ========== -->
+      <div class="learn-box next-box" id="next-box" hidden>
+        <div class="section-label"><i class="fas fa-route"></i> Selanjutnya</div>
+        <ul class="learn-list" id="next-list"></ul>
+        <a class="next-map" href="constellations.html"><i class="fas fa-star"></i> Lihat posisi tulisan ini di Constellations</a>
+      </div>
+
+      <!-- ──────────────────────────────────────
+           RELATED ARTICLES (Otomatis dari database.js)
+      ────────────────────────────────────── -->
+      <div class="related-section reveal">
+        <div class="section-label"><i class="fas fa-layer-group"></i> Artikel Terkait</div>
+        <div class="related-grid" id="related-grid"></div>
+      </div>
+
+    </article><!-- /article-content -->
+
+    <!-- ========== SIDEBAR TOC ========== -->
+    <aside class="toc-sidebar">
+      <div class="toc-box">
+        <div class="toc-title"><i class="fas fa-list"></i> Daftar Isi</div>
+        <ul class="toc-list" id="toc-list">
+          <!-- Diisi otomatis oleh JS -->
+        </ul>
+      </div>
+    </aside>
+
+  </div><!-- /article-layout -->
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Bvandia <span>Science</span> Journey</div>
+      <p class="footer-tagline">Exploring science, ideas, and reflections about the world.</p>
+      <div class="footer-social">
+        <a href="mailto:bimasaktiawannn@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.instagram.com/bvandia" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@bvandia.science" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="https://www.linkedin.com/in/bima-saktiawan-502875352" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      </div>
+
+      <!-- Visitor Counter -->
+      <div class="visitor-counter">
+        <span class="counter-label">
+          <i class="fas fa-eye"></i> Total Kunjungan
+        </span>
+        <img
+          src="https://hits.sh/bvandia-science-journey.netlify.app.svg?style=flat-square&color=f2a900&labelColor=0a0a0a&label=%20"
+          alt="visitor counter"
+          class="counter-badge"
+        />
+      </div>
+
+      <p class="footer-copy">© 2026 Bvandia Science Journey · Built with curiosity</p>
+    </div>
+  </footer>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="database.js"></script>
+  <script src="article.js"></script>
+  <script src="transition.js"></script>
+
+</body>
+</html>
