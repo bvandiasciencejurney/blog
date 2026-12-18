@@ -2,17 +2,21 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
+  <script src="theme-init.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dunia Yang Tidak Lagi Hitam dan Putih | Bvandia Science Journey</title>
 
   <!-- SEO & Open Graph -->
-  <meta name="description" content="Melihat dunia belakangan ini">
+  <meta name="description" content="Mengapa dunia terasa makin rumit? Dari dilema keamanan, perang 2026, hingga diplomasi dan tanggung jawab manusia.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bvandia Science Journey">
-  <meta property="og:title" content="Dunia yang tidak lagi Hitam dan Putih">
-  <meta property="og:description" content="Melihat dunia belakangan ini">
+  <meta property="og:title" content="Dunia Yang Tidak Lagi Hitam dan Putih">
+  <meta property="og:description" content="Mengapa konflik global tak sesederhana baik vs jahat, serta peran diplomasi dan amanah kita.">
   <meta property="og:url" content="https://bvandiasciencejourney.github.io/duniahitamputih.html">
   <meta property="og:image" content="https://cdn.theatlantic.com/thumbor/u6qUcZBKf0f1vkof8iunjC7wb1k=/0x0:2880x1620/750x422/media/img/2025/04/29/2025_04_world_order_ben_jones/original.jpg">
+  <meta property="og:image:width" content="750">
+  <meta property="og:image:height" content="422">
+  <meta property="og:image:alt" content="Ilustrasi tatanan dunia modern yang kompleks oleh Ben Jones">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,13 +27,284 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="article.css">
 
+  <!-- Style tambahan lokal (selaras mode terang & gelap) -->
+  <style>
+    .diagram-card {
+      --dg-bg: #faf9f6;
+      --dg-border: #e5e0d5;
+      --dg-surface: #ffffff;
+      --dg-surface-alt: #f3efe6;
+      --dg-text: #1c1917;
+      --dg-muted: #57534e;
+      --dg-accent: #b45309;
+      --dg-accent-soft: #fef3c7;
+      --dg-blue: #1d4ed8;
+      --dg-blue-soft: #dbeafe;
+      --dg-teal: #0f766e;
+      --dg-teal-soft: #ccfbf1;
+      --dg-red: #b91c1c;
+      --dg-red-soft: #fee2e2;
+      margin: 2rem 0;
+      padding: 1.25rem;
+      background: var(--dg-bg);
+      border: 1px solid var(--dg-border);
+      border-radius: 14px;
+    }
+    body.dark-mode .diagram-card,
+    html[data-theme="dark"] .diagram-card {
+      --dg-bg: #141414;
+      --dg-border: #2c2c2c;
+      --dg-surface: #1d1d1d;
+      --dg-surface-alt: #24211b;
+      --dg-text: #f3f1ed;
+      --dg-muted: #b3ada3;
+      --dg-accent: #f59e0b;
+      --dg-accent-soft: #332409;
+      --dg-blue: #60a5fa;
+      --dg-blue-soft: #10233f;
+      --dg-teal: #2dd4bf;
+      --dg-teal-soft: #0b2e2a;
+      --dg-red: #f87171;
+      --dg-red-soft: #3a1414;
+    }
+    .diagram-card svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .diagram-caption {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--dg-muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .context-box {
+      margin: 1.5rem 0;
+      padding: 1rem 1.2rem;
+      border-left: 3px solid #d97706;
+      background: rgba(217, 119, 6, 0.06);
+      border-radius: 0 10px 10px 0;
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+    .context-box strong.ctx-title {
+      display: inline-block;
+      margin-bottom: 0.25rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #b45309;
+    }
+    body.dark-mode .context-box,
+    html[data-theme="dark"] .context-box {
+      background: rgba(245, 158, 11, 0.09);
+      border-left-color: #f59e0b;
+    }
+    body.dark-mode .context-box strong.ctx-title,
+    html[data-theme="dark"] .context-box strong.ctx-title {
+      color: #fbbf24;
+    }
+
+    .epistemic-badge {
+      display: inline-block;
+      margin-right: 0.45rem;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      vertical-align: middle;
+    }
+    .badge-fact { background: rgba(15, 118, 110, 0.12); color: #0f766e; }
+    .badge-interp { background: rgba(29, 78, 216, 0.12); color: #1d4ed8; }
+    .badge-value { background: rgba(180, 83, 9, 0.14); color: #b45309; }
+    body.dark-mode .badge-fact, html[data-theme="dark"] .badge-fact { background: rgba(45, 212, 191, 0.16); color: #5eead4; }
+    body.dark-mode .badge-interp, html[data-theme="dark"] .badge-interp { background: rgba(96, 165, 250, 0.18); color: #93c5fd; }
+    body.dark-mode .badge-value, html[data-theme="dark"] .badge-value { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+
+    .table-wrap {
+      margin: 1.5rem 0;
+      overflow-x: auto;
+      border: 1px solid rgba(120, 113, 108, 0.22);
+      border-radius: 10px;
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 580px;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 0.75rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(120, 113, 108, 0.18);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    .compare-table th {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: rgba(120, 113, 108, 0.08);
+    }
+    .compare-table tr:last-child td { border-bottom: none; }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.85rem;
+      margin: 1.25rem 0 1.75rem;
+    }
+    .glossary-item {
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      border: 1px solid rgba(120, 113, 108, 0.22);
+      background: rgba(120, 113, 108, 0.04);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+    .glossary-item strong {
+      display: block;
+      margin-bottom: 0.25rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+    }
+
+    .term-link {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
+    }
+
+    .bridge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0 1.25rem;
+    }
+    .bridge-card {
+      margin: 0;
+      padding: 1.05rem 1.2rem;
+      border-radius: 12px;
+      border: 1px solid rgba(120, 113, 108, 0.24);
+      background: rgba(120, 113, 108, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .bridge-card a {
+      font-weight: 600;
+      text-decoration: none;
+      color: #b45309;
+      line-height: 1.4;
+    }
+    .bridge-card a:hover { text-decoration: underline; }
+    body.dark-mode .bridge-card a,
+    html[data-theme="dark"] .bridge-card a {
+      color: #fbbf24;
+    }
+    .bridge-meta {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.78;
+    }
+    .bridge-card p {
+      margin: 0;
+      font-size: 0.89rem;
+      line-height: 1.6;
+    }
+    .bridge-more {
+      margin: 0 0 1.5rem;
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+      border: 1px dashed rgba(120, 113, 108, 0.3);
+      background: rgba(120, 113, 108, 0.03);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+    .bridge-more .bridge-meta {
+      margin-bottom: 0.5rem;
+    }
+    .bridge-more ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    .bridge-more li + li {
+      margin-top: 0.4rem;
+    }
+    .bridge-more a {
+      font-weight: 600;
+      color: #b45309;
+      text-decoration: none;
+    }
+    .bridge-more a:hover { text-decoration: underline; }
+    body.dark-mode .bridge-more a,
+    html[data-theme="dark"] .bridge-more a {
+      color: #fbbf24;
+    }
+
+    .dual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+    .dual-card {
+      padding: 1rem 1.1rem;
+      border-radius: 10px;
+      border: 1px solid rgba(120, 113, 108, 0.22);
+      background: rgba(120, 113, 108, 0.04);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+    .dual-card h4 {
+      margin: 0 0 0.45rem;
+      font-size: 0.96rem;
+    }
+
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.85rem;
+      margin: 1.5rem 0;
+    }
+    .stat-box {
+      padding: 0.95rem 1rem;
+      border-radius: 10px;
+      border: 1px solid rgba(120, 113, 108, 0.22);
+      background: rgba(120, 113, 108, 0.04);
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+    .stat-label {
+      margin-top: 0.25rem;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      opacity: 0.82;
+    }
+  </style>
+
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-L2EPS80RR9"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-L2EPS80RR9');
   </script>
 </head>
@@ -62,7 +337,7 @@
   <div class="article-hero">
     <div class="hero-image-wrap">
       <img src="https://cdn.theatlantic.com/thumbor/u6qUcZBKf0f1vkof8iunjC7wb1k=/0x0:2880x1620/750x422/media/img/2025/04/29/2025_04_world_order_ben_jones/original.jpg" alt="Dunia Yang Tidak Lagi Hitam dan Putih" id="hero-img">
-      <span class="hero-caption"><em>Illustration by Ben Jones</em></span>
+      <span class="hero-caption"><em>Illustration by Ben Jones · The Atlantic</em></span>
     </div>
   </div>
 
@@ -76,20 +351,30 @@
     <h1 class="article-title">Dunia Yang Tidak Lagi Hitam dan Putih</h1>
 
     <p class="article-subtitle">
-      Melihat dunia belakangan ini
+      Ketika konflik global menguras energi, memengaruhi harga pangan, dan menguji akal sehat: mengapa kita perlu berhenti membaca berita dunia seperti cerita pahlawan lawan penjahat?
     </p>
 
-    <div class="article-byline">
-      <div class="byline-avatar"><img src="profile.png" alt="Bima Saktiawan"></div>
-      <div class="byline-info">
-        <div class="byline-name">Bima Saktiawan</div>
-        <div class="byline-meta">
-          <span><i class="fas fa-calendar-alt"></i> 10 Maret 2026</span>
-          <span><i class="fas fa-stopwatch"></i> <span id="reading-time">—</span> menit membaca</span>
-        </div>
-      </div>
+<div class="article-byline">
+  <div class="byline-avatar"><img src="profile.png" alt="Bima Saktiawan"></div>
+  <div class="byline-info">
+    <div class="byline-name">Bima Saktiawan</div>
+    <div class="byline-meta">
+      <span class="byline-date">
+        <i class="fas fa-calendar-alt"></i>
+        <time datetime="2026-03-10">10 Maret 2026</time>
+      </span>
+      <span class="byline-updated" title="Tanggal pembaruan terakhir">
+        <i class="fas fa-arrows-rotate"></i>
+        Diperbarui <time datetime="2026-12-18">18 Desember 2026</time>
+      </span>
+      <span>
+        <i class="fas fa-stopwatch"></i>
+        <span id="reading-time">—</span> menit membaca
+      </span>
     </div>
   </div>
+</div>
+
 
   <!-- ========== ARTICLE LAYOUT ========== -->
   <div class="article-layout">
@@ -114,85 +399,446 @@
         <ul class="learn-list" id="prereq-list"></ul>
       </div>
 
-      <!-- Opsional: Aktifkan blok di bawah jika ingin menambahkan Intisari 1 menit
+      <!-- INTISARI 1 MENIT -->
       <div class="learn-box summary-box">
         <div class="section-label"><i class="fas fa-bolt"></i> Intisari 1 menit</div>
         <ul class="learn-list">
-          <li></li>
+          <li>Konflik antarnegara jarang murni soal baik lawan jahat; negara bergerak di ruang tanpa “polisi dunia” sehingga langkah bertahan satu pihak sering terbaca sebagai ancaman oleh pihak lain (<em>dilema keamanan</em>).</li>
+          <li>Harapan bahwa dunia sudah “menaklukkan” perang dan kelaparan terbukti rapuh: sepanjang 2025–2026, jumlah konflik berbasis negara mencetak rekor sejak 1946 dan perang AS–Israel vs. Iran langsung mengguncang pasokan energi global.</li>
+          <li>Memahami konteks dan sejarah di balik suatu konflik tidak sama dengan membenarkan kekerasan, melainkan membantu kita menilai klaim secara jernih dan merawat diplomasi serta tanggung jawab moral sebagai manusia.</li>
         </ul>
       </div>
-      -->
 
       <div class="prose" id="article-prose">
 
-        <p>Ada satu fase dalam kehidupan ketika seseorang mulai menyadari bahwa dunia tidak lagi dapat dipahami sebagai narasi sederhana tentang baik dan buruk. Bayangan yang dulu selalu berada dalam pikiran bahwa ketika ada satu penjahat, pasti ada pahlawan kebaikan yang akan datang melawan. begitupun dengan anggapan bahwa negara-negara bukan sekadar karakter dalam buku sejarah, tidak ada aktor yang benar-benar baik dan jahat. Melainkan aktor kompleks yang bergerak di antara kepentingan strategis, ketakutan eksistensial, tekanan domestik, dan ambisi geopolitik. Kesadaran itu sering lahir bersamaan dengan kegelisahan.</p>
-        <p>Kegelisahan ketika membaca berita tentang ketegangan global, tentang ancaman balasan militer, tentang konflik yang melibatkan kekuatan besar, dan tentang bagaimana semua itu pada akhirnya berdampak pada harga pangan, energi, dan stabilitas hidup Ibu-ibu didapur. Di titik itulah muncul pertanyaan yang lebih dalam dari sekadar <em>“apa yang terjadi?”,</em> melainkan <em>“apakah dunia yang telah bersumpah tidak mengulangi tragedi masa lalu kini sedang melupakan fondasinya sendiri?”</em></p>
-        <p><strong>Yuval Noah Harari</strong> dalam bukunya <em>Homo Deus</em> pada Bab awalnya menjelaskan bagaimana manusia dari berbagai budaya memiliki 3 masalah utama yang semuanya hampir sepakat. Yaitu <strong>kelaparan, wabah,</strong> dan <strong>perang.</strong> Selama ber abad-abad manusia berusaha mendapatkan jawaban, semua telah di coba. Doa-doa dari banyak generasi selalu dipanjatkan, hingga banyak alat tak terhitung seperti institusi dan sistem sosial. Tetapi hasilnya? nihil, manusia terus mati dalam jumlah jutaan akibat kelaparan, pandemi, dan perang. Bahkan banyak pemikir dan petinggi keagamaan menyimpulkan bahwa tiga masalah ini adalah bagian integral dari rencana kosmik tuhan, atau memang karena dunia ini belum begitu sempurna.</p>
-        <p>Tetapi, ketika cahaya milenium ke-3 mulai menyingsing, menurut Harari manusia mampu membangun konstruksi sosial yang menghasilkan. Dalam beberapa dekade terakhir manusia telah berhasil mengatasi kelaparan, pandemi, dan perang. Walaupun belum sepenuhnya teratasi, setidaknya kita sudah mampu dan tahu apa yang harus di lakukan dalam rangka mencegah kelaparan, wabah, dan perang—dalam banyak kasus kita berhasil melakukannya.</p>
-        <p>Contohnya, seperti tatanan global modern yang lahir dari trauma kolektif umat manusia. Setelah kehancuran akibat <strong>Perang Dunia II,</strong> dunia menyadari bahwa perang total bukan hanya kegagalan politik, tetapi kegagalan moral peradaban. Kota-kota hancur, jutaan manusia menjadi korban, dan rasa percaya antarbangsa runtuh. Dari puing-puing itu lahirlah institusi seperti <strong>United Nations</strong> (Perserikatan Bangsa-bangsa), yang dimaksudkan sebagai ruang dialog permanen agar konflik tidak lagi diselesaikan dengan senjata. Dunia kemudian memasuki fase <strong>Perang Dingin,</strong> periode penuh kecurigaan antara dua blok besar, namun paradoksnya relatif terkendali karena kesadaran bahwa perang langsung akan berujung pada kehancuran bersama. Dari situ tumbuh sebuah logika baru: <mark>kerja sama bukanlah pilihan idealis, melainkan kebutuhan rasional.</mark></p>
+        <!-- 1. PINTU MASUK -->
+        <p>Ada satu fase dalam hidup ketika kita mulai sadar bahwa dunia tidak sesederhana cerita masa kecil. Dulu, kalau ada penjahat, rasanya selalu ada pahlawan yang datang membela kebenaran. Begitu pula saat kita mulai membaca berita luar negeri: otak kita tergoda segera menempelkan label “negara baik” dan “negara jahat”.</p>
 
-        <!-- ──────────────────────────────────────
-             VIDEO EMBED
-        ────────────────────────────────────── -->
+        <p>Kegelisahan biasanya muncul ketika kabar tentang serangan militer, blokade laut, dan ancaman balasan berubah menjadi masalah nyata di meja makan. Harga bahan bakar ikut tertekan, ongkos angkut barang naik, dan dapur rumah tangga yang bahkan tidak tahu detail pertengkaran di luar negeri ikut merasakan getarannya. Dari situ muncul pertanyaan penuntun tulisan ini: <strong>mengapa konflik besar terus terjadi di zaman yang katanya sudah modern, dan bagaimana cara membacanya tanpa ikut terseret emosi hitam-putih?</strong></p>
+
+        <!-- 2. DEFINISI SEDERHANA -->
+        <h2 id="apa-itu">Apa Itu Berpikir Non-Hitam-Putih dalam Geopolitik?</h2>
+
+        <p>Dalam kehidupan sehari-hari, bayangkan kamu tinggal di kompleks perumahan yang tidak punya satpam pusat atau pengadilan cepat. Kalau seorang tetangga tiba-tiba memasang pagar tinggi dan membeli anjing penjaga, apa pikiran pertamamu? Mungkin dia memang cuma takut kemalingan, tapi kamu tidak bisa membaca isi kepalanya, jadi kamu ikut cemas dan memasang kamera serta pagar yang lebih tinggi lagi.</p>
+
+        <div class="concept-card reveal">
+          <div class="concept-label">Definisi Singkat</div>
+          <div class="concept-term">Geopolitik &amp; Anarki Internasional</div>
+          <p class="concept-body"><strong>Geopolitik</strong> adalah cara negara membaca posisi wilayah, sumber daya, jalur dagang, dan kekuatan demi keamanan serta kepentingannya. Di dunia internasional, ilmuwan menyebut sistemnya <strong>anarki</strong>. Artinya, <em>tidak ada pemerintah dunia di atas semua negara</em>, <strong>bukan</strong> berarti dunia pasti kacau tanpa aturan sama sekali.</p>
+        </div>
+
+        <p>Berpikir tidak hitam-putih berarti memisahkan tiga hal yang sering dicampuradukkan di kolom komentar media sosial:</p>
+        <p>
+          <span class="epistemic-badge badge-fact">Fakta</span> apa yang benar-benar terjadi dan bisa diverifikasi lewat data;<br>
+          <span class="epistemic-badge badge-interp">Tafsiran</span> teori atau dugaan tentang <em>mengapa</em> para aktor bertindak begitu;<br>
+          <span class="epistemic-badge badge-value">Nilai / Etika</span> penilaian moral kita tentang apa yang adil, salah, atau seharusnya dicegah.
+        </p>
+
+        <!-- 3. MENGAPA PENTING -->
+        <h2 id="mengapa-penting">Mengapa Ini Penting (dan Apa Kabar Tesis Harari)?</h2>
+
+<p>Pada 2015, sejarawan <strong>Yuval Noah Harari</strong> menulis buku populer <em>Homo Deus</em> (edisi Indonesia: Pustaka Alvabet, 2018). Di bab awalnya, ia mengamati bahwa sepanjang sejarah, umat manusia selalu berkutat dengan tiga bencana besar: <strong>kelaparan, wabah, dan perang</strong>. Dahulu banyak orang menganggap ketiganya takdir alam yang tak bisa dilawan. Memasuki awal abad ke-21, Harari menilai ketiganya mulai bergeser dari kekuatan yang tak terkendali menjadi <em>tantangan yang bisa dikelola</em> lewat sains, ekonomi global, dan lembaga internasional. Ia sendiri menegaskan bahwa buku tersebut membahas kemungkinan arah manusia, bukan ramalan pasti.</p>
+
+<p>Membaca tesis itu di penghujung 2026 memberi pelajaran penting: <strong>“bisa dikelola” tidak berarti “pasti selesai”.</strong> Pandemi COVID-19, invasi Rusia ke Ukraina (2022), perang di Gaza dan Sudan, serta pecahnya perang terbuka AS–Israel melawan Iran sepanjang 2026 memaksa kita meninjau ulang optimisme awal abad ke-21. Bahkan Harari sendiri pada akhir 2026 kembali menyoroti rapuhnya perdamaian dunia di tengah konflik Ukraina dan Iran. Data terbaru mengingatkan bahwa <strong>kemajuan peradaban bukan garis lurus yang pasti naik terus, melainkan fondasi rapuh yang bisa mundur.</strong> Jika memang bisa dikelola, lalu mengapa negara-negara masih kerap gagal mencegahnya?</p>
+
+
+        <div class="stat-strip reveal">
+          <div class="stat-box">
+            <div class="stat-num">65</div>
+            <div class="stat-label">konflik berbasis negara pada 2025, tertinggi sejak pencatatan dimulai tahun 1946 (data UCDP, Juni 2026).</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">244.600</div>
+            <div class="stat-label">korban jiwa akibat kekerasan terorganisasi pada 2025; sekitar 76.500 di antaranya korban kekerasan satu sisi terhadap warga sipil (UCDP, Juni 2026).</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">645 jt</div>
+            <div class="stat-label">orang (7,8% penduduk dunia) diperkirakan masih menghadapi kelaparan pada 2025 (laporan FAO SOFI 2026).</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">~20%</div>
+            <div class="stat-label">pasokan minyak global dan sepertiga perdagangan pupuk laut melewati Selat Hormuz sebelum gangguan 2026 (UNCTAD/IIFA UIII).</div>
+          </div>
+        </div>
+
+        <p>Data di atas tidak berarti dunia tanpa harapan atau usaha manusia sia-sia. Justru sebaliknya: ia mengingatkan kita bahwa perdamaian setelah <strong>Perang Dunia II</strong> tidak bertahan otomatis. Ia hanya bertahan selama negara-negara bersedia memelihara kepercayaan dan kerja sama sebagai <mark>kebutuhan rasional, bukan sekadar slogan idealis.</mark></p>
+
+        <ul class="timeline reveal">
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="timeline-year">24 Oktober 1945</span>
+            <div class="timeline-heading">Lahirnya PBB Setelah Perang Dunia II</div>
+            <p class="timeline-body">Piagam PBB resmi berlaku sebagai ruang dialog permanen agar konflik tidak selalu berujung perang total. Namun, lima anggota tetap Dewan Keamanan (AS, Tiongkok, Prancis, Rusia, Inggris) memegang hak veto.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="timeline-year">1947 – 1991</span>
+            <div class="timeline-heading">Era Perang Dingin &amp; Lahirnya Gerakan Non-Blok</div>
+            <p class="timeline-body">Dua blok besar saling curiga, tetapi perang langsung terhindarkan antara lain karena takut kehancuran nuklir bersama. Negara-negara berkembang membentuk Gerakan Non-Blok (1961) agar tidak terseret menjadi pion blok mana pun.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="timeline-year">1991 – 2010-an</span>
+            <div class="timeline-heading">Runtuhnya Uni Soviet &amp; Puncak Globalisasi</div>
+            <p class="timeline-body">Perdagangan energi, pangan, dan rantai pasok teknologi kian terhubung lintas benua. Menyerang negara lain berarti ikut melukai ekonomi sendiri, sehingga perang besar sempat terasa “ketinggalan zaman”.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="timeline-year">2022 – 2026</span>
+            <div class="timeline-heading">Ujian Berat Tatanan Global</div>
+            <p class="timeline-body">Invasi Rusia ke Ukraina, perang di Gaza dan Sudan, hingga pecahnya perang terbuka AS–Israel melawan Iran sejak 28 Februari 2026 menunjukkan betapa cepat konflik regional mengguncang energi dan harga hidup dunia.</p>
+          </li>
+        </ul>
+
+        <!-- VIDEO REFERENSI -->
         <div class="video-wrap reveal">
-          <div class="video-label"><i class="fas fa-play-circle"></i> Reference Video</div>
+          <div class="video-label"><i class="fas fa-play-circle"></i> Video Sejarah: The United Nations Is Created | Flashback | History</div>
           <div class="video-iframe-wrap">
             <iframe
               src="https://www.youtube.com/embed/FnQESSTouNU"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowfullscreen
-              title="Reference Video">
+              title="The United Nations Is Created | Flashback | History">
             </iframe>
           </div>
         </div>
 
-        <h2 id="konsekuensi-dari-hubungan-internasional">Konsekuensi dari Hubungan Internasional</h2>
-        <p>Seiring waktu, globalisasi memperdalam ketergantungan antarnegara. Energi diperdagangkan lintas benua, pangan diimpor dari berbagai wilayah, teknologi diproduksi melalui rantai pasok global yang rumit. Dunia menjadi sistem yang saling terhubung. Ketergantungan ini menciptakan stabilitas yang rapuh namun efektif: menyerang pihak lain berarti melukai diri sendiri. Kepercayaan itu tumbuh bukan karena semua negara saling menyukai, melainkan karena mereka saling membutuhkan.</p>
-        <p>Namun hari ini, fondasi itu mulai terasa goyah. Ketegangan yang melibatkan <strong>Amerika Serikat-Israel</strong> dan <strong>Iran</strong> menunjukkan bagaimana konflik regional dapat menggetarkan sistem global. Retorika ancaman perang nuklir, aksi <em>Major Regional War</em>, propaganda, dan saling melakukan serangan balasan menghadirkan suasana yang mengingatkan pada era kecurigaan lama. Ketika kekuatan besar terlibat dalam konflik yang sensitif terhadap jalur energi dan stabilitas kawasan, dunia ikut menahan napas. Harga minyak dapat melonjak, ekonomi dunia semakin melemah, dan kecemasan menyebar jauh melampaui medan konflik itu sendiri.</p>
+        <!-- 4. KOMPONEN INTI -->
+        <h2 id="komponen-inti">Bagian-Bagian Inti: Mengapa Dunia Sulit Akur?</h2>
+
+        <h3>1. Ketergantungan Ekonomi: Perang di Jauh Sana, Dampak di Dapur Kita</h3>
+        <p>Globalisasi menghubungkan nasib jutaan orang yang tak pernah saling kenal. Di versi awal tulisan ini (Maret 2026), ketegangan antara <strong>Amerika Serikat–Israel</strong> dan <strong>Iran</strong> masih banyak disebut sebagai potensi risiko. Namun, fakta lapangan berkembang jauh lebih berat: sejak <strong>28 Februari 2026</strong>, AS dan Israel melancarkan serangan militer terhadap Iran, disusul serangan balasan Iran serta terganggunya pelayaran melalui <strong>Selat Hormuz</strong>. Sempat tercapai gencatan senjata sementara yang dimediasi Pakistan (8 April 2026), namun kesepakatan itu runtuh pada Juli dan permusuhan kembali berlanjut sejak September 2026.</p>
+
+        <div class="context-box reveal">
+          <strong class="ctx-title">Kotak Konteks · Mengapa Selat Hormuz Itu Vital?</strong>
+          Selat Hormuz adalah jalur laut sempit selebar sekitar 33 km di antara Iran dan Oman. Kajian <strong>IIFA UIII</strong> (Maret 2026) mengutip data UNCTAD bahwa sekitar seperlima minyak laut dunia, 84% minyak mentah yang melewatinya menuju Asia, serta sepertiga perdagangan pupuk global melewati titik sempit ini. Ketika lalu lintas kapal anjlok tajam di awal Maret 2026, tarif sewa kapal tanker melonjak 54%–72% hanya dalam sepekan. Bagi Indonesia, yang menurut rujukan data EIA dalam analisis 2026 mengonsumsi sekitar 1,7 juta barel minyak per hari dibanding produksi sekitar 868 ribu barel, kenaikan harga minyak dan pelemahan rupiah langsung menekan anggaran subsidi energi, BBM, gas LPG 3 kg, hingga ongkos pangan rumah tangga (CELIOS, Maret 2026).
+        </div>
 
         <figure class="article-figure reveal">
-          <img src="https://statik.tempo.co/flash/data/flashgrafis/4389/IG---Dampak-Ekonomi-Israel-Iran.jpg" alt="Dampak-Ekonomi-Israel-Iran">
-          <figcaption class="article-caption">Source @ Dampak Ekonomi Perang Iran-Israel | tempo.co</figcaption>
+          <img src="https://statik.tempo.co/flash/data/flashgrafis/4389/IG---Dampak-Ekonomi-Israel-Iran.jpg" alt="Infografis Dampak Ekonomi Konflik Israel-Iran">
+          <figcaption class="article-caption">Ilustrasi dampak ekonomi konflik Timur Tengah | Source: tempo.co</figcaption>
         </figure>
 
-        <p>Di sinilah kegelisahan kita sebagai masyarakat muncul. Mengapa rakyat biasa yang harus menanggung dampak dari keputusan elite politik? Mengapa krisis yang dipicu oleh rivalitas strategis berdampak pada dapur keluarga yang bahkan tidak tahu detail dan maksud konflik tersebut? Bukankah para pemimpin itu orang dewasa, terdidik, dan terpilih? <mark>Di mana kebijaksanaan yang dijanjikan? Mengapa ancaman terdengar lebih lantang daripada empati?</mark></p>
-        <p>Pertanyaan-pertanyaan itu tidak lahir dari kemarahan semata, melainkan dari harapan yang sederhana, bahwa mereka yang memegang kekuasaan seharusnya mampu menunjukkan kebijaksanaan yang lebih besar daripada orang kebanyakan. Namun dalam konteks realitas hubungan internasional ternyata sering kali jauh lebih rumit dari bayangan moral kita tentang kepemimpinan. Para pemimpin negara tidak hanya berbicara sebagai individu dengan nilai pribadi, tetapi sebagai representasi dari kepentingan nasional yang kompleks, yang mencakup keamanan, stabilitas ekonomi, tekanan politik domestik, kepentingan partai, serta keseimbangan kekuatan dengan negara lain. Dalam ruang seperti ini, keputusan yang diambil sering kali bukanlah pilihan antara benar dan salah, melainkan pilihan dari berbagai resiko yang harus dipilih.</p>
-        <p>Dalam kasus ini saya rasa sebagian jawabannya terletak pada sifat sistem internasional yang tidak memiliki otoritas tunggal yang benar-benar netral. Berbeda dengan kehidupan dalam sebuah negara yang memiliki pemerintah pusat dan sistem hukum yang jelas, Walaupun sudah hadir institusi seperti PBB tetapi faktanya merekapun belum benar-benar independen dan masih punya Ketergantungan secara sumber daya. Dunia internasional pada dasarnya adalah arena tanpa “penjaga” yang sepenuhnya berkuasa. Setiap negara merasa harus memastikan keamanannya sendiri. Dalam kondisi seperti ini, tindakan defensif sering ditafsirkan sebagai ancaman oleh pihak lain. Ketika satu negara memperkuat militernya demi rasa aman, negara lain dapat melihatnya sebagai persiapan agresi. Dalam studi hubungan internasional ini dikenal sebagai <strong>Security Dilemma.</strong></p>
-        <p>Seperti contoh <strong>Ekspansi NATO vs Rusia,</strong> dimana ketika Uni Soviet runtuh banyak negara eropa timur seperti Polandia, negara-negara Baltik, hingga Ukraina/Georgia (2008). Yang berencana bergabung dengan NATO yang tujuannya untuk mendapatkan jaminan keamanan, tetapi dalam pandangan Rusia mereka melihat kehadiran infrastruktur militer Barat yang semakin mendekat ke perbatasannya sebagai upaya <em>pengepungan</em> (encirclement) dan ancaman eksistensial terhadap kedaulatan mereka, dan hasilnya  Ketegangan yang terus meningkat ini menjadi salah satu narasi utama yang mendasari konflik di Ukraina saat ini. Dari sinilah lingkaran kecurigaan terbentuk. Politik global akhirnya bergerak dalam ruang tarik-menarik antara kalkulasi keamanan dan nilai moral, di mana empati sering kali terdesak oleh kebutuhan strategis untuk bertahan.</p>
+        <h3>2. Mengapa PBB Tak Bisa Jadi “Wasit Mutlak”?</h3>
+        <p>Setelah memahami betapa besar dampak perang bagi warga biasa, wajar kita bertanya: <em>di mana PBB? Mengapa para pemimpin tidak dilarang saja berperang?</em> Jawabannya ada pada desain dasarnya sendiri. PBB bukan pemerintah dunia yang punya tentara mandiri di atas semua negara. Di <strong>Dewan Keamanan PBB</strong> (15 anggota), lima negara pemenang Perang Dunia II (<strong>AS, Tiongkok, Prancis, Rusia, dan Inggris</strong>) masing-masing memegang <span class="term-link" title="Hak satu anggota tetap untuk membatalkan rancangan resolusi substantif meski didukung mayoritas anggota lain">hak veto</span>. Artinya, jika salah satu kekuatan besar itu sendiri terlibat konflik atau melindungi sekutunya, resolusi Dewan Keamanan bisa langsung terhenti.</p>
+
+        <h3>3. Dilema Keamanan: Niat Bertahan yang Terbaca Sebagai Ancaman</h3>
+        <p>Di ruang tanpa wasit mutlak itulah muncul mekanisme yang disebut <strong><span class="term-link" title="Situasi ketika langkah defensif satu negara justru membuat negara lain merasa terancam dan ikut memperkuat militernya">dilema keamanan</span></strong> (<em>security dilemma</em>). Istilah ini pertama kali diperkenalkan oleh ilmuwan politik <strong>John H. Herz</strong> pada 1950, dibahas sejajar oleh sejarawan <strong>Herbert Butterfield</strong> (1951), lalu dipertajam oleh <strong>Robert Jervis</strong> (1978). Intinya sederhana namun tragis: karena tak satu pun negara bisa menjamin niat baik negara lain di masa depan, langkah untuk merasa aman sering memicu rasa tidak aman di pihak seberang.</p>
+
+        <!-- DIAGRAM 1: SVG ADAPTIF DILEMA KEAMANAN -->
+        <div class="diagram-card reveal">
+          <svg viewBox="0 0 760 350" role="img" aria-label="Diagram lingkaran Dilema Keamanan">
+            <style>
+              .d1-title { font: 700 18px 'Playfair Display', Georgia, serif; fill: var(--dg-text); }
+              .d1-sub   { font: 400 11.4px 'Inter', Arial, sans-serif; fill: var(--dg-muted); }
+              .d1-card  { fill: var(--dg-surface); stroke: var(--dg-border); stroke-width: 1.4; }
+              .d1-tag   { font: 700 9.5px 'JetBrains Mono', monospace; letter-spacing: 0.05em; }
+              .d1-h     { font: 700 14px 'Inter', Arial, sans-serif; fill: var(--dg-text); }
+              .d1-p     { font: 400 11.4px 'Inter', Arial, sans-serif; fill: var(--dg-muted); }
+              .d1-pill  { fill: var(--dg-accent-soft); stroke: var(--dg-accent); stroke-width: 1.2; }
+              .d1-ptxt  { font: 600 10.8px 'Inter', Arial, sans-serif; fill: var(--dg-text); }
+            </style>
+            <defs>
+              <marker id="d1-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--dg-accent)"/>
+              </marker>
+              <marker id="d1-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--dg-red)"/>
+              </marker>
+            </defs>
+
+            <text x="380" y="30" text-anchor="middle" class="d1-title">Lingkaran Dilema Keamanan (Security Dilemma)</text>
+            <text x="380" y="50" text-anchor="middle" class="d1-sub">Mengapa dua pihak yang sama-sama ingin aman justru bisa terseret ke perlombaan senjata</text>
+
+            <rect x="30" y="74" width="326" height="96" rx="12" class="d1-card"/>
+            <rect x="30" y="74" width="6" height="96" rx="3" fill="var(--dg-blue)"/>
+            <text x="52" y="96" class="d1-tag" fill="var(--dg-blue)">TAHAP 01 · NIAT BERTAHAN</text>
+            <text x="52" y="119" class="d1-h">Negara A Merasa Tidak Aman</text>
+            <text x="52" y="139" class="d1-p">Memperkuat militer atau aliansi</text>
+            <text x="52" y="155" class="d1-p">demi melindungi diri sendiri</text>
+
+            <line x1="362" y1="122" x2="397" y2="122" stroke="var(--dg-accent)" stroke-width="2.2" marker-end="url(#d1-arr-amber)"/>
+
+            <rect x="404" y="74" width="326" height="96" rx="12" class="d1-card"/>
+            <rect x="404" y="74" width="6" height="96" rx="3" fill="var(--dg-accent)"/>
+            <text x="426" y="96" class="d1-tag" fill="var(--dg-accent)">TAHAP 02 · SALAH TAFSIR</text>
+            <text x="426" y="119" class="d1-h">Negara B Melihat Ancaman</text>
+            <text x="426" y="139" class="d1-p">Karena tak tahu isi kepala A,</text>
+            <text x="426" y="155" class="d1-p">langkah defensif terbaca ofensif</text>
+
+            <line x1="567" y1="175" x2="567" y2="195" stroke="var(--dg-red)" stroke-width="2.2" marker-end="url(#d1-arr-red)"/>
+
+            <rect x="404" y="201" width="326" height="96" rx="12" class="d1-card"/>
+            <rect x="404" y="201" width="6" height="96" rx="3" fill="var(--dg-red)"/>
+            <text x="426" y="223" class="d1-tag" fill="var(--dg-red)">TAHAP 03 · REAKSI BALIK</text>
+            <text x="426" y="246" class="d1-h">Negara B Ikut Bersenjata</text>
+            <text x="426" y="266" class="d1-p">B menambah kekuatan agar aman,</text>
+            <text x="426" y="282" class="d1-p">malah tampak makin garang bagi A</text>
+
+            <line x1="398" y1="249" x2="363" y2="249" stroke="var(--dg-red)" stroke-width="2.2" marker-end="url(#d1-arr-red)"/>
+
+            <rect x="30" y="201" width="326" height="96" rx="12" class="d1-card"/>
+            <rect x="30" y="201" width="6" height="96" rx="3" fill="var(--dg-teal)"/>
+            <text x="52" y="223" class="d1-tag" fill="var(--dg-teal)">TAHAP 04 · HASIL TRAGIS</text>
+            <text x="52" y="246" class="d1-h">Kedua Pihak Makin Rawan</text>
+            <text x="52" y="266" class="d1-p">Biaya naik, rasa aman turun,</text>
+            <text x="52" y="282" class="d1-p">dan risiko perang tak sengaja membesar</text>
+
+            <line x1="193" y1="196" x2="193" y2="176" stroke="var(--dg-accent)" stroke-width="2.2" marker-end="url(#d1-arr-amber)"/>
+
+            <rect x="40" y="311" width="680" height="28" rx="14" class="d1-pill"/>
+            <text x="380" y="329" text-anchor="middle" class="d1-ptxt">Kunci memutus siklus: komunikasi terbuka, perjanjian verifikasi, dan diplomasi (mis. Hotline 1962).</text>
+          </svg>
+          <p class="diagram-caption"><strong>Gambar 1.</strong> Siklus dilema keamanan menurut tradisi John H. Herz (1950), Herbert Butterfield (1951), dan Robert Jervis (1978).</p>
+        </div>
+
+        <p>Untuk benar-benar tidak hitam-putih, kita juga harus melihat <strong>perdebatan soal perluasan NATO dan Rusia</strong> dari <em>dua sisi sekaligus</em>, bukan hanya satu narasi:</p>
+
+        <div class="dual-grid reveal">
+          <div class="dual-card">
+            <h4><i class="fas fa-shield-alt"></i> Sudut Pandang Kekhawatiran Rusia</h4>
+            <p>Setelah Uni Soviet runtuh, NATO bertambah anggota lewat gelombang 1999 dan 2004 (antara lain Polandia dan negara-negara Baltik), hingga deklarasi KTT Bucharest 2008 soal peluang keanggotaan Ukraina dan Georgia. Bagi Moskow dan sebagian analis beraliran realis, majunya aliansi militer Barat makin dekat ke perbatasan Rusia dirasakan sebagai ancaman strategis dan pengepungan.</p>
+          </div>
+          <div class="dual-card">
+            <h4><i class="fas fa-balance-scale"></i> Sudut Pandang Eropa Timur &amp; Pengkritiknya</h4>
+            <p>Negara-negara Eropa Timur tidak “dipaksa” bergabung. Mereka <em>mendaftar sendiri</em> karena trauma sejarah dominasi Soviet dan kebutuhan jaminan kedaulatan. NATO juga menandatangani <em>Founding Act</em> (27 Mei 1997) bersama Rusia. Banyak pakar mencatat bahwa masuknya Finlandia (2023), yang menggandakan perbatasan darat NATO–Rusia, dan Swedia (2024) tidak memicu invasi Rusia ke sana, sehingga ekspansi NATO saja tidak cukup menjelaskan keputusan menyerang Ukraina.</p>
+          </div>
+        </div>
 
         <figure class="article-figure reveal">
-          <img src="https://blue.kumparan.com/image/upload/fl_progressive,fl_lossy,c_fill,f_auto,q_auto:best,w_640/v1634025439/603654da7a62663ef4449e47ecceb67774a9f8a64a77ac3c20d688e401b77c19.jpg" alt="Ekspansi NATO ke eropa timur">
-          <figcaption class="article-caption">Source @m.kumparan.com</figcaption>
+          <img src="https://blue.kumparan.com/image/upload/fl_progressive,fl_lossy,c_fill,f_auto,q_auto:best,w_640/v1634025439/603654da7a62663ef4449e47ecceb67774a9f8a64a77ac3c20d688e401b77c19.jpg" alt="Peta perluasan NATO ke Eropa Timur">
+          <figcaption class="article-caption">Perluasan keanggotaan NATO ke Eropa Timur | Source: kumparan.com</figcaption>
         </figure>
 
-        <h2 id="peranan-diplomasi">Peranan Diplomasi</h2>
-        <p>Walaupun muncul berbagai permasalahan dalam hubungan internasional, ada dimensi penting yang jarang terlihat oleh publik, <strong>keberhasilan diplomasi</strong> hampir tidak pernah menjadi berita utama. Krisis misil Kuba tahun 1962, misalnya, sering diingat sebagai momen dunia hampir memasuki perang nuklir antara <strong>Amerika Serikat</strong> dan <strong>Uni Soviet,</strong> tetapi jarang disoroti betapa negosiasi senyap berhasil menarik dunia mundur dari jurang. Berbagai perjanjian pengendalian senjata, kesepakatan gencatan senjata regional, hingga perundingan teknis yang membatasi eskalasi di Timur Tengah adalah contoh bagaimana diplomasi bekerja dalam diam. Ia tidak menciptakan ledakan dramatis, tetapi mencegahnya. <mark>Bisa dibilang kedamaian itu sunyi, perang itu gaduh.</mark> Yang terlihat adalah ancaman dan konflik, sementara keberhasilan menjaga stabilitas justru tidak memiliki panggung.</p>
-        <p>Dalam konteks ini, saya teringat pada sebuah kalimat yang pernah disampaikan oleh <strong>Prabowo Subianto</strong> yang terasa relevan untuk direnungkan: <em>“Seribu teman terlalu sedikit, satu musuh terlalu banyak.”</em> Terlepas dari berbagai kritik yang disematkan kepadanya atas berbagai kebijakan yang ada, gagasan di balik kalimat tersebut mencerminkan salah satu prinsip dasar diplomasi terutama dalam tradisi hubungan internasional Indonesia. Memperbanyak kawan bukan sekadar strategi politik, melainkan investasi jangka panjang bagi stabilitas.</p>
-        <p>Prinsip ini sebenarnya telah lama menjadi bagian dari pendekatan diplomasi Indonesia. Salah satu contohnya dapat dilihat dalam keberhasilan menjaga stabilitas kawasan Asia Tenggara melalui pembentukan <strong>Association of Southeast Asian Nations.</strong> Meski negara-negara di kawasan ini memiliki latar belakang politik, budaya, dan kepentingan yang berbeda, ASEAN sejak awal memilih jalur dialog, kerja sama, dan konsensus daripada konfrontasi terbuka. Pilihan itu tidak selalu mudah, tetapi justru karena itulah kawasan ini relatif mampu menghindari konflik besar antarnegara selama beberapa dekade terakhir.</p>
+        <h3>4. Tiga Kacamata Teori Hubungan Internasional</h3>
+        <p>Mengapa para ahli saja bisa berbeda pendapat tajam soal satu perang yang sama? Karena mereka memakai “kacamata” teori yang berbeda. Memahami tiga kacamata dasar berikut akan membuatmu jauh lebih kebal terhadap narasi tunggal di internet.</p>
+
+        <!-- DIAGRAM 2: SVG ADAPTIF 3 KACAMATA HI -->
+        <div class="diagram-card reveal">
+          <svg viewBox="0 0 760 368" role="img" aria-label="Diagram tiga teori utama Hubungan Internasional">
+            <style>
+              .d2-title { font: 700 18px 'Playfair Display', Georgia, serif; fill: var(--dg-text); }
+              .d2-sub   { font: 400 11.4px 'Inter', Arial, sans-serif; fill: var(--dg-muted); }
+              .d2-card  { fill: var(--dg-surface); stroke: var(--dg-border); stroke-width: 1.4; }
+              .d2-tag   { font: 700 9.5px 'JetBrains Mono', monospace; letter-spacing: 0.05em; }
+              .d2-h     { font: 700 16px 'Playfair Display', Georgia, serif; fill: var(--dg-text); }
+              .d2-focus { font: 700 10.6px 'Inter', Arial, sans-serif; fill: var(--dg-text); }
+              .d2-p     { font: 400 10.6px 'Inter', Arial, sans-serif; fill: var(--dg-muted); }
+              .d2-box   { fill: var(--dg-surface-alt); }
+              .d2-a     { font: 400 10.2px 'Inter', Arial, sans-serif; fill: var(--dg-text); }
+              .d2-foot  { fill: var(--dg-teal-soft); stroke: var(--dg-teal); stroke-width: 1.2; }
+              .d2-ftxt  { font: 600 10.8px 'Inter', Arial, sans-serif; fill: var(--dg-text); }
+            </style>
+
+            <text x="380" y="30" text-anchor="middle" class="d2-title">Tiga Kacamata Membaca Geopolitik Dunia</text>
+            <text x="380" y="50" text-anchor="middle" class="d2-sub">Satu peristiwa yang sama terlihat berbeda tergantung teori mana yang kamu pakai</text>
+
+            <rect x="30" y="74" width="224" height="232" rx="12" class="d2-card"/>
+            <rect x="30" y="74" width="224" height="7" rx="3" fill="var(--dg-red)"/>
+            <text x="45" y="102" class="d2-tag" fill="var(--dg-red)">KACAMATA 01</text>
+            <text x="45" y="128" class="d2-h">Realisme</text>
+            <text x="45" y="150" class="d2-focus">Fokus: keamanan &amp; kuasa</text>
+            <text x="45" y="176" class="d2-p">Dunia tak punya polisi pusat;</text>
+            <text x="45" y="193" class="d2-p">negara mengutamakan rasa aman</text>
+            <text x="45" y="210" class="d2-p">dan keseimbangan kekuatan.</text>
+            <rect x="42" y="232" width="200" height="58" rx="8" class="d2-box"/>
+            <text x="51" y="255" class="d2-a">Analogi: pintu selalu dikunci</text>
+            <text x="51" y="272" class="d2-a">karena tak kenal semua tetangga.</text>
+
+            <rect x="268" y="74" width="224" height="232" rx="12" class="d2-card"/>
+            <rect x="268" y="74" width="224" height="7" rx="3" fill="var(--dg-blue)"/>
+            <text x="283" y="102" class="d2-tag" fill="var(--dg-blue)">KACAMATA 02</text>
+            <text x="283" y="128" class="d2-h">Liberalisme</text>
+            <text x="283" y="150" class="d2-focus">Fokus: aturan &amp; kerja sama</text>
+            <text x="283" y="176" class="d2-p">Perdagangan, hukum, dan forum</text>
+            <text x="283" y="193" class="d2-p">seperti PBB atau ASEAN membuat</text>
+            <text x="283" y="210" class="d2-p">konflik terasa jauh lebih mahal.</text>
+            <rect x="280" y="232" width="200" height="58" rx="8" class="d2-box"/>
+            <text x="289" y="255" class="d2-a">Analogi: membentuk RT &amp; jadwal</text>
+            <text x="289" y="272" class="d2-a">ronda agar warga saling butuh.</text>
+
+            <rect x="506" y="74" width="224" height="232" rx="12" class="d2-card"/>
+            <rect x="506" y="74" width="224" height="7" rx="3" fill="var(--dg-accent)"/>
+            <text x="521" y="102" class="d2-tag" fill="var(--dg-accent)">KACAMATA 03</text>
+            <text x="521" y="128" class="d2-h">Konstruktivisme</text>
+            <text x="521" y="150" class="d2-focus">Fokus: sejarah &amp; identitas</text>
+            <text x="521" y="176" class="d2-p">Siapa dianggap kawan atau musuh</text>
+            <text x="521" y="193" class="d2-p">tidak jatuh dari langit, melainkan</text>
+            <text x="521" y="210" class="d2-p">dibentuk narasi &amp; pengalaman.</text>
+            <rect x="518" y="232" width="200" height="58" rx="8" class="d2-box"/>
+            <text x="527" y="255" class="d2-a">Analogi: trauma lama menentukan</text>
+            <text x="527" y="272" class="d2-a">cara kita menyapa tetangga baru.</text>
+
+            <rect x="35" y="324" width="690" height="30" rx="15" class="d2-foot"/>
+            <text x="380" y="343" text-anchor="middle" class="d2-ftxt">Gunakan ketiga kacamata bersamaan untuk membaca konteks secara utuh, tanpa membenarkan kekerasan.</text>
+          </svg>
+          <p class="diagram-caption"><strong>Gambar 2.</strong> Perbandingan sederhana tiga pendekatan utama dalam ilmu Hubungan Internasional.</p>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Kacamata Teori</th>
+                <th>Pertanyaan Utamanya</th>
+                <th>Solusi Perdamaian</th>
+                <th>Titik Lemahnya</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Realisme</strong></td>
+                <td>Siapa paling kuat dan bagaimana mencegah negara saya diserang?</td>
+                <td>Keseimbangan kekuatan &amp; penangkalan (<em>deterrence</em>) yang hati-hati.</td>
+                <td>Mudah terlalu sinis dan menganggap kerja sama selalu gagal.</td>
+              </tr>
+              <tr>
+                <td><strong>Liberalisme / Institusionalisme</strong></td>
+                <td>Aturan dan lembaga apa yang bisa membuat negara tetap berunding?</td>
+                <td>Perdagangan saling bergantung, hukum internasional, PBB, dan ASEAN.</td>
+                <td>Rapuh ketika negara besar mengabaikan aturan yang disepakati.</td>
+              </tr>
+              <tr>
+                <td><strong>Konstruktivisme</strong></td>
+                <td>Cerita sejarah dan identitas apa yang membentuk rasa curiga mereka?</td>
+                <td>Mengubah cara pandang, membangun kepercayaan, dan dialog budaya.</td>
+                <td>Perubahan persepsi dan trauma butuh waktu sangat lama.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>5. Peranan Diplomasi: Kedamaian Itu Sunyi, Perang Itu Gaduh</h3>
+        <p>Berita cenderung menyorot ledakan, tetapi hampir tidak pernah menjadikan “perang yang berhasil dicegah” sebagai judul utama. Tengok <strong>Krisis Misil Kuba (16–28 Oktober 1962)</strong>. Publik sering mengingatnya sebagai detik-detik dunia hampir hancur akibat perang nuklir antara AS dan Uni Soviet. Padahal, krisis itu berakhir lewat <em>kompromi diplomasi senyap</em>: Uni Soviet menarik rudalnya dari Kuba secara terbuka, sementara AS secara rahasia sepakat menarik rudal nuklir Jupiter dari Turki dan Italia (rampung April 1963), sekaligus berjanji tidak menginvasi Kuba dan membangun jalur komunikasi darurat (<em>hotline</em>) Moskow–Washington.</p>
+
+        <p>Di situlah tradisi diplomasi Indonesia terasa relevan. Saat berpidato di <em>Antalya Diplomacy Forum</em> pada <strong>12 April 2025</strong>, Presiden <strong>Prabowo Subianto</strong> mengutip filosofi kuno warisan peradaban Asia: <em>“Seribu teman terlalu sedikit, satu musuh terlalu banyak.”</em> Terlepas dari beragam kritik terhadap kebijakan domestiknya, prinsip itu berakar panjang dalam diplomasi Indonesia: menjaga keseimbangan, bukan memihak buta.</p>
+
+        <p>Contoh konkretnya ada di sekitar kita sendiri:</p>
+        <ul>
+          <li><strong>ASEAN</strong> berdiri lewat Deklarasi Bangkok pada <strong>8 Agustus 1967</strong> oleh lima negara pendiri (Indonesia, Malaysia, Filipina, Singapura, dan Thailand). Meski dulu ada ketegangan seperti Konfrontasi Indonesia–Malaysia, kawasan ini memilih jalur <em>musyawarah</em>, dialog, dan kerja sama ekonomi alih-alih pakta militer yang saling memusuhi.</li>
+          <li><strong>Gerakan Non-Blok (GNB)</strong> berakar dari semangat Konferensi Asia–Afrika di Bandung (1955) dan resmi berdiri pada KTT pertama di <strong>Beograd, 1 September 1961</strong> (digagas Indonesia bersama India, Mesir, Yugoslavia, dan sejumlah negara Asia–Afrika lainnya). Tujuannya sederhana: memberi ruang bagi negara-negara berkembang untuk tetap merdeka menentukan sikap di tengah rivalitas kekuatan besar.</li>
+        </ul>
 
         <figure class="article-figure reveal">
-          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8jmaVmwCJ2d48ClA8NfyBmtIfFru89FDIuoZKVRmkXL_iNdWun8gIlyM&s=10" alt="ASEAN SUMMIT">
-          <figcaption class="article-caption">Source @www.goodnewsfromindonesia.id</figcaption>
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8jmaVmwCJ2d48ClA8NfyBmtIfFru89FDIuoZKVRmkXL_iNdWun8gIlyM&s=10" alt="Pertemuan ASEAN Summit">
+          <figcaption class="article-caption">Forum dialog kawasan ASEAN | Source: goodnewsfromindonesia.id</figcaption>
         </figure>
 
-        <p>Lebih jauh lagi, semangat memperluas persahabatan dalam diplomasi juga tercermin ketika Indonesia bersama negara-negara seperti India, Mesir, dan Yugoslavia menggagas lahirnya <strong>Gerakan Non-Blok.</strong> Gerakan ini lahir dari kesadaran bahwa di tengah rivalitas blok besar dunia, negara-negara berkembang membutuhkan ruang untuk menjaga kemandirian sekaligus memperluas kerja sama tanpa harus terjebak dalam permusuhan geopolitik.</p>
-        <p>Dengan demikian, dalam dunia yang semakin saling terhubung seperti hari ini, permusuhan bukan lagi sekadar persoalan harga diri nasional. Ia menjadi risiko kolektif yang dapat mengguncang stabilitas global. Setiap musuh menambah potensi konflik, sementara setiap kawan memperluas kemungkinan dialog. Dalam logika ini, diplomasi bukan sekadar seni bernegosiasi, tetapi juga solusi dan upaya untuk menjaga agar dunia tetap memiliki cukup ruang untuk saling memahami.</p>
-        <p>Meski demikian, ketakutan tetap nyata. Bagaimana jika kepercayaan ini benar-benar runtuh? Bagaimana jika krisis energi meluas, distribusi pangan terhambat, dan manusia kembali merasakan lapar dalam skala besar? Sejarah menunjukkan bahwa kelaparan dapat menjadi pemicu instabilitas sosial dan politik. Dalam tekanan ekstrem, naluri bertahan hidup dapat mengikis solidaritas. Kekhawatiran bahwa manusia bisa kembali pada insting paling dasar bukanlah ilusi, ia berakar pada pengalaman sejarah yang pahit.</p>
+        <!-- 5. SALAH KAPRAH UMUM -->
+        <h2 id="salah-kaprah">Salah Kaprah yang Sering Terjadi</h2>
 
-        <h2 id="melihat-sudut-pandang-lain">Melihat sudut pandang lain</h2>
-        <p>Namun di tengah refleksi geopolitik dan moral itu, ada salah satu pandangan menarik yang mungkin bisa menyadarkan kita semua. Yaituu, pandangan dalam perspektif Islam, yang menyatakan bahwa manusia <em>sesungguhnya diutus sebagai khalifah di bumi,</em> (QS. Al-Baqarah [2]: 30) wakil atau penjaga yang diberi amanah untuk mengelola dan merawat dunia, bukan merusaknya. Konsep khalifah bukan hanya soal kepemimpinan politik, melainkan tanggung jawab kolektif atas keseimbangan, keadilan, dan keberlanjutan kehidupan. Artinya, dunia bukan sekadar arena perebutan kekuasaan, melainkan titipan yang harus dijaga.</p>
-        <p>Jika manusia adalah khalifah, maka tanggung jawab atas dunia ini tidak berhenti pada para pemimpin negara, meskipun merekalah yang memegang kendali terbesar dalam menentukan arah kebijakan global. Amanah tersebut pada dasarnya melekat pada setiap individu, sesuai dengan kapasitas dan perannya masing-masing. Para pemimpin memikul tanggung jawab besar dalam keputusan politik dan kebijakan, tetapi masyarakat juga memikul tanggung jawab melalui sikap, pilihan, serta nilai-nilai yang mereka perjuangkan.</p>
-        <p>Ketika kita merasa gelisah melihat konflik dan ketidakjelasan arah kepemimpinan dunia, kegelisahan itu tidak selalu berarti pesimisme. Ia bisa menjadi tanda bahwa kesadaran sebagai penjaga dunia masih hidup. </p>
+        <div class="callout callout-warning reveal">
+          <span class="callout-icon"><i class="fas fa-triangle-exclamation"></i></span>
+          <div class="callout-body">
+            <p><strong>Banyak orang mengira:</strong> “Menjelaskan alasan ketakutan suatu negara berarti kita membela atau membenarkan serangannya.” <strong>Padahal:</strong> menjelaskan <em>sebab</em> sangat berbeda dengan memberi <em>pembenaran moral</em>. Sama seperti dokter yang mempelajari penyebab demam bukan karena menyukai penyakitnya, memahami kalkulasi politik justru syarat agar kita bisa mencegah eskalasi dan menilai pelanggaran kemanusiaan secara objektif.</p>
+          </div>
+        </div>
+
+        <div class="callout callout-warning reveal">
+          <span class="callout-icon"><i class="fas fa-triangle-exclamation"></i></span>
+          <div class="callout-body">
+            <p><strong>Banyak orang mengira:</strong> “Kalau pemimpin dunia cerdas dan berpendidikan, perang pasti tidak akan terjadi.” <strong>Padahal:</strong> pemimpin tidak mengambil keputusan di ruang hampa. Mereka terikat tekanan politik dalam negeri, kepentingan ekonomi, koalisi militer, dan ketakutan akan kalah wibawa, bahkan sering harus memilih di antara opsi yang semuanya berisiko buruk.</p>
+          </div>
+        </div>
+
+        <!-- 6. KAMUS ISTILAH SINGKAT -->
+        <h2 id="kamus-istilah">Kamus Istilah Singkat</h2>
+        <div class="glossary-grid reveal">
+          <div class="glossary-item">
+            <strong>Anarki Internasional</strong>
+            Kondisi tidak adanya pemerintahan pusat di atas negara-negara berdaulat. Tidak sama dengan kekacauan total, tetapi berarti hukum internasional sulit dipaksakan bila negara besar menolak.
+          </div>
+          <div class="glossary-item">
+            <strong>Dilema Keamanan</strong>
+            Situasi saat langkah pertahanan diri satu negara ditafsirkan sebagai ancaman oleh negara lain, sehingga memicu perlombaan senjata yang merugikan keduanya.
+          </div>
+          <div class="glossary-item">
+            <strong>Hak Veto</strong>
+            Kewenangan khusus lima anggota tetap Dewan Keamanan PBB (AS, Tiongkok, Prancis, Rusia, Inggris) untuk menolak resolusi substantif meski didukung mayoritas.
+          </div>
+          <div class="glossary-item">
+            <strong>Chokepoint Maritim</strong>
+            Jalur laut sempit yang sangat menentukan perdagangan dunia, seperti Selat Hormuz atau Selat Malaka, sehingga gangguan kecil berdampak besar secara global.
+          </div>
+          <div class="glossary-item">
+            <strong>Penangkalan (Deterrence)</strong>
+            Strategi mencegah serangan lawan dengan meyakinkan bahwa biaya balasannya akan jauh lebih mahal dibanding keuntungan yang diincar.
+          </div>
+          <div class="glossary-item">
+            <strong>De-eskalasi</strong>
+            Langkah bertahap untuk menurunkan ketegangan dan menghentikan saling balas agar konflik tidak melebar menjadi perang penuh.
+          </div>
+        </div>
+
+        <!-- 7. SUDUT PANDANG MORAL & KHALIFAH -->
+        <h2 id="melihat-sudut-pandang-lain">Melihat Sudut Pandang Moral: Amanah Sebagai Khalifah</h2>
+
+        <p>Sains hubungan internasional membantu kita memahami <em>bagaimana</em> dunia bekerja, tetapi ia tidak cukup menjawab pertanyaan <em>bagaimana seharusnya</em> kita bersikap. Di sinilah perspektif etika dan keagamaan menawarkan pijakan. Dalam Al-Qur’an, <strong>QS. Al-Baqarah [2]: 30</strong> mengisahkan bahwa manusia diutus sebagai <strong><em>khalifah</em></strong> di bumi.</p>
+
+        <p>Menariknya, tepat di ayat itu pula para malaikat sempat bertanya: <em>“Mengapa Engkau hendak menjadikan di bumi orang yang akan membuat kerusakan dan menumpahkan darah?”</em> Artinya, ketegangan antara potensi manusia untuk merusak dan tugasnya untuk menjaga keseimbangan memang sudah menjadi cermin paling tua bagi peradaban kita. Sebagaimana dijelaskan dalam tafsir Kemenag dan Quraish Shihab, <em>khalifah</em> bukanlah penguasa bebas yang boleh menguras bumi demi ego, melainkan <strong>wakil yang memikul amanah</strong> untuk merawat keadilan, kedamaian, dan keberlanjutan hidup.</p>
 
         <blockquote class="article-quote">
           “Ketika kita mempertanyakan moralitas kekuasaan, itu bukan sekadar kritik, tetapi bagian dari tanggung jawab etis sebagai manusia yang menyadari amanahnya.”
         </blockquote>
 
-        <p>Mungkin dunia hari ini memang sedang diuji. Kepercayaan terasa rapuh, konflik tampak menguat, dan ketidakpastian meningkat. Namun ujian bukan berarti akhir. Ia bisa menjadi momen pendewasaan kolektif. Sebagai khalifah, kita tidak hanya dipanggil untuk mengkritik dunia, tetapi juga untuk menyiapkan diri agar ketika memegang peran sekecil apa pun itu, kita membawa nilai keadilan dan kebijaksanaan yang lebih matang.</p>
-        <p>Kegelisahan bukan tanda kelemahan iman atau keputusasaan. Ia bisa menjadi tanda kesadaran. Dan mungkin, di tengah dunia yang terasa goyah, kesadaran bahwa kita semua memikul amanah sebagai penjaga bumi adalah pengingat paling kuat bahwa masa depan tidak hanya ditentukan oleh mereka yang berkuasa hari ini, tetapi juga oleh generasi yang yang sadar akan kesalahan para Elit Politik dan generasi yang punya mimpi akan kehidupan yang lebih baik.</p>
+        <p>Amanah itu memang paling berat di pundak penguasa, karena keputusan mereka menyangkut jutaan nyawa. Namun tanggung jawab ini tidak berhenti di meja presiden. Sebagai warga biasa, kita menjalankannya lewat cara kita menyaring informasi (tidak ikut menyebar propaganda kebencian), berempati pada korban sipil dari pihak mana pun, serta menyiapkan generasi yang lebih matang dalam memadukan kecerdasan strategis dan hati nurani.</p>
 
+        <!-- 8. MENYAMBUNG KE ARTIKEL LAIN -->
+        <h2 id="menyambung">Menyambung ke Pengetahuan Lain</h2>
+
+        <p>Jika ingin menelusuri benang merah tulisan ini dengan topik lain di Bvandia Science Journey, semua tautan penghubungnya dikumpulkan di bagian ini agar bagian pembahasan di atas tetap fokus:</p>
+
+        <div class="bridge-grid reveal">
+          <div class="bridge-card">
+            <span class="bridge-meta"><i class="fas fa-link"></i> Menerapkan Antropologi</span>
+            <a href="antropologi-dasar.html">Apa Itu Antropologi? Memahami Manusia dari Budayanya →</a>
+            <p>Dari suku Nacirema hingga sabung ayam di Bali, kita belajar menunda penghakiman budaya (<em>relativisme budaya</em>) dan membaca sudut pandang orang dalam (<em>emik</em>). Kebiasaan yang sama menjaga kita dari narasi hitam-putih dalam konflik bangsa, tanpa pernah membenarkan kekerasan.</p>
+          </div>
+          <div class="bridge-card">
+            <span class="bridge-meta"><i class="fas fa-rocket"></i> Contoh Nyata Perang Dingin</span>
+            <a href="spacerace.html">The Space Race →</a>
+            <p>Ketika ketakutan nuklir menahan AS dan Uni Soviet dari perang langsung, rivalitas mereka berpindah ke ruang angkasa. Dari Sputnik sampai pendaratan di Bulan, teknologi antariksa lahir tepat dari logika dilema keamanan Perang Dingin.</p>
+          </div>
+          <div class="bridge-card">
+            <span class="bridge-meta"><i class="fas fa-bolt"></i> Wajah Digital Amarah Massa</span>
+            <a href="cancelculture.html">Paradoks Cancel Culture di Indonesia →</a>
+            <p>Jika negara terjebak dilema keamanan, ruang publik digital terjebak <em>attention economy</em> dan <em>rage bait</em>. Amarah hitam-putih di media sosial mudah menjadi komoditas yang membuat dialog sabar makin sulit didengar.</p>
+          </div>
+          <div class="bridge-card">
+            <span class="bridge-meta"><i class="fas fa-fire"></i> Refleksi Etis &amp; Filsafat</span>
+            <a href="keepingtheemberalive.html">Keeping the Ember Alive →</a>
+            <p>Menyaksikan perang dan ketidakadilan bertubi-tubi mudah membuat kita mati rasa. Dialog Hugo di beranda sawah mengajak kita merawat keberanian berpikir dan tanggung jawab manusiawi di abad ke-21.</p>
+          </div>
+        </div>
+
+        <div class="bridge-more reveal">
+          <span class="bridge-meta"><i class="fas fa-compass"></i> Koneksi Pendukung Lainnya</span>
+          <ul>
+            <li><a href="apaitusains.html">Apa Itu &ldquo;Sains&rdquo;?</a>: memisahkan fakta, tafsiran, dan nilai lewat sistem operasi berpikir yang terbuka untuk dikoreksi (<em>falsifiabilitas</em>) dan melawan <em>tribal spirit</em>.</li>
+            <li><a href="ekonompasar.html">Ekonom Pasar</a>: melihat bagaimana guncangan energi dan pupuk global ikut berimbas pada <em>local multiplier effect</em> dan peran <em>moral economy</em> pasar tradisional.</li>
+            <li><a href="cara-saintifik-memilih-pemimpin-politik.html">Cara Saintifik Memilih Pemimpin Politik</a>: melatih cara warga menilai rekam jejak dan integritas pemimpin secara rasional agar tak mudah terseret bias politik.</li>
+          </ul>
+        </div>
         <!-- Terisi otomatis dari konsep dan relations di database.js -->
         <ul class="learn-list connect-list" id="connect-list" hidden></ul>
+
+        <!-- 9. UNTUK YANG INGIN LEBIH DALAM -->
+        <h2 id="lebih-dalam">Untuk yang Ingin Lebih Dalam</h2>
+
+        <details class="deep-dive">
+          <summary>Nuansa Sejarah: Sosok Vasily Arkhipov di Krisis Misil Kuba 1962</summary>
+          <p>Selain negosiasi politik di tingkat presiden, arsip dan kesaksian lisan yang terungkap pada 1990-an–2000-an menyoroti peran perwira kapal selam Soviet <strong>Vasily Arkhipov</strong> di atas kapal selam B-59 pada puncak Krisis Misil Kuba. Di tengah tekanan kapal perusak AS dan kondisi baterai hampir habis, ia menolak memberi persetujuan peluncuran torpedo nuklir. Di sisi lain, analisis sejarawan Sergey Radchenko pada akhir 2024 mengingatkan agar kisah ini dibaca hati-hati karena bukti utamanya bersandar kuat pada sejarah lisan pasca-Perang Dingin. Catatan ini justru menunjukkan betapa sejarah harus terus diuji lewat bukti.</p>
+        </details>
+
+        <details class="deep-dive">
+          <summary>Mengapa Kita Masih Butuh Pembeda “Konflik Antarnegara” vs. “Kekerasan Satu Sisi”?</summary>
+          <p>Dalam riset perdamaian seperti <em>Uppsala Conflict Data Program (UCDP)</em>, konflik dibedakan menjadi beberapa kategori: konflik antarnegara (<em>interstate</em>), konflik berbasis negara melawan kelompok bersenjata, konflik non-negara (seperti antarkartel), dan kekerasan satu sisi terhadap warga sipil. Pada 2025, sementara kekerasan antarkelompok non-negara justru turun (sekitar 14.500 jiwa, terendah sejak 2013), kekerasan satu sisi terhadap warga sipil melonjak lebih dari 400% hingga sekitar 76.500 jiwa (naik dari 14.300 pada 2024), sebagian besar akibat tragedi di El Fasher, Darfur, Sudan. Memilah kategori membantu kita melihat krisis kemanusiaan yang sering luput dari layar utama media.</p>
+        </details>
+
+        <!-- 10. PENUTUP -->
+        <h2 id="penutup">Penutup: Satu Pertanyaan Berikutnya</h2>
+
+        <p>Jadi, mengapa dunia terasa makin jauh dari cerita hitam-putih? Karena negara bergerak di sistem tanpa wasit mutlak, terikat dilema keamanan, dibayangi trauma sejarah, dan saling terhubung dalam jaringan ekonomi yang rapuh. Ketika konflik memanas seperti sepanjang 2025–2026, rakyat biasa kerap menjadi pihak pertama yang menanggung akibatnya. Namun, kegelisahan saat membaca berita bukan tanda bahwa kita lemah, melainkan tanda bahwa kesadaran kita sebagai penjaga dunia masih menyala. Satu pertanyaan untuk kita bawa bersama ke tulisan-tulisan berikutnya: <strong>di tengah algoritma media sosial yang lebih suka menyulut kemarahan cepat daripada dialog sabar, bagaimana caranya agar masyarakat biasa tetap mampu mendesak perdamaian yang berkeadilan?</strong></p>
 
       </div><!-- /prose -->
 
@@ -203,16 +849,46 @@
         <div class="references-title"><i class="fas fa-book-open"></i> Referensi</div>
         <ol class="references-list">
           <li>
-            <div><strong>Harari, Yuval Noah.</strong> <em>Homo Deus: Masa Depan Umat Manusia.</em> Tangerang Selatan: Alvabet, 2018.</div>
+            <div><strong>Harari, Yuval Noah.</strong> <em>Homo Deus: Masa Depan Umat Manusia.</em> Tangerang Selatan: PT Pustaka Alvabet, 2018 (terbitan asli Ibrani 2015 / Inggris 2016).</div>
           </li>
           <li>
-            <div><strong>Office of the Historian, U.S. Department of State.</strong> <a href="https://history.state.gov/milestones/1961-1968/cuban-missile-crisis" target="_blank" rel="noopener"><em>“The Cuban Missile Crisis, 1962.”</em></a></div>
+            <div><strong>Food and Agriculture Organization (FAO).</strong> <a href="https://www.fao.org/newsroom/detail/sofi-2026--hunger-not-inevitable--fao-says-as-global-hunger-report-shows-progress/en" target="_blank" rel="noopener"><em>“SOFI 2026: Hunger not inevitable, FAO says as global hunger report shows progress.”</em></a> Juli 2026.</div>
+          </li>
+          <li>
+            <div><strong>Uppsala Conflict Data Program (UCDP), Uppsala University.</strong> <a href="https://www.uu.se/en/press/press-releases/2026/2026-06-09-ucdp-record-number-of-conflicts-between-states" target="_blank" rel="noopener"><em>“UCDP: record number of conflicts between states.”</em></a> 9 Juni 2026.</div>
+          </li>
+          <li>
+            <div><strong>Davies, S., Pettersson, T., &amp; Öberg, M. (2026).</strong> <a href="https://academic.oup.com/jpr/article/63/4/705/8703754" target="_blank" rel="noopener"><em>“Organized violence 1989–2025, and violent political protests.”</em></a> <em>Journal of Peace Research</em>, 63(4), 705–.</div>
+          </li>
+          <li>
+            <div><strong>United Nations.</strong> <a href="https://www.un.org/en/global-issues/peace-and-security" target="_blank" rel="noopener"><em>“Peace and Security.”</em></a> Diakses 2026.</div>
+          </li>
+          <li>
+            <div><strong>CELIOS (Bhima Yudhistira).</strong> <a href="https://celios.co.id/publications/the-strait-of-hormuz-crisis-in-indonesia-s-economic-test" target="_blank" rel="noopener"><em>“The Strait of Hormuz Crisis: A Test for Indonesia’s Economy.”</em></a> 25 Maret 2026.</div>
+          </li>
+          <li>
+            <div><strong>IIFA, Universitas Islam Internasional Indonesia (UIII).</strong> <a href="https://iifa.uiii.ac.id/storage/upload/publication/680097_publication.pdf" target="_blank" rel="noopener"><em>“Strait of Hormuz Disruptions: Impact on Indonesia’s Trade, Supply Chains, and Economic Outlook.”</em></a> 27 Maret 2026.</div>
+          </li>
+          <li>
+            <div><strong>Herz, John H.</strong> “Idealist Internationalism and the Security Dilemma.” <em>World Politics</em>, 2(2), 1950, hlm. 157–180.</div>
+          </li>
+          <li>
+            <div><strong>NATO.</strong> <a href="https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/1997/05/27/founding-act" target="_blank" rel="noopener"><em>“Founding Act on Mutual Relations, Cooperation and Security between NATO and the Russian Federation.”</em></a> 27 Mei 1997.</div>
+          </li>
+          <li>
+            <div><strong>NATO.</strong> <a href="https://www.nato.int/en/about-us/organization/nato-member-countries" target="_blank" rel="noopener"><em>“NATO member countries.”</em></a> Diakses 2026.</div>
+          </li>
+          <li>
+            <div><strong>Office of the Historian, U.S. Department of State.</strong> <a href="https://history.state.gov/milestones/1961-1968/cuban-missile-crisis" target="_blank" rel="noopener"><em>“The Cuban Missile Crisis, October 1962.”</em></a></div>
+          </li>
+          <li>
+            <div><strong>Radchenko, Sergey (wawancara di Meduza).</strong> <a href="https://meduza.io/en/feature/2024/12/04/closer-now-than-ever" target="_blank" rel="noopener"><em>“‘Closer now than ever’: Historian Sergey Radchenko assesses...”</em></a> 4 Desember 2024.</div>
           </li>
           <li>
             <div><strong>Sekretariat Presiden Republik Indonesia.</strong> <a href="https://presidenri.go.id/siaran-pers/presiden-prabowo-tegaskan-netralitas-indonesia-seribu-teman-terlalu-sedikit-satu-musuh-terlalu-banyak/" target="_blank" rel="noopener"><em>“Presiden Prabowo Tegaskan Netralitas Indonesia: Seribu Teman Terlalu Sedikit, Satu Musuh Terlalu Banyak.”</em></a> 12 April 2025.</div>
           </li>
           <li>
-            <div><strong>Anggraeni Puspitasari.</strong> <a href="https://www.ruangguru.com/blog/sejarah-perserikatan-bangsa-bangsa-pbb" target="_blank" rel="noopener"><em>“Sejarah Perserikatan Bangsa-Bangsa (PBB), Tujuan, dan Anggota.”</em></a> Ruangguru Blog, 2026.</div>
+            <div><strong>ASEAN Main Portal.</strong> <a href="https://asean.org/the-founding-of-asean/" target="_blank" rel="noopener"><em>“The Founding of ASEAN.”</em></a> Diakses 2026.</div>
           </li>
           <li>
             <div><strong>Raya, Ahmad Thib.</strong> <a href="https://tafsiralquran.id/kedudukan-manusia-sebagai-khalifah-allah-swt-di-muka-bumi/" target="_blank" rel="noopener"><em>“Kedudukan Manusia sebagai Khalifah Allah Swt di Muka Bumi.”</em></a> Tafsir Al-Quran.</div>
@@ -286,8 +962,8 @@
         <span class="counter-label">
           <i class="fas fa-eye"></i> Total Kunjungan
         </span>
-        <img 
-          src="https://hits.sh/bvandia-science-journey.duniahitamputih.netlify.app.svg?style=flat-square&color=f2a900&labelColor=0a0a0a&label=%20" 
+        <img
+          src="https://hits.sh/bvandia-science-journey.duniahitamputih.netlify.app.svg?style=flat-square&color=f2a900&labelColor=0a0a0a&label=%20"
           alt="visitor counter"
           class="counter-badge"
         />

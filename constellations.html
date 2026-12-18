@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
+  <script src="theme-init.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L2EPS80RR9"></script>
 <script>
@@ -62,7 +63,7 @@
 </footer>
 <script src="database.js"></script>
 <script>
-const COLORS={sains:'#4a9be8',filsafat:'#3fb37f',sejarah:'#c98b52',psikologi:'#a77ad6',opini:'#e8695c',sospol:'#35b5b3',ekonomi:'#a3b02e',sosbud:'#dd6fa0',teknologi:'#7b8cf0'};
+const COLORS={pangan:'#ff9f43',sains:'#4a9be8',filsafat:'#3fb37f',sejarah:'#c98b52',psikologi:'#a77ad6',opini:'#e8695c',sospol:'#35b5b3',ekonomi:'#a3b02e',sosbud:'#dd6fa0',teknologi:'#7b8cf0'};
 const REL={applies:{label:'Menerapkan',inv:'Diterapkan oleh',color:'#7dd3fc',dash:''},builds:{label:'Melanjutkan',inv:'Dilanjutkan oleh',color:'#ffffff',dash:''},contrasts:{label:'Berseberangan dengan',inv:'Berseberangan dengan',color:'#ff8a7a',dash:'6 4'},example:{label:'Contoh dari',inv:'Memiliki contoh',color:'#8ef0b0',dash:'2 4'}};
 const GOLD='#ffd36b',NS='http://www.w3.org/2000/svg',svg=document.getElementById('atlas'),panel=document.getElementById('panel');
 const el=(n,a={},p=svg)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
@@ -98,10 +99,10 @@ cats.forEach((c,i)=>{const a=i/cats.length*Math.PI*2;c.x=Math.cos(a)*200;c.y=Mat
 for(let it=0;it<500;it++){
   const cool=1-it/500;
   for(const a of nodes)for(const b of nodes){if(a===b)continue;
-    const dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+.01,d=Math.sqrt(d2),f=(a.type==='cat'&&b.type==='cat'?9000:2600)/d2;a.vx+=dx/d*f;a.vy+=dy/d*f;}
+    const dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+.01,d=Math.sqrt(d2),f=(a.type==='cat'&&b.type==='cat'?9000:5200)/d2;a.vx+=dx/d*f;a.vy+=dy/d*f;}
   for(const l of links){const dx=l.t.x-l.s.x,dy=l.t.y-l.s.y,d=Math.sqrt(dx*dx+dy*dy)||1,f=(d-l.len)*l.k;
     l.s.vx+=dx/d*f;l.s.vy+=dy/d*f;l.t.vx-=dx/d*f;l.t.vy-=dy/d*f;}
-  for(const n of nodes){n.vx-=n.x*.01;n.vy-=n.y*.01;n.x+=n.vx*.5*cool;n.y+=n.vy*.5*cool;n.vx*=.6;n.vy*=.6;}
+  for(const n of nodes){n.vx-=n.x*.006;n.vy-=n.y*.006;n.x+=n.vx*.5*cool;n.y+=n.vy*.5*cool;n.vx*=.6;n.vy*=.6;}
 }
 const R=Math.max(...nodes.map(n=>Math.abs(n.x)),...nodes.map(n=>Math.abs(n.y)))||1;
 nodes.forEach(n=>{n.px=300+n.x/R*240;n.py=300+n.y/R*240;});
@@ -163,7 +164,7 @@ function select(n){
   const h=text('h2');h.textContent=n.type==='art'?n.a.title:n.label;panel.appendChild(h);
   if(n.type==='cat'){
     const mine=arts.filter(a=>a.a.categories.includes(n.id));
-    const p=text('p');p.textContent=mine.length+' tulisan di rasi ini:';panel.appendChild(p);
+    const waiting=plans.filter(q=>q.p.categories.includes(n.id)).length;const p=text('p');p.textContent=mine.length?mine.length+' tulisan di rasi ini:':'Belum ada tulisan di rasi ini. '+waiting+' checkpoint menunggu untuk dibuka.';panel.appendChild(p);
     mine.forEach(a=>{const b=text('a','go',{display:'block',marginBottom:'4px'});b.href=a.a.slug;b.textContent=a.a.title;panel.appendChild(b);});
   }else if(n.type==='plan'){planPanel(n);
   }else{

@@ -5,15 +5,30 @@
  */
 
 (function () {
-  /* ── 0. Terapkan Dark Mode secepat mungkin jika tersimpan ── */
-  const savedTheme = localStorage.getItem("bv_theme");
+  /* ── 0. Terapkan Dark Mode secepat mungkin jika tersimpan ──
+     (theme-init.js di <head> sudah melakukannya lebih awal bila terpasang; bagian ini cadangannya) */
+  const root = document.documentElement;
+  let savedTheme = null;
+  try { savedTheme = localStorage.getItem("bv_theme"); } catch (e) {}
+  root.classList.add("no-theme-anim");
   if (savedTheme === "dark") {
+    root.classList.add("dark-mode");
     document.body.classList.add("dark-mode");
   }
+  const enableThemeAnim = () =>
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("no-theme-anim")));
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", enableThemeAnim);
+  else enableThemeAnim();
 
   /* ── 1. Inject CSS Transisi & Dark Mode Global ── */
   const style = document.createElement("style");
   style.textContent = `
+    html.dark-mode { background: #0f0f0f; color-scheme: dark; }
+    html.no-theme-anim *, html.no-theme-anim *::before, html.no-theme-anim *::after { transition: none !important; }
+    html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after {
+      transition: background-color .35s ease, color .35s ease, border-color .35s ease,
+                  box-shadow .35s ease, fill .35s ease, stroke .35s ease !important;
+    }
     #bv-transition {
       position: fixed;
       inset: 0;
@@ -197,12 +212,15 @@
     updateIcon();
 
     toggleBtn.addEventListener("click", () => {
-      document.body.classList.toggle("dark-mode");
-      localStorage.setItem(
-        "bv_theme",
-        document.body.classList.contains("dark-mode") ? "dark" : "light"
-      );
+      /* animasi halus hanya berlaku saat tombol ini ditekan */
+      root.classList.add("theme-switching");
+      const dark = !document.body.classList.contains("dark-mode");
+      document.body.classList.toggle("dark-mode", dark);
+      root.classList.toggle("dark-mode", dark);
+      try { localStorage.setItem("bv_theme", dark ? "dark" : "light"); } catch (e) {}
       updateIcon();
+      clearTimeout(window.__bvThemeTimer);
+      window.__bvThemeTimer = setTimeout(() => root.classList.remove("theme-switching"), 500);
     });
 
     document.body.appendChild(toggleBtn);
@@ -250,5 +268,27 @@
 
   window.addEventListener("popstate", () => {
     fadeOut();
+  });
+
+  /* ── 5. Menu yang bisa digeser: tampilkan menu aktif di tengah, beri petunjuk tepi ── */
+  document.querySelectorAll("nav").forEach((nav) => {
+    const update = () => {
+      const max = nav.scrollWidth - nav.clientWidth;
+      nav.classList.toggle("more-left", nav.scrollLeft > 2);
+      nav.classList.toggle("more-right", nav.scrollLeft < max - 2);
+    };
+    const center = () => {
+      const a = nav.querySelector("a.active");
+      if (a && nav.scrollWidth > nav.clientWidth) {
+        nav.scrollLeft += a.getBoundingClientRect().left - nav.getBoundingClientRect().left
+                          - (nav.clientWidth - a.offsetWidth) / 2;
+      }
+      update();
+    };
+    nav.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", center);
+    window.addEventListener("load", center);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(center);
+    center();
   });
 })();

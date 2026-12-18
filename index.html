@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
+  <script src="theme-init.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L2EPS80RR9"></script>
 <script>
@@ -111,7 +112,7 @@
       <div><h3>${a.title}</h3>${meta(a)}</div>
     </a>`).join('');
 
-  document.getElementById('topics').innerHTML = Object.entries(CATEGORY_LABELS)
+  document.getElementById('topics').innerHTML = Object.entries(CATEGORY_LABELS).filter(([k]) => daftarArtikel.some(a => a.categories.includes(k)))
     .map(([key, label]) => `<a class="c-${key}" href="artikel.html?cat=${key}">${label}</a>`).join('');
 </script>
 <script src="transition.js"></script>

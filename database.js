@@ -9,7 +9,8 @@ const CATEGORY_LABELS = {
   sosbud: "Sosial-Budaya",
   sejarah: "Sejarah",
   teknologi: "Teknologi",
-  filsafat: "Filsafat"
+  filsafat: "Filsafat",
+  pangan: "Pangan"
 };
 
 // relations = hubungan berarah ke artikel lain. type: "applies" (menerapkan), "builds" (melanjutkan),
@@ -101,13 +102,19 @@ const daftarArtikel = [
   },
   {
     slug: "duniahitamputih.html",
-    concepts: ["geopolitik", "perang dingin", "hubungan internasional"],
+    concepts: ["geopolitik", "perang dingin", "hubungan internasional", "dilema keamanan", "diplomasi", "berpikir kritis"],
+    relations: [
+      { to: "apaitusains.html", type: "applies" },
+      { to: "antropologi-dasar.html", type: "applies" },
+      { to: "ekonompasar.html", type: "builds" },
+      { to: "cara-saintifik-memilih-pemimpin-politik.html", type: "builds" }
+    ],
     title: "Dunia Yang Tidak Lagi Hitam dan Putih",
     date: "10 Maret 2026",
     categories: ["sospol", "sejarah"],
     image: "https://cdn.theatlantic.com/thumbor/u6qUcZBKf0f1vkof8iunjC7wb1k=/0x0:2880x1620/750x422/media/img/2025/04/29/2025_04_world_order_ben_jones/original.jpg",
-    alt: "Dunia",
-    excerpt: "Melihat bagaimana kompleksnya geopolitik global khususnya dalam kaca mata Hubungan Internasional."
+    alt: "Ilustrasi tatanan dunia modern yang kompleks oleh Ben Jones",
+    excerpt: "Mengapa konflik global tak sesederhana baik vs jahat? Dari dilema keamanan, perang 2026, hingga peran diplomasi dan tanggung jawab etis manusia."
   },
   {
     slug: "al-khwarizmi.html",
@@ -271,5 +278,45 @@ const daftarRencana = [
     question: "Dari mana kekuasaan memperoleh legitimasinya?" },
   { id: "teknologi-masyarakat", path: "Jalur Kuasa & Masyarakat", title: "Teknologi dan Masyarakat: Siapa Membentuk Siapa?",
     categories: ["teknologi", "sosbud"], concepts: ["era digital", "masyarakat"], requires: ["artikelanalisisparalisis.html", "spacerace.html"],
-    question: "Apakah teknologi mengikuti kebutuhan manusia, atau manusia yang menyesuaikan diri?" }
+    question: "Apakah teknologi mengikuti kebutuhan manusia, atau manusia yang menyesuaikan diri?" },
+  // ── Jalur Pangan & Agroindustri (draf usulan: ubah sesuai yang kamu pelajari) ──
+  { id: "pangan-dasar", path: "Jalur Teknologi Pangan", title: "Apa Itu Teknologi Pangan? Dari Hasil Tani ke Meja Makan",
+    categories: ["pangan"], concepts: ["teknologi pangan", "pertanian", "agroindustri"], requires: [],
+    question: "Apa yang sebenarnya terjadi pada hasil pertanian sebelum menjadi makanan yang kita beli?" },
+  { id: "komposisi-pangan", path: "Jalur Teknologi Pangan", title: "Isi Makanan: Air, Karbohidrat, Protein, dan Lemak",
+    categories: ["pangan", "sains"], concepts: ["komposisi pangan", "gizi", "kimia pangan"], requires: ["pangan-dasar"],
+    question: "Mengapa komposisi sebuah bahan menentukan cara kita mengolah dan menyimpannya?" },
+  { id: "kerusakan-pangan", path: "Jalur Teknologi Pangan", title: "Mengapa Makanan Rusak? Mikroba, Enzim, dan Reaksi Kimia",
+    categories: ["pangan", "sains"], concepts: ["kerusakan pangan", "mikroba", "kimia pangan"], requires: ["komposisi-pangan"],
+    question: "Apa saja yang membuat bahan pangan berubah, dan mana yang bisa dicegah?" },
+  { id: "pengawetan-pangan", path: "Jalur Teknologi Pangan", title: "Seni Mengawetkan: Dari Pengeringan sampai Pasteurisasi",
+    categories: ["pangan", "sejarah"], concepts: ["pengawetan", "kerusakan pangan", "peradaban"], requires: ["kerusakan-pangan"],
+    question: "Bagaimana manusia belajar menahan waktu pada makanan?" },
+  { id: "fermentasi", path: "Jalur Teknologi Pangan", title: "Fermentasi: Tempe, Tape, dan Mikroba yang Bekerja untuk Kita",
+    categories: ["pangan", "sosbud"], concepts: ["fermentasi", "mikroba", "budaya"], requires: ["kerusakan-pangan", "antropologi-dasar"],
+    question: "Mengapa mikroba yang bisa merusak makanan juga bisa menciptakan makanan favorit kita?" },
+  { id: "pascapanen", path: "Jalur Teknologi Pangan", title: "Pascapanen: Mengapa Buah dan Sayur Cepat Membusuk?",
+    categories: ["pangan", "sains"], concepts: ["pascapanen", "pertanian", "kerusakan pangan"], requires: ["pangan-dasar", "kerusakan-pangan"],
+    question: "Apa yang terjadi pada hasil panen sejak dipetik sampai tiba di tangan konsumen?" },
+  { id: "keamanan-pangan", path: "Jalur Keamanan Pangan", title: "Apa Itu Keamanan Pangan? Bahaya Biologis, Kimia, dan Fisik",
+    categories: ["pangan"], concepts: ["keamanan pangan", "mikroba", "risiko"], requires: ["kerusakan-pangan"],
+    question: "Apa bedanya makanan yang rusak dengan makanan yang berbahaya?" },
+  { id: "haccp", path: "Jalur Keamanan Pangan", title: "HACCP: Cara Industri Mencegah Bahaya Sebelum Terjadi",
+    categories: ["pangan", "teknologi"], concepts: ["keamanan pangan", "sistem mutu", "risiko"], requires: ["keamanan-pangan"],
+    question: "Mengapa mencegah bahaya sejak proses dianggap lebih baik daripada menguji produk di akhir?" },
+  { id: "label-pangan", path: "Jalur Keamanan Pangan", title: "Membaca Label Pangan: Apa yang Tersembunyi di Balik Kemasan?",
+    categories: ["pangan", "sospol"], concepts: ["label pangan", "regulasi", "pengambilan keputusan"], requires: ["keamanan-pangan"],
+    question: "Bagaimana aturan dan label membantu konsumen mengambil keputusan?" },
+  { id: "pangan-industri", path: "Jalur Industri & Masa Depan Pangan", title: "Dari Dapur ke Pabrik: Bagaimana Industri Mengolah Pangan?",
+    categories: ["pangan", "ekonomi"], concepts: ["agroindustri", "industri", "pasar"], requires: ["pangan-dasar", "pengawetan-pangan"],
+    question: "Apa yang berubah ketika pengolahan pangan dilakukan dalam skala besar?" },
+  { id: "inovasi-pangan", path: "Jalur Industri & Masa Depan Pangan", title: "Kemajuan Pangan: Dari Pengalengan sampai Pangan Fungsional",
+    categories: ["pangan", "sejarah", "teknologi"], concepts: ["inovasi pangan", "pengawetan", "peradaban"], requires: ["pengawetan-pangan", "pangan-industri"],
+    question: "Inovasi apa yang paling mengubah cara manusia menyimpan dan menikmati makanan?" },
+  { id: "nilai-tambah-limbah", path: "Jalur Industri & Masa Depan Pangan", title: "Limbah Jadi Berkah: Nilai Tambah dari Sisa Hasil Pertanian",
+    categories: ["pangan", "ekonomi"], concepts: ["agroindustri", "pascapanen", "keberlanjutan"], requires: ["pascapanen", "pangan-industri"],
+    question: "Bagaimana sisa pengolahan bisa menjadi produk baru yang bernilai?" },
+  { id: "pangan-masa-depan", path: "Jalur Industri & Masa Depan Pangan", title: "Pangan Masa Depan: Ketahanan Pangan dan Protein Alternatif",
+    categories: ["pangan", "teknologi", "sospol"], concepts: ["ketahanan pangan", "inovasi pangan", "era digital"], requires: ["inovasi-pangan", "teknologi-masyarakat"],
+    question: "Bagaimana teknologi bisa membantu memberi makan dunia tanpa merusak bumi?" }
 ];
