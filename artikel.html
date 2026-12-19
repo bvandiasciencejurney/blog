@@ -65,7 +65,7 @@
   if (!CATEGORY_LABELS[cat] || !daftarArtikel.some(a => a.categories.includes(cat))) cat = 'semua';
 
   $('filters').innerHTML = [['semua', 'Semua'], ...Object.entries(CATEGORY_LABELS).filter(([k]) => daftarArtikel.some(a => a.categories.includes(k)))]
-    .map(([k, v]) => `<button class="filter-btn" data-cat="${k}">${v}</button>`).join('');
+    .map(([k, v]) => `<button class="filter-btn c-${k}" data-cat="${k}">${k === 'semua' ? v : categoryLabelHTML(k)}</button>`).join('');
 
   function syncUrl() {
     const url = new URL(location.href);
@@ -87,7 +87,8 @@
         <div>
           <h2>${a.title}</h2>
           <p>${a.excerpt}</p>
-          <div class="meta">${a.categories.map(c => `<span class="cat c-${c}">${CATEGORY_LABELS[c] || c}</span>`).join(', ')}, ${a.date}</div>
+          <div class="meta">${a.categories.map(c => `<span class="cat c-${c}">${categoryLabelHTML(c)}</span>`).join(', ')}, ${a.date}</div>
+
         </div>
       </a>`).join('') || `
       <div class="empty-box">
@@ -107,8 +108,9 @@
 
   $('q').oninput = render;
   $('filters').onclick = e => {
-    if (e.target.dataset.cat) {
-      cat = e.target.dataset.cat;
+    const btn = e.target.closest('.filter-btn');
+    if (btn && btn.dataset.cat) {
+      cat = btn.dataset.cat;
       syncUrl();
       render();
     }

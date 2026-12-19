@@ -94,7 +94,10 @@
   }
 
   const [first, ...rest] = daftarArtikel;
-  const meta = a => `<div class="meta"><span class="cat">${CATEGORY_LABELS[a.categories[0]] || a.categories[0]}</span>, ${a.date}</div>`;
+  const meta = a => {
+    const c = a.categories[0];
+    return `<div class="meta"><span class="cat c-${c}">${categoryLabelHTML(c)}</span>, ${a.date}</div>`;
+  };
 
   document.getElementById('lead').innerHTML = `
     <a class="lead" href="${first.slug}">
@@ -113,7 +116,7 @@
     </a>`).join('');
 
   document.getElementById('topics').innerHTML = Object.entries(CATEGORY_LABELS).filter(([k]) => daftarArtikel.some(a => a.categories.includes(k)))
-    .map(([key, label]) => `<a class="c-${key}" href="artikel.html?cat=${key}">${label}</a>`).join('');
+    .map(([key]) => `<a class="c-${key}" href="artikel.html?cat=${key}">${categoryLabelHTML(key)}</a>`).join('');
 </script>
 <script src="transition.js"></script>
 </body>

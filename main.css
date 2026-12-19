@@ -1169,3 +1169,173 @@ input:focus, textarea:focus { outline: 3px solid rgba(242,169,0,.5); border-colo
 .atlas { background: transparent !important; position: relative; z-index: 1; border-radius: 0; transform-origin: 0 0; }
 .zoombar, .peek { z-index: 2; }
 @media (prefers-reduced-motion: reduce) { .stage::after { animation: none; } }
+/* ── TAMPILAN SPESIAL KATEGORI PANGAN ── */
+.cat-icon {
+  font-size: 0.92em;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease;
+}
+
+/* Tombol "Pangan" di "Jelajahi topik" (index.html) & filter (artikel.html) */
+.topics a.c-pangan,
+.filter-btn.c-pangan {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  color: #7c3f00;
+  border: 1.5px solid #e8913a;
+  background: linear-gradient(135deg, #fff4e6 0%, #edf8f2 100%);
+  box-shadow: 0 2px 10px rgba(255, 159, 67, 0.14);
+}
+
+body.dark-mode .topics a.c-pangan,
+body.dark-mode .filter-btn.c-pangan {
+  color: #ffd09b;
+  border-color: #ff9f43;
+  background: linear-gradient(135deg, rgba(255, 159, 67, 0.2) 0%, rgba(63, 179, 127, 0.14) 100%);
+  box-shadow: 0 2px 12px rgba(255, 159, 67, 0.16);
+}
+
+.topics a.c-pangan .cat-icon,
+.filter-btn.c-pangan .cat-icon {
+  color: #2d8a60;
+}
+
+body.dark-mode .topics a.c-pangan .cat-icon,
+body.dark-mode .filter-btn.c-pangan .cat-icon {
+  color: #6ee7b7;
+}
+
+/* Efek kilau halus saat hover */
+.topics a.c-pangan::after,
+.filter-btn.c-pangan::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -110%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+
+.topics a.c-pangan:hover::after,
+.filter-btn.c-pangan:hover::after {
+  left: 145%;
+}
+
+.topics a.c-pangan:hover,
+.filter-btn.c-pangan:hover,
+.filter-btn.c-pangan.active,
+body.dark-mode .topics a.c-pangan:hover,
+body.dark-mode .filter-btn.c-pangan:hover,
+body.dark-mode .filter-btn.c-pangan.active {
+  background: linear-gradient(135deg, #ff9f43 0%, #f2a900 100%);
+  border-color: #ff9f43;
+  color: #161108;
+  box-shadow: 0 5px 18px rgba(255, 159, 67, 0.34);
+}
+
+.topics a.c-pangan:hover {
+  transform: translateY(-3px);
+}
+
+.topics a.c-pangan:hover .cat-icon,
+.filter-btn.c-pangan:hover .cat-icon,
+.filter-btn.c-pangan.active .cat-icon,
+body.dark-mode .topics a.c-pangan:hover .cat-icon,
+body.dark-mode .filter-btn.c-pangan:hover .cat-icon,
+body.dark-mode .filter-btn.c-pangan.active .cat-icon {
+  color: #14532d;
+  transform: rotate(-14deg) scale(1.16);
+}
+
+/* Label "PANGAN" di kartu artikel (tanpa pill/bulatan) */
+.cat.c-pangan {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #b85d00;
+}
+
+body.dark-mode .cat.c-pangan {
+  color: #ffbe7b;
+}
+
+/* Pill tag "Pangan" di panel Constellations (tetap pakai pill agar seragam) */
+.tag.tag-pangan {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: rgba(255, 159, 67, 0.14);
+  border: 1px solid rgba(255, 159, 67, 0.38);
+  color: #b85d00;
+  vertical-align: middle;
+}
+
+body.dark-mode .tag.tag-pangan {
+  color: #ffbe7b;
+  background: rgba(255, 159, 67, 0.18);
+  border-color: rgba(255, 159, 67, 0.42);
+}
+
+.cat.c-pangan .cat-icon,
+.tag.tag-pangan .cat-icon {
+  color: #2d8a60;
+}
+
+body.dark-mode .cat.c-pangan .cat-icon,
+body.dark-mode .tag.tag-pangan .cat-icon {
+  color: #6ee7b7;
+}
+
+/* Label "PANGAN" di atas foto hero utama (index.html) */
+.lead .over.c-pangan .cat.c-pangan {
+  color: #ffbe7b;
+}
+
+.lead .over.c-pangan .cat.c-pangan .cat-icon {
+  color: #6ee7b7;
+}
+
+/* Aksen hangat lembut pada kartu artikel Pangan */
+.item.c-pangan,
+.side a.c-pangan {
+  border-left-width: 5px;
+  border-left-color: #ff9f43;
+  background-image: radial-gradient(circle at 100% 0%, rgba(255, 159, 67, 0.08), transparent 44%);
+}
+
+.item.c-pangan:hover,
+.side a.c-pangan:hover {
+  border-color: rgba(255, 159, 67, 0.55);
+  border-left-color: #ff9f43;
+  box-shadow: 0 8px 24px rgba(255, 159, 67, 0.16);
+}
+
+/* Orbit berputar pelan untuk bintang Pangan di Constellations */
+@keyframes panganSpin {
+  to { transform: rotate(360deg); }
+}
+
+.atlas .pangan-orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: panganSpin 18s linear infinite;
+}
+
+.atlas.moving .pangan-orbit {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas .pangan-orbit { animation: none; }
+  .topics a.c-pangan::after,
+  .filter-btn.c-pangan::after { display: none; }
+}

@@ -1,6 +1,7 @@
 // database.js — Single Source of Truth untuk Bvandia Science Journey
 
 const CATEGORY_LABELS = {
+  pangan: "Pangan",
   psikologi: "Psikologi",
   sains: "Sains",
   opini: "Opini",
@@ -9,9 +10,21 @@ const CATEGORY_LABELS = {
   sosbud: "Sosial-Budaya",
   sejarah: "Sejarah",
   teknologi: "Teknologi",
-  filsafat: "Filsafat",
-  pangan: "Pangan"
+  filsafat: "Filsafat"
 };
+
+const CATEGORY_ICONS = {
+  pangan: "fa-solid fa-seedling"
+  // Alternatif ikon lain di Font Awesome 6.5.0:
+  // "fa-solid fa-leaf"       -> daun
+  // "fa-solid fa-wheat-awn"  -> bulir padi/gandum
+};
+
+function categoryLabelHTML(cat) {
+  const label = CATEGORY_LABELS[cat] || cat;
+  const icon = CATEGORY_ICONS[cat];
+  return icon ? `<i class="${icon} cat-icon" aria-hidden="true"></i> ${label}` : label;
+}
 
 // relations = hubungan berarah (A -> B) ke artikel lain:
 //   "builds"    = mengembangkan dari (A mengembangkan gagasan dari B; anak -> induk)
@@ -216,7 +229,7 @@ const daftarArtikel = [
 // Helper 1: Membuat markup kartu artikel standar
 function createArticleCardHTML(artikel) {
   const badgesHTML = artikel.categories
-    .map(cat => `<span class="category-badge ${cat}" data-filter="${cat}">${CATEGORY_LABELS[cat] || cat}</span>`)
+    .map(cat => `<span class="category-badge ${cat}" data-filter="${cat}">${categoryLabelHTML(cat)}</span>`)
     .join("");
 
   const extraBadgesHTML = (artikel.extraBadges || [])
