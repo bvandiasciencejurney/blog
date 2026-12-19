@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <script src="theme-init.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apa Itu Teknologi Pangan? Dari Hasil Tani ke Meja Makan | Bvandia Science Journey</title>
+
+  <!-- SEO & Open Graph -->
+  <meta name="description" content="Catatan komprehensif siswa SMK Agriteknologi Pengolahan Hasil Pertanian (APHP) tentang apa yang terjadi pada hasil pertanian sebelum menjadi makanan: definisi ilmu vs. teknologi pangan, susut pangan, aktivitas air, pengawetan, keamanan pangan, hingga debat ultra-processed food.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bvandia Science Journey">
+  <meta property="og:title" content="Apa Itu Teknologi Pangan? Dari Hasil Tani ke Meja Makan">
+  <meta property="og:description" content="Mengapa panen melimpah saja tidak cukup? Membedah jembatan kritis dari lahan ke meja makan: sejarah, lima pilar inti, regulasi pangan Indonesia, dan perdebatan pangan ultra-proses.">
+  <meta property="og:url" content="https://bvandiasciencejourney.github.io/pangan-dasar.html">
+  <meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Spices_in_Ubud%2C_Bali.jpg?width=1200">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="article.css">
+
+  <!-- Komponen lokal selaras dengan mode terang & gelap article.css -->
+  <style>
+    .prose mark {
+      color: #8a5f00;
+    }
+    body.dark-mode .prose mark {
+      color: var(--gold-light);
+    }
+
+    /* Avatar penulis rapi */
+    .byline-avatar {
+      overflow: hidden;
+    }
+    .byline-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Ilustrasi foto artikel */
+    .article-figure {
+      margin: 2rem 0;
+    }
+    .article-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--divider);
+      object-fit: cover;
+    }
+    .article-figure.portrait-figure {
+      text-align: center;
+    }
+    .article-figure.portrait-figure img {
+      max-width: 265px;
+      margin: 0 auto;
+      border: 1px solid var(--divider);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+    body.dark-mode .article-figure.portrait-figure img {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .article-figure .article-caption a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+    }
+
+    /* Tautan tipis ke Kamus Istilah */
+    .term-link {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1.5px dotted var(--gold);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .term-link:hover {
+      background: rgba(255, 159, 67, 0.14);
+      border-bottom-color: var(--blue);
+    }
+
+    /* Label pemisah Fakta / Tafsiran / Opini */
+    .epistemic-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.14rem 0.48rem;
+      border-radius: 4px;
+      margin-right: 0.35rem;
+      vertical-align: middle;
+    }
+    .badge-fact {
+      background: rgba(46, 122, 173, 0.14);
+      color: #1f6a99;
+    }
+    .badge-interp {
+      background: rgba(242, 169, 0, 0.16);
+      color: #9a6800;
+    }
+    .badge-opinion {
+      background: rgba(63, 179, 127, 0.15);
+      color: #1f7a53;
+    }
+    body.dark-mode .badge-fact {
+      background: rgba(90, 170, 224, 0.18);
+      color: #7cc4f5;
+    }
+    body.dark-mode .badge-interp {
+      background: rgba(242, 169, 0, 0.2);
+      color: #f5c14d;
+    }
+    body.dark-mode .badge-opinion {
+      background: rgba(63, 179, 127, 0.2);
+      color: #6ee7b7;
+    }
+
+    /* Aksen kategori pangan */
+    .article-category.pangan-cat {
+      background: rgba(255, 159, 67, 0.14);
+      color: #b85d00;
+      border: 1px solid rgba(255, 159, 67, 0.32);
+    }
+    body.dark-mode .article-category.pangan-cat {
+      background: rgba(255, 159, 67, 0.18);
+      color: #ffb870;
+      border-color: rgba(255, 159, 67, 0.38);
+    }
+
+    /* Grid Angka Kunci (Data Snapshot) */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.9rem;
+      margin: 1.75rem 0;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--divider);
+      border-top: 3px solid #e07b1a;
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.05rem;
+    }
+    .stat-card.blue-top {
+      border-top-color: var(--blue);
+    }
+    .stat-card.gold-top {
+      border-top-color: var(--gold);
+    }
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+    .stat-label {
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+      margin: 0 !important;
+    }
+    .stat-src {
+      display: block;
+      margin-top: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--text-dim);
+    }
+
+    /* Kotak Konteks khusus */
+    .context-box {
+      margin: 1.75rem 0;
+      background: var(--bg-card);
+      border: 1px solid var(--divider);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.2rem;
+    }
+    .context-box.pangan-accent {
+      border-left-color: #e07b1a;
+    }
+    .context-box-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9a6800;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.55rem;
+    }
+    body.dark-mode .context-box-title {
+      color: var(--gold-light);
+    }
+    .context-box.pangan-accent .context-box-title {
+      color: #b85d00;
+    }
+    body.dark-mode .context-box.pangan-accent .context-box-title {
+      color: #ffb870;
+    }
+    .context-box p {
+      font-size: 0.92rem;
+      line-height: 1.62;
+      color: var(--text-muted);
+      margin: 0 0 0.55rem !important;
+    }
+    .context-box p:last-child,
+    .context-box ul:last-child {
+      margin-bottom: 0 !important;
+    }
+    .context-box strong {
+      color: var(--text);
+    }
+
+    /* Kartu Diagram SVG */
+    .diagram-card {
+      margin: 2.25rem 0;
+      background: var(--bg-card);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1rem 0.95rem;
+      overflow: hidden;
+    }
+    .diagram-card svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .diagram-card .article-caption {
+      margin-top: 0.75rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--divider);
+    }
+
+    /* Tema adaptif Light & Dark Mode untuk SVG Diagram */
+    .pangan-svg .svg-bg { fill: #faf9f6; }
+    .pangan-svg .svg-title { fill: #1c1c1c; }
+    .pangan-svg .svg-subtitle { fill: #5c5c5c; }
+    .pangan-svg .svg-heading { fill: #1f1f1f; }
+    .pangan-svg .svg-body { fill: #404040; }
+
+    .pangan-svg .svg-card-green { fill: #effaf4; stroke: #2d8a60; }
+    .pangan-svg .svg-card-orange { fill: #fff6ed; stroke: #d97706; }
+    .pangan-svg .svg-card-blue { fill: #f0f7fc; stroke: #2e7aad; }
+    .pangan-svg .svg-card-red { fill: #fdf2f0; stroke: #c95f4e; }
+    .pangan-svg .svg-card-gold { fill: #fff9e6; stroke: #d99400; }
+
+    .pangan-svg .svg-accent-green { fill: #2d8a60; }
+    .pangan-svg .svg-accent-gold { fill: #d99400; }
+    .pangan-svg .svg-accent-orange { fill: #d97706; }
+    .pangan-svg .svg-accent-blue { fill: #2e7aad; }
+
+    .pangan-svg .svg-icon-bg-green { fill: #d7f1e3; }
+    .pangan-svg .svg-icon-bg-gold { fill: #fbecc0; }
+    .pangan-svg .svg-icon-bg-orange { fill: #fde5cb; }
+    .pangan-svg .svg-icon-bg-blue { fill: #d9ecfa; }
+
+    .pangan-svg .svg-stroke-green { stroke: #1d6343; }
+    .pangan-svg .svg-stroke-gold { stroke: #8a5f00; }
+    .pangan-svg .svg-stroke-orange { stroke: #a45100; }
+    .pangan-svg .svg-stroke-blue { stroke: #1f6a99; }
+
+    .pangan-svg .svg-pill-green { fill: #dcf3e6; }
+    .pangan-svg .svg-pill-gold { fill: #faebc2; }
+    .pangan-svg .svg-pill-orange { fill: #fde6cc; stroke: #d97706; }
+    .pangan-svg .svg-pill-blue { fill: #dceefa; }
+
+    .pangan-svg .svg-label-green { fill: #1d6343; }
+    .pangan-svg .svg-label-orange { fill: #a45100; }
+    .pangan-svg .svg-label-blue { fill: #1f6a99; }
+    .pangan-svg .svg-label-red { fill: #9c2f20; }
+    .pangan-svg .svg-label-gold { fill: #8a5f00; }
+
+    .pangan-svg .svg-arrow { stroke: #7f8fa6; }
+    .pangan-svg .svg-arrow-head { fill: #7f8fa6; }
+    .pangan-svg .svg-footer-pill { fill: #fff4e5; stroke: #e07b1a; }
+    .pangan-svg .svg-footer-text { fill: #854300; }
+    .pangan-svg .svg-tick { stroke: #9aa5b1; }
+
+    .pangan-svg .svg-zoom-frame { stroke: #d97706; }
+    .pangan-svg .svg-zoom-wedge { fill: #e07b1a; fill-opacity: 0.08; }
+    .pangan-svg .svg-zoom-edge { stroke: #d97706; stroke-opacity: 0.55; }
+    .pangan-svg .svg-fda-line { stroke: #d97706; }
+
+    .pangan-svg .svg-zone-safe { fill: #2d8a60; }
+    .pangan-svg .svg-zone-xero { fill: #7a9630; }
+    .pangan-svg .svg-zone-mold { fill: #d99400; }
+    .pangan-svg .svg-zone-staph { fill: #e07b1a; }
+    .pangan-svg .svg-zone-bact { fill: #c95f4e; }
+    .pangan-svg .svg-on-bar { fill: #ffffff; }
+
+    body.dark-mode .pangan-svg .svg-bg { fill: #171717; }
+    body.dark-mode .pangan-svg .svg-title { fill: #f2f2f2; }
+    body.dark-mode .pangan-svg .svg-subtitle { fill: #a8a8a8; }
+    body.dark-mode .pangan-svg .svg-heading { fill: #f5f5f5; }
+    body.dark-mode .pangan-svg .svg-body { fill: #cfcfcf; }
+
+    body.dark-mode .pangan-svg .svg-card-green { fill: #13281f; stroke: #3fb37f; }
+    body.dark-mode .pangan-svg .svg-card-orange { fill: #291d12; stroke: #ff9f43; }
+    body.dark-mode .pangan-svg .svg-card-blue { fill: #16232e; stroke: #5aaae0; }
+    body.dark-mode .pangan-svg .svg-card-red { fill: #2b1a18; stroke: #e06d5a; }
+    body.dark-mode .pangan-svg .svg-card-gold { fill: #262010; stroke: #f2a900; }
+
+    body.dark-mode .pangan-svg .svg-accent-green { fill: #3fb37f; }
+    body.dark-mode .pangan-svg .svg-accent-gold { fill: #f2a900; }
+    body.dark-mode .pangan-svg .svg-accent-orange { fill: #ff9f43; }
+    body.dark-mode .pangan-svg .svg-accent-blue { fill: #5aaae0; }
+
+    body.dark-mode .pangan-svg .svg-icon-bg-green { fill: #1d4031; }
+    body.dark-mode .pangan-svg .svg-icon-bg-gold { fill: #3f3416; }
+    body.dark-mode .pangan-svg .svg-icon-bg-orange { fill: #442b16; }
+    body.dark-mode .pangan-svg .svg-icon-bg-blue { fill: #1d3548; }
+
+    body.dark-mode .pangan-svg .svg-stroke-green { stroke: #7ce6b4; }
+    body.dark-mode .pangan-svg .svg-stroke-gold { stroke: #f5c14d; }
+    body.dark-mode .pangan-svg .svg-stroke-orange { stroke: #ffbe7b; }
+    body.dark-mode .pangan-svg .svg-stroke-blue { stroke: #7cc4f5; }
+
+    body.dark-mode .pangan-svg .svg-pill-green { fill: #1a392b; }
+    body.dark-mode .pangan-svg .svg-pill-gold { fill: #382e12; }
+    body.dark-mode .pangan-svg .svg-pill-orange { fill: #3b2613; stroke: #ff9f43; }
+    body.dark-mode .pangan-svg .svg-pill-blue { fill: #1b3142; }
+
+    body.dark-mode .pangan-svg .svg-label-green { fill: #7ce6b4; }
+    body.dark-mode .pangan-svg .svg-label-orange { fill: #ffbe7b; }
+    body.dark-mode .pangan-svg .svg-label-blue { fill: #7cc4f5; }
+    body.dark-mode .pangan-svg .svg-label-red { fill: #f39a8c; }
+    body.dark-mode .pangan-svg .svg-label-gold { fill: #f5c14d; }
+
+    body.dark-mode .pangan-svg .svg-arrow { stroke: #9fb0c4; }
+    body.dark-mode .pangan-svg .svg-arrow-head { fill: #9fb0c4; }
+    body.dark-mode .pangan-svg .svg-footer-pill { fill: #2a1d11; stroke: #e07b1a; }
+    body.dark-mode .pangan-svg .svg-footer-text { fill: #ffc994; }
+    body.dark-mode .pangan-svg .svg-tick { stroke: #6e7781; }
+
+    body.dark-mode .pangan-svg .svg-zoom-frame { stroke: #ff9f43; }
+    body.dark-mode .pangan-svg .svg-zoom-wedge { fill: #ff9f43; fill-opacity: 0.11; }
+    body.dark-mode .pangan-svg .svg-zoom-edge { stroke: #ff9f43; stroke-opacity: 0.6; }
+    body.dark-mode .pangan-svg .svg-fda-line { stroke: #ff9f43; }
+
+    body.dark-mode .pangan-svg .svg-zone-safe { fill: #267752; }
+    body.dark-mode .pangan-svg .svg-zone-xero { fill: #698229; }
+    body.dark-mode .pangan-svg .svg-zone-mold { fill: #bd7e00; }
+    body.dark-mode .pangan-svg .svg-zone-staph { fill: #c6670f; }
+    body.dark-mode .pangan-svg .svg-zone-bact { fill: #b34d3d; }
+
+    /* Tabel perbandingan */
+    .table-wrap {
+      margin: 1.5rem 0;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--divider);
+      background: var(--bg-card);
+    }
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 0.88rem;
+      line-height: 1.52;
+    }
+    .comparison-table thead th {
+      background: rgba(255, 159, 67, 0.13);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: 0.68rem 0.9rem;
+      border-bottom: 1px solid var(--divider);
+    }
+    .comparison-table tbody td {
+      padding: 0.68rem 0.9rem;
+      border-bottom: 1px solid var(--divider);
+      color: var(--text-muted);
+      vertical-align: top;
+    }
+    .comparison-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .comparison-table tbody td:first-child {
+      font-weight: 600;
+      color: var(--text);
+      white-space: normal; /* hapus nowrap agar tidak melar & kosong */
+    }
+    .comparison-table tbody tr:hover td {
+      background: rgba(255, 159, 67, 0.04);
+    }
+
+    /* Proporsi khusus tabel Anggapan Umum vs Pelurusan */
+    .comparison-table.myth-table {
+      min-width: 0;
+      table-layout: fixed;
+    }
+    .comparison-table.myth-table thead th:first-child,
+    .comparison-table.myth-table tbody td:first-child {
+      width: 36%;
+    }
+    .comparison-table.myth-table thead th:last-child,
+    .comparison-table.myth-table tbody td:last-child {
+      width: 64%;
+    }
+
+    /* Mode kartu langsing khusus layar HP */
+    @media (max-width: 640px) {
+      .table-wrap.myth-wrap {
+        overflow-x: visible;
+        border: none;
+        background: transparent;
+      }
+      .comparison-table.myth-table,
+      .comparison-table.myth-table tbody,
+      .comparison-table.myth-table tr,
+      .comparison-table.myth-table td {
+        display: block;
+        width: 100% !important;
+      }
+      .comparison-table.myth-table thead {
+        display: none;
+      }
+      .comparison-table.myth-table tbody tr {
+        background: var(--bg-card);
+        border: 1px solid var(--divider);
+        border-left: 3px solid #e07b1a;
+        border-radius: var(--radius-md);
+        padding: 0.72rem 0.9rem;
+        margin-bottom: 0.65rem;
+      }
+      .comparison-table.myth-table tbody tr:last-child {
+        margin-bottom: 0;
+      }
+      .comparison-table.myth-table tbody td {
+        padding: 0;
+        border-bottom: none;
+      }
+      .comparison-table.myth-table tbody td:first-child {
+        font-size: 0.9rem;
+        line-height: 1.4;
+        margin-bottom: 0.45rem;
+        padding-bottom: 0.45rem;
+        border-bottom: 1px dashed var(--divider);
+      }
+      .comparison-table.myth-table tbody td:last-child {
+        font-size: 0.85rem;
+        line-height: 1.5;
+      }
+      .comparison-table.myth-table tbody td:first-child::before,
+      .comparison-table.myth-table tbody td:last-child::before {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 0.64rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 0.16rem;
+      }
+      .comparison-table.myth-table tbody td:first-child::before {
+        content: "Anggapan Umum";
+        color: #b85d00;
+      }
+      .comparison-table.myth-table tbody td:last-child::before {
+        content: "Pelurusan Sains";
+        color: #1f7a53;
+      }
+      body.dark-mode .comparison-table.myth-table tbody td:first-child::before {
+        color: #ffb870;
+      }
+      body.dark-mode .comparison-table.myth-table tbody td:last-child::before {
+        color: #6ee7b7;
+      }
+      .comparison-table.myth-table tbody tr:hover td {
+        background: transparent;
+      }
+    }
+
+
+    /* Kamus Istilah Singkat */
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.9rem;
+      margin: 1.5rem 0 2rem;
+    }
+    .glossary-card {
+      background: var(--bg-card);
+      border: 1px solid var(--divider);
+      border-top: 3px solid var(--blue);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.05rem;
+    }
+    .glossary-card.gold-top {
+      border-top-color: #e07b1a;
+    }
+    .glossary-term {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.15rem;
+      line-height: 1.3;
+    }
+    .glossary-origin {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--text-dim);
+      margin-bottom: 0.45rem;
+      display: block;
+    }
+    .glossary-def {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin: 0 !important;
+    }
+
+    /* Deep dive lipatan */
+    .deep-dive {
+      padding: 0.95rem 1.2rem;
+      background: var(--bg-card);
+      border: 1px dashed var(--divider);
+      border-left: 3px solid #e07b1a;
+      margin-bottom: 1rem;
+    }
+    .deep-dive summary {
+      color: var(--text);
+      font-family: var(--font-display);
+      font-size: 1.01rem;
+      padding: 0.15rem 0;
+      cursor: pointer;
+    }
+    .deep-dive[open] summary {
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--divider);
+    }
+    .deep-dive p:last-child {
+      margin-bottom: 0.2rem;
+    }
+
+    /* Referensi & kredit media */
+    .references-intro {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 1.2rem;
+    }
+    .ref-link {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      word-break: break-all;
+      margin-left: 0.18rem;
+    }
+    .ref-note {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      margin-top: 0.15rem;
+    }
+    .references-list li > div {
+      flex: 1;
+      min-width: 0;
+    }
+    .media-credit-note {
+      margin-top: 1.15rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--divider);
+      font-size: 0.79rem;
+      line-height: 1.6;
+      color: var(--text-dim);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== READING PROGRESS ========== -->
+  <div id="reading-progress"></div>
+
+  <!-- ========== HEADER ========== -->
+  <header>
+    <div class="header-inner">
+      <a class="logo-wrap" href="index.html">
+        <img src="logo.svg" alt="Logo Bvandia">
+        <span class="logo-text">Bvandia <span>Science</span> Journey</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <nav id="main-nav">
+        <a href="index.html">Home</a>
+        <a href="artikel.html" class="active">Articles</a>
+        <a href="constellations.html">Constellations</a>
+        <a href="about.html">About</a>
+        <a href="kontak.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== HERO IMAGE ========== -->
+  <div class="article-hero">
+    <div class="hero-image-wrap">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Spices_in_Ubud%2C_Bali.jpg?width=1200" alt="Aneka rempah dan hasil bumi segar di pasar Ubud, Bali: cabai, gula jawa, kemiri, lada, dan kunyit" id="hero-img">
+      <span class="hero-caption">Photo by Matt Oldfield / Ubud Writers Festival</span>
+    </div>
+  </div>
+
+  <!-- ========== ARTICLE META ========== -->
+  <div class="article-meta-header">
+    <span class="article-category pangan-cat">
+      <i class="fas fa-wheat-awn"></i>
+      Pangan &amp; Agroindustri
+    </span>
+
+    <h1 class="article-title">Apa Itu Teknologi Pangan? Dari Hasil Tani ke Meja Makan</h1>
+
+    <p class="article-subtitle">
+      Mengapa panen melimpah saja tidak cukup untuk memberi makan dunia? Catatan dasar seorang siswa SMK Agriteknologi Pengolahan Hasil Pertanian (APHP) tentang apa yang sebenarnya terjadi pada hasil pertanian sejak dipetik hingga aman kita konsumsi.
+    </p>
+
+    <div class="article-byline">
+      <div class="byline-avatar"><img src="profile.png" alt="Bima Saktiawan"></div>
+      <div class="byline-info">
+        <div class="byline-name">Bima Saktiawan</div>
+        <div class="byline-meta">
+          <span><i class="fas fa-calendar-alt"></i> 19 Desember 2026</span>
+          <span><i class="fas fa-stopwatch"></i> <span id="reading-time">-</span> menit membaca</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== ARTICLE LAYOUT ========== -->
+  <div class="article-layout">
+
+    <!-- MAIN CONTENT -->
+    <article class="article-content">
+      <a href="artikel.html" class="back-link">
+        <i class="fas fa-arrow-left"></i> Kembali ke artikel
+      </a>
+
+      <details class="mobile-toc" id="mobile-toc">
+        <summary>
+          <span><i class="fas fa-list"></i> Daftar Isi</span>
+          <i class="fas fa-chevron-down toc-chevron"></i>
+        </summary>
+        <ul class="toc-list" id="mobile-toc-list"></ul>
+      </details>
+
+      <!-- ========== TANGGA PEMAHAMAN (1): SEBELUM MEMBACA + INTISARI ========== -->
+      <div class="learn-box prereq-box" id="prereq-box" hidden>
+        <div class="section-label"><i class="fas fa-compass"></i> Sebelum membaca</div>
+        <ul class="learn-list" id="prereq-list"></ul>
+      </div>
+
+      <div class="learn-box summary-box">
+        <div class="section-label"><i class="fas fa-bolt"></i> Intisari 1 menit</div>
+        <ul class="learn-list">
+          <li><strong>Hasil pertanian tidak berhenti hidup saat dipanen.</strong> Tanpa penanganan pascapanen dan pengolahan yang tepat, proses respirasi, enzim, dan mikroba membuat pangan cepat rusak, sehingga menyumbang susut dan sampah pangan dalam skala besar di Indonesia maupun dunia.</li>
+          <li><strong>Ilmu pangan</strong> mempelajari sifat fisik, kimia, dan biologis bahan pangan; <strong>teknologi pangan</strong> menerapkan ilmu tersebut ke dalam rekayasa proses, pengawetan, pengemasan, dan sistem keamanan agar makanan aman, bermutu, dan terjangkau.</li>
+          <li><strong>Pengolahan bukan otomatis buruk.</strong> Perdebatan seputar pangan ultra-proses (NOVA) menunjukkan bahwa yang perlu kita nilai bukan semata label &ldquo;olahan pabrik&rdquo;, melainkan tujuan proses, profil gizi, dan dampaknya pada pola makan.</li>
+        </ul>
+      </div>
+      <div class="prose" id="article-prose">
+
+        <!-- ═══════════════ TANGGA PEMAHAMAN ═══════════════ -->
+
+        <!-- 1. PINTU MASUK (drop cap otomatis pada paragraf pertama) -->
+        <p>
+          Sebelum masuk ke pembahasan teknis, izinkan saya memperkenalkan latar belakang yang melandasi catatan ini. Saya adalah siswa SMK Program Keahlian <strong>Agriteknologi Pengolahan Hasil Pertanian (APHP)</strong> di <strong>SMKN 1 Leuwiliang</strong>, Kabupaten Bogor, sebuah sekolah negeri berakreditasi A yang ditetapkan sebagai pelaksana Program <strong>SMK Pusat Keunggulan</strong> sejak tahun 2022. Sejak awal berdiri, sekolah ini memang dikenal kuat di rumpun pengolahan hasil pertanian dan kini memiliki Lembaga Sertifikasi Profesi Pihak Kesatu (<strong>LSP-P1</strong>) resmi berlisensi BNSP (nomor <code>BNSP-LSP-2056-ID</code>, aktif hingga Februari 2027) dengan empat workshop khusus sebagai Tempat Uji Kompetensi: Nabati, Hewani, Pasca Panen, dan Mutu. Saat ini, saya sedang memperdalam seluk-beluk industri pangan sekaligus menjalani uji kompetensi <strong>BNSP</strong> melalui Skema Sertifikasi KKNI Level II Agribisnis Pengolahan Hasil Pertanian yang mencakup 29 unit kompetensi (mengacu pada SKKNI Nomor KEP.45/MEN/II/2009), mulai dari penerapan <em>Good Manufacturing Practice</em> (GMP), keselamatan dan kesehatan kerja (K3), sanitasi peralatan, hingga pengemasan dan proses pengolahan.
+        </p>
+
+        <p>
+          Sejak masuk jurusan ini, rasa ingin tahu saya terhadap makanan dan mekanisme ilmiah di baliknya tumbuh jauh lebih dalam. Hal itu semakin menguat ketika saya menjalani Praktik Kerja Lapangan (PKL) di sektor ritel. Meski berlokasi di ranah ritel dan bukan di lini produksi pabrik, pengalaman tersebut justru membuka mata saya tentang sisi hilir industri pangan: saya belajar langsung bagaimana mengelola produk <strong><em>fresh food</em> yang bersifat <em>perishable</em></strong> (mudah rusak), menjaga kesegaran serta standar penyimpanan agar tidak cepat menurun mutunya, hingga berhasil mempresentasikan mekanisme penanganan mutu dan pengelolaan komoditas segar di bagian hilir. Semua pengalaman tersebut menegaskan satu hal bagi saya: saya memang sangat tertarik dan serius ingin terus mendalami industri serta bidang pangan ini, dari hulu sampai ke tangan konsumen.
+        </p>
+
+        <p>
+          Bayangkan sekilo cabai merah atau tomat yang baru saja dipetik pukul enam pagi di kebun. Kulitnya mengilap, warnanya tegas, bobotnya penuh: buah dari berbulan-bulan mengurus benih, media tanam, air, nutrisi, hingga mengendalikan hama. Namun, letakkan saja di sudut ruangan bersuhu hangat tanpa pendinginan atau pengemasan khusus. Lima hari kemudian, ceritanya berubah drastis: kulit mulai keriput, teksturnya lembek, bau asam muncul, lalu bintik kapang mulai menyebar. Bagi kita yang menekuni <strong>agriteknologi pengolahan hasil pertanian</strong>, momen itu memicu satu kegelisahan penting: buat apa kita bersusah payah menaikkan produktivitas di lahan, kalau begitu terlepas dari tangkai, hasil kerja keras tersebut perlahan menguap di tengah jalan? Pertanyaan inti yang memandu seluruh catatan ini sederhana tetapi mendasar: <strong>apa yang sebenarnya terjadi pada hasil pertanian sebelum menjadi makanan yang aman, bermutu, dan siap kita beli?</strong>
+        </p>
+
+        <!-- 2. DEFINISI SEDERHANA -->
+        <h2 id="apa-itu">Apa Itu Teknologi Pangan?</h2>
+
+        <p>
+          Secara sederhana, <strong>teknologi pangan</strong> adalah cara manusia menerapkan sains (mulai dari kimia, biologi, hingga teknik) untuk menjaga, mengolah, mengemas, dan mengamankan bahan hasil pertanian agar bisa dinikmati dalam kondisi layak jauh setelah waktu panennya. Bayangkan dapur rumah tangga: saat kita merebus susu supaya tidak cepat basi, menjemur kerupuk supaya renyah, atau merendam buah dalam gula menjadi selai, kita sebenarnya sedang mempraktikkan prinsip dasar teknologi pangan, hanya saja industri melakukannya dalam skala besar, terukur, dan diawasi ketat.
+        </p>
+
+        <div class="concept-card reveal">
+          <div class="concept-label">Definisi Singkat</div>
+          <div class="concept-term">Teknologi Pangan (Food Technology)</div>
+          <p class="concept-body">
+            Penerapan ilmu pangan (kimia, biologi, mikrobiologi, dan rekayasa) ke dalam proses pengolahan, pengawetan, pengemasan, serta pengendalian mutu dan keamanan agar pangan aman, bergizi, dan terjangkau. Teknologi pangan <strong>bukan</strong> sekadar &ldquo;memasak di pabrik&rdquo; atau &ldquo;menambahkan bahan kimia supaya awet&rdquo;, dan juga berbeda dari <em>ilmu pangan</em> yang lebih fokus memahami sifat dasar bahannya.
+          </p>
+        </div>
+
+        <p>
+          Dalam literatur internasional, <strong>Institute of Food Technologists (IFT)</strong> mendefinisikan ilmu dan teknologi pangan sebagai disiplin yang menggunakan ilmu rekayasa, biologi, dan fisika untuk mempelajari sifat alami pangan, penyebab kerusakan, prinsip-prinsip pengolahan, serta peningkatan mutu pangan bagi masyarakat. Sementara itu, <strong>Institute of Food Science and Technology (IFST)</strong> di Inggris memberikan pemilahan praktis: <strong>ilmu pangan</strong> (<em>food science</em>) berfokus <em>memahami</em> susunan fisik, kimia, dan biologis bahan pangan beserta perubahannya selama proses, sedangkan <strong>teknologi pangan</strong> (<em>food technology</em>) berfokus <em>menerapkan</em> pengetahuan itu ke dalam pengembangan produk, metode pengolahan, pengemasan berkelanjutan, dan pengendalian risiko keamanan di skala nyata.
+        </p>
+
+        <p>
+          Di Indonesia, payung hukum utamanya adalah <strong>Undang-Undang Nomor 18 Tahun 2012 tentang Pangan</strong> (yang sebagian ketentuannya disesuaikan melalui <strong>UU No. 6 Tahun 2023</strong>). Pasal 1 angka 1 mendefinisikan <em>pangan</em> sebagai segala sesuatu dari sumber hayati (pertanian, perkebunan, kehutanan, perikanan, peternakan, perairan, dan air), baik diolah maupun tidak diolah, termasuk bahan tambahan pangan dan bahan baku pangan. UU ini juga tegas membedakan antara <strong>pangan segar</strong> (belum diolah, dapat dimakan langsung atau menjadi bahan baku) dan <strong>pangan olahan</strong> (hasil proses dengan cara tertentu dengan atau tanpa bahan tambahan), di atas tiga fondasi penyelenggaraan: <em>kedaulatan, kemandirian,</em> dan <em>ketahanan pangan</em>.
+        </p>
+
+        <!-- DIAGRAM SVG 1: FARM TO FORK (REVISI PRESISI) -->
+        <figure class="diagram-card reveal">
+          <svg class="pangan-svg" viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram perjalanan dari lahan ke meja makan yang memetakan agroteknologi, pascapanen, teknologi pangan, dan konsumen">
+            <defs>
+              <clipPath id="pangan-clip-c1"><rect x="24" y="80" width="180" height="222" rx="12"/></clipPath>
+              <clipPath id="pangan-clip-c2"><rect x="228" y="80" width="180" height="222" rx="12"/></clipPath>
+              <clipPath id="pangan-clip-c3"><rect x="432" y="80" width="180" height="222" rx="12"/></clipPath>
+              <clipPath id="pangan-clip-c4"><rect x="636" y="80" width="180" height="222" rx="12"/></clipPath>
+            </defs>
+
+            <rect class="svg-bg" x="0" y="0" width="840" height="420" rx="16"/>
+            <text class="svg-title" x="420" y="36" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="19" font-weight="700">Peta Rantai Pangan: Dari Lahan ke Meja Makan</text>
+            <text class="svg-subtitle" x="420" y="58" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.8">Posisi agroteknologi, pascapanen, teknologi pangan, dan konsumen dalam satu alur</text>
+
+            <!-- KARTU 1: HULU / AGROTEKNOLOGI -->
+            <rect class="svg-card-green" x="24" y="80" width="180" height="222" rx="12" stroke-width="1.5"/>
+            <g clip-path="url(#pangan-clip-c1)"><rect class="svg-accent-green" x="24" y="80" width="180" height="6"/></g>
+            <circle class="svg-icon-bg-green" cx="114" cy="112" r="16"/>
+            <g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="svg-stroke-green">
+              <line x1="114" y1="120" x2="114" y2="108"/>
+              <path d="M114 113 C108 113, 105 108, 107 104 C111 104, 114 107, 114 113 Z"/>
+              <path d="M114 110 C120 110, 123 106, 121 102 C117 102, 114 105, 114 110 Z"/>
+              <line x1="108" y1="120" x2="120" y2="120"/>
+            </g>
+            <text class="svg-label-green" x="114" y="144" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.2" font-weight="600">1 &#183; HULU (ON-FARM)</text>
+            <text class="svg-heading" x="114" y="165" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="14.5" font-weight="700">Agroteknologi</text>
+            <line class="svg-tick" x1="46" y1="176" x2="182" y2="176" stroke-width="1"/>
+            <text class="svg-body" x="114" y="196" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5">Benih &amp; pemuliaan</text>
+            <text class="svg-body" x="114" y="214" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5">Tanah, air &amp; nutrisi</text>
+            <text class="svg-body" x="114" y="232" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5">Pengendalian hama</text>
+            <text class="svg-body" x="114" y="250" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5">Indeks &amp; waktu panen</text>
+            <rect class="svg-pill-green" x="42" y="266" width="144" height="22" rx="11"/>
+            <text class="svg-label-green" x="114" y="280.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600">Batas mutu awal</text>
+
+            <!-- Panah 1 -> 2 -->
+            <line class="svg-arrow" x1="208" y1="191" x2="220" y2="191" stroke-width="2" stroke-linecap="round"/>
+            <polygon class="svg-arrow-head" points="225,191 217,186 217,196"/>
+
+            <!-- KARTU 2: PASCAPANEN -->
+            <rect class="svg-card-gold" x="228" y="80" width="180" height="222" rx="12" stroke-width="1.5"/>
+            <g clip-path="url(#pangan-clip-c2)"><rect class="svg-accent-gold" x="228" y="80" width="180" height="6"/></g>
+            <circle class="svg-icon-bg-gold" cx="318" cy="112" r="16"/>
+            <g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="svg-stroke-gold">
+              <rect x="309" y="106" width="18" height="13" rx="2"/>
+              <line x1="309" y1="111" x2="327" y2="111"/>
+              <line x1="318" y1="106" x2="318" y2="111"/>
+              <path d="M313 106 L315 103 L321 103 L323 106"/>
+            </g>
+            <text class="svg-label-gold" x="318" y="144" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.2" font-weight="600">2 &#183; JEMBATAN KRITIS</text>
+            <text class="svg-heading" x="318" y="165" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="14.5" font-weight="700">Pascapanen</text>
+            <line class="svg-tick" x1="250" y1="176" x2="386" y2="176" stroke-width="1"/>
+            <text class="svg-body" x="318" y="196" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5">Sortasi &amp; grading</text>
+            <text class="svg-body" x="318" y="214" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5">Pencucian &amp; pre-cooling</text>
+            <text class="svg-body" x="318" y="232" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5">Kendali respirasi/etilen</text>
+            <text class="svg-body" x="318" y="250" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5">Rantai dingin &amp; GHP</text>
+            <rect class="svg-pill-gold" x="246" y="266" width="144" height="22" rx="11"/>
+            <text class="svg-label-gold" x="318" y="280.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600">Jaringan masih hidup!</text>
+
+            <!-- Panah 2 -> 3 -->
+            <line class="svg-arrow" x1="412" y1="191" x2="424" y2="191" stroke-width="2" stroke-linecap="round"/>
+            <polygon class="svg-arrow-head" points="429,191 421,186 421,196"/>
+
+            <!-- KARTU 3: TEKNOLOGI PANGAN -->
+            <rect class="svg-card-orange" x="432" y="80" width="180" height="222" rx="12" stroke-width="1.5"/>
+            <g clip-path="url(#pangan-clip-c3)"><rect class="svg-accent-orange" x="432" y="80" width="180" height="6"/></g>
+            <circle class="svg-icon-bg-orange" cx="522" cy="112" r="16"/>
+            <g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="svg-stroke-orange">
+              <line x1="518" y1="103" x2="526" y2="103"/>
+              <path d="M519.5 103 L519.5 109 L513.5 119 A1.5 1.5 0 0 0 514.8 121 L529.2 121 A1.5 1.5 0 0 0 530.5 119 L524.5 109 L524.5 103"/>
+              <line x1="516.5" y1="115.5" x2="527.5" y2="115.5"/>
+            </g>
+            <text class="svg-label-orange" x="522" y="144" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.2" font-weight="600">3 &#183; HILIR / INDUSTRI</text>
+            <text class="svg-heading" x="522" y="165" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="14.5" font-weight="700">Teknologi Pangan</text>
+            <line class="svg-tick" x1="454" y1="176" x2="590" y2="176" stroke-width="1"/>
+            <text class="svg-body" x="522" y="196" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5">Rekayasa &amp; pengolahan</text>
+            <text class="svg-body" x="522" y="214" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5">Pengawetan &amp; fermentasi</text>
+            <text class="svg-body" x="522" y="232" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5">Keamanan (GMP/HACCP)</text>
+            <text class="svg-body" x="522" y="250" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5">Kemasan &amp; pelabelan</text>
+            <rect class="svg-pill-orange" x="450" y="266" width="144" height="22" rx="11"/>
+            <text class="svg-label-orange" x="522" y="280.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600">Nilai tambah &amp; aman</text>
+
+            <!-- Panah 3 -> 4 -->
+            <line class="svg-arrow" x1="616" y1="191" x2="628" y2="191" stroke-width="2" stroke-linecap="round"/>
+            <polygon class="svg-arrow-head" points="633,191 625,186 625,196"/>
+
+            <!-- KARTU 4: RITEL & KONSUMEN -->
+            <rect class="svg-card-blue" x="636" y="80" width="180" height="222" rx="12" stroke-width="1.5"/>
+            <g clip-path="url(#pangan-clip-c4)"><rect class="svg-accent-blue" x="636" y="80" width="180" height="6"/></g>
+            <circle class="svg-icon-bg-blue" cx="726" cy="112" r="16"/>
+            <g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="svg-stroke-blue">
+              <path d="M716 112 H736 A10 10 0 0 1 716 112 Z"/>
+              <line x1="720" y1="108" x2="720" y2="105"/>
+              <line x1="726" y1="108" x2="726" y2="104"/>
+              <line x1="732" y1="108" x2="732" y2="105"/>
+            </g>
+            <text class="svg-label-blue" x="726" y="144" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.2" font-weight="600">4 &#183; MEJA MAKAN</text>
+            <text class="svg-heading" x="726" y="165" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="14.5" font-weight="700">Ritel &amp; Konsumen</text>
+            <line class="svg-tick" x1="658" y1="176" x2="794" y2="176" stroke-width="1"/>
+            <text class="svg-body" x="726" y="196" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5">Distribusi &amp; simpan</text>
+            <text class="svg-body" x="726" y="214" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5">Literasi baca label</text>
+            <text class="svg-body" x="726" y="232" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5">Pengolahan dapur</text>
+            <text class="svg-body" x="726" y="250" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5">Konsumsi gizi seimbang</text>
+            <rect class="svg-pill-blue" x="654" y="266" width="144" height="22" rx="11"/>
+            <text class="svg-label-blue" x="726" y="280.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600">Keputusan &amp; sisa</text>
+
+            <!-- Konektor vertikal ke zona FLW -->
+            <line class="svg-tick" x1="114" y1="302" x2="114" y2="316" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <line class="svg-tick" x1="318" y1="302" x2="318" y2="316" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <line class="svg-tick" x1="522" y1="302" x2="522" y2="316" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <line class="svg-tick" x1="726" y1="302" x2="726" y2="316" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+            <!-- Bar Zona FOOD LOSS -->
+            <rect class="svg-card-red" x="24" y="316" width="588" height="40" rx="8" stroke-width="1.3" stroke-dasharray="5 3"/>
+            <text class="svg-label-red" x="318" y="333" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.6" font-weight="600">FOOD LOSS (Susut Pangan): 13,3% global (FAO 2026)</text>
+            <text class="svg-subtitle" x="318" y="348" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.6">Target utama teknologi pascapanen &amp; pengolahan sebelum ritel</text>
+
+            <!-- Bar Zona FOOD WASTE -->
+            <rect class="svg-card-blue" x="636" y="316" width="180" height="40" rx="8" stroke-width="1.3" stroke-dasharray="5 3"/>
+            <text class="svg-label-blue" x="726" y="333" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.2" font-weight="600">FOOD WASTE: 19% global</text>
+            <text class="svg-subtitle" x="726" y="348" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.4">Ritel &amp; rumah tangga</text>
+
+            <!-- Pill Prinsip Inti -->
+            <rect class="svg-footer-pill" x="50" y="372" width="740" height="32" rx="16" stroke-width="1.2"/>
+            <text class="svg-footer-text" x="420" y="391.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.2" font-weight="600">Prinsip inti: teknologi pascapanen dan pengolahan tidak bisa memperbaiki bahan baku yang sudah rusak dari kebun.</text>
+          </svg>
+          <figcaption class="article-caption">
+            <strong>Gambar 1.</strong> Keterkaitan hulu ke hilir dalam sistem pangan modern. Istilah <em>food loss</em> merujuk susut sebelum ritel, sedangkan <em>food waste</em> mencakup pemborosan di tingkat ritel, jasa pangan, hingga rumah tangga.
+          </figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Bidang</th>
+                <th>Fokus Utama</th>
+                <th>Contoh Pertanyaan Khas</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Agroteknologi</td>
+                <td>Budidaya &amp; produksi bahan baku di lahan (<em>on-farm</em>) hingga panen.</td>
+                <td>Bagaimana varietas, pemupukan, dan pengendalian hama menghasilkan panen bermutu tinggi dan berkelanjutan?</td>
+              </tr>
+              <tr>
+                <td>Teknologi Pascapanen</td>
+                <td>Menjaga mutu fisiologis bahan segar sejak dipetik sampai sebelum diolah/dijual.</td>
+                <td>Suhu simpan dan kemasan apa yang menahan respirasi mangga agar tidak cepat membusuk selama distribusi?</td>
+              </tr>
+              <tr>
+                <td>Ilmu Pangan</td>
+                <td>Sifat dasar fisik, kimia, biokimia, dan mikrobiologi bahan pangan.</td>
+                <td>Mengapa protein susu menggumpal saat pH turun, atau mengapa pati mengental ketika dipanaskan?</td>
+              </tr>
+              <tr>
+                <td>Teknologi Pangan</td>
+                <td>Penerapan ilmu pangan dalam proses, pengawetan, keamanan, dan pengemasan.</td>
+                <td>Kombinasi suhu dan waktu pasteurisasi apa yang mematikan patogen tanpa merusak cita rasa produk?</td>
+              </tr>
+              <tr>
+                <td>Agroindustri</td>
+                <td>Pengolahan hasil pertanian skala usaha/pabrik beserta nilai tambah ekonominya.</td>
+                <td>Bagaimana mengubah hasil panen raya yang berlebih atau limbah kulit buah menjadi produk bernilai jual?</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 3. MENGAPA PENTING -->
+        <h2 id="mengapa-penting">Mengapa Ini Penting?</h2>
+
+        <p>
+          <span class="epistemic-badge badge-fact">Fakta</span> Dunia sedang berjalan menuju beban penyediaan pangan yang jauh lebih berat. Menurut proyeksi yang dikutip <strong>FAO</strong> (Desember 2025), populasi global diperkirakan mendekati <strong>9,7 miliar jiwa pada 2050</strong>, sehingga sektor pertanian dituntut menghasilkan sekitar <strong>50 persen lebih banyak</strong> pangan, pakan, dan serat. Di sisi lain, laporan terbaru <em>State of Food Security and Nutrition in the World</em> (<strong>SOFI 2026</strong>) memperkirakan <strong>645 juta jiwa</strong> (sekitar <strong>7,8 persen penduduk dunia</strong>) masih menghadapi kelaparan pada tahun 2025.
+        </p>
+
+        <p>
+          Ironisnya, ketika ratusan juta orang kekurangan makan, porsi pangan yang besar justru hilang sebelum sempat dikonsumsi. Di sinilah para peneliti membedakan <a class="term-link" href="#kamus-flw"><em>food loss</em> (susut pangan)</a> yang terjadi di tahap pascapanen, penyimpanan, pengolahan, hingga sebelum ritel; dengan <a class="term-link" href="#kamus-flw"><em>food waste</em> (sampah pangan)</a> yang terjadi di tingkat ritel, jasa pangan, hingga rumah tangga.
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">13,3%</div>
+            <p class="stat-label">Pangan global hilang (<em>food loss</em>) di rantai pasok dari pascapanen hingga sebelum ritel pada 2023.</p>
+            <span class="stat-src">FAO (2026)</span>
+          </div>
+          <div class="stat-card gold-top">
+            <div class="stat-number">19%</div>
+            <p class="stat-label">Tambahan pangan global terbuang (<em>food waste</em>) di ritel, jasa pangan, dan rumah tangga (~1,05 miliar ton).</p>
+            <span class="stat-src">UNEP (2024), dikutip FAO</span>
+          </div>
+          <div class="stat-card blue-top">
+            <div class="stat-number">23&ndash;48 jt ton</div>
+            <p class="stat-label">Estimasi timbulan FLW Indonesia per tahun sepanjang 2000&ndash;2019 (setara 115&ndash;184 kg/kapita/tahun).</p>
+            <span class="stat-src">Bappenas (2021)</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">Rp213&ndash;551 T</div>
+            <p class="stat-label">Kerugian ekonomi tahunan akibat FLW di Indonesia (4&ndash;5% PDB), setara gizi 29&ndash;47% penduduk.</p>
+            <span class="stat-src">Bappenas (2021), via GAIN</span>
+          </div>
+        </div>
+
+        <figure class="article-figure reveal">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/A_farmer_with_harvested_tomatoes.jpg?width=1000" alt="Petani bersama hasil panen tomat segar sebelum masuk tahap sortasi dan distribusi" loading="lazy">
+          <figcaption class="article-caption">Ilustrasi hasil panen hortikultura segar yang masih aktif berespirasi sehingga rentan mengalami susut pascapanen. &middot; Sumber: <a href="https://commons.wikimedia.org/wiki/File:A_farmer_with_harvested_tomatoes.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> (CC BY-SA 4.0).</figcaption>
+        </figure>
+
+        <p>
+          <span class="epistemic-badge badge-fact">Fakta</span> Dampak lingkungannya pun tidak kecil. Kajian Kementerian PPN/Bappenas (2021) yang kembali dikutip oleh Kementerian Lingkungan Hidup/BPLH pada November 2026 mencatat emisi gas rumah kaca kumulatif dari FLW Indonesia periode 2000&ndash;2019 mencapai <strong>1.702,9 megaton CO&#8322;-ekuivalen</strong> (hingga sekitar 7,3% emisi tahunan). Untuk menjawab krisis ini, <em>Peta Jalan Pengelolaan Susut dan Sisa Pangan</em> Bappenas&ndash;GAIN (2024) menargetkan penurunan FLW sebesar <strong>75% dari proyeksi <em>baseline</em> tahun 2045</strong> (setara penurunan 19% dibandingkan estimasi 2023).
+        </p>
+
+        <p>
+          Bagi siswa Agriteknologi Pengolahan Hasil Pertanian, angka paling menohok justru ada pada komoditas hortikultura segar. Berdasarkan kajian Bappenas (2021) dan Ariani dkk. (2021) yang ditelaah <strong>Mulyawanti &amp; Suryana (2024)</strong> di jurnal <em>Analisis Kebijakan Pertanian</em>, tingkat kehilangan dan pemborosan untuk <strong>buah-buahan mencapai 45,5%</strong> dan untuk <strong>sayur-sayuran mencapai 62,8%</strong>. Sebagian besar produk hortikultura masih melakukan <a class="term-link" href="#kamus-respirasi">respirasi dan transpirasi</a> setelah dipetik sehingga umur simpannya sangat singkat, umumnya hanya <strong>5&ndash;7 hari untuk buah</strong> dan <strong>3&ndash;5 hari untuk sayuran</strong> pada penanganan biasa.
+        </p>
+
+        <p>
+          <span class="epistemic-badge badge-interp">Tafsiran</span> Bukti lapangan menunjukkan bahwa perbaikan sederhana di titik pertemuan hulu&ndash;hilir bisa berdampak drastis: studi Hoerudin dkk. (2020) yang dikutip Mulyawanti &amp; Suryana (2024) melaporkan bahwa pemendekan rantai pasok disertai penerapan <em>Good Handling Practices</em> (GHP) mampu menekan susut pascapanen cabai di Kabupaten Magelang dari <strong>24,05% turun menjadi hanya 3,4%</strong>.
+        </p>
+
+        <div class="context-box pangan-accent">
+          <div class="context-box-title"><i class="fas fa-shield-halved"></i> Pembaruan Data Keamanan Pangan Global (WHO 2026)</div>
+          <p>
+            Banyak artikel populer masih mengutip angka lama WHO tahun 2015 (600 juta kasus sakit dan 420.000 kematian per tahun). Pada <strong>4 Juni 2026</strong>, WHO resmi merilis edisi terbaru <em>WHO Estimates of the Global Burden of Foodborne Diseases 2000&ndash;2021</em> yang <strong>menggantikan seluruh estimasi sebelumnya</strong>, mencakup 42 bahaya infeksius dan kimia di 194 negara anggota.
+          </p>
+          <p>
+            Estimasi baru tersebut menunjukkan bahwa pada tahun <strong>2021</strong>, penyakit bawaan pangan menyebabkan sekitar <strong>866 juta kasus penyakit</strong>, <strong>1,52 juta kematian</strong>, dan <strong>57,1 juta DALYs</strong> secara global, dengan total beban ekonomi serta kehilangan produktivitas mencapai <strong>US$ 310 miliar</strong>. Penyakit diare memang paling banyak jumlah kasusnya, tetapi paparan bahaya kimia (seperti arsenik, timbal, dan mikotoksin) ternyata menyumbang porsi kematian terbesar melalui penyakit tidak menular.
+          </p>
+        </div>
+
+        <p>
+          <span class="epistemic-badge badge-fact">Fakta</span> Dari sisi ekonomi nasional, Kementerian Perindustrian (2026) mencatat industri makanan dan minuman (mamin) tumbuh <strong>6,23%</strong> pada triwulan I&ndash;III 2025, dan menargetkan pertumbuhan <strong>6,06%</strong> dengan kontribusi <strong>7,64% terhadap PDB nasional</strong> pada 2026. Artinya, memahami teknologi pangan bukan hanya soal menjaga stok makanan tetap awet, melainkan juga menjaga kesehatan publik dan rantai nilai ekonomi bangsa.
+        </p>
+        <!-- 4. KOMPONEN INTI: SEJARAH + LIMA PILAR + KAMUS -->
+        <h2 id="komponen-inti">Bagian-Bagian Intinya: Sejarah &amp; Lima Pilar</h2>
+
+        <p>
+          Untuk mengerti bagaimana teknologi pangan bekerja secara utuh, kita mulai dari kronologi bagaimana manusia belajar &ldquo;menahan waktu&rdquo; pada bahan pangan, lalu membedah lima pilar ilmiahnya dari yang paling mendasar hingga yang paling dekat dengan konsumen.
+        </p>
+
+        <h3>Sejarah Singkat: Cara Manusia Belajar &ldquo;Menahan Waktu&rdquo;</h3>
+        <p>
+          Selama ribuan tahun, manusia mengandalkan pengalaman turun-temurun: menjemur biji-bijian di bawah matahari, mengasinkan ikan, mengasapi daging, atau memanfaatkan fermentasi alami, termasuk pangan tradisional Nusantara seperti tempe dan tape. Lompatan menuju <strong>teknologi pangan ilmiah</strong> terjadi ketika praktik empiris itu mulai diuji, didokumentasikan, dan dijelaskan mekanismenya.
+        </p>
+
+        <!-- TIMELINE NATIVE SESUAI TEMPLATE -->
+        <ul class="timeline reveal">
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="timeline-year">1795 &ndash; 1810</span>
+            <div class="timeline-heading">Nicolas Appert &amp; Lahirnya Pengalengan</div>
+            <p class="timeline-body">Menjawab sayembara pemerintah Prancis sebesar 12.000 franc untuk mengawetkan logistik tentara dan pelaut, koki Nicolas Appert menyempurnakan pembotolan kaca tertutup rapat yang dipanaskan dalam air mendidih (<em>appertisasi</em>). Ia membuka pabrik di Massy (1804) dan menerbitkan buku <em>L&rsquo;Art de conserver les substances animales et v&eacute;g&eacute;tales</em> pada 1810. Di tahun yang sama, <strong>Peter Durand</strong> mematenkan kaleng timah di Inggris.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="timeline-year">1862 &ndash; 1864</span>
+            <div class="timeline-heading">Louis Pasteur &amp; Dasar Mikrobiologi</div>
+            <p class="timeline-body">Appert berhasil mengawetkan makanan, namun belum mengetahui <em>mengapa</em> caranya berhasil. Pada 1862 Louis Pasteur mengembangkan metode pasteurisasi, lalu pada 1864 membuktikan keterkaitan mikroorganisme dengan pembusukan dan penyakit, sekaligus memberi landasan ilmiah pada proses pemanasan pangan.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="timeline-year">1953 &ndash; 1957</span>
+            <div class="timeline-heading">W. J. Scott &amp; Aktivitas Air (<em>a<sub>w</sub></em>)</div>
+            <p class="timeline-body">Scott membuktikan bahwa pertumbuhan mikroba tidak ditentukan oleh total <em>kadar air</em> bahan pangan, melainkan seberapa banyak air yang <strong>&ldquo;tersedia bebas&rdquo;</strong> bagi metabolisme mikroba, yakni parameter kunci yang disebut <a class="term-link" href="#kamus-aw">aktivitas air (<em>a<sub>w</sub></em>)</a>.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="timeline-year">2000</span>
+            <div class="timeline-heading">Lothar Leistner &amp; <em>Hurdle Technology</em></div>
+            <p class="timeline-body">Leistner merumuskan strategi penggabungan beberapa &ldquo;rintangan&rdquo; ringan sekaligus (sedikit penurunan pH, suhu dingin, dan pengurangan <em>a<sub>w</sub></em>) dalam jurnal <em>International Journal of Food Microbiology</em>, agar keamanan mikroba terjamin tanpa merusak rasa dan gizi secara berlebihan.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="timeline-year">Abad ke-21</span>
+            <div class="timeline-heading">Pengolahan Minim Panas &amp; Keterlacakan</div>
+            <p class="timeline-body">Fokus bergeser ke pengawetan lembut (<em>non-thermal</em> seperti tekanan tinggi/HPP), kemasan atmosfer termodifikasi, pangan fungsional, keberlanjutan lingkungan, dan keterlacakan digital (<em>traceability</em>) dari kebun ke meja makan.</p>
+          </li>
+        </ul>
+
+        <figure class="article-figure portrait-figure reveal">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Appert_Nicolas.jpg?width=600" alt="Potret ukiran Nicolas Appert (1749-1841), perintis pengawetan pangan dalam wadah tertutup" loading="lazy">
+          <figcaption class="article-caption">Nicolas Appert, perintis <em>appertisasi</em> (cikal bakal pengalengan modern). Ukiran anonim dalam &Eacute;douard Foucaud, <em>Les Artisans illustres</em> (1841). &middot; Sumber: Gallica / BnF via <a href="https://commons.wikimedia.org/wiki/File:Appert_Nicolas.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> (Domain Publik).</figcaption>
+        </figure>
+
+        <p>
+          Setelah melihat garis waktunya, buku teks rujukan seperti <em>Food Processing Technology</em> karya P. J. Fellows (edisi ke-5, 2022), <em>Fennema&rsquo;s Food Chemistry</em> (edisi ke-5, 2017), atau karya klasik Bapak Teknologi Pangan Indonesia <strong>F. G. Winarno</strong>, <em>Kimia Pangan dan Gizi</em>, merangkum keluasan bidang ini ke dalam <strong>lima pilar inti</strong>:
+        </p>
+
+        <h3>1. Komposisi &amp; Kimia Pangan</h3>
+        <p>
+          Setiap hasil pertanian adalah sistem kimia biologis yang tersusun atas air, karbohidrat, protein, lemak, vitamin, mineral, pigmen, senyawa aroma, serta enzim. Perubahan kecil saja (misalnya reaksi oksidasi lemak yang menimbulkan bau tengik, atau aktivitas enzim yang mencokelatkan apel yang baru dikupas) mengubah mutu pangan secara nyata.
+        </p>
+        <p>
+          Konsep kimia-fisika paling penting bagi pemula adalah membedakan <strong>kadar air</strong> dengan <strong>aktivitas air (<em>a<sub>w</sub></em>)</strong>. Secara matematis, <em>a<sub>w</sub></em> adalah rasio tekanan uap air kesetimbangan dalam bahan pangan (<em>P</em>) terhadap tekanan uap jenuh air murni (<em>P</em><sub>0</sub>) pada suhu yang sama, dengan rentang 0 hingga 1. Mengapa madu atau selai bisa awet meski masih mengandung banyak air? Karena molekul airnya &ldquo;terikat&rdquo; kuat oleh gula, sehingga mikroba kesulitan memakainya untuk tumbuh.
+        </p>
+
+        <!-- DIAGRAM SVG 2: WATER ACTIVITY SCALE (REVISI 2-TINGKAT PRESISI) -->
+        <figure class="diagram-card reveal">
+          <svg class="pangan-svg" viewBox="0 0 840 422" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Skala dua tingkat aktivitas air dari 0,00 sampai 1,00 dengan perbesaran rentang kritis 0,50 sampai 1,00 dan batas pertumbuhan mikroorganisme">
+            <defs>
+              <clipPath id="aw-mini-clip"><rect x="60" y="92" width="720" height="18" rx="9"/></clipPath>
+              <clipPath id="aw-zoom-clip"><rect x="60" y="176" width="720" height="58" rx="10"/></clipPath>
+            </defs>
+
+            <rect class="svg-bg" x="0" y="0" width="840" height="422" rx="16"/>
+            <text class="svg-title" x="420" y="36" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="19" font-weight="700">Skala Aktivitas Air (a<tspan dy="2.8" font-size="13">w</tspan><tspan dy="-2.8">) dan Batas Pertumbuhan Mikroba</tspan></text>
+            <text class="svg-subtitle" x="420" y="57" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5">Memisahkan total kadar air dari air &#8220;bebas&#8221; yang dapat dipakai mikroba (Scott, 1957)</text>
+
+            <!-- TINGKAT 1: PETA SKALA PENUH (LINEAR 0,00 - 1,00) -->
+            <text class="svg-subtitle" x="60" y="83" font-family="JetBrains Mono, monospace" font-size="9.0" font-weight="600">SKALA PENUH LINEAR (0,00 &#8211; 1,00)</text>
+            <text class="svg-label-orange" x="780" y="83" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.0" font-weight="600">RENTANG KRITIS DIPERBESAR 2&#215; &#8595;</text>
+
+            <g clip-path="url(#aw-mini-clip)">
+              <rect class="svg-zone-safe" x="60" y="92" width="360" height="18"/>
+              <rect class="svg-zone-safe" x="420" y="92" width="72" height="18" opacity="0.88"/>
+              <rect class="svg-zone-xero" x="492" y="92" width="72" height="18"/>
+              <rect class="svg-zone-mold" x="564" y="92" width="108" height="18"/>
+              <rect class="svg-zone-staph" x="672" y="92" width="43.2" height="18"/>
+              <rect class="svg-zone-bact" x="715.2" y="92" width="64.8" height="18"/>
+            </g>
+            <rect class="svg-zoom-frame" x="420" y="90" width="360" height="22" rx="4" fill="none" stroke-width="1.6" stroke-dasharray="4 2"/>
+
+            <text class="svg-subtitle" x="60" y="124" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8">0,00</text>
+            <text class="svg-subtitle" x="240" y="124" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8">0,25</text>
+            <text class="svg-heading" x="420" y="124" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="600">0,50</text>
+            <text class="svg-subtitle" x="600" y="124" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8">0,75</text>
+            <text class="svg-heading" x="780" y="124" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="600">1,00</text>
+
+            <!-- Konektor trapezium zoom 0,50-1,00 ke bar penuh -->
+            <polygon class="svg-zoom-wedge" points="420,112 780,112 780,176 60,176"/>
+            <line class="svg-zoom-edge" x1="420" y1="112" x2="60" y2="176" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <line class="svg-zoom-edge" x1="780" y1="112" x2="780" y2="176" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+            <!-- Pill Batas FDA 0,85 -->
+            <rect class="svg-pill-orange" x="506" y="142" width="116" height="22" rx="11" stroke-width="1.2"/>
+            <text class="svg-label-orange" x="564" y="156.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.0" font-weight="600">Batas FDA: 0,85</text>
+            <line class="svg-fda-line" x1="564" y1="164" x2="564" y2="176" stroke-width="1.6" stroke-dasharray="3 2"/>
+
+            <!-- TINGKAT 2: RENTANG KRITIS 0,50 - 1,00 -->
+            <g clip-path="url(#aw-zoom-clip)">
+              <rect class="svg-zone-safe" x="60" y="176" width="144" height="58"/>
+              <rect class="svg-zone-xero" x="204" y="176" width="144" height="58"/>
+              <rect class="svg-zone-mold" x="348" y="176" width="216" height="58"/>
+              <rect class="svg-zone-staph" x="564" y="176" width="86.4" height="58"/>
+              <rect class="svg-zone-bact" x="650.4" y="176" width="129.6" height="58"/>
+
+              <line x1="204" y1="176" x2="204" y2="234" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
+              <line x1="348" y1="176" x2="348" y2="234" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
+              <line x1="564" y1="176" x2="564" y2="234" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.8" stroke-dasharray="4 2"/>
+              <line x1="650.4" y1="176" x2="650.4" y2="234" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
+            </g>
+
+            <!-- Teks dalam segmen -->
+            <text class="svg-on-bar" x="132" y="201" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.4" font-weight="600">Aman Mikroba</text>
+            <text class="svg-on-bar" x="132" y="217" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.9" opacity="0.92">(oksidasi tetap ada)</text>
+
+            <text class="svg-on-bar" x="276" y="201" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.4" font-weight="600">Kapang</text>
+            <text class="svg-on-bar" x="276" y="217" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.0" opacity="0.95">xerofilik (&#8805;0,60)</text>
+
+            <text class="svg-on-bar" x="456" y="201" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.6" font-weight="600">Kapang &amp; Khamir</text>
+            <text class="svg-on-bar" x="456" y="217" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.1" opacity="0.95">(mikotoksin ~0,78)</text>
+
+            <text class="svg-on-bar" x="607.2" y="201" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.0" font-weight="600" font-style="italic">S. aureus</text>
+            <text class="svg-on-bar" x="607.2" y="217" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.8" opacity="0.95">(aerob)</text>
+
+            <text class="svg-on-bar" x="715.2" y="201" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.1" font-weight="600">Mayoritas Bakteri</text>
+            <text class="svg-on-bar" x="715.2" y="217" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.8" opacity="0.95">(&#8805;0,91 &#183; patogen)</text>
+
+            <!-- Ticks & label sumbu -->
+            <line class="svg-tick" x1="60" y1="234" x2="60" y2="243" stroke-width="1.4"/>
+            <text class="svg-heading" x="60" y="258" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="600">0,50</text>
+
+            <line class="svg-tick" x1="204" y1="234" x2="204" y2="243" stroke-width="1.5"/>
+            <text class="svg-heading" x="204" y="258" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="600">0,60</text>
+
+            <line class="svg-tick" x1="348" y1="234" x2="348" y2="243" stroke-width="1.4"/>
+            <text class="svg-heading" x="348" y="258" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.2">0,70</text>
+
+            <line class="svg-tick" x1="463.2" y1="234" x2="463.2" y2="242" stroke-width="1.2" stroke-dasharray="2 2"/>
+            <text class="svg-subtitle" x="463.2" y="258" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.4">~0,78</text>
+
+            <line class="svg-fda-line" x1="564" y1="234" x2="564" y2="244" stroke-width="1.8"/>
+            <text class="svg-label-orange" x="564" y="258" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.4" font-weight="700">0,85</text>
+
+            <line class="svg-tick" x1="650.4" y1="234" x2="650.4" y2="243" stroke-width="1.4"/>
+            <text class="svg-heading" x="650.4" y="258" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.2">0,91</text>
+
+            <line class="svg-tick" x1="780" y1="234" x2="780" y2="243" stroke-width="1.4"/>
+            <text class="svg-heading" x="780" y="258" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="600">1,00</text>
+
+            <!-- 4 Kartu Contoh Produk Pangan (selaras tabel AQUALAB) -->
+            <rect class="svg-card-green" x="60" y="278" width="166" height="72" rx="9" stroke-width="1.2"/>
+            <text class="svg-label-green" x="143" y="297" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.8" font-weight="600">Pangan Kering (0,00&#8211;0,60)</text>
+            <text class="svg-body" x="143" y="317" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2">Susu bubuk, kerupuk kering,</text>
+            <text class="svg-body" x="143" y="332" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2">kakao bubuk &amp; madu (~0,50)</text>
+
+            <rect class="svg-card-gold" x="242" y="278" width="166" height="72" rx="9" stroke-width="1.2"/>
+            <text class="svg-label-gold" x="325" y="297" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.8" font-weight="600">Agak Kering (0,60&#8211;0,78)</text>
+            <text class="svg-body" x="325" y="317" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2">Buah kering, sirup jagung,</text>
+            <text class="svg-body" x="325" y="332" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2">selai manis &amp; ikan asin</text>
+
+            <rect class="svg-card-orange" x="424" y="278" width="166" height="72" rx="9" stroke-width="1.2"/>
+            <text class="svg-label-orange" x="507" y="297" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.8" font-weight="600">Semi-Basah (0,78&#8211;0,91)</text>
+            <text class="svg-body" x="507" y="317" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2">Susu kental manis, keju tua,</text>
+            <text class="svg-body" x="507" y="332" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2">salami &amp; dendeng (~0,85)</text>
+
+            <rect class="svg-card-red" x="606" y="278" width="174" height="72" rx="9" stroke-width="1.2"/>
+            <text class="svg-label-red" x="693" y="297" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.8" font-weight="600">Segar &amp; Basah (0,91&#8211;1,00)</text>
+            <text class="svg-body" x="693" y="317" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2">Sayur, buah segar,</text>
+            <text class="svg-body" x="693" y="332" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2">daging, ikan &amp; susu cair</text>
+
+            <!-- Footer Pill -->
+            <rect class="svg-footer-pill" x="60" y="368" width="720" height="34" rx="17" stroke-width="1.2"/>
+            <text class="svg-footer-text" x="420" y="388.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.0" font-weight="600">Catatan penting: menurunkan a<tspan dy="2.2" font-size="7.6">w</tspan><tspan dy="-2.2"> adalah langkah pengendalian (menghambat mikroba), bukan langkah pembunuh (kill step).</tspan></text>
+          </svg>
+          <figcaption class="article-caption">
+            <strong>Gambar 2.</strong> Skala dua tingkat aktivitas air (<em>a<sub>w</sub></em>) beserta contoh produk pangan berdasarkan rujukan Scott (1957) dan AQUALAB. Rentang 0,50&ndash;1,00 diperbesar dua kali agar ambang kapang xerofilik (0,60), risiko mikotoksin (~0,78), batas FDA <em>Staphylococcus aureus</em> (0,85), dan zona mayoritas bakteri (&#8805;0,91) terbaca jelas.
+          </figcaption>
+        </figure>
+
+        <h3>2. Mikrobiologi &amp; Kerusakan Pangan</h3>
+        <p>
+          Setelah memahami kimia air dan komponen bahan, kita bisa melihat peran mikroba. Di mata teknologi pangan, mikroba bukan musuh tunggal. Mereka terbagi menjadi tiga peran: <strong>mikroba pembusuk</strong> (merusak bau, warna, dan tekstur sehingga tidak layak makan), <strong>mikroba patogen</strong> (berbahaya bagi kesehatan meski kadang tidak tampak busuk), dan <strong>mikroba menguntungkan</strong> (mitra kita dalam fermentasi tempe, yoghurt, kecap, hingga roti).
+        </p>
+
+        <figure class="article-figure reveal">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tempeh_tempe.jpg?width=1000" alt="Tempe segar terbungkus daun pisang di pasar Jakarta sebagai contoh fermentasi pangan tradisional Nusantara" loading="lazy">
+          <figcaption class="article-caption">Tempe segar berbalut daun pisang di pasar Jakarta, contoh klasik pemanfaatan kapang menguntungkan (fermentasi) sekaligus pengemasan hayati Nusantara. &middot; Foto: Sakurai Midori via <a href="https://commons.wikimedia.org/wiki/File:Tempeh_tempe.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> (CC BY-SA 3.0 / GFDL).</figcaption>
+        </figure>
+
+        <p>
+          Selain mikroba, kerusakan pangan juga dipicu faktor <strong>enzimatis dan kimiawi</strong> (pencokelatan, tengik, degradasi vitamin) serta <strong>fisik-mekanis</strong> (memar saat pengangkutan, layu akibat kehilangan air). Memahami penyebab spesifik kerusakan inilah yang menentukan teknologi pengawetan mana yang paling masuk akal.
+        </p>
+
+        <!-- VIDEO EMBED NATIVE SESUAI TEMPLATE -->
+        <div class="video-wrap reveal">
+          <div class="video-label"><i class="fas fa-play-circle"></i> Reference Video &middot; TED-Ed</div>
+          <div class="video-iframe-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/1IVlILdETAw"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              title="What happens if you accidentally eat moldy food? - Josephine Wee (TED-Ed)">
+            </iframe>
+          </div>
+        </div>
+
+        <h3>3. Rekayasa Proses &amp; Metode Pengawetan</h3>
+        <p>
+          Berangkat dari pemahaman sifat bahan dan mikroba tadi, proses pabrik maupun dapur tersusun dari rangkaian <a class="term-link" href="#kamus-unit">operasi satuan (<em>unit operations</em>)</a>: pencucian, pengecilan ukuran, pencampuran, pemanasan, pendinginan, pengeringan, hingga pengemasan. Untuk pengawetan, biasanya ada dua strategi: <strong>membunuh/menginaktivasi</strong> mikroba (misalnya pasteurisasi, sterilisasi komersial/UHT, iradiasi) atau <strong>menghambat pertumbuhannya</strong> (pendinginan, pembekuan, pengeringan, penggaraman, pengasaman, dan fermentasi).
+        </p>
+        <p>
+          Sering kali, penggunaan satu metode ekstrem (panas terlalu tinggi atau garam terlalu banyak) malah menghancurkan cita rasa dan zat gizi. Karena itulah <a class="term-link" href="#kamus-hurdle"><strong><em>hurdle technology</em></strong></a> (Leistner, 2000) menjadi paradigma penting: menggabungkan beberapa &ldquo;rintangan&rdquo; ringan sekaligus (misalnya pasteurisasi lembut + pH rendah + penyimpanan dingin + kemasan kedap udara), sehingga mikroba gagal tumbuh sementara kualitas segar produk lebih terjaga. (Untuk contoh terobosan non-termal modern seperti HPP, buka bagian <em>Untuk yang Ingin Lebih Dalam</em> di bawah.)
+        </p>
+
+        <h3>4. Keamanan Pangan &amp; Regulasi</h3>
+        <p>
+          Penting membedakan makanan yang <strong>rusak</strong> (terlihat berjamur atau berbau asam, sehingga kita refleks menolaknya) dengan makanan yang <strong>tidak aman</strong> (tampak normal dan wangi, tetapi mengandung patogen atau toksin seperti aflatoksin pada jagung/kacang atau residu logam berat). Karena itulah standar internasional <strong>Codex Alimentarius CXC 1-1969</strong> (diperbarui pada edisi 2020 dan 2023) menekankan pencegahan berbasis sains dari hulu ke hilir melalui dua fondasi: <strong>GHP</strong> (<em>Good Hygiene Practices</em>) dan sistem <a class="term-link" href="#kamus-haccp"><strong>HACCP</strong></a> (<em>Hazard Analysis and Critical Control Point</em>) untuk mengendalikan bahaya biologis, kimia, dan fisik, ditambah pembangunan <em>budaya keamanan pangan</em>.
+        </p>
+        <p>
+          <span class="epistemic-badge badge-fact">Fakta</span> Di Indonesia, aturan operasionalnya dituangkan dalam <strong>Peraturan Pemerintah Nomor 86 Tahun 2019 tentang Keamanan Pangan</strong> (menggantikan PP No. 28 Tahun 2004), yang mengadopsi prinsip <em>Codex Alimentarius</em>, mewajibkan sistem keterlacakan (<em>traceability</em>), serta mempertegas kewenangan lintas lembaga: <strong>Badan Pangan Nasional (Bapanas)</strong> (dibentuk melalui Perpres No. 66 Tahun 2021) mengoordinasikan ketahanan pangan dan pengawasan keamanan <em>pangan segar</em>, sementara <strong>BPOM</strong> mengawasi registrasi, standar label, mutu, dan keamanan <em>pangan olahan</em>.
+        </p>
+
+        <figure class="article-figure reveal">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Acuff_Food_Safety_Lab_-_52030475970.jpg?width=1000" alt="Peneliti keamanan pangan di laboratorium menguji bakteri Salmonella pada produk berkadar air rendah" loading="lazy">
+          <figcaption class="article-caption">Pengujian laboratorium keamanan pangan untuk meneliti perilaku bakteri <em>Salmonella</em> pada pangan berkadar air rendah seperti susu bubuk, sebagai bagian nyata dari validasi proses termal dan pengendalian aktivitas air. &middot; Foto: Fred Miller / U of A System Division of Agriculture via <a href="https://commons.wikimedia.org/wiki/File:Acuff_Food_Safety_Lab_-_52030475970.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> (CC BY-SA 2.0).</figcaption>
+        </figure>
+
+        <h3>5. Pengemasan, Distribusi &amp; Nilai Tambah</h3>
+        <p>
+          Kemasan modern bukan sekadar &ldquo;bungkus supaya cantik&rdquo;. Ia adalah perpanjangan teknologi pengawetan: penghalang oksigen, uap air, cahaya, benturan fisik, serta kontaminasi ulang, sekaligus medium informasi gizi, alergen, kedaluwarsa, dan kode keterlacakan bagi konsumen. Pada skala agroindustri, pengemasan dan pengolahan yang cerdas juga membuka jalan menuju <em>nilai tambah</em>: hasil panen raya yang jatuh harganya bisa diolah menjadi tepung, konsentrat, puree, atau produk siap masak, bahkan kulit dan ampasnya berpotensi diolah menjadi pakan, serat, atau bioenergi.
+        </p>
+
+        <h3>Kamus Istilah Singkat</h3>
+        <div class="glossary-grid">
+          <div class="glossary-card gold-top" id="kamus-flw">
+            <div class="glossary-term">Food Loss vs. Food Waste</div>
+            <span class="glossary-origin">Istilah sistem pangan global (FAO/UNEP)</span>
+            <p class="glossary-def"><em>Food loss</em> (susut pangan) terjadi di produksi, pascapanen, penyimpanan, dan pengolahan sebelum ritel. <em>Food waste</em> (sampah pangan) terjadi di ritel, jasa pangan, hingga rumah tangga.</p>
+          </div>
+          <div class="glossary-card" id="kamus-respirasi">
+            <div class="glossary-term">Respirasi Pascapanen</div>
+            <span class="glossary-origin">Fisiologi hasil pertanian</span>
+            <p class="glossary-def">Proses metabolisme yang tetap berlangsung setelah buah atau sayur dipetik: memecah cadangan karbohidrat/asam menjadi energi, CO&#8322;, air, dan panas sehingga mempercepat pelayuan dan penuaan.</p>
+          </div>
+          <div class="glossary-card gold-top" id="kamus-aw">
+            <div class="glossary-term">Aktivitas Air (a<sub>w</sub>)</div>
+            <span class="glossary-origin">W. J. Scott (1953, 1957)</span>
+            <p class="glossary-def">Rasio tekanan uap air pada pangan terhadap air murni (skala 0&ndash;1). Mengukur air yang tersedia bebas untuk reaksi kimia dan pertumbuhan mikroba, bukan total persen air.</p>
+          </div>
+          <div class="glossary-card" id="kamus-unit">
+            <div class="glossary-term">Operasi Satuan (Unit Operations)</div>
+            <span class="glossary-origin">Rekayasa proses pangan</span>
+            <p class="glossary-def">Langkah fisik dasar yang bisa dirangkai dalam berbagai lini pengolahan, misalnya pencucian, sortasi, penghancuran, pemanasan, pendinginan, dan pengeringan.</p>
+          </div>
+          <div class="glossary-card gold-top" id="kamus-hurdle">
+            <div class="glossary-term">Hurdle Technology</div>
+            <span class="glossary-origin">Lothar Leistner (2000)</span>
+            <p class="glossary-def">Strategi mengombinasikan beberapa hambatan ringan (suhu, pH, <em>a<sub>w</sub></em>, pengawet, kemasan) agar mikroba gagal tumbuh tanpa merusak mutu gizi dan sensoris produk.</p>
+          </div>
+          <div class="glossary-card" id="kamus-haccp">
+            <div class="glossary-term">GHP &amp; HACCP</div>
+            <span class="glossary-origin">Codex Alimentarius CXC 1-1969</span>
+            <p class="glossary-def"><em>Good Hygiene Practices</em> adalah fondasi sanitasi dan kebersihan kerja. HACCP adalah sistem pencegahan berbasis sains untuk menganalisis bahaya dan mengendalikan titik kritis sepanjang proses.</p>
+          </div>
+          <div class="glossary-card gold-top" id="kamus-nova">
+            <div class="glossary-term">UPF / Klasifikasi NOVA</div>
+            <span class="glossary-origin">Monteiro et al. (2009 / FAO 2019)</span>
+            <p class="glossary-def">Sistem yang mengelompokkan makanan berdasarkan sifat, tingkat, dan tujuan pemrosesan industri menjadi empat grup; Grup 4 adalah pangan ultra-proses (UPF).</p>
+          </div>
+          <div class="glossary-card">
+            <div class="glossary-term">Pasteurisasi vs. Sterilisasi</div>
+            <span class="glossary-origin">Pengolahan termal</span>
+            <p class="glossary-def">Pasteurisasi memakai panas sedang untuk membunuh patogen vegetatif (tetap perlu simpan dingin). Sterilisasi komersial/UHT memakai panas lebih tinggi untuk menonaktifkan mikroba dan spora target agar tahan suhu ruang.</p>
+          </div>
+        </div>
+        <!-- 5. SALAH KAPRAH UMUM (dengan callout-warning native template) -->
+        <h2 id="salah-kaprah">Salah Kaprah yang Sering Terjadi</h2>
+
+        <div class="callout callout-warning reveal">
+          <span class="callout-icon"><i class="fas fa-triangle-exclamation"></i></span>
+          <div class="callout-body">
+            <p><strong>Banyak orang mengira:</strong> semua makanan &ldquo;olahan pabrik&rdquo; otomatis berbahaya, sedangkan makanan segar pasti lebih aman dan lebih bergizi. <strong>Padahal:</strong> pengolahan pangan seperti pasteurisasi, pembekuan cepat, atau pengeringan yang benar justru dirancang untuk mematikan patogen, mengunci gizi, dan memperpanjang umur simpan, sementara risiko keamanan maupun penurunan gizi sangat bergantung pada <em>jenis</em> proses, formulasi bahan, dan cara penyimpanannya.</p>
+          </div>
+        </div>
+
+        <p>
+          Berikut empat anggapan keliru lain yang paling sering beredar di media sosial beserta pelurusan berbasis bukti:
+        </p>
+
+<div class="table-wrap myth-wrap">
+  <table class="comparison-table myth-table">
+<thead>
+              <tr>
+                <th>Anggapan Umum</th>
+                <th>Pelurusan Berbasis Sains</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>&ldquo;Makanan segar pasti lebih aman daripada makanan olahan.&rdquo;</td>
+                <td>Tidak selalu. Pangan segar memiliki <em>a<sub>w</sub></em> tinggi, mudah membawa patogen dari tanah/air irigasi atau mikotoksin bila penyimpanan buruk. Proses seperti pasteurisasi susu justru dirancang untuk menaikkan tingkat keamanan.</td>
+              </tr>
+              <tr>
+                <td>&ldquo;Semua Bahan Tambahan Pangan (BTP) itu berbahaya.&rdquo;</td>
+                <td>BTP berbeda dari bahan berbahaya ilegal (seperti formalin atau pewarna tekstil rhodamin B). BTP yang diizinkan (misalnya pengemulsi atau pengawet tertentu) diatur batas maksimal penggunaannya dalam PP 86/2019 dan regulasi BPOM berbasis kajian risiko ilmiah.</td>
+              </tr>
+              <tr>
+                <td>&ldquo;Kalau makanan sudah dikeringkan, ia aman selamanya.&rdquo;</td>
+                <td>Kering (<em>a<sub>w</sub></em> &lt; 0,60) menghentikan pertumbuhan mikroba, tetapi tidak mematikan spora secara permanen. Jika kemasan bocor lalu menyerap lembap udara, jamur tetap bisa tumbuh. Selain itu, oksidasi lemak tetap dapat berjalan perlahan.</td>
+              </tr>
+              <tr>
+                <td>&ldquo;Sayur dan buah beku pasti kehilangan hampir semua gizinya.&rdquo;</td>
+                <td>Pembekuan cepat segera setelah panen dan blansing singkat justru membantu mengunci banyak vitamin dibandingkan produk &ldquo;segar&rdquo; yang menempuh perjalanan berhari-hari tanpa rantai dingin. Tentu sebagian kecil vitamin larut air tetap bisa turun akibat blansing.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 6. MENYAMBUNG: id="connect-list" wajib ada untuk auto-fill dari database.js -->
+        <h2 id="menyambung">Menyambung ke Pengetahuan Lain</h2>
+
+        <p>
+          Tulisan ini tidak berdiri sendiri di peta <em>Constellations</em>. Beberapa gagasan di sini meminjam langsung disiplin dari rasi lain:
+        </p>
+        <ul>
+          <li>Dari <strong><a href="apaitusains.html">Apa Itu &ldquo;Sains&rdquo;?</a></strong>, kita menggunakan sikap berpikir ilmiah dan pemisahan antara fakta, tafsiran, dan opini. Hal ini terlihat jelas saat kita membedakan klaim promosi di label kemasan, temuan riset keamanan pangan, dan perdebatan pangan ultra-proses.</li>
+          <li>Dari <strong><a href="ekonompasar.html">Ekonom Pasar</a></strong>, kita melihat bagaimana nilai tambah dari proses pascapanen dan agroindustri memengaruhi harga, daya tawar petani, dan ketersediaan bahan pangan di pasar lokal.</li>
+        </ul>
+        <!-- Terisi otomatis dari konsep dan relations di database.js -->
+        <ul class="learn-list connect-list" id="connect-list"></ul>
+
+        <!-- 7. UNTUK YANG INGIN LEBIH DALAM (lapisan ketiga, dilipat sesuai template) -->
+        <h2 id="lebih-dalam">Untuk yang Ingin Lebih Dalam</h2>
+
+        <details class="deep-dive">
+          <summary>Sudut Pandang Lain: Perdebatan Pangan Ultra-Proses (NOVA vs. Kritik Ilmu Pangan)</summary>
+          <p>
+            Setiap teknologi punya sisi gelap jika salah arah, tidak terkecuali teknologi pangan. Kritik paling tajam yang ramai diperdebatkan para ilmuwan gizi dan pangan berpusat pada konsep <a class="term-link" href="#kamus-nova"><strong><em>ultra-processed foods</em> (UPF)</strong></a> dari sistem klasifikasi <strong>NOVA</strong> yang dikembangkan kelompok peneliti pimpinan Carlos Monteiro dan dipopulerkan dalam laporan yang diterbitkan FAO (2019).
+          </p>
+          <p>
+            <span class="epistemic-badge badge-fact">Fakta</span> NOVA mengelompokkan makanan menjadi empat kategori berdasarkan <em>sifat, tingkat, dan tujuan</em> pemrosesan industri: (1) pangan segar atau minim proses; (2) bahan kuliner olahan seperti minyak, garam, dan gula; (3) pangan olahan sederhana seperti sayur kaleng atau keju; dan (4) <strong>pangan ultra-proses (UPF)</strong>, yakni formulasi industri yang kerap memakai bahan jarang dipakai di dapur rumah serta zat aditif kosmetik (perisa, pewarna, pengemulsi) untuk menciptakan produk berumur simpan panjang, sangat praktis, dan <em>hiper-palatabel</em> (mudah membuat orang makan berlebih). Sejumlah studi asosiasi mengaitkan porsi konsumsi UPF yang tinggi dengan penurunan kualitas gizi diet dan peningkatan risiko penyakit tidak menular.
+          </p>
+          <p>
+            <span class="epistemic-badge badge-fact">Fakta</span> Namun, komunitas ilmu pangan tidak tinggal diam. Di halaman awal laporan FAO (2019) sendiri tercantum catatan bahwa pandangan di dalamnya merupakan pandangan penulis dan <em>tidak otomatis merupakan validasi resmi FAO atas sistem NOVA</em>. Kritikus terkemuka seperti <strong>Michael J. Gibney (2019)</strong> dalam jurnal <em>Current Developments in Nutrition</em> menunjukkan bahwa definisi dan daftar contoh UPF berubah-ubah dan sulit diterapkan secara konsisten. Selain itu, beberapa studi kohort besar berikutnya juga mengingatkan bahwa <em>tidak semua</em> produk dalam kategori UPF membawa risiko kesehatan yang seragam.
+          </p>
+          <p>
+            <span class="epistemic-badge badge-opinion">Pandangan</span> Pelajaran terbesarnya bagi saya sebagai siswa Agriteknologi Pengolahan Hasil Pertanian adalah menghindari sikap ekstrem di kedua kutub: tidak anti-teknologi sampai menolak pengolahan yang justru menyelamatkan panen dan mencegah keracunan, tetapi juga tidak naif sampai membela setiap formulasi industri yang tinggi gula, garam, dan lemak hanya karena &ldquo;rasanya enak dan untungnya besar&rdquo;. Pertanyaan yang lebih tajam bukan <em>&ldquo;apakah makanan ini diproses?&rdquo;</em>, melainkan <em>&ldquo;untuk tujuan apa ia diproses, dan apa dampak gizi serta lingkungannya?&rdquo;</em>
+          </p>
+        </details>
+
+        <details class="deep-dive">
+          <summary>Intip Teknologi Non-Termal: High-Pressure Processing (HPP) dan Batasnya</summary>
+          <p>
+            Salah satu terobosan abad ke-21 yang berhasil diadopsi secara komersial adalah <strong>HPP</strong>, yaitu memberikan tekanan hidrostatik sangat tinggi (sekitar <strong>200&ndash;600 MPa</strong>) pada produk yang sudah dikemas dalam wadah fleksibel menggunakan air sebagai media tekan. Karena berlangsung pada suhu ruang atau dingin, ikatan kovalen molekul aroma dan vitamin sebagian besar tetap utuh, sementara sel vegetatif bakteri patogen seperti <em>Salmonella</em>, <em>Listeria</em>, dan <em>E. coli</em> dapat ditekan lebih dari 5 log CFU/g.
+          </p>
+          <p>
+            <strong>Batas jujurnya:</strong> HPP pada suhu ruang <em>bukan</em> sterilisasi penuh karena spora bakteri umumnya masih mampu bertahan, sehingga produk HPP tetap membutuhkan rantai dingin (di bawah 7&deg;C). Selain itu, biaya peralatan tekanan tinggi dan kebutuhan energinya membuat adopsinya masih terbatas; sebuah tinjauan 2025 pada industri daging mencatat baru sekitar <strong>18% industri daging skala besar</strong> yang memakainya secara komersial.
+          </p>
+        </details>
+
+        <!-- 8. PENUTUP -->
+        <h2 id="penutup">Penutup: Satu Pertanyaan Berikutnya</h2>
+
+        <p>
+          Kembali ke pertanyaan awal: <strong>apa yang sebenarnya terjadi pada hasil pertanian sebelum menjadi makanan yang kita beli?</strong> Jawaban sementaranya, ia melewati rangkaian pertarungan halus melawan waktu dan biologi. Sejak lepas dari tanaman, hasil panen masih berespirasi dan berhadapan dengan enzim serta mikroba; melalui penanganan pascapanen, rekayasa proses, pengemasan, dan pengawasan keamanan berbasis sains, teknologi pangan berupaya menjaga agar nutrisi tersebut sampai ke meja makan dengan selamat sekaligus menekan angka susut pangan yang masih tinggi.
+        </p>
+
+        <p>
+          Tentu catatan ini baru berupa <em>peta udara</em>, belum membedah perhitungan kinetika panas, mekanisme reaksi kimia pada karbohidrat atau protein, maupun rincian teknis tiap metode pengawetan. Justru di situlah checkpoint berikutnya terbuka di jalur <em>Teknologi Pangan</em>:
+        </p>
+        <ul>
+          <li><strong>Isi Makanan: Air, Karbohidrat, Protein, dan Lemak</strong>: membahas mengapa komposisi sebuah bahan menentukan cara kita mengolah dan menyimpannya?</li>
+          <li><strong>Pascapanen: Mengapa Buah dan Sayur Cepat Membusuk?</strong>: membahas apa persisnya yang terjadi pada sel buah klimakterik dan non-klimakterik setelah dipetik?</li>
+          <li><strong>Dari Dapur ke Pabrik: Bagaimana Industri Mengolah Pangan?</strong>: mengupas apa yang berubah saat sebuah resep harus diproduksi secara konsisten dalam skala ribuan liter per hari?</li>
+        </ul>
+
+      </div><!-- /prose -->
+
+      <!-- ──────────────────────────────────────
+           REFERENCES
+      ────────────────────────────────────── -->
+      <div class="references-section reveal">
+        <div class="references-title"><i class="fas fa-book-open"></i> Referensi</div>
+        <p class="references-intro">
+          Sumber tulisan ini memadukan laporan resmi lembaga internasional (FAO, UNEP, WHO, Codex Alimentarius), regulasi nasional Indonesia, artikel jurnal <em>peer-reviewed</em>, serta buku teks rujukan utama ilmu dan teknologi pangan.
+        </p>
+        <ol class="references-list">
+          <li>
+            <div><strong>Institute of Food Science and Technology (IFST).</strong> &ldquo;Food Science and Food Technology: Overlapping but Different.&rdquo; <a class="ref-link" href="https://www.ifst.org/food-science-food-technology" target="_blank" rel="noopener">ifst.org</a><span class="ref-note">Lihat pula definisi resmi Institute of Food Technologists (IFT) yang dirujuk oleh AIFST di <a class="ref-link" href="https://www.aifst.asn.au/what-is-food-science" target="_blank" rel="noopener">aifst.asn.au</a>.</span></div>
+          </li>
+          <li>
+            <div><strong>Food and Agriculture Organization of the United Nations (FAO).</strong> &ldquo;Better land, soil and water management key to feeding 10 billion people, FAO warns&rdquo; (1 Desember 2025). <a class="ref-link" href="https://www.fao.org/newsroom/detail/better-land--soil-and-water-management-key-to-feeding-10-billion-people--fao-warns/en" target="_blank" rel="noopener">fao.org</a><span class="ref-note">Rujukan proyeksi populasi global 9,7 miliar dan kenaikan permintaan pangan 50% pada 2050.</span></div>
+          </li>
+          <li>
+            <div><strong>FAO.</strong> &ldquo;Global hunger statistics and trends (SOFI 2026 Report)&rdquo; (2026). <a class="ref-link" href="https://www.fao.org/hunger/en" target="_blank" rel="noopener">fao.org/hunger</a><span class="ref-note">Estimasi 645 juta jiwa (7,8% populasi dunia) menghadapi kelaparan pada tahun 2025.</span></div>
+          </li>
+          <li>
+            <div><strong>FAO.</strong> &ldquo;The International Day of Awareness of Food Loss and Waste 2026&rdquo; (2026). <a class="ref-link" href="https://www.fao.org/neareast/events/details/the-international-day-of-awareness-of--food-loss-and-waste---2026/en" target="_blank" rel="noopener">fao.org</a><span class="ref-note">Data susut pangan global 13,3% (2023) serta rujukan 19% sampah pangan (~1,05 miliar ton) dari UNEP Food Waste Index Report 2024.</span></div>
+          </li>
+          <li>
+            <div><strong>Kementerian Lingkungan Hidup / BPLH.</strong> &ldquo;Dari Meja Makan Ke TPA: Perjalanan Sampah Makanan yang Jarang Kita Sadari&rdquo; (14 November 2026). <a class="ref-link" href="https://kemenlh.go.id/news/detail/dari-meja-makan-ke-tpa-perjalanan-sampah-makanan-yang-jarang-kita-sadari" target="_blank" rel="noopener">kemenlh.go.id</a><span class="ref-note">Mengutip kajian FLW Bappenas (2021): 23&ndash;48 juta ton/tahun dan 1.702,9 Mt CO&#8322;-ekuivalen (2000&ndash;2019).</span></div>
+          </li>
+          <li>
+            <div><strong>Global Alliance for Improved Nutrition (GAIN) &amp; Bappenas.</strong> <em>Strengthening Food Rescue Efforts in Indonesia</em> (mengutip Bappenas 2021 &amp; Peta Jalan FLW Bappenas&ndash;GAIN 2024). <a class="ref-link" href="https://www.gainhealth.org/sites/default/files/publications/documents/food-rescue-efforts-in-indonesia.pdf" target="_blank" rel="noopener">gainhealth.org (PDF)</a><span class="ref-note">Kerugian ekonomi Rp213&ndash;551 triliun/tahun (4&ndash;5% PDB), setara gizi 29&ndash;47% penduduk, dan target penurunan 75% dari baseline 2045.</span></div>
+          </li>
+          <li>
+            <div><strong>World Health Organization (WHO).</strong> <em>WHO estimates of the global burden of foodborne diseases 2000&ndash;2021: key findings</em> (edisi 2026, dirilis 4 Juni 2026) &amp; Fact Sheet <em>Food Safety</em>. <a class="ref-link" href="https://www.who.int/publications/i/item/9789240123496" target="_blank" rel="noopener">who.int (Report)</a> &middot; <a class="ref-link" href="https://www.who.int/news-room/fact-sheets/detail/food-safety" target="_blank" rel="noopener">who.int (Fact Sheet)</a><span class="ref-note">866 juta kasus penyakit, 1,52 juta kematian, 57,1 juta DALYs, dan beban ekonomi US$ 310 miliar pada 2021 (menggantikan estimasi 2015).</span></div>
+          </li>
+          <li>
+            <div><strong>Mulyawanti, Ira &amp; Esty A. Suryana.</strong> &ldquo;Strategi pengurangan kehilangan pascapanen produk hortikultura,&rdquo; <em>Analisis Kebijakan Pertanian</em>, 22(2), 183&ndash;194 (Desember 2024). DOI: <code>10.21082/akp.v22i2.183-194</code>. <a class="ref-link" href="https://epublikasi.pertanian.go.id/berkala/akp/article/download/3852/3892" target="_blank" rel="noopener">epublikasi.pertanian.go.id (PDF)</a><span class="ref-note">Data susut buah 45,5% dan sayuran 62,8%, umur simpan segar, serta studi kasus cabai GHP Hoerudin dkk. (2020).</span></div>
+          </li>
+          <li>
+            <div><strong>Republik Indonesia.</strong> <em>Undang-Undang Nomor 18 Tahun 2012 tentang Pangan</em> (sebagian diubah melalui UU No. 6 Tahun 2023) &amp; <em>Peraturan Pemerintah Nomor 86 Tahun 2019 tentang Keamanan Pangan</em>. <a class="ref-link" href="https://bphn.go.id/data/documents/12uu018.pdf" target="_blank" rel="noopener">bphn.go.id (UU 18/2012)</a> &middot; <a class="ref-link" href="https://peraturan.bpk.go.id/Download/120145/PP%20Nomor%2086%20Tahun%202019.pdf" target="_blank" rel="noopener">peraturan.bpk.go.id (PP 86/2019)</a></div>
+          </li>
+          <li>
+            <div><strong>Kementerian Perindustrian (BSPJI Palembang).</strong> &ldquo;Industri Manufaktur Ditargetkan Tumbuh 5,51 Persen pada 2026&rdquo; (8 Januari 2026). <a class="ref-link" href="https://bspji-palembang.kemenperin.go.id/post/industri-manufaktur-ditargetkan-tumbuh-5-51-persen-pada-2026" target="_blank" rel="noopener">kemenperin.go.id</a><span class="ref-note">Target pertumbuhan industri makanan &amp; minuman 6,06% dan kontribusi PDB 7,64% pada 2026.</span></div>
+          </li>
+          <li>
+            <div><strong>Codex Alimentarius Commission (FAO/WHO).</strong> <em>General Principles of Food Hygiene</em> (CXC 1-1969, Rev. 2020 / Rev. 2023). <a class="ref-link" href="https://openknowledge.fao.org/server/api/core/bitstreams/6866dc55-d2c0-48dd-a528-a4d634f1b0b4/content" target="_blank" rel="noopener">openknowledge.fao.org (PDF)</a></div>
+          </li>
+          <li>
+            <div><strong>Fellows, P. J.</strong> <em>Food Processing Technology: Principles and Practice</em> (5th ed.). Woodhead Publishing / Elsevier, 2022. ISBN: <code>978-0-323-85737-6</code>. <a class="ref-link" href="https://educate.elsevier.com/book/details/9780323857376" target="_blank" rel="noopener">educate.elsevier.com</a><span class="ref-note">Lihat juga rujukan kimia pangan klasik: Damodaran, S. &amp; Parkin, K. L. (Eds.), <em>Fennema&rsquo;s Food Chemistry</em> (5th ed., CRC Press, 2017; <a class="ref-link" href="https://www.taylorfrancis.com/books/edit/10.1201/9781315372914/fennema-food-chemistry-srinivasan-damodaran-kirk-parkin" target="_blank" rel="noopener">taylorfrancis.com</a>) dan Winarno, F. G., <em>Kimia Pangan dan Gizi: Edisi Terbaru</em> (M-Brio Press, Bogor, 2008; ISBN <code>979-3098-73-2</code>; <a class="ref-link" href="https://openlibrary.telkomuniversity.ac.id/pustaka/243464/kimia-pangan-dan-gizi-edisi-terbaru.html" target="_blank" rel="noopener">openlibrary.telkomuniversity.ac.id</a>).</span></div>
+          </li>
+          <li>
+            <div><strong>AQUALAB by Addium.</strong> &ldquo;How Water Activity Controls Microbial Growth&rdquo; &amp; &ldquo;Water Activity for Food Safety &amp; Quality Control&rdquo; (menguraikan temuan W. J. Scott 1953/1957 &amp; contoh produk pada tiap rentang <em>a<sub>w</sub></em>). <a class="ref-link" href="https://aqualab.com/learn/water-activity-for-food-safety-and-quality" target="_blank" rel="noopener">aqualab.com</a><span class="ref-note">Untuk <em>hurdle technology</em>: Leistner, L. (2000), <em>International Journal of Food Microbiology</em>, 55, 181&ndash;186. Untuk ulasan tantangan skalabilitas HPP: <em>Journal of Clean Technology</em>, 2(1), 45&ndash;56 (2025), <a class="ref-link" href="https://www.researchgate.net/publication/392993712_High-Pressure_Processing_HPP_Energy_Efficiency_and_Scalability_Challenges_in_Ultra-Processed_Meat_A_Review" target="_blank" rel="noopener">researchgate.net</a>.</span></div>
+          </li>
+          <li>
+            <div><strong>Monteiro, C. A., Cannon, G., Lawrence, M., Costa Louzada, M. L., &amp; Pereira Machado, P.</strong> <em>Ultra-processed foods, diet quality, and health using the NOVA classification system.</em> Rome: FAO, 2019. ISBN: <code>978-92-5-131701-3</code>. <a class="ref-link" href="https://openknowledge.fao.org/server/api/core/bitstreams/5277b379-0acb-4d97-a6a3-602774104629/content" target="_blank" rel="noopener">openknowledge.fao.org (PDF)</a><span class="ref-note">Bandingkan dengan tinjauan kritis oleh Gibney, M. J., &ldquo;Ultra-Processed Foods: Definitions and Policy Issues,&rdquo; <em>Current Developments in Nutrition</em>, 3(2), nzy077 (2019). DOI: <code>10.1093/cdn/nzy077</code>. <a class="ref-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6389637/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov</a></span></div>
+          </li>
+          <li>
+            <div><strong>Badan Nasional Sertifikasi Profesi (BNSP).</strong> &ldquo;Profil LSP SMKN 1 Leuwiliang (<code>BNSP-LSP-2056-ID</code>).&rdquo; <a class="ref-link" href="https://bnsp.go.id/lsp/lsp-smkn-1-leuwiliang" target="_blank" rel="noopener">bnsp.go.id</a><span class="ref-note">Lisensi aktif hingga 8 Februari 2027 (SK KEP.0055/BNSP/1/2022), mencakup skema KKNI Level II Agribisnis Pengolahan Hasil Pertanian (29 unit kompetensi), Pengawasan Mutu Hasil Pertanian (23 unit kompetensi), dan 7 Tempat Uji Kompetensi (TUK).</span></div>
+          </li>
+          <li>
+            <div><strong>Kementerian Ketenagakerjaan (JDIH Kemnaker).</strong> <em>Keputusan Menakertrans Nomor KEP.45/MEN/II/2009</em> tentang SKKNI Sektor Industri Pengolahan Sub Sektor Industri Pangan dan Minuman Bidang Teknologi Hasil Pertanian. <a class="ref-link" href="https://jdih.kemnaker.go.id/peraturan/detail/734/keputusan-menakertrans-nomor-45-tahun-2009" target="_blank" rel="noopener">jdih.kemnaker.go.id</a><span class="ref-note">Standar kompetensi nasional acuan skema sertifikasi KKNI Level II APHP (status: berlaku).</span></div>
+          </li>
+          <li>
+            <div><strong>Kemendikdasmen (Sekolah Kita).</strong> &ldquo;Profil SMKN 1 Leuwiliang (NPSN 20270736).&rdquo; <a class="ref-link" href="https://sekolah.data.kemendikdasmen.go.id/profil-sekolah/3AE01CE7-ABFD-4FC0-8787-259CF3443A67" target="_blank" rel="noopener">sekolah.data.kemendikdasmen.go.id</a><span class="ref-note">Status sekolah negeri, Akreditasi A, Kabupaten Bogor, Jawa Barat.</span></div>
+          </li>
+        </ol>
+        <p class="media-credit-note">
+          <strong>Kredit Ilustrasi &amp; Video:</strong> Gambar sampul oleh Matt Oldfield / Ubud Writers Festival (CC BY 2.0), foto panen tomat (CC BY-SA 4.0), ukiran potret Nicolas Appert dari Gallica / BnF (Domain Publik), foto tempe pasar Jakarta oleh Sakurai Midori (CC BY-SA 3.0 / GFDL), dan foto laboratorium keamanan pangan oleh Fred Miller / U of A System Division of Agriculture (CC BY-SA 2.0), seluruhnya melalui Wikimedia Commons. Video referensi disematkan dari kanal resmi <em>TED-Ed</em> (YouTube).
+        </p>
+      </div>
+
+      <!-- ──────────────────────────────────────
+           FEEDBACK & SHARE
+      ────────────────────────────────────── -->
+      <div class="article-feedback reveal">
+        <div class="reaction-group">
+          <button class="reaction-btn" data-response="menyala">
+            <i class="fas fa-fire"></i> Menyala
+          </button>
+          <button class="reaction-btn" data-response="informatif">
+            <i class="fas fa-brain"></i> Informatif
+          </button>
+          <button class="reaction-btn" data-response="kurang">
+            <i class="far fa-face-meh"></i> Kurang
+          </button>
+        </div>
+        <button class="share-btn" id="share-btn">
+          <i class="fas fa-share-nodes"></i> Bagikan
+        </button>
+      </div>
+
+      <!-- ========== TANGGA PEMAHAMAN (2): SELANJUTNYA (otomatis) ========== -->
+      <div class="learn-box next-box" id="next-box" hidden>
+        <div class="section-label"><i class="fas fa-route"></i> Selanjutnya</div>
+        <ul class="learn-list" id="next-list"></ul>
+        <a class="next-map" href="constellations.html"><i class="fas fa-star"></i> Lihat posisi tulisan ini di Constellations</a>
+      </div>
+
+      <!-- ──────────────────────────────────────
+           RELATED ARTICLES (Otomatis dari database.js)
+      ────────────────────────────────────── -->
+      <div class="related-section reveal">
+        <div class="section-label"><i class="fas fa-layer-group"></i> Artikel Terkait</div>
+        <div class="related-grid" id="related-grid"></div>
+      </div>
+
+    </article><!-- /article-content -->
+
+    <!-- ========== SIDEBAR TOC ========== -->
+    <aside class="toc-sidebar">
+      <div class="toc-box">
+        <div class="toc-title"><i class="fas fa-list"></i> Daftar Isi</div>
+        <ul class="toc-list" id="toc-list">
+          <!-- Diisi otomatis oleh JS -->
+        </ul>
+      </div>
+    </aside>
+
+  </div><!-- /article-layout -->
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Bvandia <span>Science</span> Journey</div>
+      <p class="footer-tagline">Exploring science, ideas, and reflections about the world.</p>
+      <div class="footer-social">
+        <a href="mailto:bimasaktiawannn@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.instagram.com/bvandia" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@bvandia.science" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="https://www.linkedin.com/in/bima-saktiawan-502875352" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      </div>
+
+      <!-- Visitor Counter (diselaraskan dengan domain template; tambahkan /pangan-dasar.svg jika ingin hitung per halaman) -->
+      <div class="visitor-counter">
+        <span class="counter-label">
+          <i class="fas fa-eye"></i> Total Kunjungan
+        </span>
+        <img
+          src="https://hits.sh/bvandia-science-journeyrangkuman.netlify.app.svg?style=flat-square&color=f2a900&labelColor=0a0a0a&label=%20"
+          alt="visitor counter"
+          class="counter-badge"
+        />
+      </div>
+
+      <p class="footer-copy">&copy; 2026 Bvandia Science Journey &middot; Built with curiosity</p>
+    </div>
+  </footer>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="database.js"></script>
+  <script src="article.js"></script>
+  <script src="transition.js"></script>
+
+</body>
+</html>

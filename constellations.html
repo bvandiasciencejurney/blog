@@ -40,7 +40,7 @@
 <main class="wrap">
   <section class="hero">
     <h1>Constellations of Thought</h1>
-    <p>Setiap bintang adalah sebuah tulisan. Garis emas menghubungkan tulisan yang membahas konsep yang sama, sedangkan garis berpanah menunjukkan jenis hubungannya. Bintang redup berlingkar putus-putus adalah checkpoint yang menunggu untuk dibuka. Sentuh bintang untuk menjelajah.</p>
+    <p>Setiap bintang adalah sebuah tulisan. Garis emas menunjukkan irisan topik—bukan otomatis berarti satu tulisan mendukung tulisan lain. Garis berpanah menunjukkan hubungan gagasan yang lebih spesifik, seperti menerapkan, melanjutkan, atau memberi contoh. Bintang redup adalah checkpoint tulisan yang belum dibuka. Sentuh bintang untuk menjelajah.</p>
   </section>
   <div class="stage">
     <svg class="atlas" id="atlas" viewBox="0 0 600 600" role="img" aria-label="Peta hubungan antar artikel"></svg>
@@ -64,7 +64,7 @@
 <script src="database.js"></script>
 <script>
 const COLORS={pangan:'#ff9f43',sains:'#4a9be8',filsafat:'#3fb37f',sejarah:'#c98b52',psikologi:'#a77ad6',opini:'#e8695c',sospol:'#35b5b3',ekonomi:'#a3b02e',sosbud:'#dd6fa0',teknologi:'#7b8cf0'};
-const REL={applies:{label:'Menerapkan',inv:'Diterapkan oleh',color:'#7dd3fc',dash:''},builds:{label:'Melanjutkan',inv:'Dilanjutkan oleh',color:'#ffffff',dash:''},contrasts:{label:'Berseberangan dengan',inv:'Berseberangan dengan',color:'#ff8a7a',dash:'6 4'},example:{label:'Contoh dari',inv:'Memiliki contoh',color:'#8ef0b0',dash:'2 4'}};
+const REL={applies:{label:'Menerapkan',inv:'Diterapkan oleh',color:'#7dd3fc',dash:''},builds: { label: 'Mengembangkan dari', inv: 'Dikembangkan oleh', color: '#ffffff', dash: '' },contrasts:{label:'Berseberangan dengan',inv:'Berseberangan dengan',color:'#ff8a7a',dash:'6 4'},example:{label:'Kasus/contoh untuk',inv:'Memiliki kasus/contoh',color:'#8ef0b0',dash:'2 4'},uses:{label:'Menggunakan kerangka/metode',inv:'Menjadi kerangka/metode bagi',color:'#c4a7ff',dash:'4 3'}};
 const GOLD='#ffd36b',NS='http://www.w3.org/2000/svg',svg=document.getElementById('atlas'),panel=document.getElementById('panel');
 const el=(n,a={},p=svg)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
 const text=(t,c,css)=>{const e=document.createElement(t);if(c)e.className=c;if(css)Object.assign(e.style,css);return e;};
@@ -85,11 +85,17 @@ plans.forEach(n=>{n.p.categories.forEach(c=>byId[c]&&links.push({s:n,t:byId[c],k
 const sharedOf=(a,b)=>(a.a.concepts||[]).filter(c=>(b.a.concepts||[]).includes(c));
 const relPair=new Set();
 arts.forEach(n=>(n.a.relations||[]).forEach(r=>{const t=byId[r.to];if(!t||!REL[r.type])return;
-  links.push({s:n,t,kind:'rel',type:r.type,shared:sharedOf(n,t),len:80,k:.06});n.deg++;t.deg++;relPair.add([n.id,t.id].sort().join('|'));}));
+  links.push({s:n,t,kind:'rel',type:r.type,reason:r.reason||'',shared:sharedOf(n,t),len:80,k:.06});n.deg++;t.deg++;relPair.add([n.id,t.id].sort().join('|'));}));
+// Irisan topik tetap ditampilkan, tetapi diberi bobot agar satu kata umum tidak mendominasi peta.
+// Hubungan manual selalu lebih bermakna dan menggantikan garis irisan topik untuk pasangan yang sama.
 for(let i=0;i<arts.length;i++)for(let j=i+1;j<arts.length;j++){
   if(relPair.has([arts[i].id,arts[j].id].sort().join('|')))continue;
   const sh=sharedOf(arts[i],arts[j]);
-  if(sh.length){links.push({s:arts[i],t:arts[j],kind:'concept',shared:sh,len:95-sh.length*10,k:.05});arts[i].deg++;arts[j].deg++;}
+  if(sh.length){
+    const strength=Math.min(1,sh.length/3);
+    links.push({s:arts[i],t:arts[j],kind:'concept',shared:sh,strength,len:Math.max(82,112-sh.length*8),k:.035+strength*.018});
+    arts[i].deg++;arts[j].deg++;
+  }
 }
 
 /* 2) Tata letak deterministik (seed tetap) */
@@ -122,7 +128,7 @@ links.forEach((l,i)=>{
   if(l.kind==='concept'){
     const g=el('linearGradient',{id:'lg'+i,gradientUnits:'userSpaceOnUse',x1:l.s.px,y1:l.s.py,x2:l.t.px,y2:l.t.py},defs);
     el('stop',{offset:0,'stop-color':'#f2a900'},g);el('stop',{offset:.5,'stop-color':'#fff1c4'},g);el('stop',{offset:1,'stop-color':'#f2a900'},g);
-    l.e=el('line',{x1:l.s.px,y1:l.s.py,x2:l.t.px,y2:l.t.py,stroke:`url(#lg${i})`,'stroke-width':1.6,'stroke-opacity':.85,'stroke-linecap':'round'},gl);
+    l.e=el('line',{x1:l.s.px,y1:l.s.py,x2:l.t.px,y2:l.t.py,stroke:`url(#lg${i})`,'stroke-width':1+1.1*l.strength,'stroke-opacity':.28+.32*l.strength,'stroke-linecap':'round'},gl);
   }else if(l.kind==='rel'){
     const v=REL[l.type],dx=l.t.px-l.s.px,dy=l.t.py-l.s.py,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d;
     l.e=el('line',{x1:l.s.px+ux*(l.s.r+2),y1:l.s.py+uy*(l.s.r+2),x2:l.t.px-ux*(l.t.r+7),y2:l.t.py-uy*(l.t.r+7),stroke:v.color,'stroke-width':1.8,'stroke-opacity':.95,'stroke-dasharray':v.dash,'marker-end':`url(#ar-${l.type})`},gl);
@@ -176,11 +182,12 @@ function select(n){
     const jump=(o)=>{const b=text('a','go');b.href='#';b.textContent=o.label;b.onclick=e=>{e.preventDefault();select(o);};return b;};
     const rels=links.filter(l=>l.kind==='rel'&&(l.s===n||l.t===n));
     if(rels.length){const box=text('div',null,{margin:'10px 0'});
-      rels.forEach(l=>{const out=l.s===n,o=out?l.t:l.s,v=REL[l.type],row=text('p',null,{margin:'0 0 4px'});
-        const k=text('strong',null,{color:v.color==='#ffffff'?'inherit':v.color});k.textContent=(out?v.label:v.inv)+': ';row.appendChild(k);row.appendChild(jump(o));box.appendChild(row);});
+      rels.forEach(l=>{const out=l.s===n,o=out?l.t:l.s,v=REL[l.type],row=text('div',null,{margin:'0 0 9px'});
+        const line=text('p',null,{margin:'0 0 2px'}),k=text('strong',null,{color:v.color});k.textContent=(out?v.label:v.inv)+': ';line.appendChild(k);line.appendChild(jump(o));row.appendChild(line);
+        if(l.reason){const why=text('small',null,{display:'block',opacity:.78,lineHeight:'1.5',marginLeft:'2px'});why.textContent=l.reason;row.appendChild(why);}box.appendChild(row);});
       panel.appendChild(box);}
     const cons=links.filter(l=>l.kind==='concept'&&(l.s===n||l.t===n));
-    if(cons.length){const q=text('p',null,{marginTop:'10px'});q.textContent='Berkaitan lewat konsep: ';
+    if(cons.length){const q=text('p',null,{marginTop:'10px'});q.textContent='Irisan topik (bukan otomatis hubungan argumen): ';
       cons.forEach((l,i)=>{const o=l.s===n?l.t:l.s;if(i)q.appendChild(document.createTextNode('; '));q.appendChild(jump(o));q.appendChild(document.createTextNode(' ('+l.shared.join(', ')+')'));});panel.appendChild(q);}
     const unl=links.filter(l=>l.kind==='req'&&l.s===n);
     if(unl.length){const u=text('p',null,{marginTop:'10px'});u.appendChild(document.createTextNode('Membuka checkpoint: '));unl.forEach((l,i)=>{if(i)u.appendChild(document.createTextNode(', '));u.appendChild(jump(l.t));});panel.appendChild(u);}
@@ -256,8 +263,9 @@ layoutLabels(nodes.filter(m=>m.type==='cat'));
 const lg=document.getElementById('legend');
 const used=[...new Set(links.filter(l=>l.kind==='rel').map(l=>l.type))];
 const item=(color,dash,label)=>{const s=text('span','lg-item');const i=text('i','lg-line',{borderTopColor:color,borderTopStyle:dash?'dashed':'solid'});s.appendChild(i);s.appendChild(document.createTextNode(label));lg.appendChild(s);};
-item('#f2a900','','Konsep sama');
+item('#f2a900','','Irisan topik');
 used.forEach(k=>item(REL[k].color,REL[k].dash,REL[k].label+' →'));
+if(used.length) { const note=text('span','lg-item'); note.style.opacity='.7'; note.textContent='Panah dibaca dari artikel asal ke tujuan'; lg.appendChild(note); }
 if(plans.length)item('#9fb0ff','dashed','Jalur menuju checkpoint');
 function planPanel(n){
   const p=n.p,add=(t,css)=>{const e=text('p',null,css);e.textContent=t;panel.appendChild(e);return e;};

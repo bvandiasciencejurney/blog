@@ -13,17 +13,42 @@ const CATEGORY_LABELS = {
   pangan: "Pangan"
 };
 
-// relations = hubungan berarah ke artikel lain. type: "applies" (menerapkan), "builds" (melanjutkan),
-//   "contrasts" (berseberangan), "example" (contoh dari). Tanpa relations, hubungan tetap muncul dari konsep yang sama.
+// relations = hubungan berarah (A -> B) ke artikel lain:
+//   "builds"    = mengembangkan dari (A mengembangkan gagasan dari B; anak -> induk)
+//   "uses"      = menggunakan kerangka/metode dari B
+//   "applies"   = menerapkan konsep/sudut pandang B ke kasus atau ranah lain
+//   "example"   = menjadi kasus/contoh konkret bagi konsep di B
+//   "contrasts" = berseberangan dengan argumen di B
+//   reason      = alasan singkat hubungan (ditampilkan di panel Constellations)
 // requires (opsional) = daftar slug artikel prasyarat; tampil di kotak "Sebelum membaca". Jika kosong dan artikel memakai fulfills, diambil dari checkpoint-nya.
-// concepts = konsep yang dibahas tiap artikel. Artikel yang berbagi konsep akan tersambung di Galaksi.
+// concepts = konsep yang dibahas tiap artikel. Artikel yang berbagi konsep akan tersambung di Constellations.
 const daftarArtikel = [
+  {
+    slug: "pangan-dasar.html",
+    concepts: ["teknologi pangan", "pertanian", "agroindustri"],
+    relations: [
+      {
+        to: "apaitusains.html",
+        type: "uses",
+        reason: "Menggunakan kerangka berpikir ilmiah serta pemisahan fakta, tafsiran, dan pandangan saat membaca klaim keamanan pangan dan debat pangan ultra-proses."
+      }
+    ],
+    fulfills: "pangan-dasar",
+    title: "Apa Itu Teknologi Pangan? Dari Hasil Tani ke Meja Makan",
+    date: "19 Desember 2026",
+    categories: ["pangan"],
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Spices_in_Ubud%2C_Bali.jpg?width=1200",
+    alt: "Aneka rempah dan hasil bumi segar di pasar Ubud, Bali: cabai, gula jawa, kemiri, lada, dan kunyit",
+    excerpt: "Mengapa panen melimpah saja tidak cukup? Catatan dasar siswa SMK Agriteknologi Pengolahan Hasil Pertanian (APHP) tentang perjalanan hasil tani hingga meja makan: pascapanen, aktivitas air, pengawetan, keamanan pangan, dan debat pangan ultra-proses."
+  },
+
+
   {
     slug: "antropologi-dasar.html",
     concepts: ["antropologi", "masyarakat", "budaya"],
     relations: [
-      { to: "itsokeytobealay.html", type: "builds" },
-      { to: "apaitusains.html", type: "applies" }
+      { to: "itsokeytobealay.html", type: "builds", reason: "Memperluas sikap tidak menghakimi ekspresi remaja menjadi kerangka emik dan relativisme metodologis dalam antropologi." },
+      { to: "apaitusains.html", type: "uses", reason: "Memakai disiplin memisahkan fakta dan nilai sebagai dasar relativisme metodologis saat mengamati budaya." }
     ],
     fulfills: "antropologi-dasar",
     title: "Apa Itu Antropologi? Memahami Manusia dari Budayanya",
@@ -36,7 +61,10 @@ const daftarArtikel = [
   {
     slug: "cara-saintifik-memilih-pemimpin-politik.html",
     concepts: ["berpikir ilmiah", "bias", "kepemimpinan"],
-    relations: [{ to: "apaitusains.html", type: "applies" }],
+    relations: [
+      { to: "apaitusains.html", type: "uses", reason: "Menggunakan metode ilmiah, definisi operasional, dan bukti empiris untuk menilai rekam jejak serta integritas pemimpin." },
+      { to: "duniahitamputih.html", type: "builds", reason: "Mengembangkan kesadaran atas rumitnya keputusan pemimpin menjadi panduan praktis menilai calon pemimpin secara rasional." }
+    ],
     title: "Cara Saintifik Memilih Pemimpin Politik",
     date: "19 November 2026",
     categories: ["sains", "sospol"],
@@ -48,9 +76,9 @@ const daftarArtikel = [
     slug: "cancelculture.html",
     concepts: ["era digital", "bias", "masyarakat", "berpikir kritis"],
     relations: [
-      { to: "artikelanalisisparalisis.html", type: "builds" },
-      { to: "apaitusains.html", type: "applies" },
-      { to: "duniahitamputih.html", type: "applies" }
+      { to: "artikelanalisisparalisis.html", type: "builds", reason: "Mengembangkan analisis beban informasi dan bias era digital dari level individu menuju reaksi massa di algoritma media sosial." },
+      { to: "apaitusains.html", type: "applies", reason: "Menerapkan literasi kritis dan kewaspadaan terhadap bias untuk menahan dorongan ikut menghakimi secara impulsif." },
+      { to: "duniahitamputih.html", type: "applies", reason: "Menerapkan kritik atas pola pikir hitam-putih pada polarisasi dan komodifikasi amarah massa di ruang digital Indonesia." }
     ],
     requires: ["artikelanalisisparalisis.html"],
     title: "Paradoks Cancel Culture di Indonesia: Dibenci tapi Dibayar, Dihujat tapi Diundang",
@@ -74,10 +102,10 @@ const daftarArtikel = [
     slug: "keepingtheemberalive.html",
     concepts: ["berpikir kritis", "peradaban", "keberanian", "bias", "era digital", "makna hidup"],
     relations: [
-      { to: "apaitusains.html", type: "builds" },
-      { to: "duniahitamputih.html", type: "builds" },
-      { to: "artikelanalisisparalisis.html", type: "applies" },
-      { to: "seninkesekian.html", type: "builds" }
+      { to: "apaitusains.html", type: "uses", reason: "Meminjam kewaspadaan terhadap bias dan klaim yang 'terasa benar' sebagai bekal refleksi etis (tautan konseptual lintas terbit)." },
+      { to: "duniahitamputih.html", type: "builds", reason: "Mengembangkan kegelisahan moral dari konflik dunia yang tidak hitam-putih menjadi refleksi filosofis agar tidak mati rasa." },
+      { to: "artikelanalisisparalisis.html", type: "applies", reason: "Menerapkan persoalan banjir pilihan dan kelelahan berpikir era digital ke dalam dilema eksistensial sang pemuda." },
+      { to: "seninkesekian.html", type: "builds", reason: "Mengembangkan tema keberanian memeluk kenyataan dan makna hidup dari rutinitas harian ke tantangan abad ke-21." }
     ],
     title: "Keeping the Ember Alive",
     date: "12 Juni 2026",
@@ -92,7 +120,9 @@ const daftarArtikel = [
   {
     slug: "spacerace.html",
     concepts: ["perang dingin", "antariksa", "peradaban"],
-    relations: [{ to: "duniahitamputih.html", type: "example" }],
+    relations: [
+      { to: "duniahitamputih.html", type: "example", reason: "Menjadi contoh historis bagaimana rivalitas Perang Dingin dan dilema keamanan mendorong perlombaan teknologi ke antariksa." }
+    ],
     title: "The Space Race",
     date: "5 Mei 2026",
     categories: ["sains", "teknologi", "sejarah"],
@@ -104,10 +134,9 @@ const daftarArtikel = [
     slug: "duniahitamputih.html",
     concepts: ["geopolitik", "perang dingin", "hubungan internasional", "dilema keamanan", "diplomasi", "berpikir kritis"],
     relations: [
-      { to: "apaitusains.html", type: "applies" },
-      { to: "antropologi-dasar.html", type: "applies" },
-      { to: "ekonompasar.html", type: "builds" },
-      { to: "cara-saintifik-memilih-pemimpin-politik.html", type: "builds" }
+      { to: "apaitusains.html", type: "uses", reason: "Menggunakan pemisahan fakta, tafsiran, dan nilai serta sikap anti-tribal spirit untuk membaca konflik global (diperkuat saat revisi Desember 2026)." },
+      { to: "antropologi-dasar.html", type: "applies", reason: "Menerapkan kacamata emik dan penundaan penghakiman budaya untuk memahami sudut pandang lain tanpa membenarkan kekerasan." },
+      { to: "ekonompasar.html", type: "builds", reason: "Memperluas gagasan saling ketergantungan ekonomi dari skala pasar lokal menuju guncangan energi dan pupuk global." }
     ],
     title: "Dunia Yang Tidak Lagi Hitam dan Putih",
     date: "10 Maret 2026",
@@ -119,6 +148,9 @@ const daftarArtikel = [
   {
     slug: "al-khwarizmi.html",
     concepts: ["matematika", "peradaban", "komputasi"],
+    relations: [
+      { to: "apaitusains.html", type: "example", reason: "Menjadi contoh historis akar lintas peradaban bagi penalaran algoritmik dan verifikasi sistematis sebelum Revolusi Ilmiah Eropa." }
+    ],
     title: "Muhammad ibn Musa al-Khwarizmi",
     date: "3 Maret 2026",
     categories: ["sosbud", "sejarah"],
@@ -159,6 +191,9 @@ const daftarArtikel = [
   {
     slug: "senimengumpat.html",
     concepts: ["bahasa", "solidaritas", "masyarakat"],
+    relations: [
+      { to: "antropologi-dasar.html", type: "example", reason: "Menjadi contoh bahwa bahasa kasar punya fungsi sosial dan solidaritas tersembunyi yang terbaca lewat deskripsi tebal." }
+    ],
     title: "Seni Mengumpat: Mengapa Kita Memaki? Mengapa Makian Justru Menjadi Perekat Persahabatan?",
     date: "19 Desember 2025",
     categories: ["sosbud", "psikologi"],
